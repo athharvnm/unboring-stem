@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FBF9F5" />
+  <title>Gravity &amp; Gravitation: Interactive 3D Physics Lab | Unboring STEM</title>
+
+  <!-- Primary SEO, Canonical & Social Metadata -->
+  <meta name="description" content="Interactive 3D Class 11 and high school physics lab on Gravity and Gravitation: Newton's law of gravitation, gravitational field and potential energy, surface/altitude/depth gravity, orbital and escape speed, weightlessness, and practice quiz." />
+  <link rel="canonical" href="https://unboringstem.pages.dev/gravity" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Unboring STEM" />
+  <meta property="og:title" content="Gravity &amp; Gravitation: Interactive 3D Physics Lab | Unboring STEM" />
+  <meta property="og:description" content="Explore universal gravitation, depth and altitude gravity, orbital motion, apparent weightlessness, and Class 11 practice problems in interactive 3D." />
+  <meta property="og:url" content="https://unboringstem.pages.dev/gravity" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/social.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gravity &amp; Gravitation: Interactive 3D Physics Lab | Unboring STEM" />
+  <meta name="twitter:description" content="Interactive 3D physics lab on gravitation, free fall, orbits, and mechanical energy for high school and Class 11 learners." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/social.png" />
+
+  <!-- Custom SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D4ED8'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23FBF9F5'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='8.5' transform='rotate(-22 32 32)' fill='none' stroke='%23C2410C' stroke-width='3.5'/%3E%3C/svg%3E" />
+
+  <!-- Fonts (the page falls back to system fonts if these are blocked) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+
+  <!--
+    Styles: Tailwind CSS 3.4 compiled and inlined, so the page needs no runtime CSS download and
+    never shows unstyled content. Rebuild with:  npx tailwindcss@3 -c tailwind.config.js -i style.css -o out.css --minify
+  -->
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Plus Jakarta Sans,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.btn,.btn-cobalt{display:inline-flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;justify-content:center;gap:.375rem;border-radius:.75rem;border-width:1px;padding-left:1rem;padding-right:1rem;text-align:center;font-size:.875rem;line-height:1.25rem;font-weight:600;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.btn-cobalt{--tw-border-opacity:1;border-color:rgb(29 78 216/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.btn-cobalt:hover{--tw-bg-opacity:1;background-color:rgb(30 64 175/var(--tw-bg-opacity,1))}.btn-rust{display:inline-flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;justify-content:center;gap:.375rem;border-radius:.75rem;border-width:1px;padding-left:1rem;padding-right:1rem;text-align:center;font-size:.875rem;line-height:1.25rem;font-weight:600;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s;--tw-border-opacity:1;border-color:rgb(194 65 12/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(194 65 12/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.btn-rust:hover{--tw-bg-opacity:1;background-color:rgb(154 52 18/var(--tw-bg-opacity,1))}.btn-quiet{display:inline-flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;justify-content:center;gap:.375rem;border-radius:.75rem;border-width:1px;padding-left:1rem;padding-right:1rem;text-align:center;font-size:.875rem;line-height:1.25rem;font-weight:600;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s;--tw-border-opacity:1;border-color:rgb(230 225 214/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(244 241 234/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(24 24 27/var(--tw-text-opacity,1))}.btn-quiet:hover{background-color:hsla(41,24%,87%,.7)}.btn-ink{display:inline-flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;justify-content:center;gap:.375rem;border-radius:.75rem;border-width:1px;padding-left:1rem;padding-right:1rem;text-align:center;font-size:.875rem;line-height:1.25rem;font-weight:600;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s;--tw-border-opacity:1;border-color:rgb(24 24 27/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(24 24 27/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.btn-ink:hover{background-color:rgb(63 63 70/var(--tw-bg-opacity,1))}.btn-ink:hover,.chip-blue{--tw-bg-opacity:1}.chip-blue{display:inline-flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;justify-content:center;gap:.375rem;border-radius:.75rem;border-width:1px;text-align:center;font-size:.875rem;line-height:1.25rem;font-weight:600;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s;padding-left:.75rem;padding-right:.75rem;font-size:13px;border-color:rgba(29,78,216,.3);background-color:rgb(239 246 255/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.chip-blue:hover{background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.chip-blue:hover,.chip-rust{--tw-bg-opacity:1}.chip-rust{display:inline-flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;justify-content:center;gap:.375rem;border-radius:.75rem;border-width:1px;text-align:center;font-size:.875rem;line-height:1.25rem;font-weight:600;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s;padding-left:.75rem;padding-right:.75rem;font-size:13px;border-color:rgba(194,65,12,.3);background-color:rgb(255 247 237/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.chip-rust:hover{background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.chip-green,.chip-rust:hover{--tw-bg-opacity:1}.chip-green{display:inline-flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;justify-content:center;gap:.375rem;border-radius:.75rem;border-width:1px;text-align:center;font-size:.875rem;line-height:1.25rem;font-weight:600;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s;padding-left:.75rem;padding-right:.75rem;font-size:13px;border-color:rgba(4,120,87,.3);background-color:rgb(236 253 245/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.chip-green:hover{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.chip-grey{display:inline-flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;justify-content:center;gap:.375rem;border-radius:.75rem;border-width:1px;text-align:center;font-size:.875rem;line-height:1.25rem;font-weight:600;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s;padding-left:.75rem;padding-right:.75rem;font-size:13px;--tw-border-opacity:1;border-color:rgb(230 225 214/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(244 241 234/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(24 24 27/var(--tw-text-opacity,1))}.chip-grey:hover{background-color:hsla(41,24%,87%,.7)}.card{border-radius:1rem;border-width:1px;--tw-border-opacity:1;border-color:rgb(230 225 214/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1));padding:1rem}@media (min-width:640px){.card{padding:1.25rem}}.card-title{font-family:Fraunces,Georgia,serif;font-size:1.125rem;line-height:1.75rem;font-weight:700;line-height:1.375;--tw-text-opacity:1;color:rgb(24 24 27/var(--tw-text-opacity,1))}.prose-lab{font-size:15px;line-height:1.625;--tw-text-opacity:1;color:rgb(74 74 85/var(--tw-text-opacity,1))}.prose-lab strong{font-weight:600;--tw-text-opacity:1;color:rgb(24 24 27/var(--tw-text-opacity,1))}.field-label{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;font-size:.875rem;line-height:1.25rem}.field-name{font-weight:600}.field-value{white-space:nowrap;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;--tw-text-opacity:1;color:rgb(24 24 27/var(--tw-text-opacity,1))}.readout-cell{border-radius:.75rem;border-width:1px;--tw-border-opacity:1;border-color:rgb(230 225 214/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(244 241 234/var(--tw-bg-opacity,1));padding:.5rem .75rem}.readout-name{font-size:13px;font-weight:500;--tw-text-opacity:1;color:rgb(74 74 85/var(--tw-text-opacity,1))}.readout-val{margin-top:.125rem;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;font-weight:700;--tw-text-opacity:1;color:rgb(24 24 27/var(--tw-text-opacity,1))}.mathbox{overflow-x:auto;overflow-y:hidden;border-radius:.75rem;border-width:1px;--tw-border-opacity:1;border-color:rgb(230 225 214/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(244 241 234/var(--tw-bg-opacity,1));padding:.625rem .75rem;-webkit-overflow-scrolling:touch}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-40{z-index:40}.col-span-2{grid-column:span 2/span 2}.m-4{margin:1rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-3{margin-top:.75rem}.mt-auto{margin-top:auto}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-3{height:.75rem}.h-6{height:1.5rem}.min-h-\[44px\]{min-height:44px}.min-h-screen{min-height:100vh}.w-2{width:.5rem}.w-3{width:.75rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-\[520px\]{min-width:520px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-stoneedge>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(230 225 214/var(--tw-divide-opacity,1))}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-cobalt\/25{border-color:rgba(29,78,216,.25)}.border-emerald{--tw-border-opacity:1;border-color:rgb(4 120 87/var(--tw-border-opacity,1))}.border-emerald\/30{border-color:rgba(4,120,87,.3)}.border-stoneedge{--tw-border-opacity:1;border-color:rgb(230 225 214/var(--tw-border-opacity,1))}.border-terracotta{--tw-border-opacity:1;border-color:rgb(194 65 12/var(--tw-border-opacity,1))}.border-terracotta\/25{border-color:rgba(194,65,12,.25)}.border-terracotta\/30{border-color:rgba(194,65,12,.3)}.bg-card{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-cobalt{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.bg-cobaltsoft{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-emerald{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-emeraldsoft{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-ivory{--tw-bg-opacity:1;background-color:rgb(251 249 245/var(--tw-bg-opacity,1))}.bg-ivory\/95{background-color:hsla(40,43%,97%,.95)}.bg-panel{--tw-bg-opacity:1;background-color:rgb(244 241 234/var(--tw-bg-opacity,1))}.bg-terracotta{--tw-bg-opacity:1;background-color:rgb(194 65 12/var(--tw-bg-opacity,1))}.bg-terracottasoft{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.\!p-3{padding:.75rem!important}.p-1{padding:.25rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.\!py-2\.5{padding-top:.625rem!important;padding-bottom:.625rem!important}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-5{padding-left:1.25rem}.pt-1{padding-top:.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.font-serif{font-family:Fraunces,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.text-cobalt{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(24 24 27/var(--tw-text-opacity,1))}.text-inkmuted{--tw-text-opacity:1;color:rgb(107 107 118/var(--tw-text-opacity,1))}.text-inksec{--tw-text-opacity:1;color:rgb(74 74 85/var(--tw-text-opacity,1))}.text-terracotta{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}:root{--tabs-h:58px}html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--tabs-h) + 12px)}body{margin:0;background:#fbf9f5;color:#18181b;font-family:Plus Jakarta Sans,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}[hidden]{display:none!important}*,:after,:before{min-width:0}:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px;border-radius:8px}[role=tab],button{-webkit-tap-highlight-color:transparent}sub,sup{line-height:0}.katex{font-size:1.04em}.mathbox .katex-display{margin:.15rem 0}.tex-fallback{font-family:JetBrains Mono,ui-monospace,monospace;font-size:.9em}.tab-btn{min-height:44px;padding:4px 6px;border-radius:10px;border:1px solid transparent;font-size:13px;font-weight:600;line-height:1.2;color:#4a4a55;cursor:pointer;text-align:center;background:transparent;transition:background-color .15s,color .15s}.tab-btn:hover{color:#18181b}.tab-btn[aria-selected=true]{background:#fff;color:#1d4ed8;border-color:#e6e1d6}@media (min-width:640px){.tab-btn{font-size:14px;padding:4px 12px}}.lab-grid{display:flex;flex-direction:column;gap:1rem}.area-stage{grid-area:stage}.area-controls{grid-area:controls}.area-readouts{grid-area:readouts}.area-extras{grid-area:extras}.stage-sticky{position:sticky;top:var(--tabs-h);z-index:30;background:#fbf9f5;padding:8px 0;box-shadow:0 10px 12px -10px rgba(24,24,27,.28)}.stage-wrap{position:relative;width:100%;overflow:hidden;height:clamp(200px,34vh,340px);border-radius:1rem;border:1px solid #e6e1d6;background:linear-gradient(180deg,#faf8f3,#edeadf);touch-action:pan-y}@supports (height:1dvh){.stage-wrap{height:clamp(200px,34dvh,340px)}}.stage-canvas-host{position:absolute;inset:0;cursor:grab}.stage-canvas-host:active{cursor:grabbing}.stage-canvas-host>canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;touch-action:pan-y}.stage-tools{position:absolute;top:8px;right:8px;display:flex;gap:6px}.stage-btn{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #e6e1d6;background:hsla(0,0%,100%,.92);font-size:13px;font-weight:600;color:#18181b;cursor:pointer}.stage-btn:hover{background:#f4f1ea}.stage-hint{position:absolute;left:10px;bottom:8px;margin:0;padding:3px 9px;border-radius:999px;pointer-events:none;background:hsla(0,0%,100%,.85);border:1px solid #e6e1d6;font-size:12px;color:#4a4a55;transition:opacity .6s}.stage-hint.gone{opacity:0}.live-strip{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding:6px 4px 0;font-size:13px;color:#4a4a55}.live-strip strong{font-family:JetBrains Mono,ui-monospace,monospace;font-size:13.5px;color:#18181b}@media (min-width:1024px){.lab-grid{display:grid;gap:1rem 1.25rem;align-items:start;align-content:start;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"stage controls" "readouts controls" "extras extras"}.stage-sticky{position:static;padding:0;box-shadow:none;background:transparent}.stage-wrap{height:clamp(380px,54vh,540px)}.live-strip{display:none}}@media (orientation:landscape) and (max-height:520px) and (min-width:600px){.lab-grid{display:grid;gap:.75rem 1rem;align-items:start;align-content:start;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"stage controls" "stage readouts" "extras extras"}.stage-sticky{position:sticky;top:var(--tabs-h);padding:6px 0}.stage-wrap{height:calc(100vh - var(--tabs-h) - 62px);min-height:190px}@supports (height:1dvh){.stage-wrap{height:calc(100dvh - var(--tabs-h) - 62px)}}.live-strip{display:flex}}input[type=range].studio-slider{--fill:#1d4ed8;--pct:0%;-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;height:44px;margin:0;padding:0;background:transparent;cursor:pointer;touch-action:pan-y}input[type=range].studio-slider.warm{--fill:#c2410c}.studio-slider::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(to right,var(--fill) 0,var(--fill) var(--pct),#ddd7c9 var(--pct),#ddd7c9 100%)}.studio-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--fill);border:3px solid #fff;box-shadow:0 1px 5px rgba(24,24,27,.35)}.studio-slider::-moz-range-track{height:8px;border-radius:999px;background:#ddd7c9}.studio-slider::-moz-range-progress{height:8px;border-radius:999px;background:var(--fill)}.studio-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--fill);border:3px solid #fff;box-shadow:0 1px 5px rgba(24,24,27,.35)}.studio-slider:focus-visible{outline:none}.studio-slider:focus-visible::-webkit-slider-thumb{outline:3px solid #18181b;outline-offset:2px}.studio-slider:focus-visible::-moz-range-thumb{outline:3px solid #18181b;outline-offset:2px}.slider-ticks{position:relative;height:18px;margin:-6px 0 12px;font-size:12px;color:#4a4a55}.slider-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.chart-canvas{display:block;width:100%;height:230px}.seg{display:inline-flex;padding:4px;gap:4px;border-radius:14px;border:1px solid #e6e1d6;background:#f4f1ea}.seg button{min-height:40px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:600;color:#4a4a55;cursor:pointer;border:1px solid transparent;background:transparent}.seg button[aria-pressed=true]{background:#18181b;color:#fff}.seg button:disabled{opacity:.45;cursor:not-allowed}.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:60;width:-moz-max-content;width:max-content;max-width:min(92vw,520px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:14px;background:#18181b;color:#fff;font-size:14px;line-height:1.35;box-shadow:0 10px 30px rgba(24,24,27,.3);transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translate(-50%);pointer-events:auto}.toast button{min-height:36px;padding:0 10px;border-radius:8px;font-weight:700;font-size:13px;color:#bfdbfe;cursor:pointer;background:transparent;border:0}.quiz-opt{min-height:44px}.sr-only-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.kbd{display:inline-block;padding:1px 7px;border-radius:6px;border:1px solid #e6e1d6;background:#f4f1ea;font-family:JetBrains Mono,ui-monospace,monospace;font-size:12px}@media (prefers-reduced-motion:reduce){*,:after,:before{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}@media (orientation:landscape) and (max-height:520px){:root{--tabs-h:54px}}.body-btn[aria-pressed=true]{background:#18181b;color:#fff;border-color:#18181b}.hover\:border-cobalt:hover{--tw-border-opacity:1;border-color:rgb(29 78 216/var(--tw-border-opacity,1))}.hover\:text-cobalt:hover{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:\!p-4{padding:1rem!important}.sm\:\!p-6{padding:1.5rem!important}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[15px\]{font-size:15px}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:flex{display:flex}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
+
+  <!-- KaTeX and Three.js load deferred. If either is blocked, the page degrades gracefully
+       (plain-text math, and a 2D canvas view in place of WebGL). -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-ivory text-ink antialiased">
+
+  <noscript>
+    <p class="m-4 rounded-xl border border-stoneedge bg-panel p-4 text-sm">This physics lab needs JavaScript. Please enable it and reload the page.</p>
+  </noscript>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER                                                                -->
+  <!-- ===================================================================== -->
+  <header class="border-b border-stoneedge bg-ivory">
+    <div class="mx-auto w-full max-w-7xl px-3 pb-3 pt-1 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-sm">
+          <a href="https://unboringstem.pages.dev/" class="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-ink hover:text-cobalt">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-cobalt font-mono text-xs font-bold text-white" aria-hidden="true">U</span>
+            <span>Unboring STEM</span>
+          </a>
+          <span class="text-inkmuted" aria-hidden="true">/</span>
+          <span class="font-medium text-inksec" aria-current="page">Gravity</span>
+        </nav>
+        <p class="hidden items-center gap-3 text-[13px] text-inksec lg:flex">
+          <span><span class="kbd">Space</span> play or pause</span>
+          <span><span class="kbd">R</span> reset</span>
+          <span><span class="kbd">1</span> to <span class="kbd">4</span> switch labs</span>
+        </p>
+      </div>
+      <h1 class="font-serif text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">Gravity and Gravitation</h1>
+      <p class="mt-1 max-w-3xl text-sm text-inksec sm:text-[15px]">
+        An interactive 3D lab for high school and Class 11 physics: Newton's law, the field of a planet, free fall, orbits and weightlessness.
+      </p>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- LAB TABS (sticky)                                                     -->
+  <!-- ===================================================================== -->
+  <div id="tabbar" class="sticky top-0 z-40 border-b border-stoneedge bg-ivory/95 backdrop-blur">
+    <div class="mx-auto w-full max-w-7xl px-3 py-1.5 sm:px-6">
+      <div role="tablist" aria-label="Interactive labs" class="grid grid-cols-4 gap-1 rounded-xl border border-stoneedge bg-panel p-1">
+        <button type="button" role="tab" id="lab-tab-1" aria-controls="lab-panel-1" aria-selected="true" tabindex="0" class="tab-btn" data-lab="1" aria-keyshortcuts="1"><span class="hidden sm:inline">1. </span>Gravitation</button>
+        <button type="button" role="tab" id="lab-tab-2" aria-controls="lab-panel-2" aria-selected="false" tabindex="-1" class="tab-btn" data-lab="2" aria-keyshortcuts="2"><span class="hidden sm:inline">2. </span>Gravity and Drop</button>
+        <button type="button" role="tab" id="lab-tab-3" aria-controls="lab-panel-3" aria-selected="false" tabindex="-1" class="tab-btn" data-lab="3" aria-keyshortcuts="3"><span class="hidden sm:inline">3. </span>Orbits and Float</button>
+        <button type="button" role="tab" id="lab-tab-4" aria-controls="lab-panel-4" aria-selected="false" tabindex="-1" class="tab-btn" data-lab="4" aria-keyshortcuts="4"><span class="hidden sm:inline">4. </span>Guide and Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="mx-auto w-full max-w-7xl flex-1 px-3 py-3 sm:px-6 sm:py-5">
+
+    <!-- =================================================================== -->
+    <!-- LAB 1: UNIVERSAL GRAVITATION                                        -->
+    <!-- =================================================================== -->
+    <section id="lab-panel-1" class="lab-panel" role="tabpanel" aria-labelledby="lab-tab-1" tabindex="-1">
+      <div class="lab-grid">
+
+        <div class="area-stage stage-sticky">
+          <div class="stage-wrap">
+            <div id="stage-host-1" class="stage-canvas-host"></div>
+            <div class="stage-tools">
+              <button type="button" class="stage-btn" data-action="view-reset" data-lab="1">Reset view</button>
+              <button type="button" class="stage-btn" data-action="view-cycle" data-lab="1"><span data-bind="view-name-1">Angled</span> view</button>
+            </div>
+            <p class="stage-hint" data-hint>Drag to rotate</p>
+          </div>
+          <div class="live-strip" aria-hidden="true">
+            <span>r <strong data-bind="l1-r-out">2.00 m</strong></span>
+            <span>F <strong data-bind="l1-f">8.34 × 10⁻⁸ N</strong></span>
+          </div>
+        </div>
+
+        <div class="area-controls space-y-3">
+          <div class="card space-y-4">
+            <h2 class="card-title">Universal Gravitation</h2>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn-cobalt" data-action="l1-run"><span data-bind="l1-run-sym" aria-hidden="true">&#9654;</span><span data-bind="l1-run-text">Release masses</span></button>
+              <button type="button" class="btn-quiet" data-action="l1-reset">Reset</button>
+            </div>
+
+            <div>
+              <p class="mb-1.5 text-sm font-semibold text-ink">Jump to a distance</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="chip-blue" data-action="l1-r" data-value="2">r = 2 m</button>
+                <button type="button" class="chip-rust" data-action="l1-r" data-value="4">r = 4 m, F ÷ 4</button>
+                <button type="button" class="chip-green" data-action="l1-r" data-value="6">r = 6 m, F ÷ 9</button>
+              </div>
+              <p class="mt-1.5 text-[13px] text-inkmuted">Force ratios are relative to r = 2 m for the same masses.</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="field-label"><label for="in-m1" class="field-name text-cobalt">Mass m<sub>1</sub> (blue body)</label><span class="field-value" data-bind="l1-m1">50 kg</span></div>
+              <input id="in-m1" type="range" min="10" max="200" step="5" value="50" class="studio-slider" />
+              <div class="field-label"><label for="in-m2" class="field-name text-terracotta">Mass m<sub>2</sub> (rust body)</label><span class="field-value" data-bind="l1-m2">100 kg</span></div>
+              <input id="in-m2" type="range" min="10" max="200" step="5" value="100" class="studio-slider warm" />
+              <div class="field-label"><label for="in-r" class="field-name text-ink">Distance r (center to center)</label><span class="field-value" data-bind="l1-r-lab">2.00 m</span></div>
+              <input id="in-r" type="range" min="1.2" max="6" step="0.1" value="2" class="studio-slider" />
+            </div>
+          </div>
+
+          <div class="card space-y-3">
+            <h3 class="card-title">Equations</h3>
+            <div class="space-y-2">
+              <div>
+                <p class="mb-1 text-[13px] text-inksec">Force between the masses</p>
+                <div class="mathbox text-center" data-tex="F = \dfrac{G\,m_1 m_2}{r^{2}}" data-display="1"></div>
+              </div>
+              <div>
+                <p class="mb-1 text-[13px] text-inksec">Field of m<sub>1</sub> at distance r (force per unit mass)</p>
+                <div class="mathbox text-center" data-tex="I_1 = \dfrac{G\,m_1}{r^{2}}" data-display="1"></div>
+              </div>
+              <div>
+                <p class="mb-1 text-[13px] text-inksec">Potential energy (zero at infinite separation)</p>
+                <div class="mathbox text-center" data-tex="U = -\dfrac{G\,m_1 m_2}{r}" data-display="1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="area-readouts space-y-3">
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div class="readout-cell"><div class="readout-name">Separation r</div><div class="readout-val" data-bind="l1-r-out">2.00 m</div></div>
+            <div class="readout-cell"><div class="readout-name">Force on each body</div><div class="readout-val text-ink" data-bind="l1-f">8.34 × 10⁻⁸ N</div></div>
+            <div class="readout-cell"><div class="readout-name">F compared with r = 2 m</div><div class="readout-val" data-bind="l1-fratio">× 1.00</div></div>
+            <div class="readout-cell"><div class="readout-name">Acceleration of m<sub>1</sub></div><div class="readout-val text-cobalt" data-bind="l1-a1">1.67 × 10⁻⁹ m/s²</div></div>
+            <div class="readout-cell"><div class="readout-name">Acceleration of m<sub>2</sub></div><div class="readout-val text-terracotta" data-bind="l1-a2">8.34 × 10⁻¹⁰ m/s²</div></div>
+            <div class="readout-cell"><div class="readout-name">Time since release</div><div class="readout-val" data-bind="l1-time">0 s</div></div>
+          </div>
+
+          <div class="card space-y-2 !p-3 text-sm sm:!p-4">
+            <div class="flex items-start gap-2.5"><span class="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-cobalt"></span><span><strong>Blue arrow:</strong> force on m<sub>1</sub> (by m<sub>2</sub>), pulling m<sub>1</sub> toward m<sub>2</sub>.</span></div>
+            <div class="flex items-start gap-2.5"><span class="mt-1.5 h-3 w-3 shrink-0 rounded-full bg-terracotta"></span><span><strong>Rust arrow:</strong> force on m<sub>2</sub> (by m<sub>1</sub>), pulling m<sub>2</sub> toward m<sub>1</sub>. Same length, opposite direction.</span></div>
+            <p class="text-[13px] text-inkmuted">Arrow length is on a log scale so that every slider setting stays on screen; use the numbers and the graph below for exact ratios. Spheres are drawn larger than life.</p>
+          </div>
+
+          <div class="card space-y-2">
+            <h3 class="card-title">Live values</h3>
+            <div id="l1-calc" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <div class="area-extras grid gap-3 lg:grid-cols-2">
+          <div class="card space-y-2">
+            <h3 class="card-title">Force against distance</h3>
+            <canvas id="l1-chart" class="chart-canvas" role="img" aria-label="Graph of gravitational force against distance"></canvas>
+            <p class="text-[13px] text-inkmuted" id="l1-chart-note">Doubling r cuts F to one quarter; tripling r cuts it to one ninth.</p>
+          </div>
+          <div class="card prose-lab space-y-3">
+            <h3 class="card-title">What to notice</h3>
+            <p><strong>Equal and opposite.</strong> The force on m<sub>1</sub> (by m<sub>2</sub>) and the force on m<sub>2</sub> (by m<sub>1</sub>) have the same magnitude <span data-tex="F = G m_1 m_2 / r^2"></span> and opposite directions along the line joining the centers (Newton's third law). The lighter body still accelerates more, because <span data-tex="a = F/m"></span>.</p>
+            <p><strong>Always attractive, always central.</strong> Gravity acts along the center-to-center line, has infinite range, and is a conservative force. For uniform spheres, r is the distance between centers (shell theorem).</p>
+            <p><strong>Try this.</strong> Press <em>Release masses</em>. The two bodies are steel spheres in empty space, and the clock runs in real hours: gravity between everyday objects is tiny. Watch the center-of-mass marker stay still while the lighter body covers more of the gap.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAB 2: PLANETARY GRAVITY, DEPTH / ALTITUDE & FREE FALL              -->
+    <!-- =================================================================== -->
+    <section id="lab-panel-2" class="lab-panel" role="tabpanel" aria-labelledby="lab-tab-2" tabindex="-1" hidden>
+      <div class="lab-grid">
+
+        <div class="area-stage stage-sticky">
+          <div class="stage-wrap">
+            <div id="stage-host-2" class="stage-canvas-host"></div>
+            <div class="stage-tools">
+              <button type="button" class="stage-btn" data-action="view-reset" data-lab="2">Reset view</button>
+              <button type="button" class="stage-btn" data-action="view-cycle" data-lab="2"><span data-bind="view-name-2">Angled</span> view</button>
+            </div>
+            <p class="stage-hint" data-hint>Drag to rotate</p>
+          </div>
+          <div class="live-strip" aria-hidden="true">
+            <span>g <strong data-bind="l2-g">9.82 m/s²</strong></span>
+            <span>at <strong data-bind="l2-level-short">surface</strong></span>
+            <span>heavy <strong data-bind="heavy-t">0.00 s</strong></span>
+            <span>light <strong data-bind="light-t">0.00 s</strong></span>
+          </div>
+        </div>
+
+        <div class="area-controls space-y-3">
+          <div class="card space-y-4">
+            <h2 class="card-title">Planetary Gravity g</h2>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="btn-rust" data-action="l2-run"><span data-bind="l2-run-sym" aria-hidden="true">&#9654;</span><span data-bind="l2-run-text">Drop</span></button>
+              <button type="button" class="btn-quiet" data-action="l2-reset">Reset</button>
+              <button type="button" class="btn-quiet font-mono" data-action="l2-speed" aria-label="Playback speed"><span data-bind="l2-speed">1×</span> speed</button>
+            </div>
+
+            <div>
+              <p class="mb-1.5 text-sm font-semibold text-ink">Drop in</p>
+              <div class="seg" role="group" aria-label="Medium">
+                <button type="button" data-action="l2-medium" data-value="vacuum" aria-pressed="true">Vacuum</button>
+                <button type="button" data-action="l2-medium" data-value="air" aria-pressed="false" id="l2-air-btn">Air</button>
+              </div>
+              <p class="mt-1.5 text-[13px] text-inkmuted" data-bind="l2-medium-note">Both bodies fall together when there is no air.</p>
+            </div>
+
+            <div>
+              <p class="mb-1.5 text-sm font-semibold text-ink">Celestial body</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" class="chip-grey body-btn" data-action="l2-body" data-value="earth" aria-pressed="true">Earth</button>
+                <button type="button" class="chip-grey body-btn" data-action="l2-body" data-value="moon" aria-pressed="false">Moon</button>
+                <button type="button" class="chip-grey body-btn" data-action="l2-body" data-value="mars" aria-pressed="false">Mars</button>
+                <button type="button" class="chip-grey body-btn" data-action="l2-body" data-value="jupiter" aria-pressed="false">Jupiter</button>
+                <button type="button" class="chip-grey body-btn col-span-2" data-action="l2-body" data-value="custom" aria-pressed="false"><span data-bind="l2-custom-label">Custom (2 M, 2 R)</span></button>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="field-label"><label for="in-pos" class="field-name text-ink">Probe position r</label><span class="field-value text-terracotta" data-bind="l2-pos-label">1.00 R (surface)</span></div>
+              <input id="in-pos" type="range" min="0" max="3" step="0.05" value="1" class="studio-slider warm" />
+              <div class="slider-ticks" aria-hidden="true"><span style="left:0;transform:none">Center</span><span style="left:33.33%">Surface</span><span style="left:100%;transform:translateX(-100%)">2 R above</span></div>
+              <div class="field-label"><label for="in-mass" class="field-name text-inksec">Planet mass M</label><span class="field-value text-cobalt" data-bind="l2-mass-label">1.00 M<sub>E</sub></span></div>
+              <input id="in-mass" type="range" min="-2" max="2.6" step="0.01" value="0" class="studio-slider" />
+              <div class="field-label"><label for="in-rad" class="field-name text-inksec">Planet radius R</label><span class="field-value text-cobalt" data-bind="l2-rad-label">1.00 R<sub>E</sub></span></div>
+              <input id="in-rad" type="range" min="-0.7" max="1.1" step="0.01" value="0" class="studio-slider" />
+              <p class="text-[13px] text-inkmuted">Mass and radius sliders are logarithmic, in units of Earth's mass M<sub>E</sub> and radius R<sub>E</sub>.</p>
+            </div>
+          </div>
+
+          <div class="card space-y-3">
+            <h3 class="card-title">Equations</h3>
+            <div class="mathbox text-center" data-tex="g = \dfrac{GM}{R^{2}}" data-display="1"></div>
+            <div class="mathbox text-center" data-tex="g_h = g\left(1+\dfrac{h}{R}\right)^{-2} \approx g\left(1-\dfrac{2h}{R}\right)\ \ (h \ll R)" data-display="1"></div>
+            <div class="mathbox text-center" data-tex="g_d = g\left(1-\dfrac{d}{R}\right)\ \ \text{(uniform density)}" data-display="1"></div>
+            <h3 class="card-title pt-1">Live values</h3>
+            <div id="l2-calc" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <div class="area-readouts space-y-3">
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div class="readout-cell col-span-2"><div class="readout-name" data-bind="l2-title">Earth: g at surface = 9.82 m/s²</div><div class="readout-val"><span class="text-terracotta" data-bind="l2-g">9.82 m/s²</span> <span class="text-[13px] font-medium text-inksec">here (<span data-bind="l2-g-pct">100%</span> of surface g)</span></div></div>
+            <div class="readout-cell col-span-2"><div class="readout-name">Probe position</div><div class="readout-val text-cobalt" data-bind="l2-level">At the surface (r = 1.00 R)</div></div>
+          </div>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <div class="rounded-xl border border-cobalt/25 bg-cobaltsoft px-3 py-2">
+              <div class="flex justify-between gap-2 text-sm font-semibold text-cobalt"><span>Heavy sphere (5.0 kg)</span><span class="font-mono text-[13px]" data-bind="heavy-state">Ready</span></div>
+              <div class="mt-0.5 flex flex-wrap justify-between gap-x-3 font-mono text-[13px] text-ink"><span>y <strong data-bind="heavy-y">40.0 m</strong></span><span>v <strong data-bind="heavy-v">0.0 m/s</strong></span><span>t <strong data-bind="heavy-t">0.00 s</strong></span></div>
+            </div>
+            <div class="rounded-xl border border-terracotta/25 bg-terracottasoft px-3 py-2">
+              <div class="flex justify-between gap-2 text-sm font-semibold text-terracotta"><span>Wide light disk (0.02 kg)</span><span class="font-mono text-[13px]" data-bind="light-state">Ready</span></div>
+              <div class="mt-0.5 flex flex-wrap justify-between gap-x-3 font-mono text-[13px] text-ink"><span>y <strong data-bind="light-y">40.0 m</strong></span><span>v <strong data-bind="light-v">0.0 m/s</strong></span><span>t <strong data-bind="light-t">0.00 s</strong></span></div>
+            </div>
+          </div>
+          <p class="px-1 text-[13px] text-inkmuted">The drop tower is a schematic 40 m tower standing at the probe's position. The planet is drawn semi-transparent so you can see the probe inside it.</p>
+        </div>
+
+        <div class="area-extras grid gap-3 lg:grid-cols-2">
+          <div class="card space-y-2">
+            <h3 class="card-title">How g changes with distance</h3>
+            <canvas id="l2-chart" class="chart-canvas" role="img" aria-label="Graph of gravitational acceleration against distance from the center"></canvas>
+            <p class="text-[13px] text-inkmuted">g is zero at the center, rises linearly to its maximum at the surface, then falls as 1/r².</p>
+          </div>
+          <div class="card prose-lab space-y-3">
+            <h3 class="card-title">What to notice</h3>
+            <p><strong>In a vacuum, everything falls together.</strong> The heavy sphere and the light disk reach the ground at the same instant, because the gravitational force on a body is proportional to its mass and so the mass cancels in <span data-tex="a = F/m"></span>. Switch to Air to see drag slow the wide, light disk.</p>
+            <p><strong>Above the surface</strong> g falls as <span data-tex="1/r^2"></span>. <strong>Below it</strong>, in a uniform sphere only the mass inside radius r pulls on you, so g falls linearly to zero at the center.</p>
+            <p><strong>Real planets are not uniform.</strong> Earth's g actually rises slightly to about 10.7 m/s² near the core-mantle boundary before dropping to zero at the center. The linear law is the uniform-density model used in the syllabus. The computed surface value <span data-tex="GM/R^2 = 9.82\ \text{m/s}^2"></span> is slightly above the measured 9.81 m/s² because Earth spins and is not a perfect sphere.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAB 3: ORBITS & WEIGHTLESSNESS                                      -->
+    <!-- =================================================================== -->
+    <section id="lab-panel-3" class="lab-panel" role="tabpanel" aria-labelledby="lab-tab-3" tabindex="-1" hidden>
+      <div class="lab-grid">
+
+        <div class="area-stage stage-sticky">
+          <div class="stage-wrap">
+            <div id="stage-host-3" class="stage-canvas-host"></div>
+            <div class="stage-tools">
+              <button type="button" class="stage-btn" data-action="view-reset" data-lab="3">Reset view</button>
+              <button type="button" class="stage-btn" data-action="view-cycle" data-lab="3"><span data-bind="view-name-3">Angled</span> view</button>
+            </div>
+            <p class="stage-hint" data-hint>Drag to rotate</p>
+          </div>
+          <div class="live-strip" aria-hidden="true">
+            <span>v <strong data-bind="l3-v">7.67 km/s</strong></span>
+            <span>h <strong data-bind="l3-h">400 km</strong></span>
+            <span data-bind="l3-regime-short">Circular orbit</span>
+          </div>
+        </div>
+
+        <div class="area-controls space-y-3">
+          <div class="card space-y-4">
+            <h2 class="card-title">Orbital and Escape Speed</h2>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn-cobalt" data-action="l3-run"><span data-bind="l3-run-sym" aria-hidden="true">&#10074;&#10074;</span><span data-bind="l3-run-text">Pause</span></button>
+              <button type="button" class="btn-quiet" data-action="l3-reset">Restart</button>
+            </div>
+
+            <div>
+              <p class="mb-1.5 text-sm font-semibold text-ink">Launch presets (400 km up)</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="chip-rust" data-action="l3-preset" data-value="suborbital">Suborbital</button>
+                <button type="button" class="chip-green" data-action="l3-preset" data-value="circular">Circular orbit</button>
+                <button type="button" class="chip-blue" data-action="l3-preset" data-value="elliptical">Elliptical orbit</button>
+                <button type="button" class="chip-grey" data-action="l3-preset" data-value="escape">Escape</button>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="field-label"><label for="in-alt" class="field-name text-ink">Launch altitude h above the surface</label><span class="field-value text-cobalt" data-bind="l3-alt-label">400 km</span></div>
+              <input id="in-alt" type="range" min="200" max="35800" step="200" value="400" class="studio-slider" />
+              <div class="field-label"><label for="in-speed" class="field-name text-ink">Launch speed v (sideways)</label><span class="field-value text-terracotta" data-bind="l3-speed-label">7.67 km/s</span></div>
+              <input id="in-speed" type="range" min="1.5" max="12.5" step="0.01" value="7.67" class="studio-slider warm" />
+              <p class="text-[13px] text-inkmuted">The satellite starts at the right-hand side of the picture and is launched perpendicular to the line from Earth's center.</p>
+            </div>
+          </div>
+
+          <div class="card space-y-3">
+            <h3 class="card-title">Equations</h3>
+            <div class="mathbox text-center" data-tex="v_o = \sqrt{\dfrac{GM}{r}}\,,\qquad v_e = \sqrt{\dfrac{2GM}{r}} = \sqrt{2}\,v_o" data-display="1"></div>
+            <div class="mathbox text-center" data-tex="\dfrac{E}{m} = \dfrac{v^{2}}{2} - \dfrac{GM}{r}" data-display="1"></div>
+            <h3 class="card-title pt-1">Live values</h3>
+            <div id="l3-calc" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <div class="area-readouts space-y-3">
+          <div class="readout-cell !py-2.5">
+            <div class="readout-name">Path for this launch</div>
+            <div class="mt-0.5 text-base font-bold" id="l3-regime">Circular orbit (E &lt; 0)</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div class="readout-cell"><div class="readout-name">Speed v</div><div class="readout-val text-cobalt" data-bind="l3-v">7.67 km/s</div></div>
+            <div class="readout-cell"><div class="readout-name">Altitude h</div><div class="readout-val" data-bind="l3-h">400 km</div></div>
+            <div class="readout-cell"><div class="readout-name">g at this height</div><div class="readout-val text-terracotta" data-bind="l3-g">8.69 m/s²</div></div>
+            <div class="readout-cell"><div class="readout-name">Kinetic K/m</div><div class="readout-val text-cobalt" data-bind="l3-k">+29.4 MJ/kg</div></div>
+            <div class="readout-cell"><div class="readout-name">Potential U/m</div><div class="readout-val text-terracotta" data-bind="l3-u">−58.9 MJ/kg</div></div>
+            <div class="readout-cell"><div class="readout-name">Total E/m (constant)</div><div class="readout-val text-emerald" data-bind="l3-e">−29.5 MJ/kg</div></div>
+            <div class="readout-cell"><div class="readout-name">Orbital period</div><div class="readout-val" data-bind="l3-T">92.6 min</div></div>
+            <div class="readout-cell"><div class="readout-name">Lowest point</div><div class="readout-val" data-bind="l3-rp">400 km</div></div>
+            <div class="readout-cell"><div class="readout-name">Highest point</div><div class="readout-val" data-bind="l3-ra">400 km</div></div>
+          </div>
+          <p class="px-1 text-[13px] text-inkmuted">Time is sped up: <span data-bind="l3-warp">1 s on screen is about 7 min</span>. Earth is drawn to scale with the orbit. Air drag and Earth's rotation are ignored.</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 px-1 text-[13px]"><span class="font-semibold text-cobalt">Blue arrow: velocity</span><span class="font-semibold text-terracotta">Rust arrow: gravity</span></div>
+        </div>
+
+        <div class="area-extras grid gap-3 lg:grid-cols-2">
+          <div class="card prose-lab space-y-3">
+            <h3 class="card-title">Why astronauts float</h3>
+            <p>Gravity has not gone away. At this height it still pulls with <strong data-bind="l3-g">8.69 m/s²</strong>, which is <strong data-bind="l3-gpct">88.6%</strong> of its value at the surface. A 70 kg astronaut is pulled with about <strong data-bind="l3-weight">608 N</strong>.</p>
+            <p>The astronaut feels weightless because the astronaut and the spacecraft fall together around Earth, so the floor never pushes back. A scale would read zero: apparent weightlessness is free fall.</p>
+          </div>
+          <div class="card prose-lab space-y-3">
+            <h3 class="card-title">Reading the launch</h3>
+            <p>At launch the velocity is tangential, so the launch point is always the closest or the farthest point of the path.</p>
+            <ul class="list-disc space-y-1.5 pl-5">
+              <li><span data-tex="v = v_o"></span>: circle. Gravity is perpendicular to the velocity everywhere.</li>
+              <li><span data-tex="v_o < v < v_e"></span>: ellipse with the launch point closest to Earth. The satellite speeds up as it falls back.</li>
+              <li><span data-tex="v < v_o"></span>: ellipse with the launch point farthest from Earth. If the lowest point is inside Earth, the satellite hits the ground.</li>
+              <li><span data-tex="v \ge v_e"></span>: open path, total energy <span data-tex="E \ge 0"></span>, and the satellite escapes.</li>
+            </ul>
+            <p>Along any bound orbit, K and U trade places while E stays fixed. For a circle, <span data-tex="E = -K = U/2"></span>.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LAB 4: GUIDE, FORCE COMPARISON & QUIZ                               -->
+    <!-- =================================================================== -->
+    <section id="lab-panel-4" class="lab-panel space-y-4" role="tabpanel" aria-labelledby="lab-tab-4" tabindex="-1" hidden>
+
+      <div class="card space-y-4 sm:!p-6">
+        <div class="border-b border-stoneedge pb-3">
+          <h2 class="font-serif text-xl font-bold text-ink sm:text-2xl">Symbols, concepts and fundamental forces</h2>
+          <p class="mt-1 text-sm text-inksec">A reference for high school and Class 11 physics.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5">
+            <div class="font-semibold text-cobalt">Force on m<sub>1</sub> (by m<sub>2</sub>) and force on m<sub>2</sub> (by m<sub>1</sub>)</div>
+            <p class="prose-lab mt-1.5">Equal in magnitude, opposite in direction, along the line of centers: <span data-tex="F = \dfrac{G m_1 m_2}{r^2}"></span>. In vector form, <span data-tex="\vec F_{12} = -\dfrac{G m_1 m_2}{r^2}\,\hat r_{12}"></span>, where <span data-tex="\hat r_{12}"></span> is the unit vector from m<sub>2</sub> to m<sub>1</sub>, so the force on m<sub>1</sub> points toward m<sub>2</sub>.</p>
+          </div>
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5">
+            <div class="font-semibold text-ink">G, m, r</div>
+            <p class="prose-lab mt-1.5"><span data-tex="G = 6.674\times10^{-11}\ \text{N m}^2\text{kg}^{-2}"></span> is the universal gravitational constant. m<sub>1</sub> and m<sub>2</sub> are the masses and r is the center-to-center distance.</p>
+          </div>
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5">
+            <div class="font-semibold text-terracotta">g, M, R, h, d</div>
+            <p class="prose-lab mt-1.5"><span data-tex="g = GM/R^2"></span> is the acceleration due to gravity at the surface of a body of mass M and radius R. h is height above the surface and d is depth below it.</p>
+          </div>
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5">
+            <div class="font-semibold text-emerald">v<sub>o</sub>, v<sub>e</sub>, K, U, E</div>
+            <p class="prose-lab mt-1.5"><span data-tex="v_o=\sqrt{GM/r}"></span> is circular orbital speed and <span data-tex="v_e=\sqrt{2GM/r}=\sqrt2\,v_o"></span> is escape speed. <span data-tex="U=-GMm/r"></span> is potential energy (zero at infinity), K is kinetic energy and <span data-tex="E=K+U"></span>.</p>
+          </div>
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5">
+            <div class="font-semibold text-ink">Field intensity and potential</div>
+            <p class="prose-lab mt-1.5">The gravitational field <span data-tex="I = GM/r^2"></span> (N/kg) is force per unit mass, so it equals the acceleration of a small test mass. The gravitational potential <span data-tex="V = -GM/r"></span> (J/kg) is potential energy per unit mass.</p>
+          </div>
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5">
+            <div class="font-semibold text-terracotta">G and g are different things</div>
+            <p class="prose-lab mt-1.5">G is a constant of nature, the same everywhere. g is the local field strength, which depends on the planet and on where you stand. Near Earth, <span data-tex="g \approx 9.8\ \text{m/s}^2"></span> but <span data-tex="G"></span> never changes.</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-stoneedge bg-panel" tabindex="0" role="region" aria-label="Table of fundamental forces, scrolls sideways on small screens">
+          <table class="w-full min-w-[520px] border-collapse text-left text-sm">
+            <caption class="sr-only-live">Approximate relative strengths of the four fundamental forces</caption>
+            <thead>
+              <tr class="border-b border-stoneedge bg-card text-ink">
+                <th scope="col" class="px-3.5 py-2.5 font-semibold">Fundamental force</th>
+                <th scope="col" class="px-3.5 py-2.5 font-semibold">Approx. relative strength</th>
+                <th scope="col" class="px-3.5 py-2.5 font-semibold">Key characteristics</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stoneedge text-inksec">
+              <tr><th scope="row" class="px-3.5 py-2 text-left font-semibold text-ink">Strong nuclear</th><td class="px-3.5 py-2 font-mono">1</td><td class="px-3.5 py-2">Short range; holds protons and neutrons inside nuclei</td></tr>
+              <tr><th scope="row" class="px-3.5 py-2 text-left font-semibold text-ink">Electromagnetic</th><td class="px-3.5 py-2 font-mono">~10<sup>−2</sup></td><td class="px-3.5 py-2">Infinite range; attracts or repels electric charges</td></tr>
+              <tr><th scope="row" class="px-3.5 py-2 text-left font-semibold text-ink">Weak nuclear</th><td class="px-3.5 py-2 font-mono">~10<sup>−13</sup></td><td class="px-3.5 py-2">Short range; governs beta decay and flavor change</td></tr>
+              <tr><th scope="row" class="px-3.5 py-2 text-left font-semibold text-cobalt">Gravitational</th><td class="px-3.5 py-2 font-mono">~10<sup>−38</sup></td><td class="px-3.5 py-2">Infinite range; always attractive; governs planets and galaxies</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[13px] text-inkmuted">Relative strengths are order-of-magnitude figures for two protons about 1 fm apart. The numbers depend on the distance and particles chosen, and textbooks quote somewhat different values for the weak force, so treat the ranking, not the exact powers of ten, as the lesson.</p>
+      </div>
+
+      <div class="card space-y-3 sm:!p-6">
+        <h2 class="font-serif text-xl font-bold text-ink sm:text-2xl">Common misconceptions</h2>
+        <div class="grid gap-3 md:grid-cols-2">
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5"><p class="prose-lab"><strong>"There is no gravity in space."</strong> At 400 km up, g is still about 89% of its surface value. Orbiting objects float because they are in free fall.</p></div>
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5"><p class="prose-lab"><strong>"Heavier objects fall faster."</strong> In a vacuum every body has the same acceleration. In air, drag depends on shape and size, which is why a feather lags behind a coin.</p></div>
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5"><p class="prose-lab"><strong>"The bigger mass pulls harder."</strong> The two forces in a gravitational pair are always equal in size. The smaller mass accelerates more because <span data-tex="a = F/m"></span>.</p></div>
+          <div class="rounded-xl border border-stoneedge bg-panel p-3.5"><p class="prose-lab"><strong>"g keeps growing as you dig down."</strong> In the uniform-sphere model g falls linearly to zero at the center, because only the mass inside your radius pulls you inward.</p></div>
+        </div>
+      </div>
+
+      <div class="card space-y-4 sm:!p-6">
+        <div class="flex flex-col justify-between gap-3 border-b border-stoneedge pb-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-ink sm:text-2xl">Mastery quiz</h2>
+            <p class="mt-1 text-sm text-inksec">Pick an answer to see the explanation. Reset to shuffle the options and try again.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="rounded-xl border border-stoneedge bg-panel px-3.5 py-2 text-sm font-semibold text-ink" aria-live="polite">Score: <span class="font-mono text-base font-bold text-emerald" data-bind="quiz-score">0</span> / <span class="font-mono" data-bind="quiz-total">8</span></div>
+            <button type="button" class="btn-ink" data-action="quiz-reset">Reset quiz</button>
+          </div>
+        </div>
+        <div id="quiz-list" class="space-y-4"></div>
+        <p id="quiz-done" class="prose-lab rounded-xl border border-emerald/30 bg-emeraldsoft p-3.5 font-medium text-emerald" hidden></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="mt-auto w-full border-t border-stoneedge bg-card">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-3 py-4 text-sm text-inksec sm:flex-row sm:px-6">
+      <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald" aria-hidden="true"></span><span>Unboring STEM: Gravity and Gravitation interactive module</span></div>
+      <a href="https://unboringstem.pages.dev/gravity" class="font-mono text-[13px] text-cobalt hover:underline">https://unboringstem.pages.dev/gravity</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toast-text"></span><button type="button" data-action="toast-close">Dismiss</button></div>
+
+  <script>
+(function () {
+  'use strict';
+
+  /* ===================================================================== */
+  /* CONSTANTS, SMALL HELPERS                                              */
+  /* ===================================================================== */
+  const G = 6.674e-11;          // N m^2 / kg^2
+  const M_E = 5.972e24;         // kg
+  const R_E = 6.371e6;          // m
+  const GM_E = G * M_E;
+  const MINUS = '\u2212';
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const coarsePointer = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+  function clamp(v, a, b) { return Math.min(Math.max(v, a), b); }
+  function $(id) { return document.getElementById(id); }
+
+  /* Celestial bodies in Earth units. rho = air density at the surface (kg/m^3). */
+  const BODIES = {
+    earth:   { name: 'Earth',   mass: 1,      rad: 1,      hex: 0x1D4ED8, css: '#1D4ED8', rho: 1.225, air: 'Earth-like air (1.2 kg/m³)' },
+    moon:    { name: 'Moon',    mass: 0.0123, rad: 0.2727, hex: 0x71717A, css: '#71717A', rho: 0,     air: '' },
+    mars:    { name: 'Mars',    mass: 0.107,  rad: 0.532,  hex: 0xC2410C, css: '#C2410C', rho: 0.020, air: 'thin Martian air (0.02 kg/m³)' },
+    jupiter: { name: 'Jupiter', mass: 317.8,  rad: 10.97,  hex: 0xB45309, css: '#B45309', rho: 0.16,  air: 'Jupiter\u2019s air at the 1-bar level (about 0.16 kg/m³)' },
+    custom:  { name: 'Custom',  mass: 2,      rad: 2,      hex: 0x047857, css: '#047857', rho: 1.225, air: 'Earth-like air (1.2 kg/m³)' }
+  };
+
+  /* ===================================================================== */
+  /* PHYSICS                                                               */
+  /* ===================================================================== */
+  const Physics = {
+    force: function (m1, m2, r) { return G * m1 * m2 / (r * r); },
+    /* g at the surface of a body (mass and radius in Earth units) */
+    gSurface: function (mr, rr) { return GM_E * mr / Math.pow(rr * R_E, 2); },
+    /* g at distance x = r/R from the center of a uniform sphere, in terms of the surface value g0 */
+    gAt: function (g0, x) { return x <= 0 ? 0 : (x < 1 ? g0 * x : g0 / (x * x)); },
+    /* radius of a steel sphere (density 7800 kg/m^3) of mass m */
+    sphereRadius: function (m) { return Math.cbrt(3 * m / (4 * Math.PI * 7800)); },
+    /* time for two point-like bodies, released from rest at separation r0, to reach separation rc */
+    contactFallTime: function (M, r0, rc) {
+      const x = rc / r0;
+      return Math.sqrt(Math.pow(r0, 3) / (2 * G * M)) * (Math.acos(Math.sqrt(x)) + Math.sqrt(x * (1 - x)));
+    },
+    /*
+      Conic orbit for a tangential launch at altitude altM with speed v (m/s).
+      Path: r(theta) = p / (1 + ee cos(theta)), where ee = (v/vc)^2 - 1 (signed).
+      theta = 0 is the launch point: ee > 0 -> launch at the closest point, ee < 0 -> at the farthest point.
+    */
+    orbit: function (altM, v) {
+      const r0 = R_E + altM;
+      const vc = Math.sqrt(GM_E / r0);
+      const s = (v / vc) * (v / vc);
+      const ee = s - 1;
+      const e = Math.abs(ee);
+      const h = r0 * v;                      // specific angular momentum
+      const p = h * h / GM_E;                // semi-latus rectum (= r0 s)
+      const E = 0.5 * v * v - GM_E / r0;     // specific energy
+      const o = { r0: r0, vc: vc, ve: Math.SQRT2 * vc, s: s, ee: ee, e: e, h: h, p: p, E: E, v0: v, bound: E < 0 };
+      if (o.bound) {
+        o.rp = p / (1 + e);
+        o.ra = p / (1 - e);
+        o.a = (o.rp + o.ra) / 2;
+        o.T = 2 * Math.PI * Math.sqrt(Math.pow(o.a, 3) / GM_E);
+      } else {
+        o.rp = p / (1 + e);
+        o.ra = Infinity;
+        o.a = Infinity;
+        o.T = Infinity;
+      }
+      return o;
+    },
+    radius: function (o, th) { return o.p / (1 + o.ee * Math.cos(th)); },
+    /* radial and tangential velocity components at true anomaly th */
+    velocity: function (o, th) {
+      const r = Physics.radius(o, th);
+      const vr = GM_E / o.h * o.ee * Math.sin(th);
+      const vt = o.h / r;
+      return { r: r, vr: vr, vt: vt, v: Math.hypot(vr, vt) };
+    }
+  };
+
+  /* ===================================================================== */
+  /* FORMATTING                                                            */
+  /* ===================================================================== */
+  function sciParts(val, sig) {
+    if (!isFinite(val) || val === 0) return { zero: true };
+    const a = Math.abs(val);
+    let e = Math.floor(Math.log10(a));
+    let ms = (a / Math.pow(10, e)).toFixed(sig);
+    if (parseFloat(ms) >= 10) { e += 1; ms = (a / Math.pow(10, e)).toFixed(sig); }
+    return { zero: false, neg: val < 0, mant: ms, exp: e };
+  }
+  function fmtSciHTML(val, sig) {
+    const p = sciParts(val, sig === undefined ? 2 : sig);
+    if (p.zero) return '0';
+    return (p.neg ? MINUS : '') + p.mant + ' \u00D7 10<sup>' + String(p.exp).replace('-', MINUS) + '</sup>';
+  }
+  function fmtSciTeX(val, sig) {
+    const p = sciParts(val, sig === undefined ? 2 : sig);
+    if (p.zero) return '0';
+    return (p.neg ? '-' : '') + p.mant + '\\times10^{' + p.exp + '}';
+  }
+  function fmtSigned(val, d) { return (val < 0 ? MINUS : '+') + Math.abs(val).toFixed(d); }
+  function fmtDuration(s) {
+    if (s <= 0) return '0 s';
+    if (s < 90) return s.toFixed(s < 10 ? 1 : 0) + ' s';
+    if (s < 5400) return (s / 60).toFixed(s < 600 ? 1 : 0) + ' min';
+    if (s < 129600) return (s / 3600).toFixed(1) + ' h';
+    return (s / 86400).toFixed(1) + ' days';
+  }
+
+  /* ===================================================================== */
+  /* DOM BINDINGS (data-bind="name" elements are updated only on change)   */
+  /* ===================================================================== */
+  const binds = {};
+  function collectBinds() {
+    document.querySelectorAll('[data-bind]').forEach(function (el) {
+      const n = el.getAttribute('data-bind');
+      if (!binds[n]) binds[n] = [];
+      binds[n].push({ el: el, last: null });
+    });
+  }
+  function setBind(name, html) {
+    const list = binds[name];
+    if (!list) return;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].last !== html) { list[i].el.innerHTML = html; list[i].last = html; }
+    }
+  }
+
+  /* ===================================================================== */
+  /* MATH RENDERING (KaTeX with a readable plain-text fallback)            */
+  /* ===================================================================== */
+  function escapeHTML(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function texToPlain(t) {
+    let s = t;
+    for (let i = 0; i < 4; i++) {
+      s = s.replace(/\^\{([^{}]*)\}/g, '^$1').replace(/_\{([^{}]*)\}/g, '_$1')
+           .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)')
+           .replace(/\\sqrt\{([^{}]*)\}/g, '\u221A($1)')
+           .replace(/\\text\{([^{}]*)\}/g, '$1');
+    }
+    return s.replace(/\\times/g, '\u00D7').replace(/\\cdot/g, '\u00B7').replace(/\\approx/g, '\u2248').replace(/\\ll/g, '<<')
+            .replace(/\\ge/g, '\u2265').replace(/\\sqrt/g, '\u221A').replace(/\\vec\s*/g, '').replace(/\\hat\s*/g, '')
+            .replace(/\\(left|right)/g, '').replace(/\\(quad|qquad)/g, '   ').replace(/\\[,;: ]/g, ' ').replace(/\\ldots/g, '...')
+            .replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function renderTex(latex, display) {
+    if (window.katex && typeof window.katex.renderToString === 'function') {
+      try { return window.katex.renderToString(latex, { displayMode: !!display, throwOnError: false }); } catch (e) { /* fall through */ }
+    }
+    return '<span class="tex-fallback">' + escapeHTML(texToPlain(latex)) + '</span>';
+  }
+  function renderStaticMath(root) {
+    root.querySelectorAll('[data-tex]').forEach(function (el) {
+      el.innerHTML = renderTex(el.getAttribute('data-tex'), el.getAttribute('data-display') === '1');
+    });
+  }
+  /* Text containing $...$ segments, rendered into el */
+  function renderRich(el, text) {
+    el.textContent = '';
+    text.split('$').forEach(function (part, i) {
+      if (i % 2 === 1) {
+        const span = document.createElement('span');
+        span.innerHTML = renderTex(part, false);
+        el.appendChild(span);
+      } else if (part) {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+  function calcRows(containerId, rows, tone) {
+    const box = $(containerId);
+    if (!box) return;
+    const bg = tone === 'rust' ? 'bg-terracottasoft' : 'bg-cobaltsoft';
+    box.innerHTML = rows.map(function (r) {
+      return '<div class="overflow-x-auto whitespace-nowrap rounded-lg ' + bg + ' px-2.5 py-1.5 text-[15px]">' + renderTex(r, false) + '</div>';
+    }).join('');
+  }
+
+  /* ===================================================================== */
+  /* TOAST, SLIDERS                                                        */
+  /* ===================================================================== */
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('toast');
+    if (!t) return;
+    $('toast-text').textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 5000);
+  }
+  function hideToast() { const t = $('toast'); if (t) t.classList.remove('show'); }
+  function fillSlider(input) {
+    const min = parseFloat(input.min), max = parseFloat(input.max), v = parseFloat(input.value);
+    input.style.setProperty('--pct', (((v - min) / (max - min)) * 100) + '%');
+  }
+  function setSlider(input, v) { input.value = String(v); fillSlider(input); }
+
+  /* ===================================================================== */
+  /* STAGE MANAGER: Three.js (own orbit controls) with a 2D canvas fallback */
+  /* ===================================================================== */
+  const stages = {};
+  const STAGE_CFG = {
+    1: { target: [0, 0.2, 0],  fit: { w: 4.1, h: 2.0 }, views: [{ name: 'Angled', theta: 0.0, phi: 1.0 }, { name: 'Top', theta: 0, phi: 0.1 }, { name: 'Side', theta: 0, phi: 1.5 }] },
+    2: { target: [0.1, 0.3, 0], fit: { w: 3.4, h: 3.0 }, views: [{ name: 'Angled', theta: 0.0, phi: 1.32 }, { name: 'Side', theta: 0, phi: 1.5 }, { name: 'Top', theta: 0, phi: 0.1 }] },
+    3: { target: [0, 0, 0],    fit: { w: 5.7, h: 5.7 }, views: [{ name: 'Angled', theta: 0.0, phi: 0.72 }, { name: 'Top', theta: 0, phi: 0.08 }, { name: 'Side', theta: 0, phi: 1.5 }] }
+  };
+  const TAN_HALF_FOV = Math.tan(21 * Math.PI / 180);
+
+  function createStage(labId, buildScene, draw2D) {
+    const host = $('stage-host-' + labId);
+    const cfg = STAGE_CFG[labId];
+    const st = {
+      labId: labId, host: host, cfg: cfg, use2D: false, dirty: true, lost: false,
+      view: { theta: cfg.views[0].theta, phi: cfg.views[0].phi, vi: 0 },
+      w: 300, h: 300, draw2D: draw2D, obj: {}
+    };
+    if (window.THREE && window.THREE.WebGLRenderer) {
+      try {
+        const T = window.THREE;
+        const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'default' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x000000, 0);
+        host.appendChild(renderer.domElement);
+        st.renderer = renderer;
+        st.scene = new T.Scene();
+        st.camera = new T.PerspectiveCamera(42, 1, 0.1, 400);
+        st.scene.add(new T.HemisphereLight(0xffffff, 0xd9d3c5, 1.5));
+        const key = new T.DirectionalLight(0xffffff, 2.2); key.position.set(6, 10, 8);
+        const fill = new T.DirectionalLight(0xc7dbff, 0.8); fill.position.set(-8, -3, -6);
+        st.scene.add(key, fill);
+        renderer.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); st.lost = true; });
+        renderer.domElement.addEventListener('webglcontextrestored', function () { st.lost = false; st.dirty = true; });
+        buildScene(st);
+      } catch (err) {
+        if (st.renderer && st.renderer.domElement && st.renderer.domElement.parentNode) st.renderer.domElement.parentNode.removeChild(st.renderer.domElement);
+        st.renderer = null; st.use2D = true;
+      }
+    } else {
+      st.use2D = true;
+    }
+    if (st.use2D) {
+      st.canvas2d = document.createElement('canvas');
+      host.appendChild(st.canvas2d);
+    }
+    attachControls(st);
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(function () { resizeStage(st); }).observe(host);
+    } else {
+      window.addEventListener('resize', function () { resizeStage(st); });
+    }
+    stages[labId] = st;
+    resizeStage(st);
+    return st;
+  }
+
+  function resizeStage(st) {
+    const w = Math.floor(st.host.clientWidth), h = Math.floor(st.host.clientHeight);
+    if (w < 20 || h < 20) return;
+    st.w = w; st.h = h;
+    if (st.use2D) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      st.canvas2d.width = Math.round(w * dpr); st.canvas2d.height = Math.round(h * dpr);
+      st.canvas2d.style.width = w + 'px'; st.canvas2d.style.height = h + 'px';
+    } else {
+      st.renderer.setSize(w, h, false);
+      st.camera.aspect = w / h;
+      st.camera.updateProjectionMatrix();
+    }
+    updateCamera(st);
+  }
+
+  function updateCamera(st) {
+    if (!st.use2D && st.camera) {
+      const t = st.cfg.target, v = st.view;
+      const aspect = st.w / st.h;
+      const d = 1.08 * Math.max(st.cfg.fit.h / TAN_HALF_FOV, st.cfg.fit.w / (TAN_HALF_FOV * aspect));
+      st.camera.position.set(
+        t[0] + d * Math.sin(v.phi) * Math.sin(v.theta),
+        t[1] + d * Math.cos(v.phi),
+        t[2] + d * Math.sin(v.phi) * Math.cos(v.theta));
+      st.camera.lookAt(t[0], t[1], t[2]);
+    }
+    st.dirty = true;
+  }
+
+  function hideHints() {
+    document.querySelectorAll('[data-hint]').forEach(function (h) { h.classList.add('gone'); });
+  }
+
+  function attachControls(st) {
+    const el = st.host;
+    el.tabIndex = 0;
+    el.setAttribute('role', 'img');
+    let drag = null;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      hideHints();
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag.x = e.clientX; drag.y = e.clientY;
+      st.view.theta -= dx * 0.009;
+      st.view.phi = clamp(st.view.phi - dy * 0.009, 0.08, Math.PI - 0.08);
+      updateCamera(st);
+    });
+    const end = function (e) { if (drag && e.pointerId === drag.id) drag = null; };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('dblclick', function () { resetView(st.labId); });
+    el.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      let used = true;
+      if (e.key === 'ArrowLeft') st.view.theta += 0.12;
+      else if (e.key === 'ArrowRight') st.view.theta -= 0.12;
+      else if (e.key === 'ArrowUp') st.view.phi = clamp(st.view.phi - 0.1, 0.08, Math.PI - 0.08);
+      else if (e.key === 'ArrowDown') st.view.phi = clamp(st.view.phi + 0.1, 0.08, Math.PI - 0.08);
+      else if (e.key === 'Home') { resetView(st.labId); return; }
+      else used = false;
+      if (used) { e.preventDefault(); hideHints(); updateCamera(st); }
+    });
+  }
+
+  function applyView(st) {
+    const v = st.cfg.views[st.view.vi];
+    st.view.theta = v.theta; st.view.phi = v.phi;
+    setBind('view-name-' + st.labId, v.name);
+    updateCamera(st);
+  }
+  function resetView(labId) { const st = stages[labId]; if (!st) return; st.view.vi = 0; applyView(st); }
+  function cycleView(labId) { const st = stages[labId]; if (!st) return; st.view.vi = (st.view.vi + 1) % st.cfg.views.length; applyView(st); }
+
+  function renderStage(st) {
+    if (st.use2D) {
+      const c = st.canvas2d;
+      const dpr = c.width / Math.max(st.w, 1);
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, st.w, st.h);
+      st.draw2D(ctx, st.w, st.h);
+    } else if (!st.lost) {
+      st.renderer.render(st.scene, st.camera);
+    }
+  }
+
+  /* ---------- shared 3D helpers ---------- */
+  function buildArrow(hex) {
+    const T = window.THREE;
+    const grp = new T.Group();
+    const mat = new T.MeshStandardMaterial({ color: hex, roughness: 0.4 });
+    const shaft = new T.Mesh(new T.CylinderGeometry(0.055, 0.055, 1, 14), mat); shaft.name = 'shaft';
+    const tip = new T.Mesh(new T.ConeGeometry(0.15, 0.34, 18), mat); tip.name = 'tip';
+    grp.add(shaft, tip);
+    grp.userData.tipH = 0.34;
+    return grp;
+  }
+  /* Arrow starting at origin (THREE.Vector3), pointing along dir, total length len (world units) */
+  function placeArrow(grp, origin, dir, len) {
+    if (!grp) return;
+    if (!(len > 0.04) || dir.lengthSq() === 0) { grp.visible = false; return; }
+    const T = window.THREE;
+    grp.visible = true;
+    grp.position.copy(origin);
+    grp.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir.clone().normalize());
+    const tipH = Math.min(grp.userData.tipH, len * 0.6);
+    const shaftLen = Math.max(0.01, len - tipH);
+    const shaft = grp.getObjectByName('shaft'), tip = grp.getObjectByName('tip');
+    shaft.scale.set(1, shaftLen, 1); shaft.position.y = shaftLen / 2;
+    tip.scale.set(1, tipH / grp.userData.tipH, 1); tip.position.y = shaftLen + tipH / 2;
+  }
+  function draw2DArrow(ctx, x1, y1, x2, y2, color) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1), hd = 9;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hd * Math.cos(a - 0.5), y2 - hd * Math.sin(a - 0.5));
+    ctx.lineTo(x2 - hd * Math.cos(a + 0.5), y2 - hd * Math.sin(a + 0.5));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  /* ---------- 2D chart helper ---------- */
+  const PAL = { cobalt: '#1D4ED8', rust: '#C2410C', green: '#047857', ink: '#18181B', sec: '#4A4A55', grid: '#E6E1D6', muted: '#6B6B76' };
+  function prepCanvas(c) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth, h = c.clientHeight;
+    if (w < 10 || h < 10) return null;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  /* ===================================================================== */
+  /* STATE                                                                 */
+  /* ===================================================================== */
+  const S = {
+    lab: 1,
+    lab1: { m1: 50, m2: 100, r: 2, rho: 2, rhoDot: 0, t: 0, running: false, done: false, warp: 1, rc: 0.26, calcAt: 0 },
+    lab2: {
+      body: 'earth', mass: 1, rad: 1, x: 1, medium: 'vacuum', speeds: [1, 0.5, 0.25, 2], si: 0,
+      dropping: false, clock: 0, heavy: null, light: null
+    },
+    lab3: { altKm: 400, vKmS: 7.67, playing: !reduceMotion, sim: null, hudAt: 0 },
+    quiz: { perm: [], picks: [] }
+  };
+
+  /* ===================================================================== */
+  /* LAB 1: UNIVERSAL GRAVITATION + RELEASE DEMO                           */
+  /* ===================================================================== */
+  function buildLab1(st) {
+    const T = window.THREE;
+    const mk = function (hex) { return new T.Mesh(new T.SphereGeometry(1, 40, 28), new T.MeshStandardMaterial({ color: hex, roughness: 0.35, metalness: 0.05 })); };
+    const m1 = mk(0x1D4ED8), m2 = mk(0xC2410C);
+    const link = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3(1, 0, 0)]), new T.LineBasicMaterial({ color: 0x8A8A94 }));
+    const a1 = buildArrow(0x1D4ED8), a2 = buildArrow(0xC2410C);
+    const com = new T.Mesh(new T.OctahedronGeometry(0.13), new T.MeshBasicMaterial({ color: 0x18181B }));
+    const grid = new T.GridHelper(16, 16, 0xCFC8B8, 0xE3DDCF); grid.position.y = -1.1;
+    st.scene.add(grid, m1, m2, link, a1, a2, com);
+    st.obj = { m1: m1, m2: m2, link: link, a1: a1, a2: a2, com: com };
+  }
+
+  /* Visual positions (world units) for the current separation; the center of mass stays put. */
+  function lab1Layout() {
+    const L = S.lab1, M = L.m1 + L.m2;
+    const R1 = 0.30 * Math.cbrt(L.m1 / 50), R2 = 0.30 * Math.cbrt(L.m2 / 50);
+    const c = R1 + R2 - L.rc;
+    const pos = function (rho) { return { x1: -(L.m2 / M) * (rho + c), x2: (L.m1 / M) * (rho + c) }; };
+    const p0 = pos(L.r), xc = -(p0.x1 + p0.x2) / 2, p = pos(L.rho);
+    return { R1: R1, R2: R2, x1: p.x1 + xc, x2: p.x2 + xc, xc: xc };
+  }
+  function lab1ArrowLen(F, gap) {
+    const logLen = clamp(0.5 + 0.4 * (Math.log10(F) + 10), 0.35, 2.2);
+    return Math.min(logLen, Math.max(0.2, gap * 0.95));
+  }
+
+  function updateLab1Scene() {
+    const st = stages[1];
+    if (!st) return;
+    st.dirty = true;
+    if (st.use2D) return;
+    const T = window.THREE, L = S.lab1, o = st.obj, g = lab1Layout();
+    const F = Physics.force(L.m1, L.m2, L.rho);
+    o.m1.scale.setScalar(g.R1); o.m2.scale.setScalar(g.R2);
+    o.m1.position.set(g.x1, 0, 0); o.m2.position.set(g.x2, 0, 0);
+    const pa = o.link.geometry.attributes.position;
+    pa.setXYZ(0, g.x1, 0, 0); pa.setXYZ(1, g.x2, 0, 0); pa.needsUpdate = true;
+    o.com.position.set(g.xc, -0.45, 0);
+    const wantW = clamp((g.x2 - g.x1) / 2 + 1.1, 2.4, 4.3);
+    if (Math.abs(st.cfg.fit.w - wantW) > 0.01 && !L.running) { st.cfg.fit.w = wantW; updateCamera(st); }
+    const len = lab1ArrowLen(F, g.x2 - g.x1 - g.R1 - g.R2);
+    placeArrow(o.a1, new T.Vector3(g.x1 + g.R1, 0.17, 0), new T.Vector3(1, 0, 0), len);
+    placeArrow(o.a2, new T.Vector3(g.x2 - g.R2, -0.17, 0), new T.Vector3(-1, 0, 0), len);
+  }
+
+  function draw2DLab1(ctx, w, h) {
+    const L = S.lab1, g = lab1Layout(), sc = Math.min(w / 9, h / 4), cx = w / 2, cy = h * 0.55;
+    ctx.strokeStyle = '#A1A1AA'; ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(cx + g.x1 * sc, cy); ctx.lineTo(cx + g.x2 * sc, cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#1D4ED8'; ctx.beginPath(); ctx.arc(cx + g.x1 * sc, cy, g.R1 * sc, 0, 7); ctx.fill();
+    ctx.fillStyle = '#C2410C'; ctx.beginPath(); ctx.arc(cx + g.x2 * sc, cy, g.R2 * sc, 0, 7); ctx.fill();
+    const len = lab1ArrowLen(Physics.force(L.m1, L.m2, L.rho), g.x2 - g.x1 - g.R1 - g.R2) * sc;
+    draw2DArrow(ctx, cx + (g.x1 + g.R1) * sc, cy - 0.3 * sc, cx + (g.x1 + g.R1) * sc + len, cy - 0.3 * sc, '#1D4ED8');
+    draw2DArrow(ctx, cx + (g.x2 - g.R2) * sc, cy + 0.3 * sc, cx + (g.x2 - g.R2) * sc - len, cy + 0.3 * sc, '#C2410C');
+  }
+
+  function drawLab1Chart() {
+    const c = $('l1-chart'); if (!c) return;
+    const pc = prepCanvas(c); if (!pc) return;
+    const ctx = pc.ctx, w = pc.w, h = pc.h, L = S.lab1;
+    const m = { l: 44, r: 14, t: 14, b: 40 }, xa = 1.2, xb = 6, ymax = 3;
+    const X = function (r) { return m.l + (r - xa) / (xb - xa) * (w - m.l - m.r); };
+    const Y = function (v) { return h - m.b - (v / ymax) * (h - m.t - m.b); };
+    const F = function (r) { return (2 / r) * (2 / r); };
+    ctx.font = '12px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.lineWidth = 1; ctx.strokeStyle = PAL.grid; ctx.fillStyle = PAL.sec;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let v = 0; v <= ymax; v++) { ctx.beginPath(); ctx.moveTo(m.l, Y(v)); ctx.lineTo(w - m.r, Y(v)); ctx.stroke(); ctx.fillText(String(v), m.l - 7, Y(v)); }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (let r = 2; r <= 6; r++) { ctx.beginPath(); ctx.moveTo(X(r), m.t); ctx.lineTo(X(r), h - m.b); ctx.stroke(); ctx.fillText(String(r), X(r), h - m.b + 6); }
+    ctx.fillText('distance r (m)', (m.l + w - m.r) / 2, h - 18);
+    ctx.save(); ctx.translate(12, (m.t + h - m.b) / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'middle'; ctx.fillText('F compared with F at 2 m', 0, 0); ctx.restore();
+    ctx.strokeStyle = PAL.cobalt; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (let i = 0; i <= 120; i++) { const r = xa + (xb - xa) * i / 120; if (i === 0) ctx.moveTo(X(r), Y(F(r))); else ctx.lineTo(X(r), Y(F(r))); }
+    ctx.stroke();
+    ctx.fillStyle = PAL.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    [[2, '1'], [4, '1/4'], [6, '1/9']].forEach(function (p) {
+      ctx.beginPath(); ctx.arc(X(p[0]), Y(F(p[0])), 4, 0, 7); ctx.fill();
+      ctx.fillText(p[1], X(p[0]) + (p[0] === 6 ? -22 : 7), Y(F(p[0])) - 5);
+    });
+    const r = clamp(L.rho, xa, xb), mx = X(r), my = Y(F(r));
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = PAL.rust; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(mx, h - m.b); ctx.lineTo(mx, my); ctx.lineTo(m.l, my); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = PAL.rust; ctx.beginPath(); ctx.arc(mx, my, 6, 0, 7); ctx.fill();
+    ctx.fillStyle = PAL.ink; ctx.font = '600 12px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.textAlign = mx > w * 0.6 ? 'right' : 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText('r = ' + L.rho.toFixed(2) + ' m: \u00D7' + F(L.rho).toFixed(2), mx + (mx > w * 0.6 ? -10 : 10), my - 8);
+    c.setAttribute('aria-label', 'Graph of force against distance. At r = ' + L.rho.toFixed(2) + ' metres the force is ' + F(L.rho).toFixed(2) + ' times its value at 2 metres.');
+  }
+
+  function computeLab1Timing() {
+    const L = S.lab1;
+    L.rc = Physics.sphereRadius(L.m1) + Physics.sphereRadius(L.m2);
+    L.tFall = Physics.contactFallTime(L.m1 + L.m2, L.r, L.rc);
+    L.warp = L.tFall / 9;
+  }
+
+  function syncLab1(forceCalc) {
+    const L = S.lab1;
+    const F = Physics.force(L.m1, L.m2, L.rho);
+    const a1 = G * L.m2 / (L.rho * L.rho), a2 = G * L.m1 / (L.rho * L.rho);
+    setBind('l1-m1', L.m1 + ' kg'); setBind('l1-m2', L.m2 + ' kg');
+    setBind('l1-r-lab', L.r.toFixed(2) + ' m');
+    setBind('l1-r-out', L.rho.toFixed(2) + ' m');
+    setBind('l1-f', fmtSciHTML(F) + ' N');
+    setBind('l1-fratio', '\u00D7 ' + ((2 / L.rho) * (2 / L.rho)).toFixed(2));
+    setBind('l1-a1', fmtSciHTML(a1) + ' m/s²');
+    setBind('l1-a2', fmtSciHTML(a2) + ' m/s²');
+    setBind('l1-time', fmtDuration(L.t));
+    const now = performance.now();
+    if (forceCalc || now - L.calcAt > 120) {
+      L.calcAt = now;
+      const U = -G * L.m1 * L.m2 / L.rho;
+      calcRows('l1-calc', [
+        'F = \\dfrac{G m_1 m_2}{r^2} = ' + fmtSciTeX(F) + '\\ \\text{N}',
+        'a_1 = \\dfrac{F}{m_1} = ' + fmtSciTeX(a1) + '\\ \\text{m/s}^2',
+        'a_2 = \\dfrac{F}{m_2} = I_1 = ' + fmtSciTeX(a2) + '\\ \\text{m/s}^2',
+        'U = -\\dfrac{G m_1 m_2}{r} = ' + fmtSciTeX(U) + '\\ \\text{J}'
+      ], 'blue');
+    }
+    const host = $('stage-host-1');
+    if (host) host.setAttribute('aria-label', '3D view: a blue sphere of ' + L.m1 + ' kg and a rust sphere of ' + L.m2 + ' kg, ' + L.rho.toFixed(2) + ' metres apart, with equal and opposite force arrows pointing toward each other.');
+    updateLab1Scene();
+    drawLab1Chart();
+  }
+
+  function updateLab1Buttons() {
+    const L = S.lab1;
+    let sym = '&#9654;', txt = 'Release masses';
+    if (L.running) { sym = '&#10074;&#10074;'; txt = 'Pause'; }
+    else if (L.done) { sym = '&#9654;'; txt = 'Release again'; }
+    else if (L.t > 0) { txt = 'Resume'; }
+    setBind('l1-run-sym', sym); setBind('l1-run-text', txt);
+  }
+
+  function lab1Reset(silent) {
+    const L = S.lab1;
+    L.running = false; L.done = false; L.rho = L.r; L.rhoDot = 0; L.t = 0;
+    computeLab1Timing(); updateLab1Buttons(); syncLab1(true);
+    if (!silent) toast('Lab 1 reset.');
+  }
+  function lab1Run() {
+    const L = S.lab1;
+    if (L.done) lab1Reset(true);
+    L.running = !L.running;
+    updateLab1Buttons();
+  }
+  function lab1Param() {
+    const L = S.lab1;
+    L.m1 = parseFloat($('in-m1').value); L.m2 = parseFloat($('in-m2').value); L.r = parseFloat($('in-r').value);
+    L.running = false; L.done = false; L.rho = L.r; L.rhoDot = 0; L.t = 0;
+    computeLab1Timing(); updateLab1Buttons(); syncLab1(true);
+  }
+
+  function stepLab1(dt) {
+    const L = S.lab1;
+    if (!L.running || L.done) return;
+    let budget = dt * L.warp, guard = 0;
+    const GM = G * (L.m1 + L.m2);
+    while (budget > 1e-9 && guard++ < 800) {
+      const tau = Math.sqrt(Math.pow(L.rho, 3) / (2 * GM));
+      const h = Math.min(budget, 0.02 * tau);
+      const a0 = -GM / (L.rho * L.rho);
+      const rho = L.rho + L.rhoDot * h + 0.5 * a0 * h * h;
+      if (rho <= L.rc) {
+        const v = Math.abs(L.rhoDot);
+        const frac = v > 0 ? clamp((L.rho - L.rc) / (v * h + 1e-30), 0, 1) : 1;
+        L.t += h * frac; L.rho = L.rc; L.rhoDot = 0; L.done = true; L.running = false;
+        updateLab1Buttons();
+        toast('Contact after ' + fmtDuration(L.t) + ' of simulated time. Gravity between everyday objects is tiny.');
+        break;
+      }
+      const a1 = -GM / (rho * rho);
+      L.rhoDot += 0.5 * (a0 + a1) * h; L.rho = rho; L.t += h; budget -= h;
+    }
+    syncLab1(false);
+  }
+
+  /* ===================================================================== */
+  /* LAB 2: PLANETARY g, DEPTH / ALTITUDE, FREE FALL                       */
+  /* ===================================================================== */
+  const PLX = -1.7, PLY = -0.9, GROUND = -2.2, TOWER_X = 2.35, TOWER_H = 3.6;
+  const DRAG = { heavy: { m: 5, cd: 0.47, A: Math.PI * 0.05 * 0.05 }, light: { m: 0.02, cd: 1.17, A: Math.PI * 0.1 * 0.1 } };
+
+  function newFall() { return { y: 40, v: 0, t: 0, done: false }; }
+  function gInfo() {
+    const L = S.lab2, g0 = Physics.gSurface(L.mass, L.rad);
+    return { g0: g0, g: Physics.gAt(g0, L.x) };
+  }
+  function airActive() {
+    const L = S.lab2, b = BODIES[L.body];
+    return L.medium === 'air' && b.rho > 0 && Math.abs(L.x - 1) < 0.025;
+  }
+
+  function buildLab2(st) {
+    const T = window.THREE;
+    const planet = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshStandardMaterial({ color: 0x1D4ED8, roughness: 0.6, transparent: true, opacity: 0.5, depthWrite: false }));
+    const wire = new T.Mesh(new T.SphereGeometry(1, 12, 8), new T.MeshBasicMaterial({ color: 0x1D4ED8, wireframe: true, transparent: true, opacity: 0.16, depthWrite: false }));
+    const core = new T.Mesh(new T.SphereGeometry(0.06, 12, 12), new T.MeshBasicMaterial({ color: 0x18181B }));
+    core.position.set(PLX, PLY, 0);
+    const probe = new T.Mesh(new T.SphereGeometry(0.12, 24, 18), new T.MeshStandardMaterial({ color: 0xC2410C, roughness: 0.3 }));
+    const radial = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(PLX, PLY, 0), new T.Vector3(PLX, PLY + 1, 0)]), new T.LineBasicMaterial({ color: 0x4A4A55 }));
+    const gArrow = buildArrow(0xC2410C);
+    const rail = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, TOWER_H + 0.9, 12), new T.MeshStandardMaterial({ color: 0x71717A, metalness: 0.3, roughness: 0.5 }));
+    rail.position.set(TOWER_X, GROUND + (TOWER_H + 0.9) / 2, 0);
+    const pad = new T.Mesh(new T.BoxGeometry(1.9, 0.08, 0.9), new T.MeshStandardMaterial({ color: 0x9CA3AF, roughness: 0.7 }));
+    pad.position.set(TOWER_X, GROUND - 0.04, 0);
+    const heavy = new T.Mesh(new T.SphereGeometry(0.2, 28, 20), new T.MeshStandardMaterial({ color: 0x1D4ED8, roughness: 0.3 }));
+    const light = new T.Mesh(new T.CylinderGeometry(0.34, 0.34, 0.06, 32), new T.MeshStandardMaterial({ color: 0xC2410C, roughness: 0.35 }));
+    st.scene.add(heavy, light, probe, radial, gArrow, core, rail, pad, planet, wire);
+    st.obj = { planet: planet, wire: wire, probe: probe, radial: radial, gArrow: gArrow, heavy: heavy, light: light };
+  }
+
+  function updateLab2Scene() {
+    const st = stages[2];
+    if (!st) return;
+    st.dirty = true;
+    if (st.use2D) return;
+    const T = window.THREE, L = S.lab2, o = st.obj, gi = gInfo(), body = BODIES[L.body];
+    const Rv = clamp(0.95 + 0.3 * Math.log10(L.rad), 0.55, 1.25);
+    o.planet.scale.setScalar(Rv); o.wire.scale.setScalar(Rv);
+    o.planet.position.set(PLX, PLY, 0); o.wire.position.set(PLX, PLY, 0);
+    o.planet.material.color.setHex(body.hex); o.wire.material.color.setHex(body.hex);
+    const py = PLY + L.x * Rv;
+    o.probe.position.set(PLX, py, 0);
+    const pa = o.radial.geometry.attributes.position;
+    pa.setXYZ(1, PLX, py, 0); pa.needsUpdate = true;
+    const ratio = gi.g0 > 0 ? gi.g / gi.g0 : 0;
+    placeArrow(o.gArrow, new T.Vector3(PLX, py, 0), new T.Vector3(0, -1, 0), 0.9 * Rv * ratio);
+    const yOf = function (y, off) { return GROUND + off + (y / 40) * TOWER_H; };
+    o.heavy.position.set(TOWER_X - 0.5, yOf(L.heavy.y, 0.2), 0);
+    o.light.position.set(TOWER_X + 0.5, yOf(L.light.y, 0.03), 0);
+  }
+
+  function draw2DLab2(ctx, w, h) {
+    const L = S.lab2, gi = gInfo(), body = BODIES[L.body];
+    const cx = w * 0.3, cy = h * 0.58, R = Math.min(w * 0.22, h * 0.3);
+    ctx.globalAlpha = 0.5; ctx.fillStyle = body.css; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    const py = cy - L.x * R;
+    ctx.strokeStyle = '#4A4A55'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, py); ctx.stroke();
+    ctx.fillStyle = '#C2410C'; ctx.beginPath(); ctx.arc(cx, py, 6, 0, 7); ctx.fill();
+    const ratio = gi.g0 > 0 ? gi.g / gi.g0 : 0;
+    draw2DArrow(ctx, cx, py, cx, py + 0.9 * R * ratio, '#C2410C');
+    const tx = w * 0.75, top = h * 0.12, bot = h * 0.85;
+    ctx.strokeStyle = '#71717A'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx, top); ctx.lineTo(tx, bot); ctx.stroke();
+    const yy = function (y) { return bot - 8 - (y / 40) * (bot - top - 16); };
+    ctx.fillStyle = '#1D4ED8'; ctx.beginPath(); ctx.arc(tx - 24, yy(L.heavy.y), 9, 0, 7); ctx.fill();
+    ctx.fillStyle = '#C2410C'; ctx.fillRect(tx + 8, yy(L.light.y) - 3, 32, 6);
+  }
+
+  function drawLab2Chart() {
+    const c = $('l2-chart'); if (!c) return;
+    const pc = prepCanvas(c); if (!pc) return;
+    const ctx = pc.ctx, w = pc.w, h = pc.h, L = S.lab2, gi = gInfo();
+    const m = { l: 44, r: 14, t: 16, b: 40 }, xmax = 3;
+    const X = function (x) { return m.l + x / xmax * (w - m.l - m.r); };
+    const Y = function (v) { return h - m.b - v * (h - m.t - m.b); };
+    const f = function (x) { return x < 1 ? x : 1 / (x * x); };
+    ctx.font = '12px "Plus Jakarta Sans", system-ui, sans-serif'; ctx.lineWidth = 1; ctx.strokeStyle = PAL.grid; ctx.fillStyle = PAL.sec;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (v) { ctx.beginPath(); ctx.moveTo(m.l, Y(v)); ctx.lineTo(w - m.r, Y(v)); ctx.stroke(); ctx.fillText(String(v), m.l - 7, Y(v)); });
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    [0, 1, 2, 3].forEach(function (x) { ctx.beginPath(); ctx.moveTo(X(x), m.t); ctx.lineTo(X(x), h - m.b); ctx.stroke(); ctx.fillText(String(x), X(x), h - m.b + 6); });
+    ctx.fillText('distance from center r / R', (m.l + w - m.r) / 2, h - 18);
+    ctx.save(); ctx.translate(12, (m.t + h - m.b) / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'middle'; ctx.fillText('g / g at surface', 0, 0); ctx.restore();
+    ctx.fillStyle = 'rgba(194,65,12,0.07)'; ctx.fillRect(X(0), m.t, X(1) - X(0), h - m.b - m.t);
+    ctx.strokeStyle = PAL.cobalt; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (let i = 0; i <= 150; i++) { const x = xmax * i / 150; if (i === 0) ctx.moveTo(X(x), Y(f(x))); else ctx.lineTo(X(x), Y(f(x))); }
+    ctx.stroke();
+    ctx.fillStyle = PAL.sec; ctx.font = '12px "Plus Jakarta Sans", system-ui, sans-serif'; ctx.textBaseline = 'bottom'; ctx.textAlign = 'center';
+    ctx.fillText('inside: g \u221D r', X(0.5), Y(0.5) - 22);
+    ctx.fillText('outside: g \u221D 1/r\u00B2', X(2.0), Y(0.25) - 18);
+    const v = gi.g0 > 0 ? gi.g / gi.g0 : 0, mx = X(L.x), my = Y(v);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = PAL.rust; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(mx, h - m.b); ctx.lineTo(mx, my); ctx.lineTo(m.l, my); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = PAL.rust; ctx.beginPath(); ctx.arc(mx, my, 6, 0, 7); ctx.fill();
+    c.setAttribute('aria-label', 'Graph of g against distance from the center. At r = ' + L.x.toFixed(2) + ' R, g is ' + (v * 100).toFixed(0) + ' percent of its surface value.');
+  }
+
+  function lab2PosText(x) {
+    if (x < 0.01) return { label: '0 (center)', level: 'At the center (r = 0)', short: 'center' };
+    if (Math.abs(x - 1) < 0.025) return { label: '1.00 R (surface)', level: 'At the surface (r = 1.00 R)', short: 'surface' };
+    if (x > 1) return { label: x.toFixed(2) + ' R (h = ' + (x - 1).toFixed(2) + ' R)', level: 'Above the surface: height h = ' + (x - 1).toFixed(2) + ' R', short: 'h = ' + (x - 1).toFixed(2) + ' R' };
+    return { label: x.toFixed(2) + ' R (d = ' + (1 - x).toFixed(2) + ' R)', level: 'Inside the planet: depth d = ' + (1 - x).toFixed(2) + ' R', short: 'depth ' + (1 - x).toFixed(2) + ' R' };
+  }
+
+  function updateMediumUI() {
+    const L = S.lab2, b = BODIES[L.body], airBtn = $('l2-air-btn');
+    document.querySelectorAll('[data-action="l2-medium"]').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-value') === L.medium)); });
+    airBtn.disabled = b.rho === 0;
+    let note;
+    if (L.medium === 'vacuum') note = b.rho === 0 ? 'The Moon has no atmosphere: both bodies fall together.' : 'No air: both bodies fall together.';
+    else if (Math.abs(L.x - 1) >= 0.025) note = 'Air is modelled at the surface only, so this drop is in a vacuum. Move the probe to the surface.';
+    else note = 'Using ' + b.air + '. Drag = ½ρC<sub>d</sub>Av², so the wide light disk slows down.';
+    setBind('l2-medium-note', note);
+  }
+
+  function syncLab2() {
+    const L = S.lab2, gi = gInfo(), b = BODIES[L.body], pt = lab2PosText(L.x);
+    const fmtR = function (v) { return v < 10 ? v.toFixed(2) : v.toFixed(1); };
+    setBind('l2-pos-label', pt.label);
+    setBind('l2-mass-label', fmtR(L.mass) + ' M<sub>E</sub>');
+    setBind('l2-rad-label', fmtR(L.rad) + ' R<sub>E</sub>');
+    setBind('l2-custom-label', L.body === 'custom' ? 'Custom (' + fmtR(L.mass) + ' M, ' + fmtR(L.rad) + ' R)' : 'Custom (2 M, 2 R)');
+    setBind('l2-title', (L.body === 'custom' ? 'Custom planet' : b.name) + ': g at the surface = ' + gi.g0.toFixed(2) + ' m/s²');
+    setBind('l2-g', gi.g.toFixed(2) + ' m/s²');
+    setBind('l2-g-pct', (gi.g / gi.g0 * 100).toFixed(0) + '%');
+    setBind('l2-level', pt.level); setBind('l2-level-short', pt.short);
+    const f = function (n, d) { return n.toFixed(d); };
+    const rows = ['g_{\\text{surface}} = \\dfrac{GM}{R^2} = ' + f(gi.g0, 2) + '\\ \\text{m/s}^2'];
+    if (L.x > 1.025) rows.push('g_h = g\\left(1+\\dfrac{h}{R}\\right)^{-2} = ' + f(gi.g0, 2) + '\\times(' + f(L.x, 2) + ')^{-2} = ' + f(gi.g, 2) + '\\ \\text{m/s}^2');
+    else if (L.x < 0.975) rows.push('g_d = g\\left(1-\\dfrac{d}{R}\\right) = ' + f(gi.g0, 2) + '\\times' + f(L.x, 2) + ' = ' + f(gi.g, 2) + '\\ \\text{m/s}^2');
+    if (gi.g > 0.02) {
+      rows.push('t = \\sqrt{\\dfrac{2H}{g}} = ' + f(Math.sqrt(80 / gi.g), 2) + '\\ \\text{s}\\ \\ (H = 40\\ \\text{m, vacuum})');
+      rows.push('v = \\sqrt{2gH} = ' + f(Math.sqrt(80 * gi.g), 1) + '\\ \\text{m/s}');
+    } else rows.push('g \\approx 0:\\ \\text{nothing falls here}');
+    calcRows('l2-calc', rows, 'rust');
+    const fall = function (k, p) {
+      setBind(k + '-y', Math.max(0, p.y).toFixed(1) + ' m'); setBind(k + '-v', p.v.toFixed(1) + ' m/s'); setBind(k + '-t', p.t.toFixed(2) + ' s');
+      setBind(k + '-state', p.done ? 'Landed' : (L.dropping ? 'Falling' : (p.t > 0 ? 'Paused' : 'Ready')));
+    };
+    fall('heavy', L.heavy); fall('light', L.light);
+    updateMediumUI();
+    const host = $('stage-host-2');
+    if (host) host.setAttribute('aria-label', '3D view of a semi-transparent planet with a probe at ' + pt.label + ', gravity there ' + gi.g.toFixed(2) + ' metres per second squared, beside a drop tower with a heavy sphere and a light disk.');
+    updateLab2Scene();
+    drawLab2Chart();
+  }
+
+  function updateDropButton() {
+    const L = S.lab2;
+    let sym = '&#9654;', txt = 'Drop';
+    if (L.dropping) { sym = '&#10074;&#10074;'; txt = 'Pause'; }
+    else if (L.heavy.t > 0 && !(L.heavy.done && L.light.done)) txt = 'Resume';
+    else if (L.heavy.done && L.light.done) txt = 'Drop again';
+    setBind('l2-run-sym', sym); setBind('l2-run-text', txt);
+  }
+
+  function lab2Reset(silent) {
+    const L = S.lab2;
+    L.dropping = false; L.clock = 0; L.heavy = newFall(); L.light = newFall();
+    updateDropButton(); syncLab2();
+    if (!silent) toast('Drop reset.');
+  }
+  function lab2Run() {
+    const L = S.lab2;
+    if (L.heavy.done && L.light.done) lab2Reset(true);
+    if (!L.dropping && gInfo().g < 0.02) { toast('g is almost zero here, so nothing falls. Move the probe away from the center.'); return; }
+    L.dropping = !L.dropping;
+    updateDropButton(); syncLab2();
+  }
+
+  function stepDrop(dt) {
+    const L = S.lab2;
+    if (!L.dropping) return;
+    const g = gInfo().g, rho = airActive() ? BODIES[L.body].rho : 0;
+    const k = function (d) { return 0.5 * rho * d.cd * d.A / d.m; };
+    const parts = [[L.heavy, k(DRAG.heavy)], [L.light, k(DRAG.light)]];
+    let rem = dt * L.speeds[L.si];
+    while (rem > 1e-9) {
+      const h = Math.min(rem, 0.004);
+      L.clock += h; rem -= h;
+      for (let i = 0; i < 2; i++) {
+        const p = parts[i][0], kk = parts[i][1];
+        if (p.done) continue;
+        p.v += (g - kk * p.v * p.v) * h;
+        p.y -= p.v * h;
+        if (p.y <= 0) { p.done = true; p.t = L.clock - (-p.y) / Math.max(p.v, 1e-9); p.y = 0; } else p.t = L.clock;
+      }
+      if (L.heavy.done && L.light.done) break;
+    }
+    if (L.heavy.done && L.light.done) {
+      L.dropping = false; updateDropButton();
+      const d = Math.abs(L.heavy.t - L.light.t);
+      toast(d < 0.005 ? 'Both bodies landed together after ' + L.heavy.t.toFixed(2) + ' s.' : 'Heavy sphere landed after ' + L.heavy.t.toFixed(2) + ' s, light disk after ' + L.light.t.toFixed(2) + ' s. Air drag made the difference.');
+    } else if (L.clock > 150) {
+      L.dropping = false; updateDropButton(); toast('The bodies had not landed after 150 s of simulated time, so the drop was stopped.');
+    }
+    syncLab2();
+  }
+
+  function setBody(key) {
+    const L = S.lab2, b = BODIES[key];
+    L.body = key; L.mass = b.mass; L.rad = b.rad;
+    setSlider($('in-mass'), Math.log10(L.mass)); setSlider($('in-rad'), Math.log10(L.rad));
+    document.querySelectorAll('.body-btn').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-value') === key)); });
+    if (b.rho === 0) L.medium = 'vacuum';
+    lab2Reset(true);
+  }
+  function lab2Sliders() {
+    const L = S.lab2;
+    L.x = parseFloat($('in-pos').value);
+    L.mass = Math.pow(10, parseFloat($('in-mass').value));
+    L.rad = Math.pow(10, parseFloat($('in-rad').value));
+    if (L.body !== 'custom' && (Math.abs(L.mass - BODIES[L.body].mass) / BODIES[L.body].mass > 0.002 || Math.abs(L.rad - BODIES[L.body].rad) / BODIES[L.body].rad > 0.002)) {
+      L.body = 'custom';
+      document.querySelectorAll('.body-btn').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-value') === 'custom')); });
+      if (BODIES.custom.rho > 0) $('l2-air-btn').disabled = false;
+    }
+    lab2Reset(true);
+  }
+
+  /* ===================================================================== */
+  /* LAB 3: ORBITS (true conic motion, Kepler's second law) AND ESCAPE     */
+  /* ===================================================================== */
+  const TR_MAX = 900;
+
+  function buildLab3(st) {
+    const T = window.THREE;
+    const earth = new T.Mesh(new T.SphereGeometry(1, 48, 32), new T.MeshStandardMaterial({ color: 0x1D4ED8, roughness: 0.5 }));
+    const wire = new T.Mesh(new T.SphereGeometry(1.004, 24, 16), new T.MeshBasicMaterial({ color: 0xFFFFFF, wireframe: true, transparent: true, opacity: 0.16 }));
+    const sat = new T.Mesh(new T.SphereGeometry(0.17, 20, 16), new T.MeshStandardMaterial({ color: 0xC2410C, roughness: 0.3 }));
+    const velA = buildArrow(0x1D4ED8), gravA = buildArrow(0xC2410C);
+    const path = new T.Line(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0x94A3B8, transparent: true, opacity: 0.85 }));
+    const trailPos = new Float32Array(TR_MAX * 3);
+    const trailGeo = new T.BufferGeometry();
+    trailGeo.setAttribute('position', new T.BufferAttribute(trailPos, 3));
+    trailGeo.setDrawRange(0, 0);
+    const trail = new T.Line(trailGeo, new T.LineBasicMaterial({ color: 0x047857 }));
+    trail.frustumCulled = false; path.frustumCulled = false;
+    const launch = new T.Mesh(new T.TorusGeometry(0.2, 0.025, 8, 28), new T.MeshBasicMaterial({ color: 0x18181B }));
+    launch.rotation.x = Math.PI / 2;
+    st.scene.add(earth, wire, path, trail, launch, sat, velA, gravA);
+    st.obj = { earth: earth, wire: wire, sat: sat, velA: velA, gravA: gravA, path: path, trail: trail, trailPos: trailPos, trailGeo: trailGeo, launch: launch };
+  }
+
+  function lab3Regime(o) {
+    if (!o.bound) {
+      if (Math.abs(o.E) / (GM_E / o.r0) < 0.002) return { text: 'Escape: parabolic path (E \u2248 0)', short: 'Escape (E \u2248 0)', cls: 'text-terracotta' };
+      return { text: 'Escape: open path (E > 0)', short: 'Escape', cls: 'text-terracotta' };
+    }
+    if (o.rp < R_E) return { text: 'Suborbital: the path hits Earth (E < 0)', short: 'Suborbital', cls: 'text-terracotta' };
+    if (o.e < 0.02) return { text: 'Circular orbit (E < 0)', short: 'Circular orbit', cls: 'text-emerald' };
+    return { text: 'Elliptical orbit (E < 0)', short: 'Elliptical orbit', cls: 'text-cobalt' };
+  }
+
+  function lab3PathPoints(sim) {
+    const o = sim.o, k = sim.k, pts = [];
+    let thEnd;
+    if (o.bound) thEnd = o.rp < R_E ? Math.acos(clamp((o.p / R_E - 1) / o.ee, -1, 1)) : 2 * Math.PI;
+    else thEnd = Math.acos(clamp((o.p / sim.rView - 1) / o.ee, -1, 1));
+    const N = 280;
+    for (let i = 0; i <= N; i++) {
+      const th = thEnd * i / N, r = Physics.radius(o, th);
+      pts.push([k * r * Math.cos(th), -k * r * Math.sin(th)]);
+    }
+    return pts;
+  }
+
+  function launchLab3() {
+    const L = S.lab3;
+    const o = Physics.orbit(L.altKm * 1000, L.vKmS * 1000);
+    const rView = o.bound ? Math.max(o.ra, 2.4 * R_E) : Math.max(4.5 * R_E, 1.6 * o.r0);
+    const Tref = o.bound ? o.T : 2 * Math.PI * Math.sqrt(Math.pow(o.r0, 3) / GM_E);
+    const sim = { o: o, k: 5 / rView, rView: rView, theta: 0, t: 0, status: 'run', warp: Tref / 14, r: o.r0, v: o.v0, trailN: 0 };
+    sim.path = lab3PathPoints(sim);
+    L.sim = sim;
+    const st = stages[3];
+    if (st) {
+      let x0 = -sim.k * R_E, x1 = sim.k * R_E, z0 = -sim.k * R_E, z1 = sim.k * R_E;
+      sim.path.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); });
+      st.cfg.target = [(x0 + x1) / 2, 0, (z0 + z1) / 2];
+      st.cfg.fit = { w: Math.max((x1 - x0) / 2 * 1.2, 1.6), h: Math.max((z1 - z0) / 2 * 1.2, 1.6) };
+      updateCamera(st);
+    }
+    if (st && !st.use2D) {
+      const T = window.THREE, ob = st.obj;
+      ob.path.geometry.setFromPoints(sim.path.map(function (p) { return new T.Vector3(p[0], 0, p[1]); }));
+      ob.launch.position.set(sim.k * o.r0, 0, 0);
+      ob.trailGeo.setDrawRange(0, 0);
+    }
+    const rg = lab3Regime(o);
+    const el = $('l3-regime'); if (el) { el.textContent = rg.text; el.className = 'mt-0.5 text-base font-bold ' + rg.cls; }
+    setBind('l3-regime-short', rg.short);
+    setBind('l3-alt-label', L.altKm.toLocaleString('en-US') + ' km');
+    setBind('l3-speed-label', L.vKmS.toFixed(2) + ' km/s');
+    setBind('l3-e', fmtSigned(o.E / 1e6, 1) + ' MJ/kg');
+    setBind('l3-T', o.bound ? fmtDuration(o.T) : 'Not periodic');
+    setBind('l3-rp', o.rp < R_E ? 'Inside Earth' : Math.round((o.rp - R_E) / 1000).toLocaleString('en-US') + ' km');
+    setBind('l3-ra', o.bound ? Math.round((o.ra - R_E) / 1000).toLocaleString('en-US') + ' km' : 'Open path');
+    setBind('l3-warp', '1 s on screen is about ' + fmtDuration(sim.warp));
+    calcRows('l3-calc', [
+      'r_0 = R_E + h = ' + Math.round(o.r0 / 1000).toLocaleString('en-US').replace(',', '\\,') + '\\ \\text{km}',
+      'v_o = ' + (o.vc / 1000).toFixed(2) + '\\ \\text{km/s},\\ \\ v_e = ' + (o.ve / 1000).toFixed(2) + '\\ \\text{km/s}',
+      'v = ' + L.vKmS.toFixed(2) + '\\ \\text{km/s}\\ \\ (' + (L.vKmS * 1000 / o.vc).toFixed(2) + '\\,v_o)',
+      '\\dfrac{E}{m} = ' + (o.E / 1e6 < 0 ? '-' : '') + Math.abs(o.E / 1e6).toFixed(1) + '\\ \\text{MJ/kg}'
+    ], 'blue');
+    const host = $('stage-host-3');
+    if (host) host.setAttribute('aria-label', '3D top-down style view of Earth with a satellite launched sideways from ' + L.altKm + ' km at ' + L.vKmS.toFixed(2) + ' km/s. ' + rg.text + '.');
+    updateLab3HUD(true);
+    updateLab3Scene();
+  }
+
+  function updateLab3Scene() {
+    const st = stages[3], sim = S.lab3.sim;
+    if (!st || !sim) return;
+    st.dirty = true;
+    if (st.use2D) return;
+    const T = window.THREE, ob = st.obj, o = sim.o, k = sim.k;
+    ob.earth.scale.setScalar(k * R_E); ob.wire.scale.setScalar(k * R_E);
+    const th = sim.theta, r = Math.max(sim.r, R_E);
+    const er = new T.Vector3(Math.cos(th), 0, -Math.sin(th)), et = new T.Vector3(-Math.sin(th), 0, -Math.cos(th));
+    const pos = er.clone().multiplyScalar(k * r);
+    ob.sat.position.copy(pos);
+    const vel = Physics.velocity(o, th);
+    const vdir = er.clone().multiplyScalar(vel.vr).add(et.clone().multiplyScalar(vel.vt));
+    placeArrow(ob.velA, pos, vdir, clamp(0.35 + 1.25 * vel.v / o.vc, 0.5, 2.3));
+    placeArrow(ob.gravA, pos, er.clone().multiplyScalar(-1), clamp(1.7 * Math.pow(o.r0 / r, 2), 0.35, 2.2));
+  }
+
+  function pushTrail() {
+    const st = stages[3], sim = S.lab3.sim;
+    if (!st || st.use2D || !sim) return;
+    const ob = st.obj, arr = ob.trailPos, r = Math.max(sim.r, R_E);
+    if (sim.trailN >= TR_MAX) { arr.copyWithin(0, 3); sim.trailN = TR_MAX - 1; }
+    const i = sim.trailN * 3;
+    arr[i] = sim.k * r * Math.cos(sim.theta); arr[i + 1] = 0; arr[i + 2] = -sim.k * r * Math.sin(sim.theta);
+    sim.trailN++;
+    ob.trailGeo.setDrawRange(0, sim.trailN);
+    ob.trailGeo.attributes.position.needsUpdate = true;
+  }
+
+  function updateLab3HUD(force) {
+    const L = S.lab3, sim = L.sim;
+    if (!sim) return;
+    const now = performance.now();
+    if (!force && now - L.hudAt < 70) return;
+    L.hudAt = now;
+    const r = Math.max(sim.r, R_E), v = sim.v;
+    const K = 0.5 * v * v / 1e6, U = -GM_E / r / 1e6, g = GM_E / (r * r);
+    setBind('l3-v', (v / 1000).toFixed(2) + ' km/s');
+    setBind('l3-h', Math.round((r - R_E) / 1000).toLocaleString('en-US') + ' km');
+    setBind('l3-k', fmtSigned(K, 1) + ' MJ/kg');
+    setBind('l3-u', fmtSigned(U, 1) + ' MJ/kg');
+    setBind('l3-g', g.toFixed(2) + ' m/s²');
+    setBind('l3-gpct', (g / (GM_E / (R_E * R_E)) * 100).toFixed(1) + '%');
+    setBind('l3-weight', Math.round(70 * g) + ' N');
+  }
+
+  function stepLab3(dt) {
+    const L = S.lab3, sim = L.sim;
+    if (!sim || !L.playing || sim.status !== 'run') return;
+    const o = sim.o;
+    let rem = dt * sim.warp, guard = 0;
+    while (rem > 1e-6 && guard++ < 600) {
+      const r0 = Physics.radius(o, sim.theta);
+      let dth = Math.min(o.h / (r0 * r0) * rem, 0.03);
+      const rm = Physics.radius(o, sim.theta + dth / 2);
+      let used = dth / (o.h / (rm * rm));
+      if (used > rem) { used = rem; dth = used * o.h / (rm * rm); }
+      sim.theta += dth; sim.t += used; rem -= used;
+      const den = 1 + o.ee * Math.cos(sim.theta);
+      if (!o.bound && den <= 0.02) { sim.status = 'escaped'; break; }
+      const rn = o.p / den;
+      if (rn <= R_E) { sim.r = R_E; sim.status = 'impact'; break; }
+      if (!o.bound && rn > sim.rView) { sim.r = rn; sim.status = 'escaped'; break; }
+      sim.r = rn;
+    }
+    if (sim.status === 'run' || sim.status === 'escaped') { const vv = Physics.velocity(o, sim.theta); sim.v = vv.v; }
+    pushTrail(); updateLab3HUD(false); updateLab3Scene();
+    if (sim.status === 'impact') {
+      const vv = Physics.velocity(o, sim.theta); sim.v = vv.v; updateLab3HUD(true);
+      toast('Impact after ' + fmtDuration(sim.t) + ': the lowest point of this path is inside Earth. Raise the speed or the altitude.');
+    } else if (sim.status === 'escaped') {
+      toast('The satellite escaped: its total energy is not negative. Press Restart to launch again.');
+    }
+    if (sim.status !== 'run') setLab3Buttons();
+  }
+
+  function setLab3Buttons() {
+    const L = S.lab3, ended = L.sim && L.sim.status !== 'run';
+    setBind('l3-run-sym', L.playing && !ended ? '&#10074;&#10074;' : '&#9654;');
+    setBind('l3-run-text', ended ? 'Launch again' : (L.playing ? 'Pause' : 'Play'));
+  }
+  function lab3Run() {
+    const L = S.lab3;
+    if (L.sim && L.sim.status !== 'run') { L.playing = true; launchLab3(); }
+    else L.playing = !L.playing;
+    setLab3Buttons();
+  }
+  function lab3Sliders() {
+    const L = S.lab3;
+    L.altKm = parseFloat($('in-alt').value); L.vKmS = parseFloat($('in-speed').value);
+    launchLab3(); setLab3Buttons();
+  }
+  function lab3Preset(name) {
+    const L = S.lab3;
+    L.altKm = 400;
+    const vc = Math.sqrt(GM_E / (R_E + 400e3)) / 1000;
+    L.vKmS = name === 'suborbital' ? Math.round(vc * 0.35 * 100) / 100 : name === 'circular' ? Math.round(vc * 100) / 100 : name === 'elliptical' ? 9.0 : 11.1;
+    setSlider($('in-alt'), L.altKm); setSlider($('in-speed'), L.vKmS);
+    L.playing = true; launchLab3(); setLab3Buttons();
+    toast('Loaded the ' + name + ' launch.');
+  }
+
+  function draw2DLab3(ctx, w, h) {
+    const sim = S.lab3.sim; if (!sim) return;
+    const sc = Math.min(w, h) / 12, cx = w / 2, cy = h / 2;
+    ctx.fillStyle = '#1D4ED8'; ctx.beginPath(); ctx.arc(cx, cy, sim.k * R_E * sc, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.5; ctx.beginPath();
+    sim.path.forEach(function (p, i) { if (i === 0) ctx.moveTo(cx + p[0] * sc, cy + p[1] * sc); else ctx.lineTo(cx + p[0] * sc, cy + p[1] * sc); });
+    ctx.stroke();
+    const r = Math.max(sim.r, R_E);
+    ctx.fillStyle = '#C2410C'; ctx.beginPath(); ctx.arc(cx + sim.k * r * Math.cos(sim.theta) * sc, cy - sim.k * r * Math.sin(sim.theta) * sc, 5, 0, 7); ctx.fill();
+  }
+
+  /* ===================================================================== */
+  /* LAB 4: QUIZ                                                           */
+  /* ===================================================================== */
+  const QUIZ = [
+    { q: 'Two masses $m_1$ and $m_2$ attract each other with force $F$ at separation $r$. If $r$ is doubled while the masses stay fixed, what is the new force?',
+      c: ['$2F$', '$F/2$', '$F/4$', '$F/8$'], a: 2,
+      n: 'Gravity follows an inverse-square law, $F \\propto 1/r^2$, so doubling $r$ gives $(1/2)^2 = 1/4$ of the force.' },
+    { q: 'A 10 kg mass and a 500 kg mass attract each other gravitationally. How does the force on the 10 kg mass (by the 500 kg mass) compare with the force on the 500 kg mass (by the 10 kg mass)?',
+      c: ['The force on the 10 kg mass is 50 times larger', 'The force on the 500 kg mass is 50 times larger', 'Both forces have equal magnitude and opposite directions', 'Only the larger mass exerts a gravitational pull'], a: 2,
+      n: 'They are a Newton\u2019s third law pair along the line joining the centers. The lighter mass simply has the larger acceleration, $a = F/m$.' },
+    { q: 'Inside a uniform spherical planet of radius $R$, how does the gravitational acceleration $g_d$ vary with depth $d$ below the surface?',
+      c: ['$g_d = g\\left(1 + d/R\\right)^2$', '$g_d = g\\left(1 - d/R\\right)$', '$g_d$ stays constant all the way to the center', '$g_d$ becomes infinite at the center'], a: 1,
+      n: 'Only the sphere of radius $R - d$ pulls on a mass at depth $d$, giving $g_d = g(1 - d/R)$, which reaches zero at the center.' },
+    { q: 'Why do astronauts in a space station in low Earth orbit experience apparent weightlessness?',
+      c: ['There is zero gravity in orbit', 'They and the station are in free fall together, so there is no normal force', 'Centrifugal force completely cancels Earth\u2019s pull', 'The station moves faster than escape speed'], a: 1,
+      n: 'At 400 km, gravity is still about 89% of its surface value. The astronaut and the station fall together around Earth, so the floor never pushes back.' },
+    { q: 'At orbital radius $r$, what is the relation between the escape speed $v_e$ and the circular orbital speed $v_o$?',
+      c: ['$v_e = v_o/\\sqrt{2}$', '$v_e = v_o$', '$v_e = \\sqrt{2}\\,v_o$', '$v_e = 2v_o$'], a: 2,
+      n: 'Since $v_o = \\sqrt{GM/r}$ and $v_e = \\sqrt{2GM/r}$, escape speed is $\\sqrt{2}$ times the circular speed at the same radius.' },
+    { q: 'What is the acceleration due to gravity at a height $h = R$ above Earth\u2019s surface, where $g$ is the surface value?',
+      c: ['$g/2$', '$g/4$', '$g/\\sqrt{2}$', '$g/9$'], a: 1,
+      n: 'At $h = R$ the distance from the center is $2R$, so $g_h = g\\,(1 + h/R)^{-2} = g/4$.' },
+    { q: 'A planet has twice the mass and twice the radius of Earth. What is the acceleration due to gravity on its surface?',
+      c: ['$2g$', '$g$', '$g/2$', '$g/4$'], a: 2,
+      n: 'Since $g = GM/R^2$, doubling $M$ doubles $g$ and doubling $R$ divides it by $4$, so $g\\,(2/4) = g/2$. Try the Custom body in Lab 2.' },
+    { q: 'For a satellite in a circular orbit, how are its total mechanical energy $E$ and kinetic energy $K$ related?',
+      c: ['$E = K$', '$E = -K$', '$E = -2K$', '$E = 0$'], a: 1,
+      n: 'Gravity supplies the centripetal force, so $K = GMm/2r$. The potential energy is $U = -GMm/r = -2K$, so $E = K + U = -K$.' }
+  ];
+
+  function shuffledIndices(n) {
+    const a = [];
+    for (let i = 0; i < n; i++) a.push(i);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function quizScore() { let s = 0; QUIZ.forEach(function (q, i) { if (S.quiz.picks[i] === q.a) s++; }); return s; }
+
+  function renderQuestion(i) {
+    const item = QUIZ[i], card = $('quiz-q-' + i), pick = S.quiz.picks[i], answered = typeof pick === 'number';
+    card.innerHTML = '';
+    const q = document.createElement('p'); q.className = 'text-[15px] font-semibold leading-relaxed text-ink';
+    const num = document.createElement('span'); num.textContent = (i + 1) + '. '; q.appendChild(num);
+    const qt = document.createElement('span'); renderRich(qt, item.q); q.appendChild(qt); card.appendChild(q);
+    const grid = document.createElement('div'); grid.className = 'mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2';
+    S.quiz.perm[i].forEach(function (ci) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      let cls = 'quiz-opt rounded-xl border px-3 py-2 text-left text-sm font-medium transition-colors ';
+      let tag = '';
+      if (!answered) cls += 'cursor-pointer border-stoneedge bg-card text-ink hover:border-cobalt';
+      else if (ci === item.a) { cls += 'border-emerald bg-emeraldsoft font-semibold text-emerald'; tag = ' (correct answer)'; }
+      else if (ci === pick) { cls += 'border-terracotta bg-terracottasoft font-semibold text-terracotta'; tag = ' (your answer)'; }
+      else cls += 'border-stoneedge bg-card text-inkmuted';
+      btn.className = cls;
+      renderRich(btn, item.c[ci]);
+      if (tag) { const t = document.createElement('span'); t.className = 'font-semibold'; t.textContent = tag; btn.appendChild(t); }
+      if (answered) btn.setAttribute('aria-disabled', 'true');
+      btn.addEventListener('click', function () {
+        if (typeof S.quiz.picks[i] === 'number') return;
+        S.quiz.picks[i] = ci; renderQuestion(i); updateQuizScore();
+        const b = card.querySelectorAll('button')[S.quiz.perm[i].indexOf(ci)]; if (b) b.focus();
+      });
+      grid.appendChild(btn);
+    });
+    card.appendChild(grid);
+    const fb = document.createElement('div'); fb.setAttribute('role', 'status');
+    if (answered) {
+      const ok = pick === item.a;
+      fb.className = 'mt-3 rounded-lg border p-3 text-sm ' + (ok ? 'border-emerald/30 bg-emeraldsoft text-emerald' : 'border-terracotta/30 bg-terracottasoft text-terracotta');
+      const lead = document.createElement('strong'); lead.textContent = ok ? 'Correct. ' : 'Not quite. '; fb.appendChild(lead);
+      const body = document.createElement('span'); renderRich(body, item.n); fb.appendChild(body);
+    }
+    card.appendChild(fb);
+  }
+
+  function updateQuizScore() {
+    const s = quizScore(), total = QUIZ.length, answered = S.quiz.picks.filter(function (p) { return typeof p === 'number'; }).length;
+    setBind('quiz-score', String(s)); setBind('quiz-total', String(total));
+    const done = $('quiz-done');
+    if (answered === total) {
+      done.hidden = false;
+      done.textContent = 'You scored ' + s + ' out of ' + total + '. ' + (s === total ? 'Full marks.' : s >= total - 2 ? 'Nearly there: reread the explanations you missed and reset to try again.' : 'Revisit the labs above, then reset the quiz and try again.');
+    } else done.hidden = true;
+  }
+
+  function resetQuiz() {
+    S.quiz.picks = []; S.quiz.perm = QUIZ.map(function (q) { return shuffledIndices(q.c.length); });
+    const list = $('quiz-list'); list.innerHTML = '';
+    QUIZ.forEach(function (q, i) {
+      const card = document.createElement('div'); card.id = 'quiz-q-' + i; card.className = 'rounded-xl border border-stoneedge bg-panel p-4';
+      list.appendChild(card); renderQuestion(i);
+    });
+    updateQuizScore();
+  }
+
+  /* ===================================================================== */
+  /* TABS, EVENTS, MAIN LOOP                                               */
+  /* ===================================================================== */
+  const LAB_BUILD = {
+    1: { build: buildLab1, draw: draw2DLab1, scene: updateLab1Scene },
+    2: { build: buildLab2, draw: draw2DLab2, scene: updateLab2Scene },
+    3: { build: buildLab3, draw: draw2DLab3, scene: updateLab3Scene }
+  };
+  function ensureStage(n) {
+    if (n > 3 || stages[n]) return;
+    const b = LAB_BUILD[n];
+    createStage(n, b.build, b.draw);
+    if (coarsePointer) document.querySelectorAll('[data-hint]').forEach(function (h) { h.textContent = 'Swipe sideways to rotate'; });
+    b.scene();
+    if (n === 3) launchLab3();
+  }
+
+  function selectLab(n, focusTab) {
+    if (n < 1 || n > 4) return;
+    S.lab = n;
+    for (let i = 1; i <= 4; i++) {
+      const tab = $('lab-tab-' + i), panel = $('lab-panel-' + i);
+      tab.setAttribute('aria-selected', String(i === n)); tab.tabIndex = i === n ? 0 : -1;
+      panel.hidden = i !== n;
+    }
+    if (focusTab) $('lab-tab-' + n).focus();
+    ensureStage(n);
+    if (stages[n]) { resizeStage(stages[n]); stages[n].dirty = true; }
+    if (n === 1) drawLab1Chart();
+    if (n === 2) drawLab2Chart();
+    const headerH = document.querySelector('header').offsetHeight;
+    if (window.scrollY > headerH) window.scrollTo(0, headerH);
+    try { history.replaceState(null, '', '#lab' + n); } catch (e) { /* ignore */ }
+  }
+
+  function onAction(action, el) {
+    const val = el.getAttribute('data-value');
+    switch (action) {
+      case 'l1-run': lab1Run(); break;
+      case 'l1-reset': setSlider($('in-m1'), 50); setSlider($('in-m2'), 100); setSlider($('in-r'), 2); lab1Param(); toast('Lab 1 reset.'); break;
+      case 'l1-r': setSlider($('in-r'), val); lab1Param(); break;
+      case 'l2-run': lab2Run(); break;
+      case 'l2-reset': lab2Reset(false); break;
+      case 'l2-speed': S.lab2.si = (S.lab2.si + 1) % S.lab2.speeds.length; setBind('l2-speed', S.lab2.speeds[S.lab2.si] + '\u00D7'); break;
+      case 'l2-medium': S.lab2.medium = val; lab2Reset(true); break;
+      case 'l2-body': setBody(val); break;
+      case 'l3-run': lab3Run(); break;
+      case 'l3-reset': S.lab3.playing = true; launchLab3(); setLab3Buttons(); break;
+      case 'l3-preset': lab3Preset(val); break;
+      case 'view-reset': resetView(parseInt(el.getAttribute('data-lab'), 10)); break;
+      case 'view-cycle': cycleView(parseInt(el.getAttribute('data-lab'), 10)); break;
+      case 'quiz-reset': resetQuiz(); toast('Quiz reset and shuffled.'); break;
+      case 'toast-close': hideToast(); break;
+      default: break;
+    }
+  }
+
+  function wire() {
+    document.addEventListener('click', function (e) {
+      const el = e.target.closest ? e.target.closest('[data-action]') : null;
+      if (el && !el.disabled) onAction(el.getAttribute('data-action'), el);
+    });
+    document.querySelectorAll('[role="tab"]').forEach(function (tab) {
+      tab.addEventListener('click', function () { selectLab(parseInt(tab.getAttribute('data-lab'), 10), false); });
+      tab.addEventListener('keydown', function (e) {
+        const cur = parseInt(tab.getAttribute('data-lab'), 10);
+        let next = null;
+        if (e.key === 'ArrowRight') next = cur % 4 + 1;
+        else if (e.key === 'ArrowLeft') next = (cur + 2) % 4 + 1;
+        else if (e.key === 'Home') next = 1;
+        else if (e.key === 'End') next = 4;
+        if (next) { e.preventDefault(); selectLab(next, true); }
+      });
+    });
+    const on = function (id, fn) { const el = $(id); el.addEventListener('input', function () { fillSlider(el); fn(); }); fillSlider(el); };
+    on('in-m1', lab1Param); on('in-m2', lab1Param); on('in-r', lab1Param);
+    on('in-pos', lab2Sliders); on('in-mass', lab2Sliders); on('in-rad', lab2Sliders);
+    on('in-alt', lab3Sliders); on('in-speed', lab3Sliders);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      const t = e.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+      const typing = tag === 'textarea' || tag === 'select' || (t && t.isContentEditable) || (tag === 'input' && t.type !== 'range');
+      if (typing) return;
+      const native = tag === 'button' || tag === 'a' || tag === 'input';   // Space/Enter already mean something here
+      if (e.key >= '1' && e.key <= '4') { selectLab(parseInt(e.key, 10), false); return; }
+      if (S.lab > 3) return;
+      if (e.code === 'Space') {
+        if (native) return;
+        e.preventDefault();
+        if (S.lab === 1) lab1Run(); else if (S.lab === 2) lab2Run(); else lab3Run();
+      } else if (e.key === 'r' || e.key === 'R') {
+        if (S.lab === 1) onAction('l1-reset', document.body);
+        else if (S.lab === 2) lab2Reset(false);
+        else onAction('l3-reset', document.body);
+      }
+    });
+
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(drawLab1Chart).observe($('l1-chart'));
+      new ResizeObserver(drawLab2Chart).observe($('l2-chart'));
+    } else window.addEventListener('resize', function () { drawLab1Chart(); drawLab2Chart(); });
+    setTimeout(hideHints, 9000);
+  }
+
+  let prevT = 0;
+  function frame(now) {
+    const dt = Math.min((now - prevT) / 1000, 0.05);
+    prevT = now;
+    if (S.lab === 1) stepLab1(dt); else if (S.lab === 2) stepDrop(dt); else if (S.lab === 3) stepLab3(dt);
+    const st = stages[S.lab];
+    if (st && st.dirty) { st.dirty = false; renderStage(st); }
+    requestAnimationFrame(frame);
+  }
+
+  function init() {
+    collectBinds();
+    renderStaticMath(document);
+    wire();
+    S.lab2.heavy = newFall(); S.lab2.light = newFall();
+    computeLab1Timing(); updateLab1Buttons(); syncLab1(true);
+    syncLab2(); updateDropButton();
+    resetQuiz();
+    setLab3Buttons();
+    const m = /^#lab([1-4])$/.exec(location.hash || '');
+    selectLab(m ? parseInt(m[1], 10) : 1, false);
+    if (window.scrollY > 0 && !m) window.scrollTo(0, 0);
+    prevT = performance.now();
+    requestAnimationFrame(frame);
+    window.GravityLab = { Physics: Physics, state: S, stages: stages };   // handle for teachers and tests
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+  </script>
+</body>
+</html>
