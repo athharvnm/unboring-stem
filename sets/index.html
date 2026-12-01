@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sets</title>
   <meta name="description" content="Interactive visualiser and set lab exploring Set A (colas from Coca-Cola and PepsiCo) and Set B (all drinks from Coca-Cola India)." />
   <link rel="canonical" href="https://unboringstem.pages.dev/sets" />
@@ -73,7 +73,7 @@
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background-color: #fbf8f3;
       color: #18181b;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .font-display {
@@ -122,6 +122,11 @@
     .slice-glow {
       box-shadow: 0 0 0 2px rgba(67, 56, 202, 0.24), 0 10px 22px -8px rgba(67, 56, 202, 0.2);
     }
+    section[id] { scroll-margin-top: 5rem; }
+    :focus-visible { outline: 3px solid #4338ca; outline-offset: 2px; border-radius: 6px; }
+    .venn-region { cursor: pointer; transition: fill-opacity .2s; }
+    .venn-region:focus-visible { outline: none; stroke: #18181b; stroke-width: 3; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body class="bg-canvasWarm text-inkPrimary antialiased selection:bg-amber-200 selection:text-zinc-900">
@@ -187,7 +192,7 @@
           <p class="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
             Mathematicians, engineers, and data analysts rely on sets for immutable membership, crisp filtering, joins and intersections, and exact set differences.
             Here, <strong class="text-colaSet font-semibold">Set A</strong> holds cola drinks from Coca-Cola and PepsiCo, while
-            <strong class="text-cokeSet font-semibold">Set B</strong> holds all drinks from Coca-Cola. Reality stays put even as you switch slices or identifiers.
+            <strong class="text-cokeSet font-semibold">Set B</strong> holds all drinks from Coca-Cola India. Reality stays put even as you switch slices or identifiers.
           </p>
         </div>
 
@@ -235,7 +240,7 @@
 
         <article class="rounded-2xl bg-white border border-stone-200 p-5 paper-card space-y-2">
           <div class="w-9 h-9 rounded-xl bg-teal-100 text-cokeSet font-mono font-bold text-sm flex items-center justify-center">
-            Ø
+            ′
           </div>
           <h2 class="font-display font-bold text-lg text-zinc-900">Outside Sets Still Matter</h2>
           <p class="text-sm text-zinc-600 leading-relaxed">
@@ -254,7 +259,7 @@
             Active Slice Banner, Venn Diagram &amp; Drink Sets
           </h2>
           <p class="text-sm text-zinc-600">
-            Pick a slice button or click left (A - B), center (A ∩ B), or right (B - A) in the Venn diagram.
+            Pick a slice button or click left (A − B), center (A ∩ B), or right (B − A) in the Venn diagram.
           </p>
         </div>
 
@@ -286,24 +291,27 @@
       </div>
 
       <!-- Slice Buttons Bar -->
-      <div class="flex flex-wrap items-center gap-2 bg-white border border-stone-200 p-2.5 rounded-2xl paper-card">
-        <button type="button" data-slice="all" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+      <div class="grid grid-cols-1 min-[440px]:grid-cols-2 sm:flex sm:flex-wrap gap-2 bg-white border border-stone-200 p-2.5 rounded-2xl paper-card">
+        <button type="button" data-slice="all" class="slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
           All Drinks (14)
         </button>
-        <button type="button" data-slice="intersection" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+        <button type="button" data-slice="intersection" class="slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
           Intersection A ∩ B (Matched)
         </button>
-        <button type="button" data-slice="diffAB" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
-          Only Set A: A - B
+        <button type="button" data-slice="diffAB" class="slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
+          Only Set A: A − B
         </button>
-        <button type="button" data-slice="diffBA" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
-          Only Set B: B - A
+        <button type="button" data-slice="diffBA" class="slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
+          Only Set B: B − A
         </button>
-        <button type="button" data-slice="symDiff" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
-          Symmetric Δ: (A - B) ∪ (B - A)
+        <button type="button" data-slice="symDiff" class="slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
+          Symmetric Δ: A Δ B
         </button>
-        <button type="button" data-slice="union" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+        <button type="button" data-slice="union" class="slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
           Union A ∪ B
+        </button>
+        <button type="button" data-slice="outside" class="slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
+          Outside: (A ∪ B)′
         </button>
       </div>
 
@@ -332,7 +340,34 @@
         </div>
       </div>
 
-      <!-- Outside A and B Strip (PepsiCo India Non-Colas) -->
+      <div class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <div class="lg:col-span-3 rounded-3xl bg-white border border-stone-200 p-4 sm:p-5 paper-card space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-zinc-900">Venn Diagram</h3>
+            <span id="venn-lens-indicator" class="px-2.5 py-0.5 rounded-full bg-stone-100 text-zinc-700 font-mono text-[11px] font-bold"></span>
+          </div>
+          <p class="text-xs text-zinc-500">Tap a region (or Tab + Enter) to choose a slice. The grey box is everything on the shelf.</p>
+          <div id="venn-svg-host"></div>
+        </div>
+        <div class="lg:col-span-2 rounded-3xl bg-white border border-stone-200 p-4 sm:p-5 paper-card">
+          <h3 class="font-display font-bold text-lg text-zinc-900 mb-1">Counting Check</h3>
+          <div id="count-panel"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-3xl bg-indigo-50/40 border border-indigo-200 p-4 space-y-3">
+          <div class="flex items-center justify-between"><h3 class="font-mono text-xs font-bold text-colaSet uppercase">Set A: Colas</h3><span id="set-a-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 font-mono text-[11px] font-bold text-colaSet"></span></div>
+          <div id="set-a-cards" class="space-y-2.5"></div>
+        </div>
+        <div class="rounded-3xl bg-teal-50/40 border border-teal-200 p-4 space-y-3">
+          <div class="flex items-center justify-between"><h3 class="font-mono text-xs font-bold text-cokeSet uppercase">Set B: Coca-Cola India</h3><span id="set-b-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-teal-200 font-mono text-[11px] font-bold text-cokeSet"></span></div>
+          <div id="set-b-cards" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outside A and B Strip (PepsiCo India Non-Colas) -->
       <div class="rounded-3xl bg-white border border-stone-200 p-4 sm:p-5 paper-card space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
           <div>
@@ -365,21 +400,27 @@
         </div>
 
         <div class="px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 font-mono text-xs font-semibold text-zinc-700">
-          Solved: <strong id="missions-solved-count" class="text-colaSet">0</strong> / 3
+          Solved: <strong id="missions-solved-count" class="text-colaSet">0</strong> / <span id="missions-total">5</span>
         </div>
       </div>
 
       <div class="rounded-3xl bg-white border border-stone-200 p-5 sm:p-6 paper-card space-y-5">
         <!-- Mission Selector Tabs -->
         <div class="flex flex-wrap gap-2">
-          <button type="button" data-mission-idx="0" class="mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+          <button type="button" data-mission-idx="0" class="mission-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
             Mission 1: A ∩ B Colas From Coca-Cola
           </button>
-          <button type="button" data-mission-idx="1" class="mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
-            Mission 2: Only Set A (A - B)
+          <button type="button" data-mission-idx="1" class="mission-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
+            Mission 2: Only Set A (A − B)
           </button>
-          <button type="button" data-mission-idx="2" class="mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
-            Mission 3: Only Set B (B - A)
+          <button type="button" data-mission-idx="2" class="mission-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
+            Mission 3: Only Set B (B − A)
+          </button>
+          <button type="button" data-mission-idx="3" class="mission-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
+            Mission 4: Symmetric Δ (A Δ B)
+          </button>
+          <button type="button" data-mission-idx="4" class="mission-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center">
+            Mission 5: Outside Both (A ∪ B)′
           </button>
         </div>
 
@@ -393,7 +434,7 @@
         <div id="mission-drink-chips" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
 
         <!-- Immediate Feedback Banner -->
-        <div id="mission-feedback-box" class="hidden rounded-2xl p-3.5 text-sm border"></div>
+        <div id="mission-feedback-box" role="status" aria-live="polite" class="hidden rounded-2xl p-3.5 text-sm border"></div>
 
         <!-- Mission Controls -->
         <div class="flex flex-wrap items-center gap-3">
@@ -411,6 +452,9 @@
           >
             Clear Picks
           </button>
+          <button id="reveal-answer-btn" type="button" class="tactile-btn px-4 py-2.5 rounded-xl text-zinc-600 underline underline-offset-4 font-semibold text-sm hover:text-zinc-900">
+            Show Answer
+          </button>
         </div>
       </div>
     </section>
@@ -419,7 +463,7 @@
   <footer class="border-t border-stone-200 bg-white mt-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-zinc-500">
       <span>Sets</span>
-      <span>Set A = Colas (KO &amp; PEP) | Set B = All Coca-Cola India</span>
+      <span class="text-center sm:text-right">Set A = Colas (Coca-Cola &amp; PepsiCo) | Set B = All Coca-Cola India. Illustrative catalogue: SKU codes are fictional and product availability varies.</span>
     </div>
   </footer>
 
@@ -684,34 +728,26 @@
     ];
 
     const MISSIONS = [
-      {
-        id: 0,
-        title: 'Mission 1: A ∩ B Colas From Coca-Cola',
+      { id: 0, title: 'Mission 1: A ∩ B Colas From Coca-Cola',
         prompt: 'Pick every drink that is a cola (in Set A) AND made by Coca-Cola India (in Set B).',
         expectedIds: ['cola-coke', 'cola-coke-zero', 'cola-thumsup'],
-        hint: 'Look for MATCHED colas from Coca-Cola India: Coca-Cola Classic, Coca-Cola Zero Sugar, and Thums Up.',
-      },
-      {
-        id: 1,
-        title: 'Mission 2: Only Set A (A - B)',
-        prompt: 'Pick every cola drink in Set A that is NOT from Coca-Cola (outside Set B).',
+        hint: 'Both conditions must hold: a cola, and made by Coca-Cola India.' },
+      { id: 1, title: 'Mission 2: Only Set A (A − B)',
+        prompt: 'Pick every cola in Set A that is NOT from Coca-Cola India (outside Set B).',
         expectedIds: ['cola-pepsi', 'cola-diet-pepsi'],
-        hint: 'Pepsi and Diet Pepsi are colas from PepsiCo India, so they belong to A - B.',
-      },
-      {
-        id: 2,
-        title: 'Mission 3: Only Set B (B - A)',
+        hint: 'Start from the 5 colas and remove the ones Coca-Cola India makes.' },
+      { id: 2, title: 'Mission 3: Only Set B (B − A)',
         prompt: 'Pick every Coca-Cola India drink (in Set B) that is NOT a cola (outside Set A).',
-        expectedIds: [
-          'noncola-sprite',
-          'noncola-fanta',
-          'noncola-goldspot',
-          'noncola-maaza',
-          'noncola-minutemaid',
-          'noncola-limca',
-        ],
-        hint: 'Select all 6 Coca-Cola India non-colas: Sprite, Fanta Orange, Gold Spot, Maaza, Minute Maid Pulpy Orange, and Limca.',
-      },
+        expectedIds: ['noncola-sprite', 'noncola-fanta', 'noncola-goldspot', 'noncola-maaza', 'noncola-minutemaid', 'noncola-limca'],
+        hint: 'Coca-Cola India has 9 drinks; 3 of them are colas. How many are left?' },
+      { id: 3, title: 'Mission 4: Symmetric Δ (A Δ B)',
+        prompt: 'Pick every drink that is in exactly one of Set A or Set B, but not both.',
+        expectedIds: ['cola-pepsi', 'cola-diet-pepsi', 'noncola-sprite', 'noncola-fanta', 'noncola-goldspot', 'noncola-maaza', 'noncola-minutemaid', 'noncola-limca'],
+        hint: 'Combine the answers of Mission 2 and Mission 3: 2 + 6 = 8 drinks.' },
+      { id: 4, title: 'Mission 5: Outside Both (A ∪ B)′',
+        prompt: 'Pick every drink that is in neither Set A nor Set B.',
+        expectedIds: ['noncola-7up', 'noncola-mirinda', 'noncola-slice'],
+        hint: 'Neither a cola nor a Coca-Cola India drink. Think PepsiCo non-colas.' },
     ];
 
     const state = {
@@ -785,7 +821,7 @@
           : `<path d="M16.5 27.5 Q20.5 24.8 24 27.2 T31.5 26.8" fill="none" stroke="${escapeHtml(drink.labelSecondary)}" stroke-width="1.4" stroke-linecap="round" opacity="0.85" />`;
 
       return `
-        <svg viewBox="0 0 48 52" class="w-12 h-13 shrink-0" role="img" aria-label="${escapeHtml(drink.name)} bottle">
+        <svg viewBox="0 0 48 52" class="w-12 h-[52px] shrink-0" role="img" aria-label="${escapeHtml(drink.name)} bottle">
           <defs>
             <linearGradient id="${liqGradId}" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="${escapeHtml(drink.liquidTop)}" />
@@ -876,19 +912,23 @@
           return {
             title: 'Intersection A ∩ B (Matched Colas)',
             description: 'Drinks in both Set A and Set B: Coca-Cola Classic, Coca-Cola Zero Sugar, and Thums Up.',
+            formula: 'A ∩ B = { x : x ∈ A and x ∈ B }  (3 drinks)',
+            outsideNote: 'Pepsi and Diet Pepsi are in A only',
             matches: (d) => d.inA && d.inB,
           };
         case 'diffAB':
           return {
-            title: 'Only Set A: A - B (PepsiCo Colas Only)',
+            title: 'Only Set A: A − B (PepsiCo Colas Only)',
             description: 'Colas in Set A that are not in Set B: Pepsi and Diet Pepsi.',
+            formula: 'A − B = { x ∈ A : x ∉ B }  (2 drinks)',
+            outsideNote: '|A| − |A ∩ B| = 5 − 3 = 2',
             matches: (d) => d.inA && !d.inB,
           };
         case 'diffBA':
           return {
-            title: 'Only Set B: B - A (Coca-Cola Non-Colas Only)',
+            title: 'Only Set B: B − A (Coca-Cola Non-Colas Only)',
             description: 'Coca-Cola India drinks in Set B outside Set A: Sprite, Fanta Orange, Gold Spot, Maaza, Minute Maid Pulpy Orange, and Limca.',
-            formula: 'B \\ A = { x ∈ B : x ∉ A }  (6 drinks)',
+            formula: 'B − A = { x ∈ B : x ∉ A }  (6 drinks)',
             outsideNote: 'Excludes A ∩ B (3) and PepsiCo non-colas (3)',
             matches: (d) => !d.inA && d.inB,
           };
@@ -907,6 +947,14 @@
             formula: 'A ∪ B = { x : x ∈ A or x ∈ B }  (11 drinks)',
             outsideNote: 'Outside A ∪ B: 7UP, Mirinda Orange, Slice (3)',
             matches: (d) => d.inA || d.inB,
+          };
+        case 'outside':
+          return {
+            title: 'Outside Both: (A ∪ B)′ (PepsiCo Non-Colas)',
+            description: 'On the shelf but in neither set: 7UP, Mirinda Orange, and Slice.',
+            formula: '(A ∪ B)′ = U − (A ∪ B) = 14 − 11 = 3 drinks',
+            outsideNote: 'Not colas, not Coca-Cola India',
+            matches: (d) => !d.inA && !d.inB,
           };
         case 'all':
         default:
@@ -936,7 +984,7 @@
     }
 
     function setSlice(sliceKey) {
-      const valid = ['all', 'intersection', 'diffAB', 'diffBA', 'symDiff', 'union'];
+      const valid = ['all', 'intersection', 'diffAB', 'diffBA', 'symDiff', 'union', 'outside'];
       if (!valid.includes(sliceKey)) return;
       state.activeSlice = sliceKey;
       renderVisualiser();
@@ -953,9 +1001,10 @@
       document.querySelectorAll('.slice-btn').forEach((btn) => {
         const key = btn.getAttribute('data-slice');
         const active = key === state.activeSlice;
+        btn.setAttribute('aria-pressed', String(active));
         btn.className = active
-          ? 'slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-zinc-900 text-white border-zinc-900'
-          : 'slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-stone-50 text-zinc-700 border-stone-200 hover:bg-stone-100';
+          ? 'slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center bg-zinc-900 text-white border-zinc-900'
+          : 'slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center bg-stone-50 text-zinc-700 border-stone-200 hover:bg-stone-100';
       });
     }
 
@@ -1039,7 +1088,7 @@
       } else if (isHighlighted) {
         classes += 'bg-indigo-50/65 border-indigo-300 slice-glow';
       } else {
-        classes += 'bg-stone-50 border-stone-200 opacity-45';
+        classes += 'bg-stone-50 border-stone-200 opacity-60';
       }
 
       card.className = classes;
@@ -1131,115 +1180,62 @@
       }
     }
 
-    function drawVennCanvas() {
-      const canvas = document.getElementById('venn-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+    const REGIONS = {
+      all: ['ab', 'int', 'ba', 'out'], intersection: ['int'], diffAB: ['ab'], diffBA: ['ba'],
+      symDiff: ['ab', 'ba'], union: ['ab', 'int', 'ba'], outside: ['out'],
+    };
 
-      const rect = canvas.getBoundingClientRect();
-      const width = Math.max(260, Math.floor(rect.width));
-      const height = Math.max(170, Math.floor(rect.height));
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-
-      const r = Math.min(width * 0.21, height * 0.36, 76);
-      const offset = r * 0.56;
-      const cxA = width * 0.5 - offset;
-      const cxB = width * 0.5 + offset;
-      const cy = height * 0.57;
-
-      vennLayout.cxA = cxA;
-      vennLayout.cxB = cxB;
-      vennLayout.cy = cy;
-      vennLayout.r = r;
-
-      const slice = state.activeSlice;
-      const fillLeft = slice === 'diffAB' || slice === 'symDiff' || slice === 'union' || slice === 'all';
-      const fillRight = slice === 'diffBA' || slice === 'symDiff' || slice === 'union' || slice === 'all';
-      const fillCenter = slice === 'intersection' || slice === 'union' || slice === 'all';
-
-      // Left circle (Set A)
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cxA, cy, r, 0, Math.PI * 2);
-      ctx.fillStyle = fillLeft ? 'rgba(67, 56, 202, 0.16)' : 'rgba(67, 56, 202, 0.04)';
-      ctx.fill();
-      ctx.restore();
-
-      // Right circle (Set B)
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cxB, cy, r, 0, Math.PI * 2);
-      ctx.fillStyle = fillRight ? 'rgba(13, 148, 136, 0.16)' : 'rgba(13, 148, 136, 0.04)';
-      ctx.fill();
-      ctx.restore();
-
-      // Center overlap (A intersection B)
-      if (fillCenter) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cxA, cy, r, 0, Math.PI * 2);
-        ctx.clip();
-        ctx.beginPath();
-        ctx.arc(cxB, cy, r, 0, Math.PI * 2);
-        ctx.fillStyle = slice === 'intersection' ? 'rgba(245, 158, 11, 0.4)' : 'rgba(245, 158, 11, 0.2)';
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // Strokes
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cxA, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = slice === 'diffAB' ? '#4338ca' : '#818cf8';
-      ctx.lineWidth = slice === 'diffAB' ? 3 : 2;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(cxB, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = slice === 'diffBA' ? '#0d9488' : '#5eead4';
-      ctx.lineWidth = slice === 'diffBA' ? 3 : 2;
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.font = 'bold 11px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-
-      ctx.fillStyle = '#4338ca';
-      ctx.fillText('SET A: COLAS (5)', cxA - r * 0.25, cy - r - 12);
-
-      ctx.fillStyle = '#0d9488';
-      ctx.fillText('SET B: COCA-COLA (9)', cxB + r * 0.25, cy - r - 12);
-
-      ctx.fillStyle = '#92400e';
-      ctx.fillText('A ∩ B (3)', width * 0.5, cy + 4);
+    function getCounts() {
+      const n = (f) => DRINKS.filter(f).length;
+      const A = n((d) => d.inA), B = n((d) => d.inB), I = n((d) => d.inA && d.inB), U = DRINKS.length;
+      return { A, B, I, U, union: A + B - I, onlyA: A - I, onlyB: B - I, sym: A + B - 2 * I, out: U - (A + B - I) };
     }
 
-    function handleVennClick(event) {
-      const canvas = document.getElementById('venn-canvas');
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
+    function renderVenn() {
+      const host = document.getElementById('venn-svg-host');
+      if (!host) return;
+      const c = getCounts();
+      const on = new Set(REGIONS[state.activeSlice] || []);
+      const reg = (key, slice, label) =>
+        `class="venn-region" data-slice="${slice}" tabindex="0" role="button" aria-pressed="${on.has(key)}" aria-label="${label}"`;
+      const op = (key, hi, lo) => (on.has(key) ? hi : lo);
+      const num = (x, y, n, l) =>
+        `<text x="${x}" y="${y}" text-anchor="middle" class="font-mono" font-size="28" font-weight="700" fill="#18181b" pointer-events="none">${n}</text>
+         <text x="${x}" y="${y + 18}" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#52525b" pointer-events="none">${l}</text>`;
+      host.innerHTML = `
+        <svg viewBox="0 0 480 320" class="w-full h-auto max-w-xl mx-auto block" role="group" aria-label="Venn diagram of Set A and Set B">
+          <defs><clipPath id="vclipA"><circle cx="185" cy="170" r="95" /></clipPath></defs>
+          <rect x="6" y="6" width="468" height="308" rx="18" fill="#78716c" fill-opacity="${op('out', 0.2, 0.05)}" stroke="#a8a29e" stroke-width="1.5" ${reg('out', 'outside', 'Outside both sets, ' + c.out + ' drinks')} />
+          <circle cx="185" cy="170" r="95" fill="#4338ca" fill-opacity="${op('ab', 0.38, 0.07)}" ${reg('ab', 'diffAB', 'Only Set A, ' + c.onlyA + ' drinks')} />
+          <circle cx="295" cy="170" r="95" fill="#0d9488" fill-opacity="${op('ba', 0.38, 0.07)}" ${reg('ba', 'diffBA', 'Only Set B, ' + c.onlyB + ' drinks')} />
+          <circle cx="295" cy="170" r="95" fill="#fff" clip-path="url(#vclipA)" pointer-events="none" />
+          <circle cx="295" cy="170" r="95" fill="#d97706" fill-opacity="${op('int', 0.55, 0.12)}" clip-path="url(#vclipA)" ${reg('int', 'intersection', 'Intersection A and B, ' + c.I + ' drinks')} />
+          <circle cx="185" cy="170" r="95" fill="none" stroke="#4338ca" stroke-width="2.5" pointer-events="none" />
+          <circle cx="295" cy="170" r="95" fill="none" stroke="#0d9488" stroke-width="2.5" pointer-events="none" />
+          <g class="font-mono" font-size="14" font-weight="700" pointer-events="none">
+            <text x="150" y="44" text-anchor="middle" fill="#4338ca">SET A · ${c.A}</text>
+            <text x="330" y="44" text-anchor="middle" fill="#0d9488">SET B · ${c.B}</text>
+            <text x="18" y="28" fill="#57534e">U = ${c.U}</text>
+            <text x="18" y="302" fill="#57534e">OUTSIDE · ${c.out}</text>
+          </g>
+          ${num(135, 168, c.onlyA, 'A − B')}${num(240, 168, c.I, 'A ∩ B')}${num(345, 168, c.onlyB, 'B − A')}
+        </svg>`;
+    }
 
-      const { cxA, cxB, cy, r } = vennLayout;
-      if (!r) return;
-
-      const insideA = Math.hypot(x - cxA, y - cy) <= r;
-      const insideB = Math.hypot(x - cxB, y - cy) <= r;
-
-      if (insideA && insideB) {
-        setSlice('intersection');
-      } else if (insideA && !insideB) {
-        setSlice('diffAB');
-      } else if (insideB && !insideA) {
-        setSlice('diffBA');
-      }
+    function renderCounts() {
+      const el = document.getElementById('count-panel');
+      if (!el) return;
+      const c = getCounts();
+      const row = (label, html) => `<div class="py-2.5 border-b border-stone-100 last:border-0"><div class="text-[11px] text-zinc-500 uppercase tracking-wider">${label}</div><div class="font-mono text-xs sm:text-sm text-zinc-900 break-words">${html}</div></div>`;
+      const sum = c.onlyA + c.I + c.onlyB + c.out;
+      el.innerHTML =
+        row('Sizes', `|A| = ${c.A} · |B| = ${c.B} · |A ∩ B| = ${c.I} · |U| = ${c.U}`) +
+        row('Union (inclusion–exclusion)', `|A ∪ B| = ${c.A} + ${c.B} − ${c.I} = <strong>${c.union}</strong>`) +
+        row('Only A', `|A − B| = ${c.A} − ${c.I} = <strong>${c.onlyA}</strong>`) +
+        row('Only B', `|B − A| = ${c.B} − ${c.I} = <strong>${c.onlyB}</strong>`) +
+        row('Symmetric difference', `|A Δ B| = ${c.onlyA} + ${c.onlyB} = <strong>${c.sym}</strong>`) +
+        row('Outside both', `|(A ∪ B)′| = ${c.U} − ${c.union} = <strong>${c.out}</strong>`) +
+        row('Partition check', `${c.onlyA} + ${c.I} + ${c.onlyB} + ${c.out} = <strong>${sum}</strong> ${sum === c.U ? '✓' : '✗'}`);
     }
 
     // Set Lab Missions
@@ -1292,26 +1288,36 @@
       const mission = getCurrentMission();
       const expected = new Set(mission.expectedIds);
       const picked = state.selectedMissionIds;
-
-      const exactMatch =
-        picked.size === expected.size && [...expected].every((id) => picked.has(id));
-
-      if (exactMatch) {
+      if (picked.size === 0) { showMissionFeedback(false, 'Pick at least one drink first.'); return; }
+      const hit = [...picked].filter((id) => expected.has(id)).length;
+      const wrong = picked.size - hit;
+      const missing = expected.size - hit;
+      if (wrong === 0 && missing === 0) {
         state.solvedMissions.add(mission.id);
         renderSolvedCount();
         renderMissionTabs();
-        showMissionFeedback(
-          true,
-          `Correct! You found all ${expected.size} drink(s) for ${mission.title}.`
-        );
+        const next = state.solvedMissions.size < MISSIONS.length ? ' Try another mission next.' : ' All missions solved. Well done!';
+        showMissionFeedback(true, `Correct! All ${expected.size} drinks found.${next}`);
       } else {
-        showMissionFeedback(false, `Not quite yet. ${mission.hint}`);
+        const parts = [`${hit} of ${expected.size} correct`];
+        if (wrong) parts.push(`${wrong} pick${wrong > 1 ? 's' : ''} don't belong`);
+        if (missing) parts.push(`${missing} still missing`);
+        showMissionFeedback(false, `Not quite: ${parts.join(', ')}. Hint: ${mission.hint}`);
       }
+    }
+
+    function revealMissionAnswer() {
+      const mission = getCurrentMission();
+      state.selectedMissionIds = new Set(mission.expectedIds);
+      renderMissionChips();
+      showMissionFeedback(true, `Answer shown (not counted as solved): ${mission.expectedIds.length} drinks.`);
     }
 
     function renderSolvedCount() {
       const el = document.getElementById('missions-solved-count');
       if (el) el.textContent = String(state.solvedMissions.size);
+      const tot = document.getElementById('missions-total');
+      if (tot) tot.textContent = String(MISSIONS.length);
     }
 
     function renderMissionTabs() {
@@ -1321,10 +1327,10 @@
         const isSolved = state.solvedMissions.has(idx);
 
         btn.className = isCurrent
-          ? 'mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-zinc-900 text-white border-zinc-900'
+          ? 'mission-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center bg-zinc-900 text-white border-zinc-900'
           : isSolved
-          ? 'mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-emerald-50 text-emerald-900 border-emerald-300'
-          : 'mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-stone-50 text-zinc-700 border-stone-200 hover:bg-stone-100';
+          ? 'mission-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center bg-emerald-50 text-emerald-900 border-emerald-300'
+          : 'mission-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center bg-stone-50 text-zinc-700 border-stone-200 hover:bg-stone-100';
       });
     }
 
@@ -1337,6 +1343,7 @@
         const picked = state.selectedMissionIds.has(drink.id);
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(picked));
         btn.className = picked
           ? 'tactile-btn flex items-center gap-2.5 p-2.5 rounded-2xl border-2 border-colaSet bg-indigo-50 text-left'
           : 'tactile-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-stone-200 bg-white hover:border-stone-300 text-left';
@@ -1375,7 +1382,8 @@
       renderLensButtons();
       renderActiveSliceBanner();
       renderSetColumns();
-      drawVennCanvas();
+      renderVenn();
+      renderCounts();
     }
 
     function bindEvents() {
@@ -1393,8 +1401,21 @@
       if (makerBtn) makerBtn.addEventListener('click', () => setLens('maker'));
       if (styleBtn) styleBtn.addEventListener('click', () => setLens('style'));
 
-      const vennCanvas = document.getElementById('venn-canvas');
-      if (vennCanvas) vennCanvas.addEventListener('click', handleVennClick);
+      const vennHost = document.getElementById('venn-svg-host');
+      if (vennHost) {
+        const pick = (el) => {
+          const r = el.closest('.venn-region');
+          if (!r) return;
+          const key = r.getAttribute('data-slice');
+          setSlice(key);
+          const again = vennHost.querySelector(`.venn-region[data-slice="${key}"]`);
+          if (again) again.focus({ preventScroll: true });
+        };
+        vennHost.addEventListener('click', (e) => pick(e.target));
+        vennHost.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target); }
+        });
+      }
 
       document.querySelectorAll('.mission-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1407,8 +1428,9 @@
       const clearBtn = document.getElementById('clear-picks-btn');
       if (checkBtn) checkBtn.addEventListener('click', checkMissionAnswer);
       if (clearBtn) clearBtn.addEventListener('click', clearMissionPicks);
+      const revealBtn = document.getElementById('reveal-answer-btn');
+      if (revealBtn) revealBtn.addEventListener('click', revealMissionAnswer);
 
-      window.addEventListener('resize', drawVennCanvas);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
