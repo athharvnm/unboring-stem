@@ -299,6 +299,9 @@
         <button type="button" data-slice="diffBA" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
           Only Set B: B - A
         </button>
+        <button type="button" data-slice="symDiff" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+          Symmetric Δ: (A - B) ∪ (B - A)
+        </button>
         <button type="button" data-slice="union" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
           Union A ∪ B
         </button>
@@ -321,49 +324,11 @@
         </div>
 
         <div id="slice-highlighted-chips" class="flex flex-wrap gap-2 items-center min-h-[34px]"></div>
-      </div>
 
-      <!-- Interactive Venn Diagram Right Below Active Slice Banner -->
-      <div class="rounded-3xl bg-white border border-stone-200 overflow-hidden paper-card">
-        <div class="px-4 py-2.5 bg-stone-50 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-600">
-          <span>Click Left (A - B), Center Overlap (A ∩ B), or Right (B - A) in the Venn diagram</span>
-          <span id="venn-lens-indicator" class="font-semibold text-zinc-800"></span>
-        </div>
-        <canvas
-          id="venn-canvas"
-          class="w-full h-[215px] sm:h-[235px] block cursor-pointer"
-          aria-label="Interactive Venn diagram for Set A Colas and Set B All Coca-Cola India drinks"
-        ></canvas>
-      </div>
-
-      <!-- Set A and Set B Columns (Highlighted Slice Drinks Sorted to Top) -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Set A Column -->
-        <div class="rounded-3xl bg-white border border-indigo-200 p-4 sm:p-5 paper-card space-y-3">
-          <div class="flex items-center justify-between gap-2 border-b border-indigo-100 pb-3">
-            <div>
-              <div class="font-mono text-xs font-bold text-colaSet uppercase">Set A: Cola Drinks (Coca-Cola &amp; PepsiCo)</div>
-              <div class="text-xs text-zinc-500">Highlighted slice drinks lift to the top</div>
-            </div>
-            <span id="set-a-badge" class="px-2.5 py-1 rounded-full bg-indigo-100 text-colaSet font-mono text-xs font-bold">
-              5 drinks
-            </span>
-          </div>
-          <div id="set-a-cards" class="space-y-2.5"></div>
-        </div>
-
-        <!-- Set B Column -->
-        <div class="rounded-3xl bg-white border border-teal-200 p-4 sm:p-5 paper-card space-y-3">
-          <div class="flex items-center justify-between gap-2 border-b border-teal-100 pb-3">
-            <div>
-              <div class="font-mono text-xs font-bold text-cokeSet uppercase">Set B: All Drinks From Coca-Cola</div>
-              <div class="text-xs text-zinc-500">Highlighted slice drinks lift to the top</div>
-            </div>
-            <span id="set-b-badge" class="px-2.5 py-1 rounded-full bg-teal-100 text-cokeSet font-mono text-xs font-bold">
-              9 drinks
-            </span>
-          </div>
-          <div id="set-b-cards" class="space-y-2.5"></div>
+        <!-- Live Set Formula Strip -->
+        <div class="pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-600">
+          <span>Formula: <strong id="slice-formula" class="text-zinc-900"></strong></span>
+          <span id="slice-outside-note" class="text-zinc-500"></span>
         </div>
       </div>
 
@@ -923,12 +888,24 @@
           return {
             title: 'Only Set B: B - A (Coca-Cola Non-Colas Only)',
             description: 'Coca-Cola India drinks in Set B outside Set A: Sprite, Fanta Orange, Gold Spot, Maaza, Minute Maid Pulpy Orange, and Limca.',
+            formula: 'B \\ A = { x ∈ B : x ∉ A }  (6 drinks)',
+            outsideNote: 'Excludes A ∩ B (3) and PepsiCo non-colas (3)',
             matches: (d) => !d.inA && d.inB,
+          };
+        case 'symDiff':
+          return {
+            title: 'Symmetric Difference A Δ B (Exclusive to One Set)',
+            description: 'Drinks in Set A or Set B, but NOT in both: Pepsi, Diet Pepsi, Sprite, Fanta Orange, Gold Spot, Maaza, Minute Maid Pulpy Orange, and Limca.',
+            formula: 'A Δ B = (A − B) ∪ (B − A)  (8 drinks)',
+            outsideNote: 'Excludes matched A ∩ B (3) and outside shelf (3)',
+            matches: (d) => (d.inA && !d.inB) || (!d.inA && d.inB),
           };
         case 'union':
           return {
             title: 'Union A ∪ B (In Set A or Set B)',
             description: 'All 11 drinks belonging to Set A, Set B, or both (PepsiCo non-colas stay outside A ∪ B).',
+            formula: 'A ∪ B = { x : x ∈ A or x ∈ B }  (11 drinks)',
+            outsideNote: 'Outside A ∪ B: 7UP, Mirinda Orange, Slice (3)',
             matches: (d) => d.inA || d.inB,
           };
         case 'all':
@@ -936,6 +913,8 @@
           return {
             title: 'All Drinks (Full 14-Drink Indian Shelf)',
             description: 'All 14 drinks are shown; Coca-Cola Classic, Coca-Cola Zero Sugar, and Thums Up carry the MATCHED pill.',
+            formula: 'U = (A − B) ∪ (A ∩ B) ∪ (B − A) ∪ (A ∪ B)′  (14 drinks)',
+            outsideNote: '3 matched (A ∩ B) | 2 A−B | 6 B−A | 3 outside',
             matches: () => true,
           };
       }
@@ -957,7 +936,7 @@
     }
 
     function setSlice(sliceKey) {
-      const valid = ['all', 'intersection', 'diffAB', 'diffBA', 'union'];
+      const valid = ['all', 'intersection', 'diffAB', 'diffBA', 'symDiff', 'union'];
       if (!valid.includes(sliceKey)) return;
       state.activeSlice = sliceKey;
       renderVisualiser();
@@ -1012,6 +991,8 @@
       const countEl = document.getElementById('slice-badge-count');
       const descEl = document.getElementById('slice-description');
       const chipsEl = document.getElementById('slice-highlighted-chips');
+      const formulaEl = document.getElementById('slice-formula');
+      const outsideNoteEl = document.getElementById('slice-outside-note');
 
       if (banner) {
         banner.classList.remove('animate-slice-lift');
@@ -1022,6 +1003,8 @@
       if (labelEl) labelEl.textContent = info.title;
       if (countEl) countEl.textContent = `${highlighted.length} highlighted`;
       if (descEl) descEl.textContent = info.description;
+      if (formulaEl) formulaEl.textContent = info.formula;
+      if (outsideNoteEl) outsideNoteEl.textContent = info.outsideNote;
 
       if (chipsEl) {
         chipsEl.innerHTML = '';
@@ -1176,8 +1159,8 @@
       vennLayout.r = r;
 
       const slice = state.activeSlice;
-      const fillLeft = slice === 'diffAB' || slice === 'union' || slice === 'all';
-      const fillRight = slice === 'diffBA' || slice === 'union' || slice === 'all';
+      const fillLeft = slice === 'diffAB' || slice === 'symDiff' || slice === 'union' || slice === 'all';
+      const fillRight = slice === 'diffBA' || slice === 'symDiff' || slice === 'union' || slice === 'all';
       const fillCenter = slice === 'intersection' || slice === 'union' || slice === 'all';
 
       // Left circle (Set A)
