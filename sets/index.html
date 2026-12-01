@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sets</title>
+  <meta name="description" content="Interactive visualiser and set lab exploring Set A (colas from Coca-Cola and PepsiCo) and Set B (all drinks from Coca-Cola India)." />
+  <link rel="canonical" href="https://unboringstem.pages.dev/sets" />
+
+  <!-- Custom SVG Favicon and Apple Touch Icon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ccircle cx='26' cy='32' r='13' fill='none' stroke='%23818cf8' stroke-width='4'/%3E%3Ccircle cx='38' cy='32' r='13' fill='none' stroke='%232dd4bf' stroke-width='4'/%3E%3Cpath d='M32 21.2 A13 13 0 0 1 32 42.8 A13 13 0 0 1 32 21.2 Z' fill='%23f59e0b'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ccircle cx='26' cy='32' r='13' fill='none' stroke='%23818cf8' stroke-width='4'/%3E%3Ccircle cx='38' cy='32' r='13' fill='none' stroke='%232dd4bf' stroke-width='4'/%3E%3Cpath d='M32 21.2 A13 13 0 0 1 32 42.8 A13 13 0 0 1 32 21.2 Z' fill='%23f59e0b'/%3E%3C/svg%3E"
+  />
+
+  <!-- Open Graph & Social Media Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sets" />
+  <meta property="og:description" content="Interactive visualiser and set lab exploring Set A (colas from Coca-Cola and PepsiCo) and Set B (all drinks from Coca-Cola India)." />
+  <meta property="og:url" content="https://unboringstem.pages.dev/sets" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/sets/social.png" />
+  <meta property="og:image:alt" content="Sets interactive Venn diagram and beverage set visualiser" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sets" />
+  <meta name="twitter:description" content="Interactive visualiser and set lab exploring Set A (colas from Coca-Cola and PepsiCo) and Set B (all drinks from Coca-Cola India)." />
+  <meta name="twitter:url" content="https://unboringstem.pages.dev/sets" />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/sets/social.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvasWarm: '#fbf8f3',
+            cardPaper: '#ffffff',
+            inkPrimary: '#18181b',
+            inkMuted: '#52525b',
+            colaSet: '#4338ca',
+            cokeSet: '#0d9488',
+            amberMatch: '#d97706',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base page styling and smooth animations */
+    html {
+      scroll-behavior: smooth;
+      background-color: #fbf8f3;
+      color: #18181b;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #fbf8f3;
+      color: #18181b;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @keyframes sliceLiftIn {
+      from {
+        opacity: 0;
+        transform: translateY(7px) scale(0.988);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-slice-lift {
+      animation: sliceLiftIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .tactile-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tactile-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .paper-card {
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 10px 24px -10px rgba(24, 24, 27, 0.08);
+    }
+
+    .matched-glow {
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.38), 0 10px 22px -8px rgba(217, 119, 6, 0.3);
+    }
+
+    .slice-glow {
+      box-shadow: 0 0 0 2px rgba(67, 56, 202, 0.24), 0 10px 22px -8px rgba(67, 56, 202, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-canvasWarm text-inkPrimary antialiased selection:bg-amber-200 selection:text-zinc-900">
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-canvasWarm/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <!-- Custom Brand Icon -->
+        <svg viewBox="0 0 36 36" class="w-9 h-9 shrink-0" role="img" aria-label="Sets icon">
+          <rect width="36" height="36" rx="11" fill="#18181b" />
+          <circle cx="14.5" cy="18" r="7.5" fill="none" stroke="#818cf8" stroke-width="2.4" />
+          <circle cx="21.5" cy="18" r="7.5" fill="none" stroke="#2dd4bf" stroke-width="2.4" />
+          <path d="M18 11.8 A7.5 7.5 0 0 1 18 24.2 A7.5 7.5 0 0 1 18 11.8 Z" fill="#f59e0b" />
+        </svg>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-zinc-900">
+          Sets
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600">
+        <a href="#why-sets" class="hover:text-zinc-900 transition-colors">Why We Learn Sets</a>
+        <a href="#visualiser-stage" class="hover:text-zinc-900 transition-colors">Slice Visualiser</a>
+        <a href="#set-lab-missions" class="hover:text-zinc-900 transition-colors">Set Lab Missions</a>
+      </nav>
+
+      <a
+        href="#visualiser-stage"
+        class="tactile-btn px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs sm:text-sm font-semibold hover:bg-zinc-800"
+      >
+        Inspect Slices
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+    <!-- Breadcrumb Bar -->
+    <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 text-xs font-mono text-zinc-500 -mb-8">
+      <a
+        href="https://unboringstem.pages.dev"
+        class="hover:text-zinc-900 underline decoration-stone-300 underline-offset-4 transition-colors"
+      >
+        unboringstem
+      </a>
+      <span aria-hidden="true" class="text-zinc-400">/</span>
+      <a href="#top" class="font-semibold text-zinc-900">
+        sets
+      </a>
+    </nav>
+
+    <!-- Hero + Why We Learn Sets -->
+    <section id="why-sets" class="space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-mono font-semibold">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span>IMMUTABLE MEMBERSHIP, CRISP FILTERING AND SET LENSES</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.12]">
+            Sets group what is already there, even when your <span class="text-colaSet">query lens</span> shifts.
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+            Mathematicians, engineers, and data analysts rely on sets for immutable membership, crisp filtering, joins and intersections, and exact set differences.
+            Here, <strong class="text-colaSet font-semibold">Set A</strong> holds cola drinks from Coca-Cola and PepsiCo, while
+            <strong class="text-cokeSet font-semibold">Set B</strong> holds all drinks from Coca-Cola. Reality stays put even as you switch slices or identifiers.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-white border border-stone-200 p-5 paper-card space-y-3">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-zinc-500">Indian Shelf Rules</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 font-mono text-[11px] font-bold">
+                14 DRINKS ON SHELF
+              </span>
+            </div>
+            <div class="p-3 rounded-2xl bg-indigo-50/75 border border-indigo-200/80 text-xs sm:text-sm">
+              <div class="font-mono text-xs font-bold text-colaSet">SET A: COLA DRINKS (COCA-COLA &amp; PEPSICO)</div>
+              <p class="text-zinc-700 mt-0.5">Coca-Cola Classic, Coca-Cola Zero Sugar, Thums Up, Pepsi, Diet Pepsi</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-teal-50/75 border border-teal-200/80 text-xs sm:text-sm">
+              <div class="font-mono text-xs font-bold text-cokeSet">SET B: ALL DRINKS FROM COCA-COLA</div>
+              <p class="text-zinc-700 mt-0.5">Coca-Cola Classic, Coca-Cola Zero Sugar, Thums Up, Sprite, Fanta Orange, Gold Spot, Maaza, Minute Maid Pulpy Orange, Limca</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Why We Learn Sets Cards Tailored to Indian Retail & Quick-Commerce -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="rounded-2xl bg-white border border-stone-200 p-5 paper-card space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 font-mono font-bold text-sm flex items-center justify-center">
+            ≠
+          </div>
+          <h2 class="font-display font-bold text-lg text-zinc-900">Distinct Drinks, Clear Rules</h2>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            Every bottle has a fixed role on the shelf. Gold Spot and Maaza belong to Set B (Coca-Cola) without being colas in Set A, keeping categories clean and unambiguous.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-white border border-stone-200 p-5 paper-card space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 text-colaSet font-mono font-bold text-sm flex items-center justify-center">
+            ∩
+          </div>
+          <h2 class="font-display font-bold text-lg text-zinc-900">Retail Joins &amp; No Double Counts</h2>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            Coca-Cola Classic, Coca-Cola Zero Sugar, and Thums Up satisfy both Set A and Set B. Finding A ∩ B cleanly prevents double counting when merging cola and Coca-Cola catalog feeds.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-white border border-stone-200 p-5 paper-card space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-teal-100 text-cokeSet font-mono font-bold text-sm flex items-center justify-center">
+            Ø
+          </div>
+          <h2 class="font-display font-bold text-lg text-zinc-900">Outside Sets Still Matter</h2>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            PepsiCo India's non-colas (7UP, Mirinda Orange, Slice) sit outside both Set A and Set B. Knowing what is excluded keeps warehouse and promo filters honest.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visualiser Stage -->
+    <section id="visualiser-stage" class="space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-colaSet">Interactive Set Visualiser</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900">
+            Active Slice Banner, Venn Diagram &amp; Drink Sets
+          </h2>
+          <p class="text-sm text-zinc-600">
+            Pick a slice button or click left (A - B), center (A ∩ B), or right (B - A) in the Venn diagram.
+          </p>
+        </div>
+
+        <!-- Secondary Identifier Lens Switcher -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-white border border-stone-200 p-1.5 rounded-2xl self-start">
+          <span class="font-mono text-[11px] font-semibold text-zinc-500 px-2">Identifier Lens:</span>
+          <button
+            id="lens-sku-btn"
+            type="button"
+            class="tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-zinc-900 text-white"
+          >
+            SKU ID
+          </button>
+          <button
+            id="lens-maker-btn"
+            type="button"
+            class="tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-stone-100 text-zinc-700 hover:bg-stone-200"
+          >
+            Maker
+          </button>
+          <button
+            id="lens-style-btn"
+            type="button"
+            class="tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-stone-100 text-zinc-700 hover:bg-stone-200"
+          >
+            Drink Style
+          </button>
+        </div>
+      </div>
+
+      <!-- Slice Buttons Bar -->
+      <div class="flex flex-wrap items-center gap-2 bg-white border border-stone-200 p-2.5 rounded-2xl paper-card">
+        <button type="button" data-slice="all" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+          All Drinks (14)
+        </button>
+        <button type="button" data-slice="intersection" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+          Intersection A ∩ B (Matched)
+        </button>
+        <button type="button" data-slice="diffAB" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+          Only Set A: A - B
+        </button>
+        <button type="button" data-slice="diffBA" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+          Only Set B: B - A
+        </button>
+        <button type="button" data-slice="union" class="slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+          Union A ∪ B
+        </button>
+      </div>
+
+      <!-- Top Active Slice Banner -->
+      <div
+        id="active-slice-banner"
+        class="rounded-3xl bg-white border-2 border-amber-300 p-4 sm:p-5 paper-card animate-slice-lift space-y-3"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm font-bold">
+            <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-950 border border-amber-300 text-[11px] uppercase tracking-wider">
+              Active Slice
+            </span>
+            <span id="slice-label" class="text-zinc-900"></span>
+            <span id="slice-badge-count" class="px-2.5 py-0.5 rounded-lg bg-stone-100 text-zinc-800 border border-stone-200 text-xs"></span>
+          </div>
+          <span id="slice-description" class="text-xs sm:text-sm text-zinc-600"></span>
+        </div>
+
+        <div id="slice-highlighted-chips" class="flex flex-wrap gap-2 items-center min-h-[34px]"></div>
+      </div>
+
+      <!-- Interactive Venn Diagram Right Below Active Slice Banner -->
+      <div class="rounded-3xl bg-white border border-stone-200 overflow-hidden paper-card">
+        <div class="px-4 py-2.5 bg-stone-50 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-600">
+          <span>Click Left (A - B), Center Overlap (A ∩ B), or Right (B - A) in the Venn diagram</span>
+          <span id="venn-lens-indicator" class="font-semibold text-zinc-800"></span>
+        </div>
+        <canvas
+          id="venn-canvas"
+          class="w-full h-[215px] sm:h-[235px] block cursor-pointer"
+          aria-label="Interactive Venn diagram for Set A Colas and Set B All Coca-Cola India drinks"
+        ></canvas>
+      </div>
+
+      <!-- Set A and Set B Columns (Highlighted Slice Drinks Sorted to Top) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Set A Column -->
+        <div class="rounded-3xl bg-white border border-indigo-200 p-4 sm:p-5 paper-card space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-indigo-100 pb-3">
+            <div>
+              <div class="font-mono text-xs font-bold text-colaSet uppercase">Set A: Cola Drinks (Coca-Cola &amp; PepsiCo)</div>
+              <div class="text-xs text-zinc-500">Highlighted slice drinks lift to the top</div>
+            </div>
+            <span id="set-a-badge" class="px-2.5 py-1 rounded-full bg-indigo-100 text-colaSet font-mono text-xs font-bold">
+              5 drinks
+            </span>
+          </div>
+          <div id="set-a-cards" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Set B Column -->
+        <div class="rounded-3xl bg-white border border-teal-200 p-4 sm:p-5 paper-card space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-teal-100 pb-3">
+            <div>
+              <div class="font-mono text-xs font-bold text-cokeSet uppercase">Set B: All Drinks From Coca-Cola</div>
+              <div class="text-xs text-zinc-500">Highlighted slice drinks lift to the top</div>
+            </div>
+            <span id="set-b-badge" class="px-2.5 py-1 rounded-full bg-teal-100 text-cokeSet font-mono text-xs font-bold">
+              9 drinks
+            </span>
+          </div>
+          <div id="set-b-cards" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Outside A and B Strip (PepsiCo India Non-Colas) -->
+      <div class="rounded-3xl bg-white border border-stone-200 p-4 sm:p-5 paper-card space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <div class="font-mono text-xs font-bold text-zinc-700 uppercase">
+              Outside Both A and B: PepsiCo India Non-Colas
+            </div>
+            <div class="text-xs text-zinc-500">
+              On the Indian shelf, but neither in Set A (colas) nor Set B (Coca-Cola drinks)
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-stone-100 text-zinc-700 font-mono text-xs font-bold">
+            3 drinks
+          </span>
+        </div>
+        <div id="outside-ab-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Set Lab Missions Section -->
+    <section id="set-lab-missions" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div class="space-y-1">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-colaSet">Set Lab Missions</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-900">
+            Practice Every Slice Rule on Indian Drinks
+          </h2>
+          <p class="text-sm text-zinc-600">
+            Pick matching drinks from the full 14-drink Indian shelf, then click Check Answer for instant feedback.
+          </p>
+        </div>
+
+        <div class="px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 font-mono text-xs font-semibold text-zinc-700">
+          Solved: <strong id="missions-solved-count" class="text-colaSet">0</strong> / 3
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-white border border-stone-200 p-5 sm:p-6 paper-card space-y-5">
+        <!-- Mission Selector Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-mission-idx="0" class="mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+            Mission 1: A ∩ B Colas From Coca-Cola
+          </button>
+          <button type="button" data-mission-idx="1" class="mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+            Mission 2: Only Set A (A - B)
+          </button>
+          <button type="button" data-mission-idx="2" class="mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border">
+            Mission 3: Only Set B (B - A)
+          </button>
+        </div>
+
+        <!-- Active Mission Prompt -->
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+          <div id="mission-heading" class="font-display font-bold text-lg text-zinc-900"></div>
+          <p id="mission-text" class="text-sm text-zinc-600"></p>
+        </div>
+
+        <!-- Drink Chips Grid -->
+        <div id="mission-drink-chips" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
+
+        <!-- Immediate Feedback Banner -->
+        <div id="mission-feedback-box" class="hidden rounded-2xl p-3.5 text-sm border"></div>
+
+        <!-- Mission Controls -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="check-answer-btn"
+            type="button"
+            class="tactile-btn px-4 py-2.5 rounded-xl bg-colaSet text-white font-semibold text-sm hover:bg-indigo-800"
+          >
+            Check Answer
+          </button>
+          <button
+            id="clear-picks-btn"
+            type="button"
+            class="tactile-btn px-4 py-2.5 rounded-xl bg-white text-zinc-700 border border-stone-300 font-semibold text-sm hover:bg-stone-50"
+          >
+            Clear Picks
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-zinc-500">
+      <span>Sets</span>
+      <span>Set A = Colas (KO &amp; PEP) | Set B = All Coca-Cola India</span>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Complete 14-drink Indian catalog defining membership in Set A (Colas from Coca-Cola and PepsiCo)
+     * and Set B (All drinks from Coca-Cola). Non-cola PepsiCo drinks stay outside both A and B.
+     */
+    const DRINKS = [
+      {
+        id: 'cola-coke',
+        name: 'Coca-Cola Classic',
+        sku: 'CC-COKE-01',
+        maker: 'Coca-Cola India',
+        drinkStyle: 'Classic Cola',
+        note: 'Signature contoured bottle and classic cola fizz',
+        inA: true,
+        inB: true,
+        vessel: 'contoured-bottle',
+        liquidTop: '#991b1b',
+        liquidBottom: '#450a0a',
+        labelPrimary: '#dc2626',
+        labelSecondary: '#ffffff',
+        capColor: '#e4e4e7',
+        tagText: 'COKE',
+        bubbleColor: '#fca5a5',
+      },
+      {
+        id: 'cola-coke-zero',
+        name: 'Coca-Cola Zero Sugar',
+        sku: 'CC-ZERO-02',
+        maker: 'Coca-Cola India',
+        drinkStyle: 'Zero-Sugar Cola',
+        note: 'Matte charcoal silhouette with bold crimson accent band',
+        inA: true,
+        inB: true,
+        vessel: 'sleek-bottle',
+        liquidTop: '#27272a',
+        liquidBottom: '#09090b',
+        labelPrimary: '#18181b',
+        labelSecondary: '#ef4444',
+        capColor: '#dc2626',
+        tagText: 'ZERO',
+        bubbleColor: '#f87171',
+      },
+      {
+        id: 'cola-thumsup',
+        name: 'Thums Up',
+        sku: 'CC-THUM-03',
+        maker: 'Coca-Cola India',
+        drinkStyle: 'Spiced Cola',
+        note: 'Bold spiced cola with royal blue and crimson label band',
+        inA: true,
+        inB: true,
+        vessel: 'sturdy-bottle',
+        liquidTop: '#1e1b4b',
+        liquidBottom: '#090d16',
+        labelPrimary: '#1d4ed8',
+        labelSecondary: '#ef4444',
+        capColor: '#1d4ed8',
+        tagText: 'TU',
+        bubbleColor: '#93c5fd',
+      },
+      {
+        id: 'cola-pepsi',
+        name: 'Pepsi',
+        sku: 'PC-PEPS-04',
+        maker: 'PepsiCo India',
+        drinkStyle: 'Classic Cola',
+        note: 'Tall PET profile with vibrant Pepsi blue globe emblem',
+        inA: true,
+        inB: false,
+        vessel: 'pet-bottle',
+        liquidTop: '#1e293b',
+        liquidBottom: '#090d16',
+        labelPrimary: '#1d4ed8',
+        labelSecondary: '#dc2626',
+        capColor: '#2563eb',
+        tagText: 'PEPSI',
+        bubbleColor: '#bfdbfe',
+      },
+      {
+        id: 'cola-diet-pepsi',
+        name: 'Diet Pepsi',
+        sku: 'PC-DIET-05',
+        maker: 'PepsiCo India',
+        drinkStyle: 'Low-Calorie Cola',
+        note: 'Crisp silver-white metallic label with blue and red globe',
+        inA: true,
+        inB: false,
+        vessel: 'pet-bottle',
+        liquidTop: '#334155',
+        liquidBottom: '#0f172a',
+        labelPrimary: '#f1f5f9',
+        labelSecondary: '#2563eb',
+        capColor: '#cbd5e1',
+        tagText: 'DIET',
+        bubbleColor: '#e2e8f0',
+      },
+      {
+        id: 'noncola-sprite',
+        name: 'Sprite',
+        sku: 'CC-SPRT-06',
+        maker: 'Coca-Cola India',
+        drinkStyle: 'Lemon-Lime Soda',
+        note: 'Contoured lemon-lime bottle with bright green and yellow burst',
+        inA: false,
+        inB: true,
+        vessel: 'contoured-bottle',
+        liquidTop: '#ecfccb',
+        liquidBottom: '#bef264',
+        labelPrimary: '#15803d',
+        labelSecondary: '#facc15',
+        capColor: '#16a34a',
+        tagText: 'SPRT',
+        bubbleColor: '#ffffff',
+      },
+      {
+        id: 'noncola-fanta',
+        name: 'Fanta Orange',
+        sku: 'CC-FANT-07',
+        maker: 'Coca-Cola India',
+        drinkStyle: 'Orange Soda',
+        note: 'Sculpted orange bottle with vivid tangerine and blue label',
+        inA: false,
+        inB: true,
+        vessel: 'swirl-bottle',
+        liquidTop: '#fb923c',
+        liquidBottom: '#ea580c',
+        labelPrimary: '#f97316',
+        labelSecondary: '#1d4ed8',
+        capColor: '#ea580c',
+        tagText: 'FANTA',
+        bubbleColor: '#ffedd5',
+      },
+      {
+        id: 'noncola-goldspot',
+        name: 'Gold Spot',
+        sku: 'CC-GDSP-08',
+        maker: 'Coca-Cola India',
+        drinkStyle: 'Citrus Soda',
+        note: 'Golden-amber bottle with saffron and orange label',
+        inA: false,
+        inB: true,
+        vessel: 'retro-bottle',
+        liquidTop: '#fbbf24',
+        liquidBottom: '#d97706',
+        labelPrimary: '#b45309',
+        labelSecondary: '#fde68a',
+        capColor: '#d97706',
+        tagText: 'GOLD',
+        bubbleColor: '#fef3c7',
+      },
+      {
+        id: 'noncola-maaza',
+        name: 'Maaza',
+        sku: 'CC-MAAZ-09',
+        maker: 'Coca-Cola India',
+        drinkStyle: 'Mango Nectar',
+        note: 'Rich mango-gold bottle with sunny yellow and leaf-green label',
+        inA: false,
+        inB: true,
+        vessel: 'nectar-bottle',
+        liquidTop: '#facc15',
+        liquidBottom: '#eab308',
+        labelPrimary: '#ca8a04',
+        labelSecondary: '#16a34a',
+        capColor: '#eab308',
+        tagText: 'MANGO',
+        bubbleColor: '#fef08a',
+      },
+      {
+        id: 'noncola-minutemaid',
+        name: 'Minute Maid Pulpy Orange',
+        sku: 'CC-MMPO-10',
+        maker: 'Coca-Cola India',
+        drinkStyle: 'Pulpy Orange Drink',
+        note: 'Citrus-orange bottle with pulpy orange tone and green leaf',
+        inA: false,
+        inB: true,
+        vessel: 'nectar-bottle',
+        liquidTop: '#fdba74',
+        liquidBottom: '#f97316',
+        labelPrimary: '#15803d',
+        labelSecondary: '#fb923c',
+        capColor: '#16a34a',
+        tagText: 'PULPY',
+        bubbleColor: '#fed7aa',
+      },
+      {
+        id: 'noncola-limca',
+        name: 'Limca',
+        sku: 'CC-LIMC-11',
+        maker: 'Coca-Cola India',
+        drinkStyle: 'Lime & Lemon Soda',
+        note: 'Zesty lime-green bottle with crisp lemon-lime and white label',
+        inA: false,
+        inB: true,
+        vessel: 'pet-bottle',
+        liquidTop: '#d9f99d',
+        liquidBottom: '#84cc16',
+        labelPrimary: '#65a30d',
+        labelSecondary: '#ffffff',
+        capColor: '#65a30d',
+        tagText: 'LIMCA',
+        bubbleColor: '#f7fee7',
+      },
+      {
+        id: 'noncola-7up',
+        name: '7UP',
+        sku: 'PC-7UP0-12',
+        maker: 'PepsiCo India',
+        drinkStyle: 'Lemon-Lime Soda',
+        note: 'Bright lime-green bottle with red spot and crisp label',
+        inA: false,
+        inB: false,
+        vessel: 'contoured-bottle',
+        liquidTop: '#dcfce7',
+        liquidBottom: '#4ade80',
+        labelPrimary: '#16a34a',
+        labelSecondary: '#ef4444',
+        capColor: '#22c55e',
+        tagText: '7UP',
+        bubbleColor: '#ffffff',
+      },
+      {
+        id: 'noncola-mirinda',
+        name: 'Mirinda Orange',
+        sku: 'PC-MIRN-13',
+        maker: 'PepsiCo India',
+        drinkStyle: 'Orange Soda',
+        note: 'Vivid orange bottle with bright orange and blue label',
+        inA: false,
+        inB: false,
+        vessel: 'swirl-bottle',
+        liquidTop: '#fb923c',
+        liquidBottom: '#c2410c',
+        labelPrimary: '#ea580c',
+        labelSecondary: '#2563eb',
+        capColor: '#f97316',
+        tagText: 'MIRIN',
+        bubbleColor: '#ffedd5',
+      },
+      {
+        id: 'noncola-slice',
+        name: 'Slice',
+        sku: 'PC-SLCE-14',
+        maker: 'PepsiCo India',
+        drinkStyle: 'Mango Drink',
+        note: 'Golden mango bottle with warm orange and yellow label',
+        inA: false,
+        inB: false,
+        vessel: 'nectar-bottle',
+        liquidTop: '#fde047',
+        liquidBottom: '#f59e0b',
+        labelPrimary: '#d97706',
+        labelSecondary: '#fde047',
+        capColor: '#f59e0b',
+        tagText: 'SLICE',
+        bubbleColor: '#fef9c3',
+      },
+    ];
+
+    const MISSIONS = [
+      {
+        id: 0,
+        title: 'Mission 1: A ∩ B Colas From Coca-Cola',
+        prompt: 'Pick every drink that is a cola (in Set A) AND made by Coca-Cola India (in Set B).',
+        expectedIds: ['cola-coke', 'cola-coke-zero', 'cola-thumsup'],
+        hint: 'Look for MATCHED colas from Coca-Cola India: Coca-Cola Classic, Coca-Cola Zero Sugar, and Thums Up.',
+      },
+      {
+        id: 1,
+        title: 'Mission 2: Only Set A (A - B)',
+        prompt: 'Pick every cola drink in Set A that is NOT from Coca-Cola (outside Set B).',
+        expectedIds: ['cola-pepsi', 'cola-diet-pepsi'],
+        hint: 'Pepsi and Diet Pepsi are colas from PepsiCo India, so they belong to A - B.',
+      },
+      {
+        id: 2,
+        title: 'Mission 3: Only Set B (B - A)',
+        prompt: 'Pick every Coca-Cola India drink (in Set B) that is NOT a cola (outside Set A).',
+        expectedIds: [
+          'noncola-sprite',
+          'noncola-fanta',
+          'noncola-goldspot',
+          'noncola-maaza',
+          'noncola-minutemaid',
+          'noncola-limca',
+        ],
+        hint: 'Select all 6 Coca-Cola India non-colas: Sprite, Fanta Orange, Gold Spot, Maaza, Minute Maid Pulpy Orange, and Limca.',
+      },
+    ];
+
+    const state = {
+      activeSlice: 'all', // 'all' | 'intersection' | 'diffAB' | 'diffBA' | 'union'
+      identifierLens: 'sku', // 'sku' | 'maker' | 'style'
+      missionIndex: 0,
+      selectedMissionIds: new Set(),
+      solvedMissions: new Set(),
+    };
+
+    const vennLayout = {
+      cxA: 0,
+      cxB: 0,
+      cy: 0,
+      r: 0,
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    /**
+     * Renders a multi-layered commercial bottle illustration with cylindrical gradients,
+     * specular shine highlights, neck/shoulder contour, cap, liquid fill, fizz/nectar details,
+     * wrap-around label band, and studio floor drop shadow.
+     */
+    function renderBeverageSvg(drink) {
+      const uid = `${drink.id}-${drink.sku.replace(/[^a-zA-Z0-9]/g, '')}`;
+      const liqGradId = `liq-${uid}`;
+      const cylGradId = `cyl-${uid}`;
+      const shineGradId = `shine-${uid}`;
+      const labelGradId = `lbl-${uid}`;
+      const clipBodyId = `clip-${uid}`;
+
+      const isSleek = drink.vessel === 'sleek-bottle';
+      const isSwirl = drink.vessel === 'swirl-bottle';
+      const isRetro = drink.vessel === 'retro-bottle';
+      const isNectar = drink.vessel === 'nectar-bottle';
+
+      const bodyPath = isSleek
+        ? 'M18 15 C18 12.8 20 11.5 21 10.2 L21 7.5 H27 L27 10.2 C28 11.5 30 12.8 30 15 L30.6 42.5 C30.6 44 29.4 45 27.8 45 H20.2 C18.6 45 17.4 44 17.4 42.5 Z'
+        : isNectar
+        ? 'M16 18 C16 14.5 20.5 12.2 21.2 9.5 V7.5 H26.8 V9.5 C27.5 12.2 32 14.5 32 18 L32.5 42.2 C32.5 43.8 31.2 45 29.5 45 H18.5 C16.8 45 15.5 43.8 15.5 42.2 Z'
+        : 'M17 17.5 C17 14.4 20.8 12.4 21.3 9.6 V7.5 H26.7 V9.6 C27.2 12.4 31 14.4 31 17.5 C31 20.2 32.3 22 32.3 25.5 V42.2 C32.3 43.8 31 45 29.3 45 H18.7 C17 45 15.7 43.8 15.7 42.2 V25.5 C15.7 22 17 20.2 17 17.5 Z';
+
+      const glassTint =
+        drink.id === 'noncola-sprite' || drink.id === 'noncola-7up'
+          ? 'rgba(134, 239, 172, 0.24)'
+          : drink.id === 'noncola-limca'
+          ? 'rgba(190, 242, 100, 0.22)'
+          : drink.id === 'noncola-fanta' || drink.id === 'noncola-mirinda'
+          ? 'rgba(251, 146, 60, 0.2)'
+          : drink.id === 'noncola-goldspot'
+          ? 'rgba(251, 191, 36, 0.22)'
+          : 'rgba(255, 255, 255, 0.25)';
+
+      const swirlLines = isSwirl
+        ? `<path d="M16.2 23 Q24 20.5 31.8 23 M16.2 38.5 Q24 41 31.8 38.5" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" fill="none" />`
+        : isRetro
+        ? `<line x1="16.5" y1="21" x2="31.5" y2="21" stroke="#fef08a" stroke-opacity="0.55" stroke-width="1.2" /><line x1="16.5" y1="39" x2="31.5" y2="39" stroke="#fef08a" stroke-opacity="0.55" stroke-width="1.2" />`
+        : '';
+
+      const globeAccent =
+        drink.id === 'cola-pepsi' || drink.id === 'cola-diet-pepsi'
+          ? `<circle cx="24" cy="26.5" r="2.6" fill="#ffffff" stroke="#1d4ed8" stroke-width="0.7" /><path d="M21.6 26.5 Q24 24.4 26.4 26.5" fill="none" stroke="#dc2626" stroke-width="1.2" />`
+          : `<path d="M16.5 27.5 Q20.5 24.8 24 27.2 T31.5 26.8" fill="none" stroke="${escapeHtml(drink.labelSecondary)}" stroke-width="1.4" stroke-linecap="round" opacity="0.85" />`;
+
+      return `
+        <svg viewBox="0 0 48 52" class="w-12 h-13 shrink-0" role="img" aria-label="${escapeHtml(drink.name)} bottle">
+          <defs>
+            <linearGradient id="${liqGradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${escapeHtml(drink.liquidTop)}" />
+              <stop offset="100%" stop-color="${escapeHtml(drink.liquidBottom)}" />
+            </linearGradient>
+            <linearGradient id="${cylGradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#09090b" stop-opacity="0.24" />
+              <stop offset="22%" stop-color="#ffffff" stop-opacity="0.34" />
+              <stop offset="52%" stop-color="#ffffff" stop-opacity="0.06" />
+              <stop offset="82%" stop-color="#09090b" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#09090b" stop-opacity="0.32" />
+            </linearGradient>
+            <linearGradient id="${shineGradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08" />
+            </linearGradient>
+            <linearGradient id="${labelGradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="${escapeHtml(drink.labelPrimary)}" stop-opacity="0.92" />
+              <stop offset="50%" stop-color="${escapeHtml(drink.labelPrimary)}" />
+              <stop offset="100%" stop-color="${escapeHtml(drink.labelPrimary)}" stop-opacity="0.88" />
+            </linearGradient>
+            <clipPath id="${clipBodyId}">
+              <path d="${bodyPath}" />
+            </clipPath>
+          </defs>
+
+          <!-- Studio floor drop shadow -->
+          <ellipse cx="24" cy="47.5" rx="10.5" ry="2.4" fill="#18181b" opacity="0.18" />
+
+          <!-- Bottle interior clipped -->
+          <g clip-path="url(#${clipBodyId})">
+            <rect x="13" y="6" width="22" height="40" fill="${glassTint}" />
+            <rect x="13" y="16.5" width="22" height="29.5" fill="url(#${liqGradId})" />
+
+            <!-- Subtle fizz or juice texture dots -->
+            <circle cx="20" cy="20" r="0.85" fill="${escapeHtml(drink.bubbleColor)}" opacity="0.75" />
+            <circle cx="27.5" cy="18.8" r="0.7" fill="${escapeHtml(drink.bubbleColor)}" opacity="0.65" />
+            <circle cx="22.5" cy="22.2" r="0.6" fill="${escapeHtml(drink.bubbleColor)}" opacity="0.6" />
+
+            <!-- Wrap-around brand label -->
+            <rect x="14" y="25.2" width="20" height="11.2" rx="1.5" fill="url(#${labelGradId})" stroke="${escapeHtml(drink.labelSecondary)}" stroke-width="0.75" />
+            ${globeAccent}
+            <text
+              x="24"
+              y="33.8"
+              text-anchor="middle"
+              font-size="4.6"
+              font-family="JetBrains Mono, monospace"
+              font-weight="700"
+              letter-spacing="0.4"
+              fill="${escapeHtml(drink.labelSecondary)}"
+            >${escapeHtml(drink.tagText)}</text>
+
+            ${swirlLines}
+
+            <!-- Cylindrical shading & vertical specular highlight -->
+            <rect x="13" y="6" width="22" height="40" fill="url(#${cylGradId})" />
+            <rect x="18.8" y="11" width="2.2" height="32" rx="1.1" fill="url(#${shineGradId})" />
+          </g>
+
+          <!-- Bottle contour outline -->
+          <path d="${bodyPath}" fill="none" stroke="#27272a" stroke-width="1.5" stroke-linejoin="round" />
+
+          <!-- Ribbed bottle cap -->
+          <rect
+            x="20.4"
+            y="4.2"
+            width="7.2"
+            height="3.6"
+            rx="1.1"
+            fill="${escapeHtml(drink.capColor)}"
+            stroke="#27272a"
+            stroke-width="1.3"
+          />
+          <line x1="22.2" y1="4.6" x2="22.2" y2="7.4" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.7" />
+          <line x1="25.8" y1="4.6" x2="25.8" y2="7.4" stroke="#09090b" stroke-opacity="0.35" stroke-width="0.7" />
+        </svg>
+      `;
+    }
+
+    function isMatchedDrink(drink) {
+      return Boolean(drink.inA && drink.inB);
+    }
+
+    function getSliceInfo(sliceKey) {
+      switch (sliceKey) {
+        case 'intersection':
+          return {
+            title: 'Intersection A ∩ B (Matched Colas)',
+            description: 'Drinks in both Set A and Set B: Coca-Cola Classic, Coca-Cola Zero Sugar, and Thums Up.',
+            matches: (d) => d.inA && d.inB,
+          };
+        case 'diffAB':
+          return {
+            title: 'Only Set A: A - B (PepsiCo Colas Only)',
+            description: 'Colas in Set A that are not in Set B: Pepsi and Diet Pepsi.',
+            matches: (d) => d.inA && !d.inB,
+          };
+        case 'diffBA':
+          return {
+            title: 'Only Set B: B - A (Coca-Cola Non-Colas Only)',
+            description: 'Coca-Cola India drinks in Set B outside Set A: Sprite, Fanta Orange, Gold Spot, Maaza, Minute Maid Pulpy Orange, and Limca.',
+            matches: (d) => !d.inA && d.inB,
+          };
+        case 'union':
+          return {
+            title: 'Union A ∪ B (In Set A or Set B)',
+            description: 'All 11 drinks belonging to Set A, Set B, or both (PepsiCo non-colas stay outside A ∪ B).',
+            matches: (d) => d.inA || d.inB,
+          };
+        case 'all':
+        default:
+          return {
+            title: 'All Drinks (Full 14-Drink Indian Shelf)',
+            description: 'All 14 drinks are shown; Coca-Cola Classic, Coca-Cola Zero Sugar, and Thums Up carry the MATCHED pill.',
+            matches: () => true,
+          };
+      }
+    }
+
+    function getHighlightedDrinks() {
+      const info = getSliceInfo(state.activeSlice);
+      return DRINKS.filter(info.matches);
+    }
+
+    function formatSecondaryBadge(drink) {
+      if (state.identifierLens === 'maker') {
+        return `${drink.maker} (${drink.sku})`;
+      }
+      if (state.identifierLens === 'style') {
+        return `${drink.drinkStyle} (${drink.sku})`;
+      }
+      return `SKU: ${drink.sku}`;
+    }
+
+    function setSlice(sliceKey) {
+      const valid = ['all', 'intersection', 'diffAB', 'diffBA', 'union'];
+      if (!valid.includes(sliceKey)) return;
+      state.activeSlice = sliceKey;
+      renderVisualiser();
+    }
+
+    function setLens(lens) {
+      if (lens !== 'sku' && lens !== 'maker' && lens !== 'style') return;
+      state.identifierLens = lens;
+      renderVisualiser();
+      renderMissionChips();
+    }
+
+    function renderSliceButtons() {
+      document.querySelectorAll('.slice-btn').forEach((btn) => {
+        const key = btn.getAttribute('data-slice');
+        const active = key === state.activeSlice;
+        btn.className = active
+          ? 'slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-zinc-900 text-white border-zinc-900'
+          : 'slice-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-stone-50 text-zinc-700 border-stone-200 hover:bg-stone-100';
+      });
+    }
+
+    function renderLensButtons() {
+      const map = [
+        { id: 'lens-sku-btn', key: 'sku', label: 'ID Lens: SKU Code' },
+        { id: 'lens-maker-btn', key: 'maker', label: 'ID Lens: Maker' },
+        { id: 'lens-style-btn', key: 'style', label: 'ID Lens: Drink Style' },
+      ];
+
+      map.forEach((item) => {
+        const btn = document.getElementById(item.id);
+        if (!btn) return;
+        const active = state.identifierLens === item.key;
+        btn.className = active
+          ? 'tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-zinc-900 text-white'
+          : 'tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-stone-100 text-zinc-700 hover:bg-stone-200';
+      });
+
+      const current = map.find((m) => m.key === state.identifierLens);
+      const indicator = document.getElementById('venn-lens-indicator');
+      if (indicator && current) {
+        indicator.textContent = current.label;
+      }
+    }
+
+    function renderActiveSliceBanner() {
+      const info = getSliceInfo(state.activeSlice);
+      const highlighted = getHighlightedDrinks();
+
+      const banner = document.getElementById('active-slice-banner');
+      const labelEl = document.getElementById('slice-label');
+      const countEl = document.getElementById('slice-badge-count');
+      const descEl = document.getElementById('slice-description');
+      const chipsEl = document.getElementById('slice-highlighted-chips');
+
+      if (banner) {
+        banner.classList.remove('animate-slice-lift');
+        void banner.offsetWidth;
+        banner.classList.add('animate-slice-lift');
+      }
+
+      if (labelEl) labelEl.textContent = info.title;
+      if (countEl) countEl.textContent = `${highlighted.length} highlighted`;
+      if (descEl) descEl.textContent = info.description;
+
+      if (chipsEl) {
+        chipsEl.innerHTML = '';
+        highlighted.forEach((drink) => {
+          const matched = isMatchedDrink(drink);
+          const chip = document.createElement('span');
+          chip.className = matched
+            ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 border border-amber-400 font-mono text-xs font-bold'
+            : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-950 border border-indigo-300 font-mono text-xs font-semibold';
+
+          chip.innerHTML = `
+            <span>${escapeHtml(drink.name)}</span>
+            <span class="text-[10px] opacity-80">[${escapeHtml(formatSecondaryBadge(drink))}]</span>
+            ${
+              matched
+                ? '<span class="px-1.5 py-0.5 rounded bg-amber-500 text-white text-[10px] font-bold">MATCHED</span>'
+                : '<span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">ACTIVE SLICE</span>'
+            }
+          `;
+          chipsEl.appendChild(chip);
+        });
+      }
+    }
+
+    function buildDrinkSetCard(drink, isHighlighted) {
+      const matched = isMatchedDrink(drink);
+      const card = document.createElement('div');
+
+      let classes = 'flex items-center gap-3.5 p-3.5 rounded-2xl border transition-all animate-slice-lift ';
+      if (isHighlighted && matched) {
+        classes += 'bg-amber-50/95 border-amber-400 matched-glow';
+      } else if (isHighlighted) {
+        classes += 'bg-indigo-50/65 border-indigo-300 slice-glow';
+      } else {
+        classes += 'bg-stone-50 border-stone-200 opacity-45';
+      }
+
+      card.className = classes;
+
+      const statusBadge =
+        state.activeSlice === 'all'
+          ? matched
+            ? '<span class="shrink-0 px-2 py-0.5 rounded-md bg-amber-400 text-zinc-950 font-mono text-[10px] font-bold">MATCHED</span>'
+            : ''
+          : isHighlighted
+          ? matched
+            ? '<span class="shrink-0 px-2 py-0.5 rounded-md bg-amber-400 text-zinc-950 font-mono text-[10px] font-bold">MATCHED</span><span class="shrink-0 px-2 py-0.5 rounded-md bg-indigo-600 text-white font-mono text-[10px] font-bold">HIGHLIGHTED IN SLICE</span>'
+            : '<span class="shrink-0 px-2 py-0.5 rounded-md bg-indigo-600 text-white font-mono text-[10px] font-bold">HIGHLIGHTED IN SLICE</span>'
+          : '';
+
+      card.innerHTML = `
+        ${renderBeverageSvg(drink)}
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="font-semibold text-sm text-zinc-900">${escapeHtml(drink.name)}</span>
+            <div class="flex flex-wrap items-center gap-1.5">${statusBadge}</div>
+          </div>
+          <div class="font-mono text-xs text-zinc-600">
+            ${escapeHtml(formatSecondaryBadge(drink))}
+          </div>
+          <div class="text-xs text-zinc-500">
+            ${escapeHtml(drink.note)}
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderSetColumns() {
+      const highlightedIds = new Set(getHighlightedDrinks().map((d) => d.id));
+      const setA = DRINKS.filter((d) => d.inA);
+      const setB = DRINKS.filter((d) => d.inB);
+      const outsideAB = DRINKS.filter((d) => !d.inA && !d.inB);
+
+      const sortHighlightedFirst = (list) =>
+        [...list].sort((a, b) => {
+          const aHi = highlightedIds.has(a.id) ? 1 : 0;
+          const bHi = highlightedIds.has(b.id) ? 1 : 0;
+          if (aHi !== bHi) return bHi - aHi;
+          const aMatch = isMatchedDrink(a) ? 1 : 0;
+          const bMatch = isMatchedDrink(b) ? 1 : 0;
+          return bMatch - aMatch;
+        });
+
+      const sortedA = sortHighlightedFirst(setA);
+      const sortedB = sortHighlightedFirst(setB);
+
+      const badgeA = document.getElementById('set-a-badge');
+      const badgeB = document.getElementById('set-b-badge');
+      const listA = document.getElementById('set-a-cards');
+      const listB = document.getElementById('set-b-cards');
+      const outsideEl = document.getElementById('outside-ab-cards');
+
+      if (badgeA) badgeA.textContent = `${setA.length} drinks`;
+      if (badgeB) badgeB.textContent = `${setB.length} drinks`;
+
+      if (listA) {
+        listA.innerHTML = '';
+        sortedA.forEach((d) => listA.appendChild(buildDrinkSetCard(d, highlightedIds.has(d.id))));
+      }
+
+      if (listB) {
+        listB.innerHTML = '';
+        sortedB.forEach((d) => listB.appendChild(buildDrinkSetCard(d, highlightedIds.has(d.id))));
+      }
+
+      if (outsideEl) {
+        outsideEl.innerHTML = '';
+        outsideAB.forEach((drink) => {
+          const card = document.createElement('div');
+          card.className =
+            'flex items-center gap-3 p-3 rounded-2xl border border-stone-200 bg-stone-50/80 text-left';
+          card.innerHTML = `
+            ${renderBeverageSvg(drink)}
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="font-semibold text-sm text-zinc-900 truncate">${escapeHtml(drink.name)}</div>
+              <div class="font-mono text-[11px] text-zinc-600 truncate">${escapeHtml(formatSecondaryBadge(drink))}</div>
+              <div class="font-mono text-[10px] text-amber-800 font-semibold">NEITHER A NOR B</div>
+            </div>
+          `;
+          outsideEl.appendChild(card);
+        });
+      }
+    }
+
+    function drawVennCanvas() {
+      const canvas = document.getElementById('venn-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(260, Math.floor(rect.width));
+      const height = Math.max(170, Math.floor(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const r = Math.min(width * 0.21, height * 0.36, 76);
+      const offset = r * 0.56;
+      const cxA = width * 0.5 - offset;
+      const cxB = width * 0.5 + offset;
+      const cy = height * 0.57;
+
+      vennLayout.cxA = cxA;
+      vennLayout.cxB = cxB;
+      vennLayout.cy = cy;
+      vennLayout.r = r;
+
+      const slice = state.activeSlice;
+      const fillLeft = slice === 'diffAB' || slice === 'union' || slice === 'all';
+      const fillRight = slice === 'diffBA' || slice === 'union' || slice === 'all';
+      const fillCenter = slice === 'intersection' || slice === 'union' || slice === 'all';
+
+      // Left circle (Set A)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cxA, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = fillLeft ? 'rgba(67, 56, 202, 0.16)' : 'rgba(67, 56, 202, 0.04)';
+      ctx.fill();
+      ctx.restore();
+
+      // Right circle (Set B)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cxB, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = fillRight ? 'rgba(13, 148, 136, 0.16)' : 'rgba(13, 148, 136, 0.04)';
+      ctx.fill();
+      ctx.restore();
+
+      // Center overlap (A intersection B)
+      if (fillCenter) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cxA, cy, r, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.beginPath();
+        ctx.arc(cxB, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = slice === 'intersection' ? 'rgba(245, 158, 11, 0.4)' : 'rgba(245, 158, 11, 0.2)';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Strokes
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cxA, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = slice === 'diffAB' ? '#4338ca' : '#818cf8';
+      ctx.lineWidth = slice === 'diffAB' ? 3 : 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cxB, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = slice === 'diffBA' ? '#0d9488' : '#5eead4';
+      ctx.lineWidth = slice === 'diffBA' ? 3 : 2;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+
+      ctx.fillStyle = '#4338ca';
+      ctx.fillText('SET A: COLAS (5)', cxA - r * 0.25, cy - r - 12);
+
+      ctx.fillStyle = '#0d9488';
+      ctx.fillText('SET B: COCA-COLA (9)', cxB + r * 0.25, cy - r - 12);
+
+      ctx.fillStyle = '#92400e';
+      ctx.fillText('A ∩ B (3)', width * 0.5, cy + 4);
+    }
+
+    function handleVennClick(event) {
+      const canvas = document.getElementById('venn-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      const { cxA, cxB, cy, r } = vennLayout;
+      if (!r) return;
+
+      const insideA = Math.hypot(x - cxA, y - cy) <= r;
+      const insideB = Math.hypot(x - cxB, y - cy) <= r;
+
+      if (insideA && insideB) {
+        setSlice('intersection');
+      } else if (insideA && !insideB) {
+        setSlice('diffAB');
+      } else if (insideB && !insideA) {
+        setSlice('diffBA');
+      }
+    }
+
+    // Set Lab Missions
+    function getCurrentMission() {
+      return MISSIONS[state.missionIndex] || MISSIONS[0];
+    }
+
+    function selectMission(idx) {
+      if (idx < 0 || idx >= MISSIONS.length) return;
+      state.missionIndex = idx;
+      state.selectedMissionIds = new Set();
+      hideMissionFeedback();
+      renderMissions();
+    }
+
+    function toggleMissionDrink(drinkId) {
+      if (state.selectedMissionIds.has(drinkId)) {
+        state.selectedMissionIds.delete(drinkId);
+      } else {
+        state.selectedMissionIds.add(drinkId);
+      }
+      hideMissionFeedback();
+      renderMissionChips();
+    }
+
+    function clearMissionPicks() {
+      state.selectedMissionIds = new Set();
+      hideMissionFeedback();
+      renderMissionChips();
+    }
+
+    function hideMissionFeedback() {
+      const box = document.getElementById('mission-feedback-box');
+      if (!box) return;
+      box.classList.add('hidden');
+      box.textContent = '';
+    }
+
+    function showMissionFeedback(isCorrect, text) {
+      const box = document.getElementById('mission-feedback-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+      box.className = isCorrect
+        ? 'rounded-2xl p-3.5 text-sm border bg-emerald-50 border-emerald-300 text-emerald-950 font-medium'
+        : 'rounded-2xl p-3.5 text-sm border bg-amber-50 border-amber-300 text-amber-950 font-medium';
+      box.textContent = text;
+    }
+
+    function checkMissionAnswer() {
+      const mission = getCurrentMission();
+      const expected = new Set(mission.expectedIds);
+      const picked = state.selectedMissionIds;
+
+      const exactMatch =
+        picked.size === expected.size && [...expected].every((id) => picked.has(id));
+
+      if (exactMatch) {
+        state.solvedMissions.add(mission.id);
+        renderSolvedCount();
+        renderMissionTabs();
+        showMissionFeedback(
+          true,
+          `Correct! You found all ${expected.size} drink(s) for ${mission.title}.`
+        );
+      } else {
+        showMissionFeedback(false, `Not quite yet. ${mission.hint}`);
+      }
+    }
+
+    function renderSolvedCount() {
+      const el = document.getElementById('missions-solved-count');
+      if (el) el.textContent = String(state.solvedMissions.size);
+    }
+
+    function renderMissionTabs() {
+      document.querySelectorAll('.mission-btn').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-mission-idx'));
+        const isCurrent = idx === state.missionIndex;
+        const isSolved = state.solvedMissions.has(idx);
+
+        btn.className = isCurrent
+          ? 'mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-zinc-900 text-white border-zinc-900'
+          : isSolved
+          ? 'mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-emerald-50 text-emerald-900 border-emerald-300'
+          : 'mission-btn tactile-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold border bg-stone-50 text-zinc-700 border-stone-200 hover:bg-stone-100';
+      });
+    }
+
+    function renderMissionChips() {
+      const container = document.getElementById('mission-drink-chips');
+      if (!container) return;
+      container.innerHTML = '';
+
+      DRINKS.forEach((drink) => {
+        const picked = state.selectedMissionIds.has(drink.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = picked
+          ? 'tactile-btn flex items-center gap-2.5 p-2.5 rounded-2xl border-2 border-colaSet bg-indigo-50 text-left'
+          : 'tactile-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-stone-200 bg-white hover:border-stone-300 text-left';
+
+        btn.innerHTML = `
+          ${renderBeverageSvg(drink)}
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-zinc-900 truncate">${escapeHtml(drink.name)}</div>
+            <div class="font-mono text-[10px] text-zinc-500 truncate">${escapeHtml(formatSecondaryBadge(drink))}</div>
+          </div>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded-md ${
+            picked ? 'bg-colaSet text-white font-bold' : 'bg-stone-100 text-zinc-500'
+          }">${picked ? 'PICKED' : 'PICK'}</span>
+        `;
+
+        btn.addEventListener('click', () => toggleMissionDrink(drink.id));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMissions() {
+      const mission = getCurrentMission();
+      const headingEl = document.getElementById('mission-heading');
+      const textEl = document.getElementById('mission-text');
+
+      if (headingEl) headingEl.textContent = mission.title;
+      if (textEl) textEl.textContent = mission.prompt;
+
+      renderSolvedCount();
+      renderMissionTabs();
+      renderMissionChips();
+    }
+
+    function renderVisualiser() {
+      renderSliceButtons();
+      renderLensButtons();
+      renderActiveSliceBanner();
+      renderSetColumns();
+      drawVennCanvas();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.slice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-slice');
+          if (key) setSlice(key);
+        });
+      });
+
+      const skuBtn = document.getElementById('lens-sku-btn');
+      const makerBtn = document.getElementById('lens-maker-btn');
+      const styleBtn = document.getElementById('lens-style-btn');
+      if (skuBtn) skuBtn.addEventListener('click', () => setLens('sku'));
+      if (makerBtn) makerBtn.addEventListener('click', () => setLens('maker'));
+      if (styleBtn) styleBtn.addEventListener('click', () => setLens('style'));
+
+      const vennCanvas = document.getElementById('venn-canvas');
+      if (vennCanvas) vennCanvas.addEventListener('click', handleVennClick);
+
+      document.querySelectorAll('.mission-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-mission-idx'));
+          if (!Number.isNaN(idx)) selectMission(idx);
+        });
+      });
+
+      const checkBtn = document.getElementById('check-answer-btn');
+      const clearBtn = document.getElementById('clear-picks-btn');
+      if (checkBtn) checkBtn.addEventListener('click', checkMissionAnswer);
+      if (clearBtn) clearBtn.addEventListener('click', clearMissionPicks);
+
+      window.addEventListener('resize', drawVennCanvas);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        bindEvents();
+        renderVisualiser();
+        renderMissions();
+      } catch (err) {
+        console.error('Error initializing Sets Lab:', err);
+      }
+    });
+  </script>
+</body>
+</html>
