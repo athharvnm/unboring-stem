@@ -428,6 +428,7 @@
         <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
           <div id="mission-heading" class="font-display font-bold text-lg text-zinc-900"></div>
           <p id="mission-text" class="text-sm text-zinc-600"></p>
+          <div id="mission-venn" class="pt-2 flex items-center gap-3 text-xs text-zinc-500"></div>
         </div>
 
         <!-- Drink Chips Grid -->
@@ -1002,9 +1003,10 @@
         const key = btn.getAttribute('data-slice');
         const active = key === state.activeSlice;
         btn.setAttribute('aria-pressed', String(active));
+        if (!btn.querySelector('svg')) btn.insertAdjacentHTML('afterbegin', miniVenn(key, 33));
         btn.className = active
-          ? 'slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center bg-zinc-900 text-white border-zinc-900'
-          : 'slice-btn tactile-btn px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center bg-stone-50 text-zinc-700 border-stone-200 hover:bg-stone-100';
+          ? 'slice-btn tactile-btn flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center bg-zinc-900 text-white border-zinc-900'
+          : 'slice-btn tactile-btn flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-xl font-mono text-xs font-bold border text-left sm:text-center bg-stone-50 text-zinc-700 border-stone-200 hover:bg-stone-100';
       });
     }
 
@@ -1184,6 +1186,24 @@
       all: ['ab', 'int', 'ba', 'out'], intersection: ['int'], diffAB: ['ab'], diffBA: ['ba'],
       symDiff: ['ab', 'ba'], union: ['ab', 'int', 'ba'], outside: ['out'],
     };
+
+    let miniVennId = 0;
+    function miniVenn(slice, w) {
+      const on = new Set(REGIONS[slice] || []);
+      const id = 'mv' + (++miniVennId);
+      const o = (k, hi, lo) => (on.has(k) ? hi : lo);
+      return `<svg viewBox="0 0 60 40" width="${w}" height="${Math.round((w * 2) / 3)}" class="shrink-0" aria-hidden="true">
+        <defs><clipPath id="${id}"><circle cx="22" cy="21" r="12" /></clipPath></defs>
+        <rect x="1" y="1" width="58" height="38" rx="5" fill="#78716c" fill-opacity="${o('out', 0.45, 0.07)}" stroke="#a8a29e" stroke-width="1" />
+        <circle cx="22" cy="21" r="12" fill="#4338ca" fill-opacity="${o('ab', 0.75, 0.1)}" />
+        <circle cx="38" cy="21" r="12" fill="#0d9488" fill-opacity="${o('ba', 0.75, 0.1)}" />
+        <circle cx="38" cy="21" r="12" fill="#fff" clip-path="url(#${id})" />
+        <circle cx="38" cy="21" r="12" fill="#d97706" fill-opacity="${o('int', 0.85, 0.15)}" clip-path="url(#${id})" />
+        <circle cx="22" cy="21" r="12" fill="none" stroke="#4338ca" stroke-width="1.2" />
+        <circle cx="38" cy="21" r="12" fill="none" stroke="#0d9488" stroke-width="1.2" />
+      </svg>`;
+    }
+    const MISSION_SLICES = ['intersection', 'diffAB', 'diffBA', 'symDiff', 'outside'];
 
     function getCounts() {
       const n = (f) => DRINKS.filter(f).length;
@@ -1371,6 +1391,8 @@
 
       if (headingEl) headingEl.textContent = mission.title;
       if (textEl) textEl.textContent = mission.prompt;
+      const vennEl = document.getElementById('mission-venn');
+      if (vennEl) vennEl.innerHTML = miniVenn(MISSION_SLICES[mission.id], 96) + '<span>Shaded region = the set you are looking for</span>';
 
       renderSolvedCount();
       renderMissionTabs();
