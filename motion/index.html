@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotionLab | Interactive Motion &amp; Forces Explorer</title>
+  <!-- Dynamic Favicon Placeholder -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <!-- Google Fonts: Newsreader (Serif Display), Inter (Sans UI), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            sand: '#F1EDE6',
+            ink: '#18222F',
+            muted: '#5A6778',
+            cobalt: '#2563EB',
+            coral: '#EA580C',
+            emerald: { DEFAULT: '#059669' },
+            amber: { DEFAULT: '#D97706' },
+          },
+          boxShadow: { xs: '0 1px 2px 0 rgba(15, 23, 42, 0.06)' },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base editorial daylight theme & smooth interactions */
+    body {
+      background-color: #FAF8F5;
+      color: #18222F;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Stabilize KaTeX formula boxes to prevent layout jitter & ensure high contrast readability */
+    .tex-box {
+      min-height: 2.75rem;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #0F172A;
+      padding: 0.25rem 0;
+    }
+
+    .tex-stat {
+      min-height: 1.75rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .tex-inline {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: baseline;
+    }
+
+    .katex {
+      font-size: 1.05em !important;
+      color: inherit;
+    }
+
+    /* Custom accessible range sliders for touch and desktop */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #2563EB;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover,
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+      background: #1D4ED8;
+    }
+
+    input[type="range"].accent-coral::-webkit-slider-thumb {
+      background: #EA580C;
+    }
+
+    input[type="range"].accent-emerald::-webkit-slider-thumb {
+      background: #059669;
+    }
+
+    /* Hide scrollbar on horizontal tab rail while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Canvas crisp rendering */
+    canvas {
+      touch-action: none;
+      user-select: none;
+    }
+    .calc-box { font-size: 0.8rem; color: #0F172A; line-height: 1.5; }
+    .calc-row { display: flex; gap: 0.6rem; align-items: center; padding: 0.3rem 0; border-bottom: 1px dashed #E2E8F0; }
+    .calc-tag { flex: 0 0 5.6rem; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; }
+    .calc-math { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+    .calc-where { margin-top: 0.55rem; display: grid; gap: 0.3rem; font-size: 11.5px; color: #334155; }
+    .calc-wh { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; }
+    .calc-w { display: flex; gap: 0.6rem; align-items: baseline; }
+    .calc-sym { flex: 0 0 4.4rem; text-align: right; color: #0F172A; }
+    :focus-visible { outline: 2px solid #2563EB !important; outline-offset: 2px; }
+    input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; background: currentColor; }
+    input[type=range]::-moz-range-track { height: 6px; border-radius: 999px; background: #E2E8F0; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Custom Brand Logo + Title -->
+        <div class="flex items-center justify-between">
+          <a href="#" onclick="switchLab(0); return false;" class="flex items-center gap-3 group focus:outline-none">
+            <!-- Custom Inline SVG Logo: Geometric Trajectory & Vector Emblem -->
+            <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center group-hover:border-cobalt transition-colors">
+              <svg id="brand-logo-svg" width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MotionLab Logo">
+                <rect x="2" y="2" width="32" height="32" rx="8" fill="#EFF6FF"/>
+                <path d="M7 27C11 11 21 11 27 25" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 3.5"/>
+                <path d="M7 27L19 12" stroke="#EA580C" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M14.5 12.2L19.4 11.5L19.2 16.4" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="18.5" r="3.4" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+                <line x1="6" y1="28.5" x2="30" y2="28.5" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-ink">MotionLab</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-cobalt">Grades 6+</span>
+              </div>
+              <p class="text-xs text-muted hidden sm:block">Visual Motion &amp; Forces Explorer</p>
+            </div>
+          </a>
+
+          <!-- Mobile Quick Challenge Badge -->
+          <div class="flex md:hidden items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1.5 rounded-xl shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+            <span class="text-xs font-semibold text-ink" id="mobile-score-badge">0 / 4 Solved</span>
+          </div>
+        </div>
+
+        <!-- Lab Navigation Pills -->
+        <nav aria-label="Physics Simulation Labs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+          <button onclick="switchLab(0)" id="tab-0" class="lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cobalt text-white shadow-sm">
+            1. Straight Line
+          </button>
+          <button onclick="switchLab(1)" id="tab-1" class="lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300">
+            2. Vectors &amp; River
+          </button>
+          <button onclick="switchLab(2)" id="tab-2" class="lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300">
+            3. Projectiles
+          </button>
+          <button onclick="switchLab(3)" id="tab-3" class="lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300">
+            4. Forces &amp; Turns
+          </button>
+
+          <!-- Desktop Challenge Progress Pill -->
+          <div class="hidden md:flex items-center gap-2 ml-2 pl-3 border-l border-slate-200">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald text-xs font-semibold">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              <span id="desktop-score-badge">0 / 4 Challenges</span>
+            </span>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+
+    <!-- ===================================================================== -->
+    <!-- LAB 1: STRAIGHT-LINE MOTION                                           -->
+    <!-- ===================================================================== -->
+    <section id="lab-0" class="lab-section space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">
+              <span>1D Kinematics</span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Straight-Line Motion &amp; Stopping Distance</h1>
+            <p class="text-sm sm:text-base text-muted mt-1 max-w-3xl">
+              Discover how speed, reaction time, and braking acceleration determine how far a vehicle travels before stopping, or switch to Free Fall to see Galileo's <span class="tex-inline" data-tex="1 : 3 : 5 : 7"></span> odd-number distance rule.
+            </p>
+          </div>
+          <div class="flex bg-sand p-1 rounded-xl self-start shrink-0 border border-slate-200/80">
+            <button onclick="setLab1Mode('car')" id="lab1-mode-car" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition">
+              Car Braking Mode
+            </button>
+            <button onclick="setLab1Mode('fall')" id="lab1-mode-fall" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition">
+              Galileo Free Fall
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left/Top: Simulation Canvas + Telemetry (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style="height: 290px;">
+              <canvas id="canvas-lab1" class="w-full h-full block"></canvas>
+              <div class="absolute top-3 left-3 flex flex-wrap gap-2 pointer-events-none">
+                <span id="lab1-status-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-white/95 border border-slate-200 text-ink shadow-xs">
+                  Ready to launch
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+              <div class="flex items-center gap-2">
+                <button onclick="startLab1()" class="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
+                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                  <span id="lab1-play-label">Run Test</span>
+                </button>
+                <button onclick="resetLab1()" class="px-4 py-2.5 rounded-xl bg-sand hover:bg-slate-200 text-ink text-sm font-semibold transition">
+                  Reset
+                </button>
+              </div>
+              <div class="text-xs text-muted flex items-center gap-1.5">
+                <span>Time:</span>
+                <span id="lab1-time-readout" class="font-bold text-ink tex-stat"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab1-stat1-label">Reaction Dist.</div>
+              <div class="text-base sm:text-lg font-bold text-amber mt-0.5 tex-stat" id="lab1-stat1-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab1-stat2-label">Braking Dist.</div>
+              <div class="text-base sm:text-lg font-bold text-coral mt-0.5 tex-stat" id="lab1-stat2-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab1-stat3-label">Total Distance</div>
+              <div class="text-base sm:text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab1-stat3-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab1-stat4-label">Instant Speed</div>
+              <div class="text-base sm:text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab1-stat4-val"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right/Bottom: Sliders, Derivation & Challenge (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+            <h2 class="font-serif text-lg font-bold text-ink">Experiment Controls</h2>
+
+            <div id="lab1-car-controls" class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label for="lab1-v0" class="font-medium text-ink">Initial Speed (<span class="tex-inline" data-tex="v_0"></span>)</label>
+                  <span class="font-semibold text-cobalt tex-stat" id="lab1-v0-readout"></span>
+                </div>
+                <input type="range" id="lab1-v0" min="5" max="35" step="1" value="20" oninput="updateLab1Params()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label for="lab1-tr" class="font-medium text-ink">Driver Reaction Time (<span class="tex-inline" data-tex="t_r"></span>)</label>
+                  <span class="font-semibold text-amber tex-stat" id="lab1-tr-readout"></span>
+                </div>
+                <input type="range" id="lab1-tr" class="accent-coral" min="0.1" max="1.5" step="0.1" value="0.6" oninput="updateLab1Params()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label for="lab1-dec" class="font-medium text-ink">Braking Deceleration (<span class="tex-inline" data-tex="|a|"></span>)</label>
+                  <span class="font-semibold text-coral tex-stat" id="lab1-dec-readout"></span>
+                </div>
+                <input type="range" id="lab1-dec" class="accent-coral" min="2.0" max="10.0" step="0.5" value="5.0" oninput="updateLab1Params()" />
+              </div>
+            </div>
+
+            <div id="lab1-fall-controls" class="hidden space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label for="lab1-g" class="font-medium text-ink">Planet Gravity (<span class="tex-inline" data-tex="g"></span>)</label>
+                  <span class="font-semibold text-cobalt tex-stat" id="lab1-g-readout"></span>
+                </div>
+                <input type="range" id="lab1-g" min="1.6" max="24.8" step="0.1" value="9.8" oninput="updateLab1Params()" />
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <button onclick="setLab1Gravity(1.6)" id="lab1-g-moon" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Moon (<span class="tex-inline" data-tex="1.6\text{ m/s}^2"></span>)</button>
+                  <button onclick="setLab1Gravity(3.7)" id="lab1-g-mars" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Mars (<span class="tex-inline" data-tex="3.7\text{ m/s}^2"></span>)</button>
+                  <button onclick="setLab1Gravity(9.8)" id="lab1-g-earth" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Earth (<span class="tex-inline" data-tex="9.8\text{ m/s}^2"></span>)</button>
+                  <button onclick="setLab1Gravity(24.8)" id="lab1-g-jupiter" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Jupiter (<span class="tex-inline" data-tex="24.8\text{ m/s}^2"></span>)</button>
+                </div>
+              </div>
+              <p class="text-xs text-muted leading-relaxed bg-sand/70 p-3 rounded-xl">
+                <strong>Galileo's Law of Odd Numbers:</strong> Dropped from rest, distances fallen in equal <span class="tex-inline" data-tex="1\text{ s}"></span> intervals follow <span class="tex-inline" data-tex="1 : 3 : 5 : 7"></span>.
+              </p>
+            </div>
+
+            <!-- Live Equation Box + Expandable Derivation -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-sans font-semibold uppercase text-muted">Kinematic Formula</span>
+                <button onclick="toggleDerivation(0)" id="deriv-btn-0" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1 focus:outline-none">
+                  <span>How did this formula come?</span>
+                  <svg id="deriv-icon-0" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                </button>
+              </div>
+              <div id="lab1-formula-text" class="calc-box text-ink" aria-live="polite"></div>
+              <div id="deriv-panel-0" class="hidden pt-2.5 mt-1 border-t border-slate-200/80 text-xs text-slate-700 space-y-2 leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- Try It Yourself Challenge Card -->
+          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber">Try It Yourself Challenge</span>
+              <span id="challenge-badge-0" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200">In Progress</span>
+            </div>
+            <p class="text-sm font-medium text-ink">
+              A crosswalk sits at <span class="tex-inline" data-tex="65.0\text{ m}"></span>. Tune initial speed, reaction time, and braking in <strong>Car Braking Mode</strong> so the car stops between <span class="tex-inline" data-tex="58\text{ m}"></span> and <span class="tex-inline" data-tex="65\text{ m}"></span> without crossing the line.
+            </p>
+            <p id="challenge-feedback-0" class="text-xs text-muted">
+              Press "Run Test" to check your stopping distance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LAB 2: VECTORS & RIVER CROSSING                                       -->
+    <!-- ===================================================================== -->
+    <section id="lab-1" class="lab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">
+              <span>Scalars &amp; Vectors</span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Vector Explorer &amp; Boat Across a River</h1>
+            <p class="text-sm sm:text-base text-muted mt-1 max-w-3xl">
+              Vectors carry both magnitude and direction. Drag the arrow tips for <span class="tex-inline" data-tex="\vec{A}"></span> and <span class="tex-inline" data-tex="\vec{B}"></span> on the grid, or switch to River Boat mode to see how river current shifts a boat's path.
+            </p>
+          </div>
+          <div class="flex bg-sand p-1 rounded-xl self-start shrink-0 border border-slate-200/80">
+            <button onclick="setLab2Mode('sandbox')" id="lab2-mode-sandbox" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition">
+              Vector Sandbox
+            </button>
+            <button onclick="setLab2Mode('river')" id="lab2-mode-river" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition">
+              River Boat Crossing
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style="height: 360px;">
+              <canvas id="canvas-lab2" class="w-full h-full block"></canvas>
+              <div class="absolute top-3 left-3 pointer-events-none">
+                <span id="lab2-hint-pill" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/95 border border-slate-200 text-ink shadow-xs">
+                  Tip: Drag the blue (A) or orange (B) arrow tips.
+                </span>
+              </div>
+            </div>
+
+            <div id="lab2-river-buttons" class="hidden flex items-center justify-between gap-2 mt-3">
+              <div class="flex items-center gap-2">
+                <button onclick="toggleRiverAnim()" class="px-4 py-2 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold transition">
+                  <span id="lab2-river-btn-text">Sail Boat</span>
+                </button>
+                <button onclick="resetRiverBoat()" class="px-4 py-2 rounded-xl bg-sand hover:bg-slate-200 text-ink text-sm font-semibold transition">
+                  Reset
+                </button>
+              </div>
+              <div class="text-xs text-muted flex items-center gap-1">
+                <span>River Width:</span>
+                <span class="font-bold text-ink tex-stat" id="lab2-width-tex"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab2-s1-lbl">Vector A</div>
+              <div class="text-base sm:text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab2-s1-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab2-s2-lbl">Vector B</div>
+              <div class="text-base sm:text-lg font-bold text-coral mt-0.5 tex-stat" id="lab2-s2-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab2-s3-lbl">Resultant |R|</div>
+              <div class="text-base sm:text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab2-s3-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab2-s4-lbl">Resultant Angle</div>
+              <div class="text-base sm:text-lg font-bold text-ink mt-0.5 tex-stat" id="lab2-s4-val"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+            <h2 class="font-serif text-lg font-bold text-ink">Vector Controls</h2>
+
+            <div id="lab2-sandbox-controls" class="space-y-4">
+              <div class="flex gap-2">
+                <button onclick="setLab2Op('add')" id="lab2-op-add" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cobalt text-white transition">
+                  Addition (<span class="tex-inline" data-tex="\vec{A}+\vec{B}"></span>)
+                </button>
+                <button onclick="setLab2Op('sub')" id="lab2-op-sub" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink hover:bg-slate-200 transition">
+                  Subtraction (<span class="tex-inline" data-tex="\vec{A}-\vec{B}"></span>)
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-sm font-medium text-ink">Show Parallelogram Law</span>
+                <input type="checkbox" id="lab2-para-toggle" checked onchange="drawLab2()" class="w-5 h-5 rounded accent-cobalt cursor-pointer" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label class="text-xs font-semibold text-cobalt block mb-1"><span class="tex-inline" data-tex="|\vec{A}|"></span>: <span id="lab2-amag-lbl" class="tex-stat inline-flex"></span></label>
+                  <input type="range" id="lab2-amag" min="1" max="6" step="0.5" value="5" oninput="syncLab2FromSliders('A','mag')" />
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-cobalt block mb-1"><span class="tex-inline" data-tex="\theta_A"></span>: <span id="lab2-aang-lbl" class="tex-stat inline-flex"></span></label>
+                  <input type="range" id="lab2-aang" min="-180" max="180" step="1" value="0" oninput="syncLab2FromSliders('A','ang')" />
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-coral block mb-1"><span class="tex-inline" data-tex="|\vec{B}|"></span>: <span id="lab2-bmag-lbl" class="tex-stat inline-flex"></span></label>
+                  <input type="range" id="lab2-bmag" class="accent-coral" min="1" max="6" step="0.5" value="4" oninput="syncLab2FromSliders('B','mag')" />
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-coral block mb-1"><span class="tex-inline" data-tex="\theta_B"></span>: <span id="lab2-bang-lbl" class="tex-stat inline-flex"></span></label>
+                  <input type="range" id="lab2-bang" class="accent-coral" min="-180" max="180" step="1" value="90" oninput="syncLab2FromSliders('B','ang')" />
+                </div>
+              </div>
+            </div>
+
+            <div id="lab2-river-controls" class="hidden space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <label class="font-medium text-ink">Boat Speed in Still Water (<span class="tex-inline" data-tex="v_b"></span>)</label>
+                  <span class="font-semibold text-cobalt tex-stat" id="lab2-vb-val"></span>
+                </div>
+                <input type="range" id="lab2-vb" min="2" max="10" step="0.5" value="5" oninput="updateRiverParams()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <label class="font-medium text-ink">River Current Speed (<span class="tex-inline" data-tex="v_r"></span>)</label>
+                  <span class="font-semibold text-coral tex-stat" id="lab2-vr-val"></span>
+                </div>
+                <input type="range" id="lab2-vr" class="accent-coral" min="0" max="8" step="0.5" value="3" oninput="updateRiverParams()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <label class="font-medium text-ink">Boat Steering Angle (<span class="tex-inline" data-tex="\theta_b"></span>)</label>
+                  <span class="font-semibold text-emerald tex-stat" id="lab2-btheta-val"></span>
+                </div>
+                <input type="range" id="lab2-btheta" class="accent-emerald" min="-60" max="60" step="1" value="0" oninput="updateRiverParams()" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-sans font-semibold uppercase text-muted">Vector Relation</span>
+                <button onclick="toggleDerivation(1)" id="deriv-btn-1" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1 focus:outline-none">
+                  <span>How did this formula come?</span>
+                  <svg id="deriv-icon-1" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                </button>
+              </div>
+              <div id="lab2-formula-text" class="calc-box text-ink" aria-live="polite"></div>
+              <div id="deriv-panel-1" class="hidden pt-2.5 mt-1 border-t border-slate-200/80 text-xs text-slate-700 space-y-2 leading-relaxed"></div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber">Try It Yourself Challenge</span>
+              <span id="challenge-badge-1" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200">In Progress</span>
+            </div>
+            <p class="text-sm font-medium text-ink">
+              Switch to <strong>River Boat Crossing</strong> mode. With <span class="tex-inline" data-tex="v_b = 5.0\text{ m/s}"></span> and <span class="tex-inline" data-tex="v_r = 3.0\text{ m/s}"></span>, aim upstream so the boat crosses with <span class="tex-inline" data-tex="0.0\text{ m}"></span> sideways drift.
+            </p>
+            <p id="challenge-feedback-1" class="text-xs text-muted">
+              Hint: Aim upstream (negative angle) so the sideways velocity component cancels <span class="tex-inline" data-tex="v_r"></span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LAB 3: PROJECTILE MOTION                                              -->
+    <!-- ===================================================================== -->
+    <section id="lab-2" class="lab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">
+              <span>2D Projectile Motion</span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Projectile Launcher &amp; Complementary Angles</h1>
+            <p class="text-sm sm:text-base text-muted mt-1 max-w-3xl">
+              Watch how horizontal velocity <span class="tex-inline" data-tex="v_x"></span> stays constant while gravity changes vertical velocity <span class="tex-inline" data-tex="v_y"></span>, tracing a symmetric parabola.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start shrink-0">
+            <button onclick="toggleComplementary()" id="lab3-comp-btn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink border border-slate-200 hover:bg-slate-200 transition">
+              Compare <span class="tex-inline" data-tex="90^\circ - \theta_0"></span> Ghost Arc
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style="height: 310px;">
+              <canvas id="canvas-lab3" class="w-full h-full block"></canvas>
+              <div class="absolute top-3 left-3 flex flex-wrap gap-2 pointer-events-none">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/95 border border-slate-200 text-cobalt">
+                  <span class="tex-inline" data-tex="v_x\text{ constant}"></span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/95 border border-slate-200 text-coral">
+                  <span class="tex-inline" data-tex="a_y = -g"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+              <div class="flex items-center gap-2">
+                <button onclick="fireProjectile()" class="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
+                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                  Launch Projectile
+                </button>
+                <button onclick="clearProjectileTrails()" class="px-4 py-2.5 rounded-xl bg-sand hover:bg-slate-200 text-ink text-sm font-semibold transition">
+                  Clear Paths
+                </button>
+              </div>
+              <div class="text-xs text-muted flex items-center gap-1">
+                <span>Target Zone:</span>
+                <span class="font-bold text-emerald tex-stat" id="lab3-target-tex"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted">Max Height (<span class="tex-inline" data-tex="h_m"></span>)</div>
+              <div class="text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab3-hm-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted">Time of Flight (<span class="tex-inline" data-tex="T"></span>)</div>
+              <div class="text-lg font-bold text-amber mt-0.5 tex-stat" id="lab3-tf-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted">Horizontal Range (<span class="tex-inline" data-tex="R"></span>)</div>
+              <div class="text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab3-r-val"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+            <h2 class="font-serif text-lg font-bold text-ink">Launcher Settings</h2>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <label for="lab3-v0" class="font-medium text-ink">Launch Speed (<span class="tex-inline" data-tex="v_0"></span>)</label>
+                <span class="font-semibold text-cobalt tex-stat" id="lab3-v0-val"></span>
+              </div>
+              <input type="range" id="lab3-v0" min="10" max="35" step="1" value="25" oninput="updateLab3Params()" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <label for="lab3-ang" class="font-medium text-ink">Launch Angle (<span class="tex-inline" data-tex="\theta_0"></span>)</label>
+                <span class="font-semibold text-coral tex-stat" id="lab3-ang-val"></span>
+              </div>
+              <input type="range" id="lab3-ang" class="accent-coral" min="10" max="85" step="1" value="35" oninput="updateLab3Params()" />
+              <div class="flex gap-2 mt-2">
+                <button onclick="setLab3Angle(30)" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink"><span class="tex-inline" data-tex="30^\circ"></span></button>
+                <button onclick="setLab3Angle(45)" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink"><span class="tex-inline" data-tex="45^\circ"></span> (Max)</button>
+                <button onclick="setLab3Angle(60)" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink"><span class="tex-inline" data-tex="60^\circ"></span></button>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-sm font-medium text-ink block mb-1.5">Environment Gravity (<span class="tex-inline" data-tex="g"></span>)</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="setLab3Gravity(9.8, 'Earth')" id="lab3-g-earth" class="py-2 rounded-xl text-xs font-semibold bg-cobalt text-white">Earth (<span class="tex-inline" data-tex="9.8"></span>)</button>
+                <button onclick="setLab3Gravity(3.7, 'Mars')" id="lab3-g-mars" class="py-2 rounded-xl text-xs font-semibold bg-sand text-ink hover:bg-slate-200">Mars (<span class="tex-inline" data-tex="3.7"></span>)</button>
+                <button onclick="setLab3Gravity(1.6, 'Moon')" id="lab3-g-moon" class="py-2 rounded-xl text-xs font-semibold bg-sand text-ink hover:bg-slate-200">Moon (<span class="tex-inline" data-tex="1.6"></span>)</button>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-sans font-semibold uppercase text-muted">Range Formula</span>
+                <button onclick="toggleDerivation(2)" id="deriv-btn-2" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1 focus:outline-none">
+                  <span>How did this formula come?</span>
+                  <svg id="deriv-icon-2" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                </button>
+              </div>
+              <div id="lab3-formula-text" class="calc-box text-ink" aria-live="polite"></div>
+              <div id="deriv-panel-2" class="hidden pt-2.5 mt-1 border-t border-slate-200/80 text-xs text-slate-700 space-y-2 leading-relaxed"></div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber">Try It Yourself Challenge</span>
+              <span id="challenge-badge-2" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200">In Progress</span>
+            </div>
+            <p class="text-sm font-medium text-ink">
+              On <strong>Earth</strong> (<span class="tex-inline" data-tex="g = 9.8\text{ m/s}^2"></span>), hit the target at <span class="tex-inline" data-tex="60.0\text{ m}"></span> (within <span class="tex-inline" data-tex="\pm 2\text{ m}"></span>) using <strong>two different launch angles</strong>.
+            </p>
+            <p id="challenge-feedback-2" class="text-xs text-muted">
+              Hits logged: <span class="tex-inline" data-tex="0 / 2"></span> distinct angles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LAB 4: FORCES, FRICTION & BANKED TURNS                                -->
+    <!-- ===================================================================== -->
+    <section id="lab-3" class="lab-section hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">
+              <span>Forces &amp; Circular Motion</span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Free-Body Forces, Ramp Friction &amp; Banked Turns</h1>
+            <p class="text-sm sm:text-base text-muted mt-1 max-w-3xl">
+              Explore how static friction holds a block on an inclined ramp up to a critical angle, or test why banked roads help vehicles round curves safely.
+            </p>
+          </div>
+          <div class="flex bg-sand p-1 rounded-xl self-start shrink-0 border border-slate-200/80">
+            <button onclick="setLab4Mode('ramp')" id="lab4-mode-ramp" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition">
+              (a) Ramp &amp; Friction
+            </button>
+            <button onclick="setLab4Mode('banked')" id="lab4-mode-banked" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition">
+              (b) Banked Road Turn
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style="height: 320px;">
+              <canvas id="canvas-lab4" class="w-full h-full block"></canvas>
+              <div class="absolute top-3 left-3 pointer-events-none">
+                <span id="lab4-state-pill" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald shadow-xs">
+                  STATIC EQUILIBRIUM
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-muted">
+              <div class="flex flex-wrap gap-3">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-cobalt"></span> Normal (<span class="tex-inline" data-tex="N"></span>)</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-coral"></span> Gravity (<span class="tex-inline" data-tex="mg"></span>)</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald"></span> Friction (<span class="tex-inline" data-tex="f_s"></span>)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleLab4Play()" id="lab4-play-btn" class="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
+                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                  <span id="lab4-play-label">Release Block</span>
+                </button>
+                <button onclick="resetLab4()" class="px-4 py-2.5 rounded-xl bg-sand hover:bg-slate-200 text-ink text-sm font-semibold transition">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab4-s1-lbl">Gravity Down Ramp</div>
+              <div class="text-lg font-bold text-coral mt-0.5 tex-stat" id="lab4-s1-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab4-s2-lbl">Max Static Friction</div>
+              <div class="text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab4-s2-val"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
+              <div class="text-[11px] font-semibold uppercase text-muted" id="lab4-s3-lbl">Acceleration</div>
+              <div class="text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab4-s3-val"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+            <h2 class="font-serif text-lg font-bold text-ink">Force Parameters</h2>
+
+            <div id="lab4-ramp-controls" class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label class="font-medium text-ink">Ramp Tilt Angle (<span class="tex-inline" data-tex="\theta"></span>)</label>
+                  <span class="font-semibold text-cobalt tex-stat" id="lab4-theta-val"></span>
+                </div>
+                <input type="range" id="lab4-theta" min="0" max="45" step="1" value="15" oninput="updateLab4Params()" />
+              </div>
+
+              <div>
+                <label class="text-sm font-medium text-ink block mb-1.5">Surface Material (<span class="tex-inline" data-tex="\mu_s / \mu_k"></span>)</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button onclick="setLab4Surface(0.15, 0.10, 'Ice')" id="lab4-surf-ice" class="py-2 px-2 rounded-xl text-xs font-semibold bg-sand text-ink hover:bg-slate-200">Ice (<span class="tex-inline" data-tex="0.15"></span>)</button>
+                  <button onclick="setLab4Surface(0.35, 0.25, 'Wood')" id="lab4-surf-wood" class="py-2 px-2 rounded-xl text-xs font-semibold bg-cobalt text-white">Wood (<span class="tex-inline" data-tex="0.35"></span>)</button>
+                  <button onclick="setLab4Surface(0.70, 0.55, 'Rubber')" id="lab4-surf-rubber" class="py-2 px-2 rounded-xl text-xs font-semibold bg-sand text-ink hover:bg-slate-200">Rubber (<span class="tex-inline" data-tex="0.70"></span>)</button>
+                </div>
+                <p id="lab4-mu-readout" class="text-xs text-muted mt-2 tex-stat"></p>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label class="font-medium text-ink">Block Mass (<span class="tex-inline" data-tex="m"></span>)</label>
+                  <span class="font-semibold text-ink tex-stat" id="lab4-mass-val"></span>
+                </div>
+                <input type="range" id="lab4-mass" min="2" max="20" step="1" value="10" oninput="updateLab4Params()" />
+                <p class="text-xs text-muted mt-1.5">Try it: does changing the mass change the critical angle?</p>
+              </div>
+            </div>
+
+            <div id="lab4-banked-controls" class="hidden space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label class="font-medium text-ink">Car Speed (<span class="tex-inline" data-tex="v"></span>)</label>
+                  <span class="font-semibold text-cobalt tex-stat" id="lab4-carspeed-val"></span>
+                </div>
+                <input type="range" id="lab4-carspeed" min="5" max="40" step="1" value="20" oninput="updateLab4Params()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label class="font-medium text-ink">Road Bank Angle (<span class="tex-inline" data-tex="\theta"></span>)</label>
+                  <span class="font-semibold text-coral tex-stat" id="lab4-bankang-val"></span>
+                </div>
+                <input type="range" id="lab4-bankang" class="accent-coral" min="0" max="35" step="1" value="15" oninput="updateLab4Params()" />
+              </div>
+
+              <p class="text-xs text-muted bg-sand/70 p-3 rounded-xl">
+                Turn radius <span class="tex-inline" data-tex="R = 100\text{ m}"></span>, tire friction <span class="tex-inline" data-tex="\mu_s = 0.30"></span>. Banking lets the Normal force's inward component assist circular motion.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-sans font-semibold uppercase text-muted">Key Relation</span>
+                <button onclick="toggleDerivation(3)" id="deriv-btn-3" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1 focus:outline-none">
+                  <span>How did this formula come?</span>
+                  <svg id="deriv-icon-3" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                </button>
+              </div>
+              <div id="lab4-formula-text" class="calc-box text-ink" aria-live="polite"></div>
+              <div id="deriv-panel-3" class="hidden pt-2.5 mt-1 border-t border-slate-200/80 text-xs text-slate-700 space-y-2 leading-relaxed"></div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber">Try It Yourself Challenge</span>
+              <span id="challenge-badge-3" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200">In Progress</span>
+            </div>
+            <p class="text-sm font-medium text-ink">
+              In <strong>Ramp &amp; Friction</strong> mode with <strong>Wood</strong> (<span class="tex-inline" data-tex="\mu_s = 0.35"></span>), find the <strong>smallest whole-degree ramp angle</strong> at which static friction is overcome and the block starts to slide.
+            </p>
+            <p id="challenge-feedback-3" class="text-xs text-muted">
+              Increase the ramp angle from <span class="tex-inline" data-tex="15^\circ"></span> upward and watch the forces.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Compact Educational Footer -->
+  <footer class="border-t border-slate-200/80 bg-white/70 mt-10 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <div class="flex items-center gap-2">
+        <span class="font-serif font-bold text-ink text-sm">MotionLab</span>
+        <span>•</span>
+        <span>Interactive Mechanics &amp; Forces Explorer for Curious Learners</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-ink">
+        <button onclick="toggleNotationGuide()" id="notation-guide-btn" class="font-semibold text-cobalt hover:underline focus:outline-none">
+          Symbols &amp; Units Guide
+        </button>
+        <span class="tex-inline" data-tex="g = 9.8\text{ m/s}^2"></span>
+      </div>
+    </div>
+
+    <!-- Expandable Symbols & Units Guide -->
+    <div id="notation-guide-panel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-3 text-xs text-slate-700 leading-relaxed">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-base font-bold text-ink">Symbols &amp; Units Guide</h2>
+          <button onclick="toggleNotationGuide()" class="text-muted hover:text-ink font-semibold">Close</button>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2">
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="\vec{A}"></span><span>A vector: it has a size <em>and</em> a direction.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="|\vec{A}|"></span><span>The magnitude (size) of vector A.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="v_0,\ \theta_0"></span><span>Starting speed and starting angle.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="g = 9.8\text{ m/s}^2"></span><span>Gravity on Earth: speed grows by 9.8 m/s every second.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="\mu_s,\ \mu_k"></span><span>Static and kinetic friction coefficients (how grippy a surface is).</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="N"></span><span>Normal force: the push of a surface, perpendicular to it. Also the unit newton.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="\text{m/s}^2"></span><span>Metres per second per second (acceleration).</span></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- SIMULATION ENGINE & INTERACTIVE LOGIC                                   -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // MotionLab engine (rewritten: correct TeX escaping, real kinematics,
+    // auto-scaling canvases, accessible controls)
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+    const DEG = Math.PI / 180;
+
+    // Older browsers: ctx.roundRect polyfill
+    if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+        const rr = Math.min(typeof r === 'number' ? r : 0, w / 2, h / 2);
+        this.moveTo(x + rr, y);
+        this.arcTo(x + w, y, x + w, y + h, rr);
+        this.arcTo(x + w, y + h, x, y + h, rr);
+        this.arcTo(x, y + h, x, y, rr);
+        this.arcTo(x, y, x + w, y, rr);
+        this.closePath();
+      };
+    }
+
+    // Format helper: never print "-0.0"
+    function fmt(x, d = 1) {
+      const s = Number(x).toFixed(d);
+      return /^-0(\.0+)?$/.test(s) ? s.slice(1) : s;
+    }
+
+    // -------------------------------------------------------------------------
+    // 0. KATEX HELPERS
+    //    All TeX strings are written with proper escaping (\\text in normal
+    //    template literals, or String.raw). No "repair" step is needed.
+    // -------------------------------------------------------------------------
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function plainTex(latex) {
+      const rules = [
+        [/\\underbrace\{([^{}]*)\}_\{[^{}]*\}/g, '$1'],
+        [/\\text\{([^{}]*)\}/g, '$1'],
+        [/\\operatorname\{([^{}]*)\}/g, '$1'],
+        [/\\(?:vec|overrightarrow)\{([^{}]*)\}/g, '$1\u20D7'],
+        [/\\hat\{([^{}]*)\}/g, '$1\u0302'],
+        [/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)'],
+        [/\\sqrt\{([^{}]*)\}/g, '\u221A($1)'],
+        [/\^\\circ/g, '\u00B0'],
+        [/\\theta/g, '\u03B8'], [/\\mu/g, '\u03BC'], [/\\Delta/g, '\u0394'],
+        [/\\pm/g, '\u00B1'], [/\\infty/g, '\u221E'], [/\\perp/g, '\u22A5'],
+        [/\\parallel/g, '\u2225'], [/\\approx/g, '\u2248'], [/\\le(?![a-z])/g, '\u2264'],
+        [/\\ge(?![a-z])/g, '\u2265'], [/\\implies/g, '\u27F9'], [/\\cdot/g, '\u00B7'],
+        [/\\(?:quad|;|,|!)/g, ' '], [/\\Big\//g, '/'], [/\\(?:left|right)/g, ''],
+        [/\\([a-zA-Z]+)/g, '$1'],
+        [/\^2/g, '\u00B2'], [/\^\{([^{}]*)\}/g, '^$1'],
+        [/_\{([^{}]*)\}/g, '$1'], [/_([A-Za-z0-9])/g, '$1'],
+        [/[{}]/g, ''],
+      ];
+      return rules.reduce((s, [re, rep]) => s.replace(re, rep), String(latex));
+    }
+
+    function renderTex(latex, displayMode = false) {
+      const src = String(latex);
+      try {
+        if (window.katex && typeof window.katex.renderToString === 'function') {
+          return window.katex.renderToString(src, {
+            displayMode: Boolean(displayMode),
+            throwOnError: true,
+            strict: false,
+          });
+        }
+      } catch (err) {
+        console.warn('KaTeX fallback for:', src, err && err.message);
+      }
+      return escapeHtml(plainTex(src));
+    }
+
+    function setTex(id, latex) {
+      const el = $(id);
+      if (el) el.innerHTML = renderTex(latex);
+    }
+    const setTexContent = setTex;
+
+    function hydrateTex(root = document) {
+      root.querySelectorAll('[data-tex]').forEach((node) => {
+        node.innerHTML = renderTex(node.getAttribute('data-tex'), node.getAttribute('data-tex-block') === 'true');
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // CALCULATION DISPLAY: every formula is shown as
+    //   Formula -> Put in the numbers -> Result, followed by a plain-language
+    //   "Where:" list that explains every symbol and term (with its current value).
+    // -------------------------------------------------------------------------
+    const tx = String.raw;                       // write TeX without doubling backslashes
+    const par = (x, d = 1) => (x < 0 ? `(${fmt(x, d)})` : fmt(x, d));   // wrap negatives: 5 - (-3)
+
+    function showCalc(id, { rows, where }) {
+      const el = $(id);
+      if (!el) return;
+      const rowHtml = rows.map(([tag, latex]) =>
+        `<div class="calc-row"><span class="calc-tag">${escapeHtml(tag)}</span><span class="calc-math">${renderTex(latex)}</span></div>`).join('');
+      const whereHtml = (where && where.length)
+        ? `<div class="calc-where"><div class="calc-wh">Where:</div>${where.map(([sym, meaning, val]) =>
+            `<div class="calc-w"><span class="calc-sym">${renderTex(sym)}</span><span>${meaning}${val ? ` <strong>(${val})</strong>` : ''}</span></div>`).join('')}</div>`
+        : '';
+      el.innerHTML = rowHtml + whereHtml;
+    }
+
+    function toggleNotationGuide() {
+      const panel = $('notation-guide-panel');
+      const btn = $('notation-guide-btn');
+      if (!panel) return;
+      const isHidden = panel.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+      if (!isHidden) hydrateTex(panel);
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. GLOBAL STATE, FAVICON, SEGMENTED CONTROLS & TAB NAVIGATION
+    // -------------------------------------------------------------------------
+    let activeLab = 0;
+    const solvedChallenges = new Set();
+    const derivationOpen = [false, false, false, false];
+
+    (function syncFaviconWithLogo() {
+      try {
+        const logoSvg = $('brand-logo-svg');
+        const faviconLink = $('dynamic-favicon');
+        if (logoSvg && faviconLink) {
+          faviconLink.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(logoSvg));
+        }
+      } catch (err) {
+        console.warn('Favicon sync error:', err);
+      }
+    })();
+
+    const SEG_ON = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition';
+    const SEG_OFF = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition';
+    function setSegmented(activeId, otherId) {
+      const a = $(activeId);
+      const b = $(otherId);
+      if (a) { a.className = SEG_ON; a.setAttribute('aria-pressed', 'true'); }
+      if (b) { b.className = SEG_OFF; b.setAttribute('aria-pressed', 'false'); }
+    }
+
+    const TAB_ON = 'lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cobalt text-white shadow-sm';
+    const TAB_OFF = 'lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300';
+
+    function updateScoreBadges() {
+      const n = solvedChallenges.size;
+      const d = $('desktop-score-badge');
+      const m = $('mobile-score-badge');
+      if (d) d.textContent = `${n} / 4 Challenges`;
+      if (m) m.textContent = `${n} / 4 Solved`;
+    }
+
+    function markChallengeSolved(labIndex, messageHtml) {
+      if (!solvedChallenges.has(labIndex)) {
+        solvedChallenges.add(labIndex);
+        updateScoreBadges();
+      }
+      const badge = $(`challenge-badge-${labIndex}`);
+      const feedback = $(`challenge-feedback-${labIndex}`);
+      if (badge) {
+        badge.textContent = 'Solved';
+        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald border border-emerald-300';
+      }
+      if (feedback && messageHtml) {
+        feedback.innerHTML = messageHtml;
+        feedback.className = 'text-xs font-semibold text-emerald';
+      }
+    }
+
+    // Non-solving feedback (never overwrites a "Solved" message)
+    function setFeedback(labIndex, html, tone = 'info') {
+      if (solvedChallenges.has(labIndex)) return;
+      const fb = $(`challenge-feedback-${labIndex}`);
+      if (!fb) return;
+      fb.innerHTML = html;
+      fb.className = tone === 'warn' ? 'text-xs font-medium text-coral'
+        : tone === 'ok' ? 'text-xs font-semibold text-emerald'
+        : 'text-xs text-muted';
+    }
+
+    function renderDerivation(labIndex) {
+      if (labIndex === 0) renderLab1Derivation();
+      if (labIndex === 1) renderLab2Derivation();
+      if (labIndex === 2) renderLab3Derivation();
+      if (labIndex === 3) renderLab4Derivation();
+    }
+
+    function toggleDerivation(labIndex) {
+      derivationOpen[labIndex] = !derivationOpen[labIndex];
+      const panel = $(`deriv-panel-${labIndex}`);
+      const icon = $(`deriv-icon-${labIndex}`);
+      const btn = $(`deriv-btn-${labIndex}`);
+      if (panel) panel.classList.toggle('hidden', !derivationOpen[labIndex]);
+      if (icon) icon.style.transform = derivationOpen[labIndex] ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (btn) btn.setAttribute('aria-expanded', String(derivationOpen[labIndex]));
+      if (derivationOpen[labIndex]) renderDerivation(labIndex);
+    }
+
+    function drawActive() {
+      if (activeLab === 0) drawLab1();
+      if (activeLab === 1) drawLab2();
+      if (activeLab === 2) drawLab3();
+      if (activeLab === 3) drawLab4();
+    }
+
+    function switchLab(index) {
+      activeLab = index;
+      document.querySelectorAll('.lab-section').forEach((sec, i) => sec.classList.toggle('hidden', i !== index));
+      document.querySelectorAll('.lab-tab').forEach((tab, i) => {
+        tab.className = i === index ? TAB_ON : TAB_OFF;
+        if (i === index) tab.setAttribute('aria-current', 'page');
+        else tab.removeAttribute('aria-current');
+      });
+      resizeAllCanvases();
+      drawActive();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resizeCanvasToDisplaySize(canvas) {
+      if (!canvas) return false;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return false;
+      const dpr = window.devicePixelRatio || 1;
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+        return true;
+      }
+      return false;
+    }
+
+    function resizeAllCanvases() {
+      ['canvas-lab1', 'canvas-lab2', 'canvas-lab3', 'canvas-lab4'].forEach((id) => resizeCanvasToDisplaySize($(id)));
+    }
+
+    // Returns a prepared 2D context in CSS-pixel coordinates, or null if hidden
+    function prepCanvas(id) {
+      const canvas = $(id);
+      if (!canvas) return null;
+      resizeCanvasToDisplaySize(canvas);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      if (!w || !h) return null;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.setLineDash([]);
+      ctx.textAlign = 'left';
+      return { ctx, w, h };
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, dashed = false, head = 9) {
+      if (Math.hypot(x2 - x1, y2 - y1) < 1.5) return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = lineWidth;
+      if (dashed) ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Draw a small text label with a soft white halo so it stays readable on any background
+    function drawLabel(ctx, text, x, y, color, align = 'left', font = '700 11px Inter, sans-serif') {
+      ctx.save();
+      ctx.font = font;
+      ctx.textAlign = align;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+      ctx.restore();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. LAB 1: STRAIGHT-LINE MOTION & FREE FALL
+    // -------------------------------------------------------------------------
+    const FALL_TIME = 4.5;       // free-fall tower is sized so every planet takes 4.5 s to land
+    const CROSSWALK_M = 65;
+    const ZONE_MIN_M = 58;
+
+    const lab1State = { mode: 'car', v0: 20, tr: 0.6, dec: 5.0, g: 9.8, running: false, simTime: 0, lastFrameTs: null };
+
+    function renderLab1Derivation() {
+      const panel = $('deriv-panel-0');
+      if (!panel || !derivationOpen[0]) return;
+      if (lab1State.mode === 'car') {
+        const { v0, tr, dec } = lab1State;
+        const d1 = (v0 * tr).toFixed(1), d2 = ((v0 * v0) / (2 * dec)).toFixed(1), tot = (v0 * tr + (v0 * v0) / (2 * dec)).toFixed(1);
+        panel.innerHTML = String.raw`
+          <div><strong>1. While the driver reacts (no braking yet):</strong> the car keeps its full speed <span class="tex-inline" data-tex="v_0"></span>, so it simply covers <em>speed &times; time</em>:<br><span class="tex-inline" data-tex="d_1 = v_0 t_r = ${v0}\text{ m/s}\times ${tr}\text{ s} = ${d1}\text{ m}"></span></div>
+          <div><strong>2. While braking:</strong> the car loses <span class="tex-inline" data-tex="|a| = ${dec}\text{ m/s}^2"></span> of speed every second until it stops. The rule <span class="tex-inline" data-tex="v^2 = v_0^2 - 2|a|d_2"></span> (final speed <span class="tex-inline" data-tex="v"></span> is 0 at the stop) rearranges to:<br><span class="tex-inline" data-tex="d_2 = \frac{v_0^2}{2|a|} = \frac{(${v0}\text{ m/s})^2}{2\times ${dec}\text{ m/s}^2} = ${d2}\text{ m}"></span><br>This is also the area of the coral triangle on the <em>speed&ndash;time</em> graph.</div>
+          <div><strong>3. Add both stages:</strong> <span class="tex-inline" data-tex="d_{\text{stop}} = d_1 + d_2 = ${d1} + ${d2} = ${tot}\text{ m}"></span>. Because speed is <em>squared</em> in step 2, doubling your speed makes the braking distance 4 times longer.</div>`;
+      } else {
+        const g = lab1State.g, u = 0.5 * g;
+        panel.innerHTML = String.raw`
+          <div><strong>1. Distance fallen:</strong> The ball starts from rest and gains <span class="tex-inline" data-tex="g = ${g.toFixed(1)}\text{ m/s}^2"></span> of speed each second, so after time <span class="tex-inline" data-tex="t"></span> it has fallen <span class="tex-inline" data-tex="y = \frac{1}{2}gt^2"></span>. After 1 s: <span class="tex-inline" data-tex="\frac{1}{2}\times ${g.toFixed(1)}\times 1^2 = ${u.toFixed(1)}\text{ m}"></span>.</div>
+          <div><strong>2. Total after each second:</strong> t = 1, 2, 3, 4 s gives <span class="tex-inline" data-tex="1^2, 2^2, 3^2, 4^2 = 1, 4, 9, 16"></span> lots of <span class="tex-inline" data-tex="\frac{1}{2}g = ${u.toFixed(1)}\text{ m}"></span>, i.e. <span class="tex-inline" data-tex="${u.toFixed(1)},\ ${(4 * u).toFixed(1)},\ ${(9 * u).toFixed(1)},\ ${(16 * u).toFixed(1)}\text{ m}"></span>.</div>
+          <div><strong>3. Drop during each separate second:</strong> subtract neighbours: <span class="tex-inline" data-tex="4-1=3,\ 9-4=5,\ 16-9=7"></span>. So the drops are in the ratio <span class="tex-inline" data-tex="1:3:5:7"></span> (here <span class="tex-inline" data-tex="${u.toFixed(1)},\ ${(3 * u).toFixed(1)},\ ${(5 * u).toFixed(1)},\ ${(7 * u).toFixed(1)}\text{ m}"></span>), whatever the planet.</div>`;
+      }
+      hydrateTex(panel);
+    }
+
+    function setLab1Mode(mode) {
+      lab1State.mode = mode;
+      const car = mode === 'car';
+      setSegmented(car ? 'lab1-mode-car' : 'lab1-mode-fall', car ? 'lab1-mode-fall' : 'lab1-mode-car');
+      $('lab1-car-controls').classList.toggle('hidden', !car);
+      $('lab1-fall-controls').classList.toggle('hidden', car);
+      $('lab1-stat1-label').textContent = car ? 'Reaction Dist.' : '1st Second Drop';
+      $('lab1-stat2-label').textContent = car ? 'Braking Dist.' : '2nd Second Drop';
+      $('lab1-stat3-label').textContent = car ? 'Total Distance' : 'Fallen Distance';
+      $('lab1-stat4-label').textContent = car ? 'Instant Speed' : 'Fall Speed';
+      resetLab1();
+    }
+
+    function markLab1Planet() {
+      [['moon', 1.6], ['mars', 3.7], ['earth', 9.8], ['jupiter', 24.8]].forEach(([name, val]) => {
+        const btn = $(`lab1-g-${name}`);
+        if (!btn) return;
+        const on = Math.abs(lab1State.g - val) < 0.05;
+        btn.className = 'px-2.5 py-1 text-xs font-medium rounded-lg ' + (on ? 'bg-cobalt text-white' : 'bg-sand hover:bg-slate-200 text-ink');
+        btn.setAttribute('aria-pressed', String(on));
+      });
+    }
+
+    function setLab1Gravity(g) {
+      $('lab1-g').value = g;
+      updateLab1Params();
+    }
+
+    // Slider handler: changing any parameter restarts the run so the numbers never jump mid-flight
+    function updateLab1Params() {
+      lab1State.v0 = parseFloat($('lab1-v0').value);
+      lab1State.tr = parseFloat($('lab1-tr').value);
+      lab1State.dec = parseFloat($('lab1-dec').value);
+      lab1State.g = parseFloat($('lab1-g').value);
+
+      setTex('lab1-v0-readout', `${lab1State.v0.toFixed(0)}\\text{ m/s}`);
+      setTex('lab1-tr-readout', `${lab1State.tr.toFixed(1)}\\text{ s}`);
+      setTex('lab1-dec-readout', `${lab1State.dec.toFixed(1)}\\text{ m/s}^2`);
+      setTex('lab1-g-readout', `${lab1State.g.toFixed(1)}\\text{ m/s}^2`);
+      markLab1Planet();
+
+      if (lab1State.running || lab1State.simTime > 0) {
+        lab1State.running = false;
+        lab1State.simTime = 0;
+        lab1State.lastFrameTs = null;
+        $('lab1-play-label').textContent = 'Run Test';
+      }
+      refreshLab1();
+    }
+
+    function refreshLab1() {
+      updateLab1ReadoutsAtTime(lab1State.simTime);
+      renderLab1Derivation();
+      drawLab1();
+    }
+
+    function getLab1MetricsAt(t) {
+      if (lab1State.mode === 'car') {
+        const { v0, tr, dec } = lab1State;
+        const dReactTotal = v0 * tr;
+        const dBrakeTotal = (v0 * v0) / (2 * dec);
+        const totalStopDist = dReactTotal + dBrakeTotal;
+        const totalStopTime = tr + v0 / dec;
+
+        let pos, speed, phase;
+        if (t <= 0) { pos = 0; speed = v0; phase = 'Ready to launch'; }
+        else if (t < tr) { pos = v0 * t; speed = v0; phase = 'REACTION \u00B7 constant speed'; }
+        else if (t < totalStopTime) {
+          const tb = t - tr;
+          pos = dReactTotal + v0 * tb - 0.5 * dec * tb * tb;
+          speed = Math.max(0, v0 - dec * tb);
+          phase = 'BRAKING \u00B7 slowing down';
+        } else { pos = totalStopDist; speed = 0; phase = `STOPPED at ${totalStopDist.toFixed(1)} m`; }
+        return { pos, speed, phase, dReactTotal, dBrakeTotal, totalStopDist, totalStopTime };
+      }
+      const g = lab1State.g;
+      const height = 0.5 * g * FALL_TIME * FALL_TIME;
+      const tt = Math.min(Math.max(t, 0), FALL_TIME);
+      return {
+        pos: 0.5 * g * tt * tt,
+        speed: g * tt,
+        phase: t <= 0 ? 'Ready to drop' : (tt >= FALL_TIME ? `LANDED after ${FALL_TIME.toFixed(1)} s` : 'FREE FALLING'),
+        drop1: 0.5 * g,
+        drop2: 0.5 * g * 3,
+        height,
+        maxFallTime: FALL_TIME,
+      };
+    }
+
+    function updateLab1FormulaDisplay(t) {
+      const m = getLab1MetricsAt(t);
+      if (lab1State.mode === 'car') {
+        const { v0, tr, dec } = lab1State;
+        const covered = Math.min(m.totalStopDist, Math.max(0, m.pos));
+        const rows = [
+          ['Formula', tx`d_{\text{stop}} = v_0\,t_r + \frac{v_0^2}{2\,|a|}`],
+          ['Put in numbers', tx`= ${v0}\text{ m/s}\times ${tr.toFixed(1)}\text{ s} + \frac{(${v0}\text{ m/s})^2}{2\times ${dec.toFixed(1)}\text{ m/s}^2}`],
+          ['Work it out', tx`= ${m.dReactTotal.toFixed(1)}\text{ m} + ${m.dBrakeTotal.toFixed(1)}\text{ m} = ${m.totalStopDist.toFixed(1)}\text{ m}`],
+        ];
+        if (t > 0) rows.push([`So far`, tx`t = ${t.toFixed(2)}\text{ s}:\ \text{covered } ${covered.toFixed(1)}\text{ m of } ${m.totalStopDist.toFixed(1)}\text{ m}`]);
+        showCalc('lab1-formula-text', {
+          rows,
+          where: [
+            [tx`d_{\text{stop}}`, 'Total stopping distance: how far the car travels from the moment the driver sees the hazard until it has stopped.', `${m.totalStopDist.toFixed(1)} m`],
+            [tx`v_0\,t_r`, 'Reaction distance = speed &times; reaction time. The car has not started braking, so it keeps moving at full speed.', `${m.dReactTotal.toFixed(1)} m`],
+            [tx`\frac{v_0^2}{2|a|}`, 'Braking distance: how far the car rolls while the brakes slow it to a stop.', `${m.dBrakeTotal.toFixed(1)} m`],
+            [tx`v_0`, 'Starting speed: how fast the car is moving when the driver first sees the hazard.', `${v0} m/s`],
+            [tx`t_r`, 'Reaction time: the delay between seeing the hazard and pressing the brake.', `${tr.toFixed(1)} s`],
+            [tx`|a|`, 'Braking deceleration (size of the slowing-down): how much speed the car loses every second.', `${dec.toFixed(1)} m/s&sup2;`],
+          ],
+        });
+      } else {
+        const g = lab1State.g, u = 0.5 * g;
+        showCalc('lab1-formula-text', {
+          rows: [
+            ['Formula', tx`y = \frac{1}{2}\,g\,t^2`],
+            ['Put in numbers', tx`= \frac{1}{2}\times ${g.toFixed(1)}\text{ m/s}^2\times (${t.toFixed(2)}\text{ s})^2`],
+            ['Work it out', tx`= ${m.pos.toFixed(1)}\text{ m fallen}`],
+            ['Each second', tx`\frac{1}{2}g\times(1,\,3,\,5,\,7) = ${u.toFixed(1)},\ ${(3 * u).toFixed(1)},\ ${(5 * u).toFixed(1)},\ ${(7 * u).toFixed(1)}\text{ m}`],
+          ],
+          where: [
+            [tx`y`, 'Distance fallen: how far the ball has dropped from where it was released.', `${m.pos.toFixed(1)} m`],
+            [tx`g`, 'Gravity of the planet: how much faster the ball falls every second (9.8 m/s&sup2; on Earth).', `${g.toFixed(1)} m/s&sup2;`],
+            [tx`t`, 'Time since release.', `${t.toFixed(2)} s`],
+            [tx`\frac{1}{2}g`, 'The distance fallen in the very first second. The later seconds are 3, 5 and 7 times this (the odd-number pattern).', `${u.toFixed(1)} m`],
+          ],
+        });
+      }
+    }
+
+    function updateLab1ReadoutsAtTime(t) {
+      setTex('lab1-time-readout', `${t.toFixed(2)}\\text{ s}`);
+      const m = getLab1MetricsAt(t);
+      const pill = $('lab1-status-pill');
+      if (pill) pill.textContent = m.phase;
+      if (lab1State.mode === 'car') {
+        setTex('lab1-stat1-val', `${m.dReactTotal.toFixed(1)}\\text{ m}`);
+        setTex('lab1-stat2-val', `${m.dBrakeTotal.toFixed(1)}\\text{ m}`);
+        setTex('lab1-stat3-val', `${m.totalStopDist.toFixed(1)}\\text{ m}`);
+      } else {
+        setTex('lab1-stat1-val', `${m.drop1.toFixed(1)}\\text{ m}`);
+        setTex('lab1-stat2-val', `${m.drop2.toFixed(1)}\\text{ m}`);
+        setTex('lab1-stat3-val', `${m.pos.toFixed(1)}\\text{ m}`);
+      }
+      setTex('lab1-stat4-val', `${m.speed.toFixed(1)}\\text{ m/s}`);
+      updateLab1FormulaDisplay(t);
+    }
+
+    function lab1EndTime() {
+      return lab1State.mode === 'car' ? getLab1MetricsAt(0).totalStopTime : FALL_TIME;
+    }
+
+    function startLab1() {
+      if (lab1State.running) {
+        lab1State.running = false;
+        $('lab1-play-label').textContent = 'Resume';
+        return;
+      }
+      if (lab1State.simTime >= lab1EndTime() - 0.01) lab1State.simTime = 0;
+      lab1State.running = true;
+      lab1State.lastFrameTs = performance.now();
+      $('lab1-play-label').textContent = 'Pause';
+      requestAnimationFrame(stepLab1);
+    }
+
+    function resetLab1() {
+      lab1State.running = false;
+      lab1State.simTime = 0;
+      lab1State.lastFrameTs = null;
+      $('lab1-play-label').textContent = 'Run Test';
+      refreshLab1();
+    }
+
+    function evaluateLab1Challenge(stopped) {
+      if (stopped >= ZONE_MIN_M && stopped <= CROSSWALK_M) {
+        markChallengeSolved(0, `Spot on! The car stopped at <strong>${stopped.toFixed(1)} m</strong>, just before the ${CROSSWALK_M}.0 m crosswalk.`);
+      } else if (stopped > CROSSWALK_M) {
+        setFeedback(0, `Stopped at <strong>${stopped.toFixed(1)} m</strong> \u2014 it crossed the ${CROSSWALK_M} m line! Lower the speed or reaction time, or brake harder.`, 'warn');
+      } else {
+        setFeedback(0, `Stopped at <strong>${stopped.toFixed(1)} m</strong> \u2014 too early. Aim for the ${ZONE_MIN_M}\u2013${CROSSWALK_M} m zone.`, 'info');
+      }
+    }
+
+    function stepLab1(ts) {
+      if (!lab1State.running) return;
+      if (!lab1State.lastFrameTs) lab1State.lastFrameTs = ts;
+      const dt = Math.min(0.05, (ts - lab1State.lastFrameTs) / 1000);
+      lab1State.lastFrameTs = ts;
+      lab1State.simTime += dt;
+
+      const endTime = lab1EndTime();
+      if (lab1State.simTime >= endTime) {
+        lab1State.simTime = endTime;
+        lab1State.running = false;
+        $('lab1-play-label').textContent = 'Run Again';
+        updateLab1ReadoutsAtTime(endTime);
+        drawLab1();
+        if (lab1State.mode === 'car') evaluateLab1Challenge(getLab1MetricsAt(endTime).totalStopDist);
+        return;
+      }
+      updateLab1ReadoutsAtTime(lab1State.simTime);
+      drawLab1();
+      requestAnimationFrame(stepLab1);
+    }
+
+    function drawLab1() {
+      const prep = prepCanvas('canvas-lab1');
+      if (!prep) return;
+      const { ctx, w, h } = prep;
+      const m = getLab1MetricsAt(lab1State.simTime);
+
+      if (lab1State.mode === 'car') {
+        const roadY = h * 0.64;
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(0, 0, w, roadY);
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fillRect(0, roadY, w, h - roadY);
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillRect(0, roadY, w, 3);
+
+        // Auto-scale so the full stopping distance always fits on screen
+        const maxMeters = Math.max(100, Math.ceil((m.totalStopDist + 8) / 20) * 20);
+        const tickStep = maxMeters > 200 ? 50 : 20;
+        const padLeft = 36, padRight = 24;
+        const usableW = Math.max(100, w - padLeft - padRight);
+        const meterToX = (mm) => padLeft + (mm / maxMeters) * usableW;
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        for (let dist = 0; dist <= maxMeters; dist += tickStep) {
+          const x = meterToX(dist);
+          ctx.beginPath();
+          ctx.moveTo(x, roadY);
+          ctx.lineTo(x, roadY + 7);
+          ctx.strokeStyle = '#64748B';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillText(`${dist}m`, x, roadY + 19);
+        }
+
+        const cwX = meterToX(CROSSWALK_M);
+        ctx.fillStyle = 'rgba(217, 119, 6, 0.14)';
+        ctx.fillRect(meterToX(ZONE_MIN_M), roadY - 46, cwX - meterToX(ZONE_MIN_M), 46);
+        ctx.strokeStyle = '#D97706';
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cwX, roadY - 56);
+        ctx.lineTo(cwX, roadY + 8);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#B45309';
+        ctx.font = '700 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`CROSSWALK ${CROSSWALK_M}m`, cwX, roadY - 61);
+
+        // Planned reaction (amber) and braking (coral) distances
+        const startX = meterToX(0);
+        const reactEndX = meterToX(m.dReactTotal);
+        const stopEndX = meterToX(m.totalStopDist);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
+        ctx.fillRect(startX, roadY - 12, Math.max(0, reactEndX - startX), 12);
+        ctx.fillStyle = 'rgba(234, 88, 12, 0.28)';
+        ctx.fillRect(reactEndX, roadY - 12, Math.max(0, stopEndX - reactEndX), 12);
+
+        // Car: the FRONT bumper sits at the measured position
+        const carX = meterToX(m.pos);
+        ctx.fillStyle = '#2563EB';
+        ctx.beginPath();
+        ctx.roundRect(carX - 32, roadY - 26, 32, 16, 4);
+        ctx.fill();
+        ctx.fillStyle = '#BFDBFE';
+        ctx.fillRect(carX - 12, roadY - 24, 8, 6);
+        ctx.fillStyle = '#18222F';
+        [carX - 24, carX - 7].forEach((wx) => { ctx.beginPath(); ctx.arc(wx, roadY - 9, 4, 0, Math.PI * 2); ctx.fill(); });
+
+        // v-t mini graph (hidden on narrow screens so it never covers the status text)
+        if (w >= 520) {
+          const miniW = Math.min(236, Math.max(170, w * 0.36));
+          const miniH = 84;
+          const miniX = w - miniW - 12;
+          const miniY = 10;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(miniX, miniY, miniW, miniH, 8);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 9px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('v-t graph: Area = Distance', miniX + 8, miniY + 12);
+
+          const gLeft = miniX + 26, gBottom = miniY + miniH - 15, gTop = miniY + 19;
+          const gWidth = Math.max(40, miniW - 36), gHeight = Math.max(18, gBottom - gTop);
+          const maxTScale = Math.max(3.5, m.totalStopTime * 1.15);
+          const maxVScale = 36;
+          const tToGx = (tv) => gLeft + Math.min(1, Math.max(0, tv / maxTScale)) * gWidth;
+          const vToGy = (vv) => gBottom - Math.min(1, Math.max(0, vv / maxVScale)) * gHeight;
+
+          ctx.strokeStyle = '#94A3B8';
+          ctx.beginPath();
+          ctx.moveTo(gLeft, gTop);
+          ctx.lineTo(gLeft, gBottom);
+          ctx.lineTo(gLeft + gWidth, gBottom);
+          ctx.stroke();
+          ctx.fillStyle = '#64748B';
+          ctx.font = '600 8px "JetBrains Mono", monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText('v', gLeft - 4, gTop + 6);
+          ctx.textAlign = 'center';
+          ctx.fillText('t (s)', gLeft + gWidth * 0.5, gBottom + 10);
+
+          const rEndGx = tToGx(lab1State.tr);
+          const v0Gy = vToGy(lab1State.v0);
+          const stopGx = tToGx(m.totalStopTime);
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
+          ctx.fillRect(gLeft, v0Gy, Math.max(0, rEndGx - gLeft), Math.max(0, gBottom - v0Gy));
+          ctx.fillStyle = 'rgba(234, 88, 12, 0.28)';
+          ctx.beginPath();
+          ctx.moveTo(rEndGx, v0Gy);
+          ctx.lineTo(stopGx, gBottom);
+          ctx.lineTo(rEndGx, gBottom);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#2563EB';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(gLeft, v0Gy);
+          ctx.lineTo(rEndGx, v0Gy);
+          ctx.lineTo(stopGx, gBottom);
+          ctx.stroke();
+          ctx.fillStyle = '#059669';
+          ctx.beginPath();
+          ctx.arc(tToGx(Math.min(lab1State.simTime, m.totalStopTime)), vToGy(m.speed), 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // Galileo tower. Height scales with g so the fall always lasts FALL_TIME seconds.
+        const towerX = Math.min(w * 0.34, 230);
+        const topY = 30;
+        const bottomY = h - 34;
+        const span = Math.max(60, bottomY - topY);
+        const toY = (meters) => topY + Math.min(1, meters / m.height) * span;
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fillRect(0, bottomY, w, h - bottomY);
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, bottomY);
+        ctx.lineTo(w, bottomY);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(towerX, topY);
+        ctx.lineTo(towerX, bottomY);
+        ctx.stroke();
+
+        const unit = 0.5 * lab1State.g;
+        const bandColors = ['rgba(37,99,235,0.12)', 'rgba(5,150,105,0.12)', 'rgba(217,119,6,0.12)', 'rgba(234,88,12,0.12)'];
+        let cum = 0;
+        [1, 3, 5, 7].forEach((odd, idx) => {
+          const prev = cum;
+          cum += odd * unit;
+          const y1 = toY(prev), y2 = toY(cum);
+          ctx.fillStyle = bandColors[idx];
+          ctx.fillRect(towerX - 26, y1, 52, Math.max(2, y2 - y1));
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(towerX - 30, y2);
+          ctx.lineTo(towerX + 30, y2);
+          ctx.stroke();
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(`t = ${idx + 1} s \u00B7 ${cum.toFixed(1)} m`, towerX + 38, y2 + 3);
+          ctx.fillStyle = '#64748B';
+          ctx.textAlign = 'right';
+          ctx.fillText(`${odd} unit${odd > 1 ? 's' : ''}`, towerX - 34, (y1 + y2) / 2 + 3);
+        });
+
+        drawLabel(ctx, `1 unit = \u00BDg = ${unit.toFixed(1)} m (the drop in the 1st second)`, 12, h - 10, '#475569', 'left', '600 10px Inter, sans-serif');
+        ctx.fillStyle = '#64748B';
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`ground \u00B7 ${m.height.toFixed(1)} m`, towerX + 38, bottomY - 5);
+
+        ctx.fillStyle = '#EA580C';
+        ctx.beginPath();
+        ctx.arc(towerX, toY(m.pos), 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. LAB 2: VECTORS & RIVER BOAT CROSSING
+    // -------------------------------------------------------------------------
+    const VEC_MAX = 6; // |A|,|B| <= 6 so that A+B (<= 12) always fits on the grid
+    const lab2State = {
+      mode: 'sandbox', op: 'add',
+      ax: 5, ay: 0, bx: 0, by: 4, dragging: null,
+      vb: 5.0, vr: 3.0, bThetaDeg: 0,
+      riverRunning: false, riverT: 0, riverWidth: 60, lastTs: null,
+    };
+
+    function riverKin() {
+      const rad = lab2State.bThetaDeg * DEG;
+      const vCross = lab2State.vb * Math.cos(rad);            // >= 1 m/s for the allowed ranges
+      const vDrift = lab2State.vr + lab2State.vb * Math.sin(rad);
+      const tCross = lab2State.riverWidth / vCross;
+      return { vCross, vDrift, tCross, drift: vDrift * tCross };
+    }
+
+    function renderLab2Derivation() {
+      const panel = $('deriv-panel-1');
+      if (!panel || !derivationOpen[1]) return;
+      if (lab2State.mode === 'sandbox') {
+        const s = lab2State.op === 'add' ? '+' : '-';
+        const magA = Math.hypot(lab2State.ax, lab2State.ay), angA = Math.atan2(lab2State.ay, lab2State.ax) / DEG;
+        panel.innerHTML = String.raw`
+          <div><strong>1. Split every arrow into a sideways part and an up/down part.</strong> An arrow of length <span class="tex-inline" data-tex="|\vec{V}|"></span> at angle <span class="tex-inline" data-tex="\theta"></span> (measured from the right-pointing x-axis) has a horizontal part <span class="tex-inline" data-tex="V_x = |\vec{V}|\cos\theta"></span> and a vertical part <span class="tex-inline" data-tex="V_y = |\vec{V}|\sin\theta"></span>. For arrow A: <span class="tex-inline" data-tex="A_x = ${fmt(magA, 1)}\cos ${fmt(angA, 0)}^\circ = ${fmt(lab2State.ax, 1)}"></span>, <span class="tex-inline" data-tex="A_y = ${fmt(magA, 1)}\sin ${fmt(angA, 0)}^\circ = ${fmt(lab2State.ay, 1)}"></span>.</div>
+          <div><strong>2. Combine each direction separately.</strong> Sideways parts only mix with sideways parts, vertical with vertical: <span class="tex-inline" data-tex="R_x = A_x ${s} B_x"></span> and <span class="tex-inline" data-tex="R_y = A_y ${s} B_y"></span>.${lab2State.op === 'sub' ? ' (Subtracting B is the same as adding an arrow of the same length pointing the opposite way, &minus;B.)' : ''}</div>
+          <div><strong>3. Rebuild the answer arrow.</strong> Its length comes from Pythagoras, <span class="tex-inline" data-tex="|\vec{R}| = \sqrt{R_x^2 + R_y^2}"></span>, and its direction from <span class="tex-inline" data-tex="\tan\theta_R = \frac{R_y}{R_x}"></span> (up &divide; across, the slope of the arrow), then <span class="tex-inline" data-tex="\theta_R = \tan^{-1}\!\left(\frac{R_y}{R_x}\right)"></span> turns that slope back into an angle, checking which quadrant the arrow points into.</div>`;
+      } else {
+        const k = riverKin();
+        const W = lab2State.riverWidth, th = lab2State.bThetaDeg;
+        panel.innerHTML = String.raw`
+          <div><strong>1. Velocities add as arrows:</strong> the boat's velocity over the <em>ground</em> is its velocity through the water plus the river's own velocity: <span class="tex-inline" data-tex="\vec{v}_{\text{ground}} = \vec{v}_{\text{boat}} + \vec{v}_{\text{river}}"></span>.</div>
+          <div><strong>2. Split the boat's velocity:</strong> only the part aimed across the river moves it across: <span class="tex-inline" data-tex="v_{\perp} = v_b\cos\theta = ${fmt(lab2State.vb, 1)}\times\cos(${fmt(th, 0)}^\circ) = ${fmt(k.vCross, 2)}\text{ m/s}"></span>. The sideways part <span class="tex-inline" data-tex="v_b\sin\theta = ${fmt(lab2State.vb * Math.sin(th * DEG), 2)}\text{ m/s}"></span> adds to the current, giving a drift speed <span class="tex-inline" data-tex="v_{\parallel} = v_r + v_b\sin\theta = ${fmt(lab2State.vr, 1)} + ${par(lab2State.vb * Math.sin(th * DEG), 2)} = ${fmt(k.vDrift, 2)}\text{ m/s}"></span>.</div>
+          <div><strong>3. Time and drift:</strong> crossing takes <span class="tex-inline" data-tex="t = \frac{W}{v_{\perp}} = \frac{${W}}{${fmt(k.vCross, 2)}} = ${fmt(k.tCross, 1)}\text{ s}"></span>, so the sideways drift is <span class="tex-inline" data-tex="v_{\parallel}t = ${fmt(k.vDrift, 2)}\times ${fmt(k.tCross, 1)} = ${fmt(k.drift, 1)}\text{ m}"></span>. For zero drift we need <span class="tex-inline" data-tex="v_r + v_b\sin\theta = 0"></span>, i.e. <span class="tex-inline" data-tex="\sin\theta = -\frac{v_r}{v_b} = -\frac{${fmt(lab2State.vr, 1)}}{${fmt(lab2State.vb, 1)}}"></span>: aim upstream. That only works if the boat is at least as fast as the river (<span class="tex-inline" data-tex="v_b \ge v_r"></span>).</div>`;
+      }
+      hydrateTex(panel);
+    }
+
+    function setLab2Mode(mode) {
+      lab2State.mode = mode;
+      lab2State.riverRunning = false;
+      const sandbox = mode === 'sandbox';
+      setSegmented(sandbox ? 'lab2-mode-sandbox' : 'lab2-mode-river', sandbox ? 'lab2-mode-river' : 'lab2-mode-sandbox');
+      $('lab2-sandbox-controls').classList.toggle('hidden', !sandbox);
+      $('lab2-river-controls').classList.toggle('hidden', sandbox);
+      $('lab2-river-buttons').classList.toggle('hidden', sandbox);
+      $('lab2-hint-pill').textContent = sandbox
+        ? 'Tip: Drag the blue (A) or orange (B) arrow tips.'
+        : 'River flows right (+x). Boat starts on the bottom bank.';
+      $('lab2-s1-lbl').textContent = sandbox ? 'Vector A' : 'Crossing Speed';
+      $('lab2-s2-lbl').textContent = sandbox ? 'Vector B' : 'Drift Speed';
+      $('lab2-s3-lbl').textContent = sandbox ? 'Resultant |R|' : 'Crossing Time';
+      $('lab2-s4-lbl').textContent = sandbox ? 'Resultant Angle' : 'Total Drift (+ downstream)';
+      if (!sandbox) resetRiverBoat(); else { updateLab2Readouts(); drawLab2(); }
+    }
+
+    function setLab2Op(op) {
+      lab2State.op = op;
+      const on = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cobalt text-white transition';
+      const off = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink hover:bg-slate-200 transition';
+      $('lab2-op-add').className = op === 'add' ? on : off;
+      $('lab2-op-sub').className = op === 'sub' ? on : off;
+      $('lab2-op-add').setAttribute('aria-pressed', String(op === 'add'));
+      $('lab2-op-sub').setAttribute('aria-pressed', String(op === 'sub'));
+      updateLab2Readouts();
+      drawLab2();
+    }
+
+    // Only the slider that moved changes its vector (and only that component),
+    // so the other vector can never "jump" because of slider rounding.
+    function syncLab2FromSliders(which, kind) {
+      const k = which.toLowerCase();
+      let mag = Math.hypot(lab2State[k + 'x'], lab2State[k + 'y']);
+      let ang = Math.atan2(lab2State[k + 'y'], lab2State[k + 'x']);
+      if (kind === 'mag') mag = parseFloat($(`lab2-${k}mag`).value);
+      else ang = parseFloat($(`lab2-${k}ang`).value) * DEG;
+      lab2State[k + 'x'] = mag * Math.cos(ang);
+      lab2State[k + 'y'] = mag * Math.sin(ang);
+      updateLab2Readouts();
+      drawLab2();
+    }
+
+    function updateRiverParams() {
+      lab2State.vb = parseFloat($('lab2-vb').value);
+      lab2State.vr = parseFloat($('lab2-vr').value);
+      lab2State.bThetaDeg = parseFloat($('lab2-btheta').value);
+      if (lab2State.riverRunning || lab2State.riverT > 0) {
+        lab2State.riverRunning = false;
+        lab2State.riverT = 0;
+        $('lab2-river-btn-text').textContent = 'Sail Boat';
+      }
+      updateLab2Readouts();
+      drawLab2();
+    }
+
+    function toggleRiverAnim() {
+      if (lab2State.riverRunning) {
+        lab2State.riverRunning = false;
+        $('lab2-river-btn-text').textContent = 'Resume Boat';
+        return;
+      }
+      if (lab2State.riverT >= riverKin().tCross - 0.01) lab2State.riverT = 0;
+      lab2State.riverRunning = true;
+      lab2State.lastTs = performance.now();
+      $('lab2-river-btn-text').textContent = 'Pause Boat';
+      requestAnimationFrame(stepRiverBoat);
+    }
+
+    function resetRiverBoat() {
+      lab2State.riverRunning = false;
+      lab2State.riverT = 0;
+      lab2State.lastTs = null;
+      const btnText = $('lab2-river-btn-text');
+      if (btnText) btnText.textContent = 'Sail Boat';
+      updateLab2Readouts();
+      drawLab2();
+    }
+
+    function stepRiverBoat(ts) {
+      if (!lab2State.riverRunning) return;
+      if (!lab2State.lastTs) lab2State.lastTs = ts;
+      const dt = Math.min(0.05, (ts - lab2State.lastTs) / 1000);
+      lab2State.lastTs = ts;
+      // Crossings can take 25+ s at low speeds: play back faster so it never drags
+      const k = riverKin();
+      lab2State.riverT += dt * Math.max(1, k.tCross / 8);
+
+      if (lab2State.riverT >= k.tCross) {
+        lab2State.riverT = k.tCross;
+        lab2State.riverRunning = false;
+        $('lab2-river-btn-text').textContent = 'Sail Again';
+        updateLab2Readouts();
+        drawLab2();
+        const rightSetup = Math.abs(lab2State.vb - 5.0) < 0.2 && Math.abs(lab2State.vr - 3.0) < 0.2;
+        if (rightSetup && Math.abs(k.drift) <= 1.2) {
+          markChallengeSolved(1, `Nice aim at <strong>${fmt(lab2State.bThetaDeg, 0)}\u00B0</strong> upstream! Drift was only <strong>${fmt(k.drift, 1)} m</strong>.`);
+        } else if (!rightSetup) {
+          setFeedback(1, 'For the challenge, set boat speed to <strong>5.0 m/s</strong> and river speed to <strong>3.0 m/s</strong>.', 'warn');
+        } else {
+          setFeedback(1, `Drift was <strong>${fmt(k.drift, 1)} m</strong> ${k.drift > 0 ? '(downstream) \u2014 aim a bit more upstream.' : '(upstream) \u2014 aim a bit less upstream.'}`, 'warn');
+        }
+        return;
+      }
+      drawLab2();
+      requestAnimationFrame(stepRiverBoat);
+    }
+
+    function updateLab2Readouts() {
+      setTex('lab2-width-tex', `${lab2State.riverWidth.toFixed(0)}\\text{ m}`);
+      if (lab2State.mode === 'sandbox') {
+        const magA = Math.hypot(lab2State.ax, lab2State.ay);
+        const angA = Math.atan2(lab2State.ay, lab2State.ax) / DEG;
+        const magB = Math.hypot(lab2State.bx, lab2State.by);
+        const angB = Math.atan2(lab2State.by, lab2State.bx) / DEG;
+        const sign = lab2State.op === 'add' ? 1 : -1;
+        const rx = lab2State.ax + sign * lab2State.bx;
+        const ry = lab2State.ay + sign * lab2State.by;
+        const magR = Math.hypot(rx, ry);
+        const angR = Math.atan2(ry, rx) / DEG;
+
+        setTex('lab2-amag-lbl', fmt(magA, 1));
+        setTex('lab2-aang-lbl', `${fmt(angA, 0)}^\\circ`);
+        setTex('lab2-bmag-lbl', fmt(magB, 1));
+        setTex('lab2-bang-lbl', `${fmt(angB, 0)}^\\circ`);
+        setTex('lab2-s1-val', `${fmt(magA, 1)}\\text{ @ }${fmt(angA, 0)}^\\circ`);
+        setTex('lab2-s2-val', `${fmt(magB, 1)}\\text{ @ }${fmt(angB, 0)}^\\circ`);
+        setTex('lab2-s3-val', fmt(magR, 2));
+        setTex('lab2-s4-val', magR < 1e-6 ? '\\text{none (zero vector)}' : `${fmt(angR, 1)}^\\circ`);
+        const op = lab2State.op === 'add' ? '+' : '-';
+        const A = { m: magA, a: angA }, Bv = { m: magB, a: angB };
+        const opS = lab2State.op === 'add' ? '+' : '-';
+        const bxE = sign * lab2State.bx, byE = sign * lab2State.by;
+        const rows = [
+          ['Formula', tx`R_x = A_x ${opS} B_x,\quad R_y = A_y ${opS} B_y`],
+          ['Split A', tx`A_x = ${fmt(A.m, 1)}\cos(${fmt(A.a, 0)}^\circ) = ${par(lab2State.ax)},\quad A_y = ${fmt(A.m, 1)}\sin(${fmt(A.a, 0)}^\circ) = ${par(lab2State.ay)}`],
+          ['Split B', tx`B_x = ${fmt(Bv.m, 1)}\cos(${fmt(Bv.a, 0)}^\circ) = ${par(lab2State.bx)},\quad B_y = ${fmt(Bv.m, 1)}\sin(${fmt(Bv.a, 0)}^\circ) = ${par(lab2State.by)}`],
+          ['Combine', tx`R_x = ${par(lab2State.ax)} ${opS} ${par(lab2State.bx)} = ${fmt(rx, 1)},\quad R_y = ${par(lab2State.ay)} ${opS} ${par(lab2State.by)} = ${fmt(ry, 1)}`],
+          ['Size', tx`|\vec{R}| = \sqrt{R_x^2 + R_y^2} = \sqrt{${par(rx)}^2 + ${par(ry)}^2} = ${fmt(magR, 2)}`],
+          ['Direction', magR < 1e-6 ? tx`\text{A and B cancel exactly: no direction}` : tx`\theta_R = \tan^{-1}\!\left(\frac{R_y}{R_x}\right) = \tan^{-1}\!\left(\frac{${par(ry)}}{${par(rx)}}\right) = ${fmt(angR, 1)}^\circ${rx < 0 ? tx`\ \text{(quadrant checked)}` : ''}`],
+        ];
+        showCalc('lab2-formula-text', {
+          rows,
+          where: [
+            [tx`|\vec{A}|,\ |\vec{B}|`, 'Length (size) of each arrow; a bigger number is a stronger push or a faster velocity.', `${fmt(A.m, 1)} and ${fmt(Bv.m, 1)}`],
+            [tx`\theta`, 'Direction of an arrow: the angle counter-clockwise from the right-pointing x-axis.'],
+            [tx`A_x,\ A_y`, 'Horizontal part of A (right is +, left is &minus;) and vertical part (up is +, down is &minus;).'],
+            [tx`\cos\theta,\ \sin\theta`, 'The fractions of the arrow\u2019s length that point sideways and up. Cosine gives the sideways fraction, sine the upward fraction.'],
+            [tx`R_x,\ R_y`, `Horizontal and vertical parts of the answer arrow R (${lab2State.op === 'add' ? 'A plus B' : 'A minus B'}).`],
+            [tx`|\vec{R}|`, 'Length of the answer arrow, found with Pythagoras (the diagonal of the box made by R_x and R_y).'],
+            [tx`\tan^{-1}`, 'Inverse tangent: turns the slope &ldquo;up &divide; across&rdquo; back into an angle.'],
+          ],
+        });
+      } else {
+        const k = riverKin();
+        setTex('lab2-vb-val', `${lab2State.vb.toFixed(1)}\\text{ m/s}`);
+        setTex('lab2-vr-val', `${lab2State.vr.toFixed(1)}\\text{ m/s}`);
+        setTex('lab2-btheta-val', `${fmt(lab2State.bThetaDeg, 0)}^\\circ`);
+        setTex('lab2-s1-val', `${fmt(k.vCross, 2)}\\text{ m/s}`);
+        setTex('lab2-s2-val', `${fmt(k.vDrift, 2)}\\text{ m/s}`);
+        setTex('lab2-s3-val', `${fmt(k.tCross, 1)}\\text{ s}`);
+        setTex('lab2-s4-val', `${fmt(k.drift, 1)}\\text{ m}`);
+        const thR = lab2State.bThetaDeg, sinPart = lab2State.vb * Math.sin(thR * DEG);
+        showCalc('lab2-formula-text', {
+          rows: [
+            ['Across speed', tx`v_{\perp} = v_b\cos\theta = ${fmt(lab2State.vb, 1)}\times\cos(${fmt(thR, 0)}^\circ) = ${fmt(k.vCross, 2)}\text{ m/s}`],
+            ['Drift speed', tx`v_{\parallel} = v_r + v_b\sin\theta = ${fmt(lab2State.vr, 1)} + ${par(sinPart, 2)} = ${fmt(k.vDrift, 2)}\text{ m/s}`],
+            ['Crossing time', tx`t = \frac{W}{v_{\perp}} = \frac{${lab2State.riverWidth}\text{ m}}{${fmt(k.vCross, 2)}\text{ m/s}} = ${fmt(k.tCross, 1)}\text{ s}`],
+            ['Total drift', tx`d = v_{\parallel}\,t = ${fmt(k.vDrift, 2)}\times ${fmt(k.tCross, 1)} = ${fmt(k.drift, 1)}\text{ m}`],
+          ],
+          where: [
+            [tx`v_b`, 'Boat speed through the water (how fast the engine drives it if the water were still).', `${fmt(lab2State.vb, 1)} m/s`],
+            [tx`v_r`, 'River current speed. It carries everything downstream (to the right).', `${fmt(lab2State.vr, 1)} m/s`],
+            [tx`\theta`, 'Steering angle: 0&deg; aims straight across, negative aims upstream (left), positive aims downstream (right).', `${fmt(thR, 0)}&deg;`],
+            [tx`W`, 'Width of the river.', `${lab2State.riverWidth} m`],
+            [tx`v_{\perp}`, 'Speed across the river. Only the part of the boat\u2019s speed aimed across the river counts.'],
+            [tx`v_{\parallel}`, 'Speed along the river: the current plus the sideways part of the boat\u2019s velocity. Positive means carried downstream.'],
+            [tx`d`, 'Total sideways drift by the time the boat reaches the far bank (negative means it ended up upstream).'],
+          ],
+        });
+      }
+      renderLab2Derivation();
+    }
+
+    // Shared geometry for the vector sandbox (used by drawing AND pointer hit-testing)
+    function lab2View(w, h) {
+      return { cx: w / 2, cy: h / 2, s: Math.min((h / 2 - 22) / 12, (w / 2 - 22) / 12) };
+    }
+
+    function drawLab2() {
+      const prep = prepCanvas('canvas-lab2');
+      if (!prep) return;
+      const { ctx, w, h } = prep;
+      if (lab2State.mode === 'sandbox') drawLab2Sandbox(ctx, w, h);
+      else drawLab2River(ctx, w, h);
+    }
+
+    function drawLab2Sandbox(ctx, w, h) {
+      const { cx, cy, s } = lab2View(w, h);
+      const toX = (x) => cx + x * s;
+      const toY = (y) => cy - y * s;
+
+      // Full-canvas grid, 1 unit per cell
+      ctx.lineWidth = 1;
+      for (let gx = -Math.ceil(cx / s); gx <= Math.ceil(cx / s); gx++) {
+        ctx.strokeStyle = gx % 5 === 0 ? '#CBD5E1' : '#EDF1F6';
+        ctx.beginPath(); ctx.moveTo(toX(gx), 0); ctx.lineTo(toX(gx), h); ctx.stroke();
+      }
+      for (let gy = -Math.ceil(cy / s); gy <= Math.ceil(cy / s); gy++) {
+        ctx.strokeStyle = gy % 5 === 0 ? '#CBD5E1' : '#EDF1F6';
+        ctx.beginPath(); ctx.moveTo(0, toY(gy)); ctx.lineTo(w, toY(gy)); ctx.stroke();
+      }
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      for (let t = -10; t <= 10; t += 2) {
+        if (t === 0) continue;
+        ctx.fillText(String(t), toX(t), cy + 12);
+        ctx.textAlign = 'right';
+        ctx.fillText(String(t), cx - 4, toY(t) + 3);
+        ctx.textAlign = 'center';
+      }
+
+      const sign = lab2State.op === 'add' ? 1 : -1;
+      const ex = sign * lab2State.bx, ey = sign * lab2State.by;     // effective second vector
+      const rx = lab2State.ax + ex, ry = lab2State.ay + ey;
+
+      if ($('lab2-para-toggle') && $('lab2-para-toggle').checked) {
+        drawArrow(ctx, toX(lab2State.ax), toY(lab2State.ay), toX(rx), toY(ry), '#EA580C', 1.8, true);
+        drawArrow(ctx, toX(ex), toY(ey), toX(rx), toY(ry), '#2563EB', 1.8, true);
+      }
+      if (sign < 0) drawArrow(ctx, cx, cy, toX(ex), toY(ey), 'rgba(234,88,12,0.45)', 2.5, true);  // the -B arrow
+
+      drawArrow(ctx, cx, cy, toX(lab2State.ax), toY(lab2State.ay), '#2563EB', 3);
+      drawArrow(ctx, cx, cy, toX(lab2State.bx), toY(lab2State.by), '#EA580C', 3);
+      drawArrow(ctx, cx, cy, toX(rx), toY(ry), '#059669', 3.4);
+
+      [['A', lab2State.ax, lab2State.ay, '#2563EB'], ['B', lab2State.bx, lab2State.by, '#EA580C']].forEach(([name, vx, vy, c]) => {
+        ctx.fillStyle = c;
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(toX(vx), toY(vy), 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        drawLabel(ctx, name, toX(vx) + 10, toY(vy) - 8, c);
+      });
+      if (sign < 0) drawLabel(ctx, '\u2212B', toX(ex) + 10, toY(ey) - 8, '#EA580C');
+      drawLabel(ctx, 'R', toX(rx) + 10, toY(ry) - 8, '#059669');
+    }
+
+    function drawLab2River(ctx, w, h) {
+      const k = riverKin();
+      const W = lab2State.riverWidth;
+      const bankMin = 34;
+      // One uniform scale (m -> px) so headings look right, shrunk if the drift would leave the canvas
+      const scale = Math.min((h - 2 * bankMin) / W, (w - 70) / Math.max(Math.abs(k.drift), 30));
+      const riverH = W * scale;
+      const topY = (h - riverH) / 2;
+      const botY = topY + riverH;
+
+      ctx.fillStyle = '#E0F2FE';
+      ctx.fillRect(0, topY, w, riverH);
+      ctx.fillStyle = '#DCFCE7';
+      ctx.fillRect(0, 0, w, topY);
+      ctx.fillRect(0, botY, w, h - botY);
+      ctx.fillStyle = '#166534';
+      ctx.font = '600 10px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('FAR BANK', 12, topY - 10);
+      ctx.fillText('START BANK', 12, botY + 20);
+
+      // Flow arrows (length proportional to river speed)
+      if (lab2State.vr > 0) {
+        for (let fy = topY + riverH * 0.15; fy < botY; fy += riverH * 0.28) {
+          for (let fx = w * 0.12; fx < w - 40; fx += w * 0.3) {
+            drawArrow(ctx, fx, fy, fx + lab2State.vr * 6, fy, 'rgba(14,116,144,0.35)', 1.6, false, 6);
+          }
+        }
+      }
+
+      const startX = w / 2 - (k.drift * scale) / 2;
+      // Where a zero-drift crossing would land, and where this one lands
+      ctx.strokeStyle = '#059669';
+      ctx.setLineDash([3, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(startX, botY); ctx.lineTo(startX, topY); ctx.stroke();
+      ctx.setLineDash([]);
+      drawLabel(ctx, 'straight across', startX + 6, topY + 14, '#047857', 'left', '600 10px Inter, sans-serif');
+      const landX = startX + k.drift * scale;
+      ctx.fillStyle = 'rgba(30,41,59,0.35)';
+      ctx.beginPath(); ctx.arc(landX, topY, 5, 0, Math.PI * 2); ctx.fill();
+
+      // River-width marker
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1;
+      const mx = w - 22;
+      ctx.beginPath(); ctx.moveTo(mx, topY); ctx.lineTo(mx, botY); ctx.stroke();
+      drawLabel(ctx, `${W} m`, mx - 6, (topY + botY) / 2, '#475569', 'right', '600 10px "JetBrains Mono", monospace');
+
+      const t = Math.min(lab2State.riverT, k.tCross);
+      const boatX = startX + k.vDrift * t * scale;
+      const boatY = botY - k.vCross * t * scale;
+
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(startX, botY); ctx.lineTo(boatX, boatY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Boat (triangle pointing along its heading)
+      const heading = Math.atan2(-Math.cos(lab2State.bThetaDeg * DEG), Math.sin(lab2State.bThetaDeg * DEG));
+      ctx.save();
+      ctx.translate(boatX, boatY);
+      ctx.rotate(heading);
+      ctx.fillStyle = '#1E293B';
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(-8, -6); ctx.lineTo(-8, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // Velocity arrows: 8 px per m/s
+      const k8 = 8;
+      const hx = Math.sin(lab2State.bThetaDeg * DEG), hy = Math.cos(lab2State.bThetaDeg * DEG);
+      drawArrow(ctx, boatX, boatY, boatX + lab2State.vb * hx * k8, boatY - lab2State.vb * hy * k8, '#2563EB', 2.4);
+      if (lab2State.vr > 0) drawArrow(ctx, boatX, boatY, boatX + lab2State.vr * k8, boatY, '#EA580C', 2.4);
+      drawArrow(ctx, boatX, boatY, boatX + k.vDrift * k8, boatY - k.vCross * k8, '#18222F', 2.8);
+
+      // Legend
+      [['v boat (water)', '#2563EB'], ['v river', '#EA580C'], ['v ground', '#18222F']].forEach(([txt, c], i) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(w - 118, 10 + i * 15, 10, 10);
+        ctx.fillStyle = '#334155';
+        ctx.font = '600 10px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(txt, w - 103, 19 + i * 15);
+      });
+    }
+
+    (function bindLab2Pointer() {
+      const canvas = $('canvas-lab2');
+      if (!canvas) return;
+      const getPos = (evt) => {
+        const r = canvas.getBoundingClientRect();
+        return { x: evt.clientX - r.left, y: evt.clientY - r.top, w: r.width, h: r.height };
+      };
+      const hit = (p) => {
+        const { cx, cy, s } = lab2View(p.w, p.h);
+        if (Math.hypot(p.x - (cx + lab2State.ax * s), p.y - (cy - lab2State.ay * s)) < 22) return 'A';
+        if (Math.hypot(p.x - (cx + lab2State.bx * s), p.y - (cy - lab2State.by * s)) < 22) return 'B';
+        return null;
+      };
+
+      canvas.addEventListener('pointerdown', (evt) => {
+        if (lab2State.mode !== 'sandbox') return;
+        const which = hit(getPos(evt));
+        if (!which) return;
+        lab2State.dragging = which;
+        canvas.style.cursor = 'grabbing';
+        if (canvas.setPointerCapture) { try { canvas.setPointerCapture(evt.pointerId); } catch (e) { /* ignore */ } }
+        evt.preventDefault();
+      });
+
+      canvas.addEventListener('pointermove', (evt) => {
+        if (lab2State.mode !== 'sandbox') return;
+        const p = getPos(evt);
+        if (!lab2State.dragging) { canvas.style.cursor = hit(p) ? 'grab' : 'default'; return; }
+        const { cx, cy, s } = lab2View(p.w, p.h);
+        const rawX = (p.x - cx) / s, rawY = (cy - p.y) / s;
+        const mag = Math.min(VEC_MAX, Math.max(1, Math.hypot(rawX, rawY)));
+        const ang = Math.atan2(rawY, rawX);
+        const k = lab2State.dragging.toLowerCase();
+        lab2State[k + 'x'] = mag * Math.cos(ang);
+        lab2State[k + 'y'] = mag * Math.sin(ang);
+        $(`lab2-${k}mag`).value = mag.toFixed(1);
+        $(`lab2-${k}ang`).value = (ang / DEG).toFixed(0);
+        updateLab2Readouts();
+        drawLab2();
+      });
+
+      const end = () => { lab2State.dragging = null; canvas.style.cursor = 'default'; };
+      canvas.addEventListener('pointerup', end);
+      canvas.addEventListener('pointercancel', end);
+    })();
+
+    // -------------------------------------------------------------------------
+    // 4. LAB 3: PROJECTILE MOTION & COMPLEMENTARY ANGLES
+    // -------------------------------------------------------------------------
+    const lab3State = {
+      v0: 25, angleDeg: 35, g: 9.8, planet: 'Earth', showGhost: false,
+      targetX: 60.0, tol: 2.0, trails: [], activeFlight: null, lastTs: null, flightId: 0, hitAngles: [],
+    };
+
+    function renderLab3Derivation() {
+      const panel = $('deriv-panel-2');
+      if (!panel || !derivationOpen[2]) return;
+      const { v0, angleDeg, g } = lab3State;
+      const st = computeProjectileStats(v0, angleDeg, g);
+      panel.innerHTML = String.raw`
+        <div><strong>1. Split the launch into two independent motions.</strong> Sideways: <span class="tex-inline" data-tex="v_{0x} = v_0\cos\theta_0 = ${v0}\times\cos ${angleDeg}^\circ = ${st.vx.toFixed(2)}\text{ m/s}"></span> (never changes, nothing pushes sideways). Upwards: <span class="tex-inline" data-tex="v_{0y} = v_0\sin\theta_0 = ${v0}\times\sin ${angleDeg}^\circ = ${st.vy0.toFixed(2)}\text{ m/s}"></span> (gravity removes <span class="tex-inline" data-tex="g = ${g.toFixed(1)}\text{ m/s}^2"></span> of it every second).</div>
+        <div><strong>2. Time in the air:</strong> the ball goes up and comes back to the ground when <span class="tex-inline" data-tex="v_{0y}T - \frac{1}{2}gT^2 = 0"></span>, so <span class="tex-inline" data-tex="T = \frac{2v_{0y}}{g} = \frac{2\times ${st.vy0.toFixed(2)}}{${g.toFixed(1)}} = ${st.tf.toFixed(2)}\text{ s}"></span>.</div>
+        <div><strong>3. Range = sideways speed &times; time in the air:</strong> <span class="tex-inline" data-tex="R = v_{0x}T = ${st.vx.toFixed(2)}\times ${st.tf.toFixed(2)} = ${st.range.toFixed(1)}\text{ m}"></span>. Using <span class="tex-inline" data-tex="2\sin\theta_0\cos\theta_0 = \sin(2\theta_0)"></span> this becomes <span class="tex-inline" data-tex="R = \frac{v_0^2\sin(2\theta_0)}{g}"></span>. Angles that add to 90&deg; (like 35&deg; and 55&deg;) give the same <span class="tex-inline" data-tex="\sin(2\theta_0)"></span>, so they land at the same distance.</div>`;
+      hydrateTex(panel);
+    }
+
+    function setLab3Angle(deg) {
+      $('lab3-ang').value = deg;
+      updateLab3Params();
+    }
+
+    function setLab3Gravity(g, planet) {
+      lab3State.g = g;
+      lab3State.planet = planet;
+      ['earth', 'mars', 'moon'].forEach((p) => {
+        const btn = $(`lab3-g-${p}`);
+        if (!btn) return;
+        const on = p === planet.toLowerCase();
+        btn.className = 'py-2 rounded-xl text-xs font-semibold ' + (on ? 'bg-cobalt text-white' : 'bg-sand text-ink hover:bg-slate-200');
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      updateLab3Params();
+    }
+
+    function toggleComplementary() {
+      lab3State.showGhost = !lab3State.showGhost;
+      const btn = $('lab3-comp-btn');
+      if (btn) {
+        btn.className = lab3State.showGhost
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald border border-emerald-300 transition'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink border border-slate-200 hover:bg-slate-200 transition';
+        btn.setAttribute('aria-pressed', String(lab3State.showGhost));
+      }
+      drawLab3();
+    }
+
+    function computeProjectileStats(v0, angDeg, g) {
+      const rad = angDeg * DEG;
+      const vx = v0 * Math.cos(rad);
+      const vy0 = v0 * Math.sin(rad);
+      return { vx, vy0, hm: (vy0 * vy0) / (2 * g), tf: (2 * vy0) / g, range: (v0 * v0 * Math.sin(2 * rad)) / g };
+    }
+
+    function updateLab3Params() {
+      lab3State.v0 = parseFloat($('lab3-v0').value);
+      lab3State.angleDeg = parseFloat($('lab3-ang').value);
+      setTex('lab3-v0-val', `${lab3State.v0.toFixed(0)}\\text{ m/s}`);
+      setTex('lab3-ang-val', `${lab3State.angleDeg.toFixed(0)}^\\circ`);
+      setTex('lab3-target-tex', `${lab3State.targetX.toFixed(1)}\\text{ m}`);
+
+      const st = computeProjectileStats(lab3State.v0, lab3State.angleDeg, lab3State.g);
+      setTex('lab3-hm-val', `${st.hm.toFixed(1)}\\text{ m}`);
+      setTex('lab3-tf-val', `${st.tf.toFixed(2)}\\text{ s}`);
+      setTex('lab3-r-val', `${st.range.toFixed(1)}\\text{ m}`);
+      {
+        const { v0, angleDeg, g } = lab3State;
+        const s2 = Math.sin(2 * angleDeg * DEG), s1 = Math.sin(angleDeg * DEG);
+        showCalc('lab3-formula-text', {
+          rows: [
+            ['Range formula', tx`R = \frac{v_0^2\,\sin(2\theta_0)}{g}`],
+            ['Put in numbers', tx`= \frac{(${v0}\text{ m/s})^2\times\sin(2\times ${angleDeg}^\circ)}{${g.toFixed(1)}\text{ m/s}^2} = \frac{${v0 * v0}\times ${fmt(s2, 3)}}{${g.toFixed(1)}}`],
+            ['Work it out', tx`= ${st.range.toFixed(1)}\text{ m}`],
+            ['Time in air', tx`T = \frac{2v_0\sin\theta_0}{g} = \frac{2\times ${v0}\times ${fmt(s1, 3)}}{${g.toFixed(1)}} = ${st.tf.toFixed(2)}\text{ s}`],
+            ['Peak height', tx`H = \frac{(v_0\sin\theta_0)^2}{2g} = \frac{(${v0}\times ${fmt(s1, 3)})^2}{2\times ${g.toFixed(1)}} = ${st.hm.toFixed(1)}\text{ m}`],
+          ],
+          where: [
+            [tx`R`, 'Range: the horizontal distance from the launcher to where the ball lands.', `${st.range.toFixed(1)} m`],
+            [tx`v_0`, 'Launch speed: how fast the ball leaves the launcher.', `${v0} m/s`],
+            [tx`\theta_0`, 'Launch angle above the ground (0&deg; is flat, 90&deg; is straight up).', `${angleDeg}&deg;`],
+            [tx`g`, `Gravity of the chosen world: how much downward speed is added every second (${lab3State.planet}).`, `${g.toFixed(1)} m/s&sup2;`],
+            [tx`\sin(2\theta_0)`, 'A number from 0 to 1 that tells how well this angle turns speed into distance. It is biggest (1) at 45&deg;, and equal for angles that add up to 90&deg;.', fmt(s2, 3)],
+            [tx`T,\ H`, 'T is the total time in the air; H is the highest point reached above the ground.'],
+          ],
+        });
+      }
+      renderLab3Derivation();
+      drawLab3();
+    }
+
+    function fireProjectile() {
+      const st = computeProjectileStats(lab3State.v0, lab3State.angleDeg, lab3State.g);
+      const id = ++lab3State.flightId;   // any earlier animation loop sees a stale id and stops
+      lab3State.activeFlight = {
+        v0: lab3State.v0, angleDeg: lab3State.angleDeg, g: lab3State.g,
+        t: 0, tf: st.tf, range: st.range, hm: st.hm,
+        playScale: Math.max(1, st.tf / 4),      // long flights (Moon!) are played back faster
+        points: [{ x: 0, y: 0 }],
+      };
+      lab3State.lastTs = performance.now();
+      requestAnimationFrame((ts) => stepProjectile(ts, id));
+    }
+
+    function clearProjectileTrails() {
+      lab3State.flightId++;
+      lab3State.trails = [];
+      lab3State.activeFlight = null;
+      drawLab3();
+    }
+
+    function evaluateLab3Hit(f) {
+      const ang = Math.round(f.angleDeg);
+      if (Math.abs(f.g - 9.8) > 0.05) {
+        setFeedback(2, 'The challenge is on <strong>Earth</strong> \u2014 switch the environment gravity back to Earth.', 'warn');
+      } else if (Math.abs(f.range - lab3State.targetX) <= lab3State.tol) {
+        if (lab3State.hitAngles.some((a) => Math.abs(a - ang) < 5)) {
+          setFeedback(2, `Hit at ${ang}\u00B0 \u2014 but that is too close to an angle you already used. Try a very different one (hint: <strong>90\u00B0 \u2212 \u03B8</strong>).`, 'info');
+          return;
+        }
+        lab3State.hitAngles.push(ang);
+        const list = lab3State.hitAngles.join('\u00B0, ') + '\u00B0';
+        if (lab3State.hitAngles.length >= 2) {
+          markChallengeSolved(2, `Challenge complete! You hit the ${lab3State.targetX.toFixed(1)} m target with <strong>${lab3State.hitAngles.join('\u00B0 and ')}\u00B0</strong>.`);
+        } else {
+          setFeedback(2, `Hit! Range <strong>${f.range.toFixed(1)} m</strong>. Logged angles: ${list} (1 / 2). Now find a second angle.`, 'ok');
+        }
+      } else {
+        setFeedback(2, `Range <strong>${f.range.toFixed(1)} m</strong> \u2014 ${f.range < lab3State.targetX ? 'short of' : 'past'} the target. Hits logged so far: ${lab3State.hitAngles.length} / 2.`, 'warn');
+      }
+    }
+
+    function stepProjectile(ts, id) {
+      const f = lab3State.activeFlight;
+      if (!f || id !== lab3State.flightId) return;
+      if (!lab3State.lastTs) lab3State.lastTs = ts;
+      const dt = Math.min(0.05, (ts - lab3State.lastTs) / 1000);
+      lab3State.lastTs = ts;
+      f.t += dt * f.playScale;
+
+      const rad = f.angleDeg * DEG;
+      if (f.t >= f.tf) {
+        f.points.push({ x: f.range, y: 0 });
+        lab3State.trails.push({ points: f.points, range: f.range });
+        if (lab3State.trails.length > 5) lab3State.trails.shift();
+        lab3State.activeFlight = null;
+        drawLab3();
+        evaluateLab3Hit(f);
+        return;
+      }
+      f.points.push({
+        x: f.v0 * Math.cos(rad) * f.t,
+        y: Math.max(0, f.v0 * Math.sin(rad) * f.t - 0.5 * f.g * f.t * f.t),
+      });
+      drawLab3();
+      requestAnimationFrame((t2) => stepProjectile(t2, id));
+    }
+
+    function niceCeil(v) {
+      const steps = [20, 40, 60, 80, 100, 150, 200, 300, 400, 600, 800, 1000, 1500];
+      return steps.find((s) => s >= v) || Math.ceil(v / 500) * 500;
+    }
+
+    function drawLab3() {
+      const prep = prepCanvas('canvas-lab3');
+      if (!prep) return;
+      const { ctx, w, h } = prep;
+      const { v0, angleDeg, g, targetX, tol } = lab3State;
+
+      const groundY = h - 34, padLeft = 34, padRight = 20;
+      const cur = computeProjectileStats(v0, angleDeg, g);
+      const ghostAng = 90 - angleDeg;
+      const ghost = computeProjectileStats(v0, ghostAng, g);
+
+      // Auto-scale so every path (preview, ghost, past shots, target) is visible.
+      // ONE scale for both axes keeps the parabola the correct shape.
+      let needX = Math.max(cur.range, targetX + 12), needY = Math.max(cur.hm, 10);
+      if (lab3State.showGhost) { needX = Math.max(needX, ghost.range); needY = Math.max(needY, ghost.hm); }
+      lab3State.trails.forEach((tr) => tr.points.forEach((p) => { needX = Math.max(needX, p.x); needY = Math.max(needY, p.y); }));
+      if (lab3State.activeFlight) { needX = Math.max(needX, lab3State.activeFlight.range); needY = Math.max(needY, lab3State.activeFlight.hm); }
+      const maxX = niceCeil(needX * 1.08), maxY = niceCeil(needY * 1.15);
+      const scale = Math.min((w - padLeft - padRight) / maxX, (groundY - 24) / maxY);
+      const toPx = (x, y) => ({ x: padLeft + x * scale, y: groundY - y * scale });
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillRect(0, groundY, w, h - groundY);
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(w, groundY); ctx.stroke();
+
+      // Distance ticks
+      const tick = [10, 20, 50, 100, 200, 500].find((t) => maxX / t <= 8) || 500;
+      ctx.fillStyle = '#64748B';
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      for (let x = 0; x <= maxX; x += tick) {
+        const p = toPx(x, 0);
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p.x, groundY); ctx.lineTo(p.x, groundY + 5); ctx.stroke();
+        ctx.fillText(`${x}`, p.x, groundY + 16);
+      }
+
+      // Target zone: exactly the +/- tolerance used by the challenge
+      const tL = toPx(targetX - tol, 0).x, tR = toPx(targetX + tol, 0).x;
+      ctx.fillStyle = 'rgba(5, 150, 105, 0.35)';
+      ctx.fillRect(tL, groundY - 7, Math.max(3, tR - tL), 7);
+      drawLabel(ctx, `Target ${targetX.toFixed(0)} m`, (tL + tR) / 2, groundY + 28, '#047857', 'center', '700 10px Inter, sans-serif');
+
+      const drawCurve = (st, ang, stroke, dash, lw) => {
+        ctx.strokeStyle = stroke;
+        ctx.setLineDash(dash);
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const tv = (st.tf * i) / 60;
+          const pt = toPx(v0 * Math.cos(ang * DEG) * tv, Math.max(0, v0 * Math.sin(ang * DEG) * tv - 0.5 * g * tv * tv));
+          if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+      drawCurve(cur, angleDeg, 'rgba(37, 99, 235, 0.4)', [5, 4], 1.8);
+      if (lab3State.showGhost) {
+        drawCurve(ghost, ghostAng, 'rgba(217, 119, 6, 0.8)', [4, 4], 2);
+        drawLabel(ctx, `${ghostAng.toFixed(0)}\u00B0 ghost`, toPx(ghost.range / 2, ghost.hm).x, toPx(0, ghost.hm).y - 8, '#B45309', 'center', '700 10px Inter, sans-serif');
+      }
+
+      lab3State.trails.forEach((tr, idx) => {
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.5)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        tr.points.forEach((p, i) => { const c = toPx(p.x, p.y); if (i === 0) ctx.moveTo(c.x, c.y); else ctx.lineTo(c.x, c.y); });
+        ctx.stroke();
+        const land = toPx(tr.range, 0);
+        ctx.fillStyle = '#2563EB';
+        ctx.beginPath(); ctx.arc(land.x, land.y, 3.5, 0, Math.PI * 2); ctx.fill();
+        if (idx === lab3State.trails.length - 1) drawLabel(ctx, `${tr.range.toFixed(1)} m`, land.x, land.y - 10, '#1D4ED8', 'center', '700 10px "JetBrains Mono", monospace');
+      });
+
+      const o = toPx(0, 0);
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath(); ctx.arc(o.x, o.y, 6, 0, Math.PI * 2); ctx.fill();
+
+      const f = lab3State.activeFlight;
+      if (f && f.points.length > 0) {
+        const last = f.points[f.points.length - 1];
+        const pt = toPx(last.x, last.y);
+        ctx.strokeStyle = '#2563EB';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        f.points.forEach((p, i) => { const c = toPx(p.x, p.y); if (i === 0) ctx.moveTo(c.x, c.y); else ctx.lineTo(c.x, c.y); });
+        ctx.stroke();
+
+        const vxNow = f.v0 * Math.cos(f.angleDeg * DEG);
+        const vyNow = f.v0 * Math.sin(f.angleDeg * DEG) - f.g * Math.min(f.t, f.tf);
+        drawArrow(ctx, pt.x, pt.y, pt.x + vxNow * 1.4, pt.y, '#2563EB', 2);
+        drawArrow(ctx, pt.x, pt.y, pt.x, pt.y - vyNow * 1.4, '#EA580C', 2);
+        ctx.fillStyle = '#059669';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 6.5, 0, Math.PI * 2); ctx.fill();
+        if (f.playScale > 1.05) {
+          drawLabel(ctx, `Playback \u00D7${f.playScale.toFixed(1)} (long flight sped up)`, w - 12, 20, '#64748B', 'right', '600 10px Inter, sans-serif');
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. LAB 4: RAMP FRICTION & BANKED TURNS
+    // -------------------------------------------------------------------------
+    const G = 9.8;
+    const lab4State = {
+      mode: 'ramp', thetaDeg: 15, muS: 0.35, muK: 0.25, surfaceName: 'Wood', mass: 10,
+      carSpeed: 20, bankAngleDeg: 15, turnRadius: 100, bankMuS: 0.30,
+      rampLenM: 4, blockM: 0.5,        // ramp length and block width in metres
+      s: 0, v: 0,                      // metres slid down from the start point, and speed (m/s)
+      released: false, paused: false,  // has the user pressed Play? is it paused?
+      bankTheta: 0, bankDr: 0, bankOff: false,   // banked mode: angle around the circle, radial offset (m), left the road?
+      raf: false, lastTs: null,
+    };
+    const BANK_PLAYBACK = 3;             // top-view laps are played 3x faster than real time
+
+    function lab4SMax() { return lab4State.rampLenM - 2 * lab4State.blockM + 0.1; }
+
+    function lab4RampForces() {
+      const rad = lab4State.thetaDeg * DEG;
+      const m = lab4State.mass;
+      const N = m * G * Math.cos(rad);
+      return { m, N, F: m * G * Math.sin(rad), fsMax: lab4State.muS * N, fk: lab4State.muK * N };
+    }
+
+    // Banked-turn physics, per unit weight (mg = 1). Positive f = friction down the slope (toward the centre).
+    function lab4BankPhysics() {
+      const R = lab4State.turnRadius, mu = lab4State.bankMuS, v = lab4State.carSpeed;
+      const th = lab4State.bankAngleDeg * DEG;
+      const t = Math.tan(th), c = Math.cos(th), s = Math.sin(th);
+      const vOpt = Math.sqrt(R * G * t);
+      const vMax = Math.sqrt(R * G * (t + mu) / (1 - mu * t));
+      const vMin = t > mu ? Math.sqrt(R * G * (t - mu) / (1 + mu * t)) : 0;   // slower than this: slides DOWN the bank
+      const q = (v * v) / (R * G);
+      let N, f, regime;
+      if (v > vMax) { regime = 'out'; N = 1 / (c - mu * s); f = mu * N; }
+      else if (v < vMin) { regime = 'in'; N = 1 / (c + mu * s); f = -mu * N; }
+      else { regime = (vOpt > 1 && Math.abs(v - vOpt) <= 1.5) ? 'opt' : 'ok'; N = c + q * s; f = q * c - s; }
+      return { vOpt, vMax, vMin, q, N, f, regime, th, req: (v * v) / R };
+    }
+
+    function renderLab4Derivation() {
+      const panel = $('deriv-panel-3');
+      if (!panel || !derivationOpen[3]) return;
+      if (lab4State.mode === 'ramp') {
+        const f = lab4RampForces(), th = lab4State.thetaDeg, mu = lab4State.muS;
+        const crit = fmt(Math.atan(mu) / DEG, 1);
+        panel.innerHTML = String.raw`
+          <div><strong>1. Split the block's weight.</strong> The weight <span class="tex-inline" data-tex="mg = ${f.m}\times ${G} = ${(f.m * G).toFixed(1)}\text{ N}"></span> points straight down. On a ramp tilted by <span class="tex-inline" data-tex="\theta = ${th}^\circ"></span> it has a part pulling <em>along</em> the ramp, <span class="tex-inline" data-tex="F_{\parallel} = mg\sin\theta = ${(f.m * G).toFixed(1)}\times ${fmt(Math.sin(th * DEG), 3)} = ${f.F.toFixed(1)}\text{ N}"></span>, and a part pressing <em>into</em> it, <span class="tex-inline" data-tex="N = mg\cos\theta = ${(f.m * G).toFixed(1)}\times ${fmt(Math.cos(th * DEG), 3)} = ${f.N.toFixed(1)}\text{ N}"></span> (the ramp pushes back with this normal force).</div>
+          <div><strong>2. How much grip is there?</strong> Friction can hold the block with at most <span class="tex-inline" data-tex="f_{s,\max} = \mu_s N = ${mu.toFixed(2)}\times ${f.N.toFixed(1)} = ${f.fsMax.toFixed(1)}\text{ N}"></span>, where <span class="tex-inline" data-tex="\mu_s"></span> is the static friction coefficient (how grippy the surface is for a block that is not yet moving).</div>
+          <div><strong>3. When does it slip?</strong> When the pull beats the grip: <span class="tex-inline" data-tex="mg\sin\theta > \mu_s\,mg\cos\theta"></span>. The mass <span class="tex-inline" data-tex="m"></span> and <span class="tex-inline" data-tex="g"></span> cancel, and dividing by <span class="tex-inline" data-tex="\cos\theta"></span> leaves <span class="tex-inline" data-tex="\tan\theta > \mu_s"></span>. (<span class="tex-inline" data-tex="\tan\theta"></span> is the ramp's steepness: height gained &divide; horizontal distance.) So the critical angle is <span class="tex-inline" data-tex="\theta_c = \tan^{-1}(${mu.toFixed(2)}) = ${crit}^\circ"></span> for ${lab4State.surfaceName}. A heavier block does <em>not</em> slip sooner!</div>`;
+      } else {
+        const b = lab4BankPhysics();
+        const R = lab4State.turnRadius, th = lab4State.bankAngleDeg, mu = lab4State.bankMuS, tn = Math.tan(th * DEG);
+        panel.innerHTML = String.raw`
+          <div><strong>1. Turning needs an inward push.</strong> To follow a circle of radius <span class="tex-inline" data-tex="R = ${R}\text{ m}"></span> at speed <span class="tex-inline" data-tex="v = ${lab4State.carSpeed}\text{ m/s}"></span> the car must accelerate toward the centre by <span class="tex-inline" data-tex="a_c = \frac{v^2}{R} = \frac{${lab4State.carSpeed}^2}{${R}} = ${b.req.toFixed(2)}\text{ m/s}^2"></span>.</div>
+          <div><strong>2. A banked road supplies it for free.</strong> The road pushes the car with a normal force <span class="tex-inline" data-tex="N"></span> at right angles to its surface. Its sideways part is <span class="tex-inline" data-tex="N\sin\theta = \frac{mv^2}{R}"></span> and its upward part balances weight, <span class="tex-inline" data-tex="N\cos\theta = mg"></span>. Dividing: <span class="tex-inline" data-tex="\tan\theta = \frac{v^2}{Rg}"></span>, so the &ldquo;perfect&rdquo; speed needing no friction is <span class="tex-inline" data-tex="v_0 = \sqrt{Rg\tan\theta} = \sqrt{${R}\times ${G}\times ${fmt(tn, 3)}} = ${fmt(b.vOpt, 1)}\text{ m/s}"></span>.</div>
+          <div><strong>3. Tyre grip widens the safe range</strong> (<span class="tex-inline" data-tex="\mu_s = ${mu.toFixed(2)}"></span>). Fastest without skidding outward: <span class="tex-inline" data-tex="v_{\max} = \sqrt{Rg\,\frac{\tan\theta + \mu_s}{1 - \mu_s\tan\theta}} = \sqrt{${R}\times ${G}\times\frac{${fmt(tn, 3)} + ${mu.toFixed(2)}}{1 - ${mu.toFixed(2)}\times ${fmt(tn, 3)}}} = ${fmt(b.vMax, 1)}\text{ m/s}"></span>.${tn > mu ? String.raw` This bank is steeper than the grip can hold (<span class="tex-inline" data-tex="\tan\theta > \mu_s"></span>), so below <span class="tex-inline" data-tex="v_{\min} = \sqrt{Rg\,\frac{\tan\theta - \mu_s}{1 + \mu_s\tan\theta}} = ${fmt(b.vMin, 1)}\text{ m/s}"></span> the car slides <em>down</em> the bank.` : ''}</div>`;
+      }
+      hydrateTex(panel);
+    }
+
+    function setLab4Mode(mode) {
+      lab4State.mode = mode;
+      const ramp = mode === 'ramp';
+      setSegmented(ramp ? 'lab4-mode-ramp' : 'lab4-mode-banked', ramp ? 'lab4-mode-banked' : 'lab4-mode-ramp');
+      $('lab4-ramp-controls').classList.toggle('hidden', !ramp);
+      $('lab4-banked-controls').classList.toggle('hidden', ramp);
+      $('lab4-s1-lbl').textContent = ramp ? 'Gravity Down Ramp' : 'Optimum Speed (v\u2080)';
+      $('lab4-s2-lbl').textContent = ramp ? 'Max Static Friction' : 'Max Safe Speed';
+      $('lab4-s3-lbl').textContent = ramp ? 'Acceleration' : 'Needed v\u00B2/R';
+      lab4ResetMotion();
+      updateLab4Params();
+    }
+
+    function setLab4Surface(muS, muK, name) {
+      lab4State.muS = muS;
+      lab4State.muK = muK;
+      lab4State.surfaceName = name;
+      ['ice', 'wood', 'rubber'].forEach((s) => {
+        const btn = $(`lab4-surf-${s}`);
+        if (!btn) return;
+        const on = s === name.toLowerCase();
+        btn.className = 'py-2 px-2 rounded-xl text-xs font-semibold ' + (on ? 'bg-cobalt text-white' : 'bg-sand text-ink hover:bg-slate-200');
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      updateLab4Params();
+    }
+
+    // "Reset Position" puts the block back at the top (it will slide again if the ramp is steep enough)
+    function lab4ResetMotion() {
+      const st = lab4State;
+      st.s = 0; st.v = 0; st.released = false; st.paused = false;
+      st.bankTheta = 0; st.bankDr = 0; st.bankOff = false;
+    }
+
+    // "Reset" puts everything back at the start and waits for Play
+    function resetLab4() {
+      lab4ResetMotion();
+      updateLab4Params();
+    }
+
+    function lab4IsMoving() {
+      const st = lab4State;
+      if (!st.released || st.paused) return false;
+      return st.mode === 'ramp' ? st.v > 0 : !st.bankOff;
+    }
+
+    function updateLab4PlayLabel() {
+      const label = $('lab4-play-label');
+      if (!label) return;
+      const ramp = lab4State.mode === 'ramp';
+      let t;
+      if (!lab4State.released) t = ramp ? 'Release Block' : 'Start Driving';
+      else if (lab4State.paused) t = 'Resume';
+      else if (lab4IsMoving()) t = 'Pause';
+      else t = ramp ? 'Release Again' : 'Drive Again';
+      label.textContent = t;
+    }
+
+    // One Play button for both modes: start -> pause -> resume -> (again)
+    function toggleLab4Play() {
+      const st = lab4State;
+      if (!st.released || (!lab4IsMoving() && !st.paused)) {
+        st.s = 0; st.v = 0; st.bankTheta = 0; st.bankDr = 0; st.bankOff = false;
+        st.paused = false; st.released = true;
+        if (st.mode === 'ramp') lab4TryStart(); else ensureLab4Loop();
+      } else if (st.paused) {
+        st.paused = false;
+        ensureLab4Loop();
+      } else {
+        st.paused = true;
+      }
+      updateLab4Params();
+    }
+
+    function ensureLab4Loop() {
+      if (lab4State.raf) return;
+      lab4State.raf = true;
+      lab4State.lastTs = null;
+      requestAnimationFrame(stepLab4);
+    }
+
+    // At rest: does the block start to slide? (static friction exceeded)
+    // At rest after "Release": does the block start to slide? (static friction exceeded)
+    function lab4TryStart() {
+      const st = lab4State;
+      if (!st.released || st.paused) return;
+      const f = lab4RampForces();
+      if (st.v <= 0 && st.s < lab4SMax() && f.F > f.fsMax) {
+        st.v = 1e-4;
+        const deg = st.thetaDeg;
+        // Challenge: Wood, and this is the FIRST whole-degree angle where it slips
+        if (st.surfaceName === 'Wood' && Math.abs(st.muS - 0.35) < 0.001 && deg >= 1 && Math.tan((deg - 1) * DEG) <= st.muS) {
+          markChallengeSolved(3, `Critical angle found: <strong>${deg}\u00B0</strong>! Down-slope pull (${f.F.toFixed(1)} N) now exceeds max static friction (${f.fsMax.toFixed(1)} N). The exact value is tan\u207B\u00B9(0.35) \u2248 19.3\u00B0, so 20\u00B0 is the first whole degree that slips.`);
+        }
+        ensureLab4Loop();
+      }
+    }
+
+    function stepLab4(ts) {
+      const st = lab4State;
+      if (!st.released || st.paused) { st.raf = false; st.lastTs = null; return; }
+      if (st.lastTs == null) st.lastTs = ts;
+      const dt = Math.min(0.05, (ts - st.lastTs) / 1000);
+      st.lastTs = ts;
+
+      if (st.mode === 'ramp') {
+        if (st.v <= 0) { st.raf = false; st.lastTs = null; updateLab4Pill(); drawLab4(); return; }
+        const f = lab4RampForces();
+        const a = (f.F - f.fk) / f.m;                 // kinetic friction acts while sliding
+        st.v = Math.max(0, st.v + a * dt);
+        st.s += st.v * dt;
+        if (st.s >= lab4SMax()) { st.s = lab4SMax(); st.v = 0; }
+        updateLab4Pill();
+        drawLab4();
+        if (st.v > 0) requestAnimationFrame(stepLab4);
+        else { st.raf = false; st.lastTs = null; updateLab4Params(); }
+      } else {
+        // Top view: the car goes round at v/R rad/s. Too fast -> drifts outward; too slow on a steep bank -> slides inward.
+        const b = lab4BankPhysics();
+        st.bankTheta += (st.carSpeed / st.turnRadius) * dt * BANK_PLAYBACK;
+        if (b.regime === 'out') st.bankDr += 0.25 * (st.carSpeed - b.vMax + 1) * dt * BANK_PLAYBACK;
+        else if (b.regime === 'in') st.bankDr -= 0.25 * (b.vMin - st.carSpeed + 1) * dt * BANK_PLAYBACK;
+        else st.bankDr *= Math.max(0, 1 - 4 * dt);
+        if (Math.abs(st.bankDr) >= 6.5) { st.bankOff = true; st.raf = false; st.lastTs = null; updateLab4Params(); return; }
+        updateLab4Pill();
+        drawLab4();
+        requestAnimationFrame(stepLab4);
+      }
+    }
+
+    function updateLab4Pill() {
+      const pill = $('lab4-state-pill');
+      if (!pill) return;
+      const base = 'px-3 py-1 rounded-lg text-xs font-bold border shadow-xs ';
+      const GREEN = base + 'bg-emerald-50 border-emerald-200 text-emerald';
+      const RED = base + 'bg-red-50 border-red-200 text-coral';
+      const BLUE = base + 'bg-blue-50 border-blue-200 text-cobalt';
+      const AMBER = base + 'bg-amber-50 border-amber-200 text-amber';
+      let text, cls;
+      if (lab4State.mode === 'ramp') {
+        const f = lab4RampForces();
+        if (!lab4State.released) { text = 'READY \u00B7 press Release Block'; cls = BLUE; }
+        else if (lab4State.v > 0) { text = `SLIDING DOWN \u00B7 v = ${lab4State.v.toFixed(1)} m/s`; cls = RED; }
+        else if (lab4State.s >= lab4SMax() - 1e-6 && f.F > f.fsMax) { text = 'REACHED THE BOTTOM \u00B7 press Release Again'; cls = AMBER; }
+        else { text = 'STATIC EQUILIBRIUM \u00B7 friction holds'; cls = GREEN; }
+      } else {
+        const b = lab4BankPhysics();
+        if (lab4State.bankOff) { text = 'LEFT THE ROAD \u00B7 press Drive Again'; cls = RED; }
+        else if (b.regime === 'out') { text = 'SKIDDING OUTWARD (v > v max)'; cls = RED; }
+        else if (b.regime === 'in') { text = 'SLIDING DOWN THE BANK (v < v min)'; cls = RED; }
+        else if (b.regime === 'opt') { text = 'OPTIMUM BANK SPEED (v \u2248 v\u2080)'; cls = GREEN; }
+        else { text = 'SAFE CORNERING (friction helps)'; cls = BLUE; }
+      }
+      pill.textContent = text;
+      pill.className = cls;
+    }
+
+    function updateLab4Params() {
+      lab4State.thetaDeg = parseFloat($('lab4-theta').value);
+      lab4State.mass = parseFloat($('lab4-mass').value);
+      lab4State.carSpeed = parseFloat($('lab4-carspeed').value);
+      lab4State.bankAngleDeg = parseFloat($('lab4-bankang').value);
+
+      setTex('lab4-theta-val', `${lab4State.thetaDeg.toFixed(0)}^\\circ`);
+      setTex('lab4-mass-val', `${lab4State.mass.toFixed(0)}\\text{ kg}`);
+      setTex('lab4-carspeed-val', `${lab4State.carSpeed.toFixed(0)}\\text{ m/s}`);
+      setTex('lab4-bankang-val', `${lab4State.bankAngleDeg.toFixed(0)}^\\circ`);
+      const mu = $('lab4-mu-readout');
+      if (mu) mu.innerHTML = renderTex(`\\mu_s = ${lab4State.muS.toFixed(2)},\\quad \\mu_k = ${lab4State.muK.toFixed(2)}\\ \\text{(${lab4State.surfaceName})}`);
+
+      if (lab4State.mode === 'ramp') {
+        lab4TryStart();
+        const f = lab4RampForces();
+        const moving = lab4State.v > 0;
+        const wouldSlide = lab4State.s < lab4SMax() && f.F > f.fsMax;
+        const accel = (moving || wouldSlide) ? (f.F - f.fk) / f.m : 0;
+        setTex('lab4-s1-val', `${f.F.toFixed(1)}\\text{ N}`);
+        setTex('lab4-s2-val', `${f.fsMax.toFixed(1)}\\text{ N}`);
+        setTex('lab4-s3-val', `${accel.toFixed(2)}\\text{ m/s}^2`);
+        {
+          const th = lab4State.thetaDeg, mg = f.m * G;
+          const slides = f.F > f.fsMax;
+          const rows = [
+            ['Pull down-slope', tx`F_{\parallel} = mg\sin\theta = ${f.m}\times ${G}\times\sin ${th}^\circ = ${f.F.toFixed(1)}\text{ N}`],
+            ['Surface push', tx`N = mg\cos\theta = ${f.m}\times ${G}\times\cos ${th}^\circ = ${f.N.toFixed(1)}\text{ N}`],
+            ['Maximum grip', tx`f_{s,\max} = \mu_s N = ${lab4State.muS.toFixed(2)}\times ${f.N.toFixed(1)} = ${f.fsMax.toFixed(1)}\text{ N}`],
+            ['Compare', tx`${f.F.toFixed(1)}\text{ N} ${slides ? '>' : '\\le'} ${f.fsMax.toFixed(1)}\text{ N}\ \Rightarrow\ \text{${slides ? 'pull beats grip: it slides' : 'grip wins: it stays put'}}`],
+          ];
+          if (slides) rows.push(['Acceleration', tx`a = \frac{F_{\parallel} - \mu_k N}{m} = \frac{${f.F.toFixed(1)} - ${lab4State.muK.toFixed(2)}\times ${f.N.toFixed(1)}}{${f.m}} = ${((f.F - f.fk) / f.m).toFixed(2)}\text{ m/s}^2`]);
+          rows.push(['Critical angle', tx`\tan\theta_c = \mu_s\ \Rightarrow\ \theta_c = \tan^{-1}(${lab4State.muS.toFixed(2)}) = ${fmt(Math.atan(lab4State.muS) / DEG, 1)}^\circ`]);
+          showCalc('lab4-formula-text', {
+            rows,
+            where: [
+              [tx`m,\ g`, 'Mass of the block, and gravity (Earth pulls with 9.8 N on every kilogram).', `${f.m} kg, ${G} m/s&sup2;`],
+              [tx`\theta`, 'How steeply the ramp is tilted from flat.', `${th}&deg;`],
+              [tx`F_{\parallel}`, 'The part of the weight that pulls the block down along the ramp.', `${f.F.toFixed(1)} N`],
+              [tx`N`, 'Normal force: how hard the ramp pushes back, at right angles to its surface.', `${f.N.toFixed(1)} N`],
+              [tx`\mu_s,\ \mu_k`, 'Static and kinetic friction coefficients: how grippy the surface is for a block that is still, and for one that is already sliding.', `${lab4State.muS.toFixed(2)}, ${lab4State.muK.toFixed(2)}`],
+              [tx`f_{s,\max}`, 'The most friction force the surface can give before the block starts to slip.', `${f.fsMax.toFixed(1)} N`],
+              [tx`\tan\theta`, 'The ramp\u2019s steepness: height gained divided by the horizontal distance. The block slips once tan &theta; is bigger than &mu;&#8347;.', `${fmt(Math.tan(th * DEG), 3)}`],
+            ],
+          });
+        }
+
+        // Live hint for the challenge (plain text; never overwrites a solved message)
+        if (lab4State.surfaceName === 'Wood' && Math.abs(lab4State.muS - 0.35) < 0.001) {
+          const tn = Math.tan(lab4State.thetaDeg * DEG);
+                    setFeedback(3, `${lab4State.released ? '' : '<strong>Press Release Block</strong>, then raise the angle. '}At ${lab4State.thetaDeg}\u00B0 the ramp\u2019s steepness is tan ${lab4State.thetaDeg}\u00B0 = ${tn.toFixed(3)} (height \u00F7 horizontal distance), compared with the surface grip \u03BC\u209B = 0.35 \u2192 ${tn > lab4State.muS ? 'steepness is bigger than the grip, so the block slides.' : 'grip is still bigger, so friction holds the block.'}`, 'info');
+        } else {
+          setFeedback(3, 'Choose <strong>Wood</strong> (\u03BC\u209B = 0.35) for the challenge, then raise the ramp angle from 15\u00B0.', 'info');
+        }
+      } else {
+        const b = lab4BankPhysics();
+        setTex('lab4-s1-val', `${b.vOpt.toFixed(1)}\\text{ m/s}`);
+        setTex('lab4-s2-val', `${b.vMax.toFixed(1)}\\text{ m/s}`);
+        setTex('lab4-s3-val', `${b.req.toFixed(2)}\\text{ m/s}^2`);
+        {
+          const R = lab4State.turnRadius, mu = lab4State.bankMuS, tn = Math.tan(lab4State.bankAngleDeg * DEG), v = lab4State.carSpeed;
+          const rows = [
+            ['Needed push', tx`a_c = \frac{v^2}{R} = \frac{(${v}\text{ m/s})^2}{${R}\text{ m}} = ${b.req.toFixed(2)}\text{ m/s}^2`],
+            ['Perfect speed', tx`v_0 = \sqrt{R\,g\tan\theta} = \sqrt{${R}\times ${G}\times ${fmt(tn, 3)}} = \sqrt{${fmt(R * G * tn, 0)}} = ${fmt(b.vOpt, 1)}\text{ m/s}`],
+            ['Fastest grip speed', tx`v_{\max} = \sqrt{R\,g\,\frac{\tan\theta+\mu}{1-\mu\tan\theta}} = \sqrt{${R}\times ${G}\times\frac{${fmt(tn, 3)}+${mu.toFixed(2)}}{1-${mu.toFixed(2)}\times ${fmt(tn, 3)}}} = ${fmt(b.vMax, 1)}\text{ m/s}`],
+          ];
+          if (tn > mu) rows.push(['Slowest grip speed', tx`v_{\min} = \sqrt{R\,g\,\frac{\tan\theta-\mu}{1+\mu\tan\theta}} = \sqrt{${R}\times ${G}\times\frac{${fmt(tn, 3)}-${mu.toFixed(2)}}{1+${mu.toFixed(2)}\times ${fmt(tn, 3)}}} = ${fmt(b.vMin, 1)}\text{ m/s}`]);
+          showCalc('lab4-formula-text', {
+            rows,
+            where: [
+              [tx`R`, 'Radius of the circular turn (how tight the bend is).', `${R} m`],
+              [tx`v`, 'The car\u2019s speed.', `${v} m/s`],
+              [tx`a_c`, 'Centripetal acceleration: the inward acceleration a car needs to keep following the circle.', `${b.req.toFixed(2)} m/s&sup2;`],
+              [tx`\theta`, 'Bank angle: how much the road is tilted toward the centre of the turn.', `${lab4State.bankAngleDeg}&deg;`],
+              [tx`\tan\theta`, 'Steepness of the banked road (height gained &divide; horizontal distance).', fmt(tn, 3)],
+              [tx`\mu`, 'Tyre&ndash;road grip (friction coefficient). It lets the car go faster or slower than the perfect speed.', mu.toFixed(2)],
+              [tx`v_0`, 'The one speed at which the bank alone provides the whole turning force, with no friction needed.', `${fmt(b.vOpt, 1)} m/s`],
+              [tx`v_{\max}${tn > mu ? tx`,\ v_{\min}` : ''}`, 'Fastest speed before skidding outward' + (tn > mu ? ', and slowest speed before sliding down the bank.' : '.')],
+            ],
+          });
+        }
+      }
+      updateLab4Pill();
+      updateLab4PlayLabel();
+      renderLab4Derivation();
+      drawLab4();
+    }
+
+    function drawLab4() {
+      const prep = prepCanvas('canvas-lab4');
+      if (!prep) return;
+      const { ctx, w, h } = prep;
+      if (lab4State.mode === 'ramp') drawLab4Ramp(ctx, w, h);
+      else drawLab4Bank(ctx, w, h);
+    }
+
+    function drawLab4Ramp(ctx, w, h) {
+      const rad = lab4State.thetaDeg * DEG;
+      const baseX = 30, baseY = h - 40;
+      const rampPx = Math.min(w * 0.5, 280);
+      const ppm = rampPx / lab4State.rampLenM;
+      const topX = baseX + rampPx * Math.cos(rad);
+      const topY = baseY - rampPx * Math.sin(rad);
+      const ux = Math.cos(rad), uy = -Math.sin(rad);         // unit vector UP the slope (canvas coords)
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.beginPath(); ctx.moveTo(baseX, baseY); ctx.lineTo(topX, topY); ctx.lineTo(topX, baseY); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(baseX, baseY); ctx.lineTo(topX, topY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(baseX - 10, baseY); ctx.lineTo(topX + 10, baseY); ctx.stroke();
+
+      // Angle marker
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(baseX, baseY, 40, -rad, 0); ctx.stroke();
+      drawLabel(ctx, `${lab4State.thetaDeg}\u00B0`, baseX + 46, baseY - 5, '#334155');
+
+      // Block: centre is measured along the slope from the top edge
+      const dTop = lab4State.blockM * 0.9 + lab4State.s;
+      const cx0 = topX - ux * dTop * ppm;
+      const cy0 = topY - uy * dTop * ppm;
+      const bw = lab4State.blockM * ppm, bh = bw * 0.65;
+      ctx.save();
+      ctx.translate(cx0, cy0);
+      ctx.rotate(-rad);                                      // slope rises to the right
+      ctx.fillStyle = '#F59E0B';
+      ctx.strokeStyle = '#92400E';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(-bw / 2, -bh, bw, bh, 4); ctx.fill(); ctx.stroke();
+      if (!lab4State.released) { ctx.fillStyle = '#64748B'; ctx.fillRect(-bw / 2 - 6, -bh * 1.1, 6, bh * 1.1); }   // stopper
+      ctx.restore();
+
+      // Free-body diagram (separate from the ramp so arrows never run off the canvas)
+      const f = lab4RampForces();
+      const moving = lab4State.v > 0;
+      const wouldSlide = f.F > f.fsMax && lab4State.s < lab4SMax();
+      const fric = (moving || wouldSlide) ? f.fk : f.F;       // static: balances gravity; sliding: kinetic
+      const maxArrow = Math.min(84, w * 0.15);
+      const k = maxArrow / (20 * G);                         // px per newton (same scale for all arrows)
+      const fx = w - maxArrow - 34, fy = 62 + maxArrow + 8;
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '700 10px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('FREE-BODY DIAGRAM', w - 12, 18);
+      drawLabel(ctx, `mg = ${(f.m * G).toFixed(0)} N`, w - 12, 33, '#EA580C', 'right', '700 10px "JetBrains Mono", monospace');
+      drawLabel(ctx, `N = ${f.N.toFixed(0)} N`, w - 12, 46, '#2563EB', 'right', '700 10px "JetBrains Mono", monospace');
+      drawLabel(ctx, `f = ${fric.toFixed(0)} N`, w - 12, 59, '#059669', 'right', '700 10px "JetBrains Mono", monospace');
+
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillRect(fx - 6, fy - 6, 12, 12);
+      drawArrow(ctx, fx, fy, fx, fy + f.m * G * k, '#EA580C', 2.5);                                    // gravity
+      drawArrow(ctx, fx, fy, fx - Math.sin(rad) * f.N * k, fy - Math.cos(rad) * f.N * k, '#2563EB', 2.5); // normal (perpendicular to ramp)
+      drawArrow(ctx, fx, fy, fx + ux * fric * k, fy + uy * fric * k, '#059669', 2.5);                  // friction, up the slope
+    }
+
+    function drawLab4Bank(ctx, w, h) {
+      const b = lab4BankPhysics();
+      const th = b.th;
+      const roadY = h - 50;
+      const roadStartX = w * 0.2;
+      const roadLen = Math.min(w * 0.5, 260);
+      const roadEndX = roadStartX + roadLen * Math.cos(th);
+      const roadEndY = roadY - roadLen * Math.sin(th);
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.beginPath(); ctx.moveTo(roadStartX, roadY); ctx.lineTo(roadEndX, roadEndY); ctx.lineTo(roadEndX, roadY); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(roadStartX, roadY); ctx.lineTo(roadEndX, roadEndY); ctx.stroke();
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(roadStartX - 40, roadY); ctx.lineTo(roadEndX + 10, roadY); ctx.stroke();
+
+      drawLabel(ctx, '\u2190 toward the centre of the turn (R = 100 m)', 14, 66, '#64748B', 'left', '600 11px Inter, sans-serif');
+
+      const midX = (roadStartX + roadEndX) / 2, midY = (roadY + roadEndY) / 2;
+      ctx.save();
+      ctx.translate(midX, midY);
+      ctx.rotate(-th);
+      ctx.fillStyle = '#2563EB';
+      ctx.beginPath(); ctx.roundRect(-20, -17, 40, 17, 4); ctx.fill();
+      ctx.restore();
+
+      // Forces act at the car's centre (a point a little above the road, along the normal)
+      const gx = midX - Math.sin(th) * 12, gy = midY - Math.cos(th) * 12;
+      const L = 60;                                              // px for one weight (mg)
+      drawArrow(ctx, gx, gy, gx, gy + L, '#EA580C', 2.5);                                                // mg
+      drawArrow(ctx, gx, gy, gx - Math.sin(th) * b.N * L, gy - Math.cos(th) * b.N * L, '#2563EB', 2.5);  // normal
+      drawArrow(ctx, gx, gy, gx - Math.cos(th) * b.f * L, gy + Math.sin(th) * b.f * L, '#059669', 2.5);   // friction along slope (+ = toward centre)
+      const netIn = b.N * Math.sin(th) + b.f * Math.cos(th);      // actual inward force / mg
+      drawArrow(ctx, gx, gy, gx - netIn * L, gy, '#7C3AED', 2, true);                                     // net (centripetal)
+
+      // ---- top view: the car circling the bend (press Start Driving) ----
+      const r = Math.min(58, w * 0.14), tcx = w - r - 26, tcy = h - r - 34, trackW = 14;
+      ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = trackW;
+      ctx.beginPath(); ctx.arc(tcx, tcy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.arc(tcx, tcy, r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#64748B'; ctx.beginPath(); ctx.arc(tcx, tcy, 2.5, 0, Math.PI * 2); ctx.fill();
+      drawLabel(ctx, 'centre', tcx, tcy + 14, '#64748B', 'center', '600 9px Inter, sans-serif');
+      const rr = r + lab4State.bankDr * (trackW / 12);
+      const ang = lab4State.bankTheta;
+      const carPx = tcx + rr * Math.cos(ang), carPy = tcy - rr * Math.sin(ang);
+      const heading = { x: -Math.sin(ang), y: -Math.cos(ang) };     // anticlockwise tangent
+      const carColor = lab4State.bankOff || b.regime === 'out' || b.regime === 'in' ? '#EA580C' : '#2563EB';
+      drawArrow(ctx, carPx, carPy, carPx + heading.x * 16, carPy + heading.y * 16, '#18222F', 2, false, 6);
+      ctx.fillStyle = carColor; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(carPx, carPy, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      drawLabel(ctx, lab4State.released ? 'Top view (\u00D73 speed)' : 'Top view: press Start Driving', tcx, h - 8, '#475569', 'center', '600 9px Inter, sans-serif');
+
+      const items = [
+        [`mg = 1.00 weight`, '#EA580C'],
+        [`N = ${b.N.toFixed(2)} weight`, '#2563EB'],
+        [`f = ${fmt(b.f, 2)} weight ${b.f >= 0 ? '(inward)' : '(outward)'}`, '#059669'],
+        [`net inward = ${fmt(netIn, 2)} weight`, '#7C3AED'],
+      ];
+      items.forEach(([t, c], i) => drawLabel(ctx, t, w - 12, 20 + i * 14, c, 'right', '700 10px "JetBrains Mono", monospace'));
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. ACCESSIBILITY + INITIALIZATION
+    // -------------------------------------------------------------------------
+    function setupA11y() {
+      const sliderLabels = {
+        'lab1-v0': 'Initial speed', 'lab1-tr': 'Driver reaction time', 'lab1-dec': 'Braking deceleration', 'lab1-g': 'Planet gravity',
+        'lab2-amag': 'Vector A magnitude', 'lab2-aang': 'Vector A angle', 'lab2-bmag': 'Vector B magnitude', 'lab2-bang': 'Vector B angle',
+        'lab2-vb': 'Boat speed in still water', 'lab2-vr': 'River current speed', 'lab2-btheta': 'Boat steering angle',
+        'lab3-v0': 'Launch speed', 'lab3-ang': 'Launch angle',
+        'lab4-theta': 'Ramp tilt angle', 'lab4-mass': 'Block mass', 'lab4-carspeed': 'Car speed', 'lab4-bankang': 'Road bank angle',
+      };
+      Object.entries(sliderLabels).forEach(([id, label]) => { const el = $(id); if (el) el.setAttribute('aria-label', label); });
+      const canvasLabels = {
+        'canvas-lab1': 'Animation of a car braking to a stop, or a ball in free fall',
+        'canvas-lab2': 'Interactive vector grid, or a boat crossing a river',
+        'canvas-lab3': 'Projectile trajectory plot',
+        'canvas-lab4': 'Block on a ramp with a free-body diagram, or a car on a banked road',
+      };
+      Object.entries(canvasLabels).forEach(([id, label]) => { const el = $(id); if (el) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', label); } });
+      [0, 1, 2, 3].forEach((i) => {
+        const fb = $(`challenge-feedback-${i}`);
+        if (fb) fb.setAttribute('aria-live', 'polite');
+        const btn = $(`deriv-btn-${i}`);
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+      ['lab1-status-pill', 'lab4-state-pill'].forEach((id) => { const el = $(id); if (el) el.setAttribute('aria-live', 'polite'); });
+      document.querySelectorAll('.lab-tab').forEach((tab, i) => { if (i === 0) tab.setAttribute('aria-current', 'page'); });
+      ['lab1-mode-car', 'lab2-mode-sandbox', 'lab4-mode-ramp'].forEach((id) => $(id) && $(id).setAttribute('aria-pressed', 'true'));
+      ['lab1-mode-fall', 'lab2-mode-river', 'lab4-mode-banked'].forEach((id) => $(id) && $(id).setAttribute('aria-pressed', 'false'));
+      const nb = $('notation-guide-btn');
+      if (nb) nb.setAttribute('aria-expanded', 'false');
+    }
+
+    let motionLabReady = false;
+    function initMotionLab() {
+      if (motionLabReady) return;
+      motionLabReady = true;
+      try {
+        hydrateTex();
+        setupA11y();
+        setLab3Gravity(9.8, 'Earth');
+        setLab4Surface(0.35, 0.25, 'Wood');
+        updateLab1Params();
+        updateLab2Readouts();
+        resizeAllCanvases();
+        drawActive();
+      } catch (err) {
+        console.error('MotionLab initialization error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMotionLab);
+    else initMotionLab();
+    window.addEventListener('resize', () => { resizeAllCanvases(); drawActive(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawActive);
+  </script>
+</body>
+</html>
