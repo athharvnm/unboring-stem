@@ -1,11 +1,61 @@
+
+
+
+HTML icon
+motionlab
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MotionLab | Interactive Motion &amp; Forces Explorer</title>
-  <!-- Dynamic Favicon Placeholder -->
-  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="" />
+  <title>Motion &amp; Forces Explorer | Unboring STEM</title>
+  <meta name="description" content="Interactive physics labs for Grades 6+: explore 1D stopping distance, Galileo's free fall, vector addition, river crossings, projectiles, and banked turns." />
+  <link rel="canonical" href="https://unboringstem.pages.dev/motion/" />
+
+  <!-- Favicon (Static SVG Data URI + Apple Touch Icon Fallback) -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='2' y='2' width='32' height='32' rx='8' fill='%23EFF6FF'/%3E%3Cpath d='M7 27C11 11 21 11 27 25' stroke='%232563EB' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='2 3.5' fill='none'/%3E%3Cpath d='M7 27L19 12' stroke='%23EA580C' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M14.5 12.2L19.4 11.5L19.2 16.4' stroke='%23EA580C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='24' cy='18.5' r='3.4' fill='%23059669' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3Cline x1='6' y1='28.5' x2='30' y2='28.5' stroke='%231E293B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="https://unboringstem.pages.dev/motion/social.png" />
+
+  <!-- Open Graph / Social Meta Data -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Unboring STEM" />
+  <meta property="og:title" content="Motion &amp; Forces Explorer | Unboring STEM" />
+  <meta property="og:description" content="Visual physics simulations for curious learners: stopping distances, vectors, projectile trajectories, ramp friction, and banked curves." />
+  <meta property="og:url" content="https://unboringstem.pages.dev/motion/" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/motion/social.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Unboring STEM Motion & Forces Explorer interactive physics simulator" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Motion &amp; Forces Explorer | Unboring STEM" />
+  <meta name="twitter:description" content="Visual physics simulations for curious learners: stopping distances, vectors, projectile trajectories, ramp friction, and banked curves." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/motion/social.png" />
+
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Unboring STEM",
+        "item": "https://unboringstem.pages.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Motion & Forces",
+        "item": "https://unboringstem.pages.dev/motion/"
+      }
+    ]
+  }
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- KaTeX CSS & JS -->
@@ -44,6 +94,10 @@
 
   <style>
     /* Base editorial daylight theme & smooth interactions */
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: #FAF8F5;
       color: #18222F;
@@ -51,6 +105,12 @@
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
+
+    /* Responsive simulation stage heights across mobile, tablet, and desktop */
+    .canvas-stage-1 { height: clamp(240px, 38vh, 310px); }
+    .canvas-stage-2 { height: clamp(280px, 44vh, 380px); }
+    .canvas-stage-3 { height: clamp(250px, 40vh, 330px); }
+    .canvas-stage-4 { height: clamp(260px, 41vh, 340px); }
 
     /* Stabilize KaTeX formula boxes to prevent layout jitter & ensure high contrast readability */
     .tex-box {
@@ -77,11 +137,11 @@
     }
 
     .katex {
-      font-size: 1.05em !important;
+      font-size: clamp(0.95em, 1.05em, 1.08em) !important;
       color: inherit;
     }
 
-    /* Custom accessible range sliders for touch and desktop */
+    /* Custom accessible touch-friendly range sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -91,13 +151,14 @@
       background: #E2E8F0;
       outline: none;
       cursor: pointer;
+      touch-action: pan-y;
     }
 
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #2563EB;
       border: 3px solid #FFFFFF;
@@ -133,31 +194,66 @@
       touch-action: none;
       user-select: none;
     }
+
     .calc-box { font-size: 0.8rem; color: #0F172A; line-height: 1.5; }
-    .calc-row { display: flex; gap: 0.6rem; align-items: center; padding: 0.3rem 0; border-bottom: 1px dashed #E2E8F0; }
-    .calc-tag { flex: 0 0 5.6rem; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; }
-    .calc-math { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+    .calc-row { display: flex; flex-wrap: wrap; gap: 0.45rem 0.65rem; align-items: baseline; padding: 0.32rem 0; border-bottom: 1px dashed #E2E8F0; }
+    .calc-tag { flex: 0 0 5.4rem; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; }
+    .calc-math { flex: 1 1 11rem; min-width: 0; overflow-x: auto; overflow-y: hidden; }
     .calc-where { margin-top: 0.55rem; display: grid; gap: 0.3rem; font-size: 11.5px; color: #334155; }
     .calc-wh { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; }
-    .calc-w { display: flex; gap: 0.6rem; align-items: baseline; }
-    .calc-sym { flex: 0 0 4.4rem; text-align: right; color: #0F172A; }
+    .calc-w { display: flex; gap: 0.55rem; align-items: baseline; }
+    .calc-sym { flex: 0 0 4.2rem; text-align: right; color: #0F172A; }
+
     :focus-visible { outline: 2px solid #2563EB !important; outline-offset: 2px; }
-    input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; background: currentColor; }
-    input[type=range]::-moz-range-track { height: 6px; border-radius: 999px; background: #E2E8F0; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; background: currentColor; }
+    input[type=range]::-moz-range-track { height: 7px; border-radius: 999px; background: #E2E8F0; }
+
+    @media (max-width: 420px) {
+      .calc-tag { flex: 0 0 100%; }
+      .calc-sym { flex: 0 0 3.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
 
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-slate-200/80">
+    <!-- Parent Portal Breadcrumb Bar -->
+    <div class="border-b border-slate-200/60 bg-sand/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 text-xs">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-muted min-w-0">
+          <a href="https://unboringstem.pages.dev/" class="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-cobalt transition-colors shrink-0">
+            <!-- Unboring STEM Brand Mark -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" fill="#18222F"/>
+              <path d="M7 8.5V13.5C7 15.7 8.8 17.5 11 17.5H13C15.2 17.5 17 15.7 17 13.5V8.5" stroke="#FAF8F5" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="11" r="2" fill="#EA580C"/>
+            </svg>
+            <span>Unboring STEM</span>
+          </a>
+          <span aria-hidden="true" class="text-slate-400">/</span>
+          <a href="https://unboringstem.pages.dev/motion/" aria-current="page" class="font-medium text-cobalt truncate">
+            Motion &amp; Forces
+          </a>
+        </nav>
+        <a href="https://unboringstem.pages.dev/" class="text-[11px] font-medium text-muted hover:text-ink transition-colors hidden sm:inline shrink-0">
+          &larr; All Interactive Labs
+        </a>
+      </div>
+    </div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2.5 sm:py-3 gap-2.5 sm:gap-3">
         <!-- Custom Brand Logo + Title -->
-        <div class="flex items-center justify-between">
-          <a href="#" onclick="switchLab(0); return false;" class="flex items-center gap-3 group focus:outline-none">
+        <div class="flex items-center justify-between gap-2">
+          <a href="#" onclick="switchLab(0); return false;" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0">
             <!-- Custom Inline SVG Logo: Geometric Trajectory & Vector Emblem -->
-            <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center group-hover:border-cobalt transition-colors">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center group-hover:border-cobalt transition-colors shrink-0">
               <svg id="brand-logo-svg" width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MotionLab Logo">
                 <rect x="2" y="2" width="32" height="32" rx="8" fill="#EFF6FF"/>
                 <path d="M7 27C11 11 21 11 27 25" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 3.5"/>
@@ -167,39 +263,39 @@
                 <line x1="6" y1="28.5" x2="30" y2="28.5" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
-            <div>
+            <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-ink">MotionLab</span>
-                <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-cobalt">Grades 6+</span>
+                <span class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-ink truncate">MotionLab</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-cobalt shrink-0">Grades 6+</span>
               </div>
-              <p class="text-xs text-muted hidden sm:block">Visual Motion &amp; Forces Explorer</p>
+              <p class="text-xs text-muted hidden sm:block">Visual Motion &amp; Forces Explorer &bull; Unboring STEM</p>
             </div>
           </a>
 
           <!-- Mobile Quick Challenge Badge -->
-          <div class="flex md:hidden items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1.5 rounded-xl shadow-xs">
+          <div class="flex md:hidden items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1.5 rounded-xl shadow-xs shrink-0">
             <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
             <span class="text-xs font-semibold text-ink" id="mobile-score-badge">0 / 4 Solved</span>
           </div>
         </div>
 
         <!-- Lab Navigation Pills -->
-        <nav aria-label="Physics Simulation Labs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
-          <button onclick="switchLab(0)" id="tab-0" class="lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cobalt text-white shadow-sm">
+        <nav aria-label="Physics Simulation Labs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0 -mx-1 px-1 md:mx-0 md:px-0">
+          <button onclick="switchLab(0)" id="tab-0" class="lab-tab shrink-0 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cobalt text-white shadow-sm">
             1. Straight Line
           </button>
-          <button onclick="switchLab(1)" id="tab-1" class="lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300">
+          <button onclick="switchLab(1)" id="tab-1" class="lab-tab shrink-0 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300">
             2. Vectors &amp; River
           </button>
-          <button onclick="switchLab(2)" id="tab-2" class="lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300">
+          <button onclick="switchLab(2)" id="tab-2" class="lab-tab shrink-0 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300">
             3. Projectiles
           </button>
-          <button onclick="switchLab(3)" id="tab-3" class="lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300">
+          <button onclick="switchLab(3)" id="tab-3" class="lab-tab shrink-0 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300">
             4. Forces &amp; Turns
           </button>
 
           <!-- Desktop Challenge Progress Pill -->
-          <div class="hidden md:flex items-center gap-2 ml-2 pl-3 border-l border-slate-200">
+          <div class="hidden md:flex items-center gap-2 ml-2 pl-3 border-l border-slate-200 shrink-0">
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald text-xs font-semibold">
               <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
               <span id="desktop-score-badge">0 / 4 Challenges</span>
@@ -211,92 +307,92 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-7">
 
     <!-- ===================================================================== -->
     <!-- LAB 1: STRAIGHT-LINE MOTION                                           -->
     <!-- ===================================================================== -->
-    <section id="lab-0" class="lab-section space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <section id="lab-0" class="lab-section space-y-4 sm:space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 sm:gap-4">
           <div>
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">
               <span>1D Kinematics</span>
             </div>
-            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Straight-Line Motion &amp; Stopping Distance</h1>
+            <h1 class="font-serif text-xl sm:text-3xl font-bold text-ink leading-snug">Straight-Line Motion &amp; Stopping Distance</h1>
             <p class="text-sm sm:text-base text-muted mt-1 max-w-3xl">
               Discover how speed, reaction time, and braking acceleration determine how far a vehicle travels before stopping, or switch to Free Fall to see Galileo's <span class="tex-inline" data-tex="1 : 3 : 5 : 7"></span> odd-number distance rule.
             </p>
           </div>
-          <div class="flex bg-sand p-1 rounded-xl self-start shrink-0 border border-slate-200/80">
-            <button onclick="setLab1Mode('car')" id="lab1-mode-car" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition">
+          <div class="grid grid-cols-2 sm:flex bg-sand p-1 rounded-xl w-full sm:w-auto sm:self-start shrink-0 border border-slate-200/80">
+            <button onclick="setLab1Mode('car')" id="lab1-mode-car" class="px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition text-center">
               Car Braking Mode
             </button>
-            <button onclick="setLab1Mode('fall')" id="lab1-mode-fall" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition">
+            <button onclick="setLab1Mode('fall')" id="lab1-mode-fall" class="px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition text-center">
               Galileo Free Fall
             </button>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         <!-- Left/Top: Simulation Canvas + Telemetry (7 cols) -->
         <div class="lg:col-span-7 space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs">
-            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style="height: 290px;">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50 canvas-stage-1">
               <canvas id="canvas-lab1" class="w-full h-full block"></canvas>
-              <div class="absolute top-3 left-3 flex flex-wrap gap-2 pointer-events-none">
-                <span id="lab1-status-pill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-white/95 border border-slate-200 text-ink shadow-xs">
+              <div class="absolute top-2.5 left-2.5 right-2.5 flex flex-wrap gap-2 pointer-events-none">
+                <span id="lab1-status-pill" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-semibold bg-white/95 border border-slate-200 text-ink shadow-xs">
                   Ready to launch
                 </span>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
-              <div class="flex items-center gap-2">
-                <button onclick="startLab1()" class="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
-                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+            <div class="flex flex-wrap items-center justify-between gap-2.5 mt-3">
+              <div class="flex items-center gap-2 flex-1 sm:flex-initial">
+                <button onclick="startLab1()" class="flex-1 sm:flex-initial justify-center px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
                   <span id="lab1-play-label">Run Test</span>
                 </button>
                 <button onclick="resetLab1()" class="px-4 py-2.5 rounded-xl bg-sand hover:bg-slate-200 text-ink text-sm font-semibold transition">
                   Reset
                 </button>
               </div>
-              <div class="text-xs text-muted flex items-center gap-1.5">
+              <div class="text-xs text-muted flex items-center gap-1.5 ml-auto sm:ml-0">
                 <span>Time:</span>
                 <span id="lab1-time-readout" class="font-bold text-ink tex-stat"></span>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab1-stat1-label">Reaction Dist.</div>
-              <div class="text-base sm:text-lg font-bold text-amber mt-0.5 tex-stat" id="lab1-stat1-val"></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab1-stat1-label">Reaction Dist.</div>
+              <div class="text-sm sm:text-lg font-bold text-amber mt-0.5 tex-stat" id="lab1-stat1-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab1-stat2-label">Braking Dist.</div>
-              <div class="text-base sm:text-lg font-bold text-coral mt-0.5 tex-stat" id="lab1-stat2-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab1-stat2-label">Braking Dist.</div>
+              <div class="text-sm sm:text-lg font-bold text-coral mt-0.5 tex-stat" id="lab1-stat2-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab1-stat3-label">Total Distance</div>
-              <div class="text-base sm:text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab1-stat3-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab1-stat3-label">Total Distance</div>
+              <div class="text-sm sm:text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab1-stat3-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab1-stat4-label">Instant Speed</div>
-              <div class="text-base sm:text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab1-stat4-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab1-stat4-label">Instant Speed</div>
+              <div class="text-sm sm:text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab1-stat4-val"></div>
             </div>
           </div>
         </div>
 
         <!-- Right/Bottom: Sliders, Derivation & Challenge (5 cols) -->
         <div class="lg:col-span-5 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-4">
             <h2 class="font-serif text-lg font-bold text-ink">Experiment Controls</h2>
 
-            <div id="lab1-car-controls" class="space-y-4">
+            <div id="lab1-car-controls" class="space-y-3.5">
               <div>
-                <div class="flex justify-between text-sm mb-1.5">
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
                   <label for="lab1-v0" class="font-medium text-ink">Initial Speed (<span class="tex-inline" data-tex="v_0"></span>)</label>
                   <span class="font-semibold text-cobalt tex-stat" id="lab1-v0-readout"></span>
                 </div>
@@ -304,7 +400,7 @@
               </div>
 
               <div>
-                <div class="flex justify-between text-sm mb-1.5">
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
                   <label for="lab1-tr" class="font-medium text-ink">Driver Reaction Time (<span class="tex-inline" data-tex="t_r"></span>)</label>
                   <span class="font-semibold text-amber tex-stat" id="lab1-tr-readout"></span>
                 </div>
@@ -312,7 +408,7 @@
               </div>
 
               <div>
-                <div class="flex justify-between text-sm mb-1.5">
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
                   <label for="lab1-dec" class="font-medium text-ink">Braking Deceleration (<span class="tex-inline" data-tex="|a|"></span>)</label>
                   <span class="font-semibold text-coral tex-stat" id="lab1-dec-readout"></span>
                 </div>
@@ -320,18 +416,18 @@
               </div>
             </div>
 
-            <div id="lab1-fall-controls" class="hidden space-y-4">
+            <div id="lab1-fall-controls" class="hidden space-y-3.5">
               <div>
-                <div class="flex justify-between text-sm mb-1.5">
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
                   <label for="lab1-g" class="font-medium text-ink">Planet Gravity (<span class="tex-inline" data-tex="g"></span>)</label>
                   <span class="font-semibold text-cobalt tex-stat" id="lab1-g-readout"></span>
                 </div>
                 <input type="range" id="lab1-g" min="1.6" max="24.8" step="0.1" value="9.8" oninput="updateLab1Params()" />
-                <div class="flex flex-wrap gap-2 mt-2">
-                  <button onclick="setLab1Gravity(1.6)" id="lab1-g-moon" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Moon (<span class="tex-inline" data-tex="1.6\text{ m/s}^2"></span>)</button>
-                  <button onclick="setLab1Gravity(3.7)" id="lab1-g-mars" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Mars (<span class="tex-inline" data-tex="3.7\text{ m/s}^2"></span>)</button>
-                  <button onclick="setLab1Gravity(9.8)" id="lab1-g-earth" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Earth (<span class="tex-inline" data-tex="9.8\text{ m/s}^2"></span>)</button>
-                  <button onclick="setLab1Gravity(24.8)" id="lab1-g-jupiter" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Jupiter (<span class="tex-inline" data-tex="24.8\text{ m/s}^2"></span>)</button>
+                <div class="grid grid-cols-2 sm:flex flex-wrap gap-2 mt-2">
+                  <button onclick="setLab1Gravity(1.6)" id="lab1-g-moon" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Moon (<span class="tex-inline" data-tex="1.6\text{ m/s}^2"></span>)</button>
+                  <button onclick="setLab1Gravity(3.7)" id="lab1-g-mars" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Mars (<span class="tex-inline" data-tex="3.7\text{ m/s}^2"></span>)</button>
+                  <button onclick="setLab1Gravity(9.8)" id="lab1-g-earth" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Earth (<span class="tex-inline" data-tex="9.8\text{ m/s}^2"></span>)</button>
+                  <button onclick="setLab1Gravity(24.8)" id="lab1-g-jupiter" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink">Jupiter (<span class="tex-inline" data-tex="24.8\text{ m/s}^2"></span>)</button>
                 </div>
               </div>
               <p class="text-xs text-muted leading-relaxed bg-sand/70 p-3 rounded-xl">
@@ -340,12 +436,12 @@
             </div>
 
             <!-- Live Equation Box + Expandable Derivation -->
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
-              <div class="flex items-center justify-between gap-2">
+            <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[11px] font-sans font-semibold uppercase text-muted">Kinematic Formula</span>
                 <button onclick="toggleDerivation(0)" id="deriv-btn-0" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1 focus:outline-none">
                   <span>How did this formula come?</span>
-                  <svg id="deriv-icon-0" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                  <svg id="deriv-icon-0" class="w-3.5 h-3.5 transition-transform shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                 </button>
               </div>
               <div id="lab1-formula-text" class="calc-box text-ink" aria-live="polite"></div>
@@ -354,10 +450,10 @@
           </div>
 
           <!-- Try It Yourself Challenge Card -->
-          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-5 space-y-2.5">
-            <div class="flex items-center justify-between">
+          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-amber">Try It Yourself Challenge</span>
-              <span id="challenge-badge-0" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200">In Progress</span>
+              <span id="challenge-badge-0" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200 shrink-0">In Progress</span>
             </div>
             <p class="text-sm font-medium text-ink">
               A crosswalk sits at <span class="tex-inline" data-tex="65.0\text{ m}"></span>. Tune initial speed, reaction time, and braking in <strong>Car Braking Mode</strong> so the car stops between <span class="tex-inline" data-tex="58\text{ m}"></span> and <span class="tex-inline" data-tex="65\text{ m}"></span> without crossing the line.
@@ -373,148 +469,160 @@
     <!-- ===================================================================== -->
     <!-- LAB 2: VECTORS & RIVER CROSSING                                       -->
     <!-- ===================================================================== -->
-    <section id="lab-1" class="lab-section hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <section id="lab-1" class="lab-section hidden space-y-4 sm:space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 sm:gap-4">
           <div>
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">
               <span>Scalars &amp; Vectors</span>
             </div>
-            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Vector Explorer &amp; Boat Across a River</h1>
+            <h1 class="font-serif text-xl sm:text-3xl font-bold text-ink leading-snug">Vector Explorer &amp; Boat Across a River</h1>
             <p class="text-sm sm:text-base text-muted mt-1 max-w-3xl">
               Vectors carry both magnitude and direction. Drag the arrow tips for <span class="tex-inline" data-tex="\vec{A}"></span> and <span class="tex-inline" data-tex="\vec{B}"></span> on the grid, or switch to River Boat mode to see how river current shifts a boat's path.
             </p>
           </div>
-          <div class="flex bg-sand p-1 rounded-xl self-start shrink-0 border border-slate-200/80">
-            <button onclick="setLab2Mode('sandbox')" id="lab2-mode-sandbox" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition">
+          <div class="grid grid-cols-2 sm:flex bg-sand p-1 rounded-xl w-full sm:w-auto sm:self-start shrink-0 border border-slate-200/80">
+            <button onclick="setLab2Mode('sandbox')" id="lab2-mode-sandbox" class="px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition text-center">
               Vector Sandbox
             </button>
-            <button onclick="setLab2Mode('river')" id="lab2-mode-river" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition">
+            <button onclick="setLab2Mode('river')" id="lab2-mode-river" class="px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition text-center">
               River Boat Crossing
             </button>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         <div class="lg:col-span-7 space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs">
-            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style="height: 360px;">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50 canvas-stage-2">
               <canvas id="canvas-lab2" class="w-full h-full block"></canvas>
-              <div class="absolute top-3 left-3 pointer-events-none">
-                <span id="lab2-hint-pill" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/95 border border-slate-200 text-ink shadow-xs">
+              <div class="absolute top-2.5 left-2.5 right-2.5 pointer-events-none">
+                <span id="lab2-hint-pill" class="inline-block px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-white/95 border border-slate-200 text-ink shadow-xs">
                   Tip: Drag the blue (A) or orange (B) arrow tips.
                 </span>
               </div>
             </div>
 
-            <div id="lab2-river-buttons" class="hidden flex items-center justify-between gap-2 mt-3">
-              <div class="flex items-center gap-2">
-                <button onclick="toggleRiverAnim()" class="px-4 py-2 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold transition">
+            <div id="lab2-river-buttons" class="hidden flex flex-wrap items-center justify-between gap-2.5 mt-3">
+              <div class="flex items-center gap-2 flex-1 sm:flex-initial">
+                <button onclick="toggleRiverAnim()" class="flex-1 sm:flex-initial justify-center px-4 py-2 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold transition">
                   <span id="lab2-river-btn-text">Sail Boat</span>
                 </button>
                 <button onclick="resetRiverBoat()" class="px-4 py-2 rounded-xl bg-sand hover:bg-slate-200 text-ink text-sm font-semibold transition">
                   Reset
                 </button>
               </div>
-              <div class="text-xs text-muted flex items-center gap-1">
+              <div class="text-xs text-muted flex items-center gap-1 ml-auto sm:ml-0">
                 <span>River Width:</span>
                 <span class="font-bold text-ink tex-stat" id="lab2-width-tex"></span>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab2-s1-lbl">Vector A</div>
-              <div class="text-base sm:text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab2-s1-val"></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab2-s1-lbl">Vector A</div>
+              <div class="text-sm sm:text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab2-s1-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab2-s2-lbl">Vector B</div>
-              <div class="text-base sm:text-lg font-bold text-coral mt-0.5 tex-stat" id="lab2-s2-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab2-s2-lbl">Vector B</div>
+              <div class="text-sm sm:text-lg font-bold text-coral mt-0.5 tex-stat" id="lab2-s2-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab2-s3-lbl">Resultant |R|</div>
-              <div class="text-base sm:text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab2-s3-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab2-s3-lbl">Resultant |R|</div>
+              <div class="text-sm sm:text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab2-s3-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab2-s4-lbl">Resultant Angle</div>
-              <div class="text-base sm:text-lg font-bold text-ink mt-0.5 tex-stat" id="lab2-s4-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab2-s4-lbl">Resultant Angle</div>
+              <div class="text-sm sm:text-lg font-bold text-ink mt-0.5 tex-stat" id="lab2-s4-val"></div>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-5 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-4">
             <h2 class="font-serif text-lg font-bold text-ink">Vector Controls</h2>
 
             <div id="lab2-sandbox-controls" class="space-y-4">
               <div class="flex gap-2">
-                <button onclick="setLab2Op('add')" id="lab2-op-add" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cobalt text-white transition">
+                <button onclick="setLab2Op('add')" id="lab2-op-add" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cobalt text-white transition">
                   Addition (<span class="tex-inline" data-tex="\vec{A}+\vec{B}"></span>)
                 </button>
-                <button onclick="setLab2Op('sub')" id="lab2-op-sub" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink hover:bg-slate-200 transition">
+                <button onclick="setLab2Op('sub')" id="lab2-op-sub" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink hover:bg-slate-200 transition">
                   Subtraction (<span class="tex-inline" data-tex="\vec{A}-\vec{B}"></span>)
                 </button>
               </div>
 
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-sm font-medium text-ink">Show Parallelogram Law</span>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <label for="lab2-para-toggle" class="text-sm font-medium text-ink cursor-pointer">Show Parallelogram Law</label>
                 <input type="checkbox" id="lab2-para-toggle" checked onchange="drawLab2()" class="w-5 h-5 rounded accent-cobalt cursor-pointer" />
               </div>
 
-              <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
                 <div>
-                  <label class="text-xs font-semibold text-cobalt block mb-1"><span class="tex-inline" data-tex="|\vec{A}|"></span>: <span id="lab2-amag-lbl" class="tex-stat inline-flex"></span></label>
+                  <div class="flex items-center justify-between text-xs font-semibold text-cobalt mb-1">
+                    <label for="lab2-amag"><span class="tex-inline" data-tex="|\vec{A}|"></span></label>
+                    <span id="lab2-amag-lbl" class="tex-stat inline-flex"></span>
+                  </div>
                   <input type="range" id="lab2-amag" min="1" max="6" step="0.5" value="5" oninput="syncLab2FromSliders('A','mag')" />
                 </div>
                 <div>
-                  <label class="text-xs font-semibold text-cobalt block mb-1"><span class="tex-inline" data-tex="\theta_A"></span>: <span id="lab2-aang-lbl" class="tex-stat inline-flex"></span></label>
+                  <div class="flex items-center justify-between text-xs font-semibold text-cobalt mb-1">
+                    <label for="lab2-aang"><span class="tex-inline" data-tex="\theta_A"></span></label>
+                    <span id="lab2-aang-lbl" class="tex-stat inline-flex"></span>
+                  </div>
                   <input type="range" id="lab2-aang" min="-180" max="180" step="1" value="0" oninput="syncLab2FromSliders('A','ang')" />
                 </div>
                 <div>
-                  <label class="text-xs font-semibold text-coral block mb-1"><span class="tex-inline" data-tex="|\vec{B}|"></span>: <span id="lab2-bmag-lbl" class="tex-stat inline-flex"></span></label>
+                  <div class="flex items-center justify-between text-xs font-semibold text-coral mb-1">
+                    <label for="lab2-bmag"><span class="tex-inline" data-tex="|\vec{B}|"></span></label>
+                    <span id="lab2-bmag-lbl" class="tex-stat inline-flex"></span>
+                  </div>
                   <input type="range" id="lab2-bmag" class="accent-coral" min="1" max="6" step="0.5" value="4" oninput="syncLab2FromSliders('B','mag')" />
                 </div>
                 <div>
-                  <label class="text-xs font-semibold text-coral block mb-1"><span class="tex-inline" data-tex="\theta_B"></span>: <span id="lab2-bang-lbl" class="tex-stat inline-flex"></span></label>
+                  <div class="flex items-center justify-between text-xs font-semibold text-coral mb-1">
+                    <label for="lab2-bang"><span class="tex-inline" data-tex="\theta_B"></span></label>
+                    <span id="lab2-bang-lbl" class="tex-stat inline-flex"></span>
+                  </div>
                   <input type="range" id="lab2-bang" class="accent-coral" min="-180" max="180" step="1" value="90" oninput="syncLab2FromSliders('B','ang')" />
                 </div>
               </div>
             </div>
 
-            <div id="lab2-river-controls" class="hidden space-y-4">
+            <div id="lab2-river-controls" class="hidden space-y-3">
               <div>
-                <div class="flex justify-between text-sm mb-1">
-                  <label class="font-medium text-ink">Boat Speed in Still Water (<span class="tex-inline" data-tex="v_b"></span>)</label>
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
+                  <label for="lab2-vb" class="font-medium text-ink">Boat Speed in Still Water (<span class="tex-inline" data-tex="v_b"></span>)</label>
                   <span class="font-semibold text-cobalt tex-stat" id="lab2-vb-val"></span>
                 </div>
                 <input type="range" id="lab2-vb" min="2" max="10" step="0.5" value="5" oninput="updateRiverParams()" />
               </div>
 
               <div>
-                <div class="flex justify-between text-sm mb-1">
-                  <label class="font-medium text-ink">River Current Speed (<span class="tex-inline" data-tex="v_r"></span>)</label>
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
+                  <label for="lab2-vr" class="font-medium text-ink">River Current Speed (<span class="tex-inline" data-tex="v_r"></span>)</label>
                   <span class="font-semibold text-coral tex-stat" id="lab2-vr-val"></span>
                 </div>
                 <input type="range" id="lab2-vr" class="accent-coral" min="0" max="8" step="0.5" value="3" oninput="updateRiverParams()" />
               </div>
 
               <div>
-                <div class="flex justify-between text-sm mb-1">
-                  <label class="font-medium text-ink">Boat Steering Angle (<span class="tex-inline" data-tex="\theta_b"></span>)</label>
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
+                  <label for="lab2-btheta" class="font-medium text-ink">Boat Steering Angle (<span class="tex-inline" data-tex="\theta_b"></span>)</label>
                   <span class="font-semibold text-emerald tex-stat" id="lab2-btheta-val"></span>
                 </div>
                 <input type="range" id="lab2-btheta" class="accent-emerald" min="-60" max="60" step="1" value="0" oninput="updateRiverParams()" />
               </div>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
-              <div class="flex items-center justify-between gap-2">
+            <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[11px] font-sans font-semibold uppercase text-muted">Vector Relation</span>
                 <button onclick="toggleDerivation(1)" id="deriv-btn-1" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1 focus:outline-none">
                   <span>How did this formula come?</span>
-                  <svg id="deriv-icon-1" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                  <svg id="deriv-icon-1" class="w-3.5 h-3.5 transition-transform shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                 </button>
               </div>
               <div id="lab2-formula-text" class="calc-box text-ink" aria-live="polite"></div>
@@ -522,10 +630,10 @@
             </div>
           </div>
 
-          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-4 sm:p-5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-amber">Try It Yourself Challenge</span>
-              <span id="challenge-badge-1" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200">In Progress</span>
+              <span id="challenge-badge-1" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200 shrink-0">In Progress</span>
             </div>
             <p class="text-sm font-medium text-ink">
               Switch to <strong>River Boat Crossing</strong> mode. With <span class="tex-inline" data-tex="v_b = 5.0\text{ m/s}"></span> and <span class="tex-inline" data-tex="v_r = 3.0\text{ m/s}"></span>, aim upstream so the boat crosses with <span class="tex-inline" data-tex="0.0\text{ m}"></span> sideways drift.
@@ -541,80 +649,80 @@
     <!-- ===================================================================== -->
     <!-- LAB 3: PROJECTILE MOTION                                              -->
     <!-- ===================================================================== -->
-    <section id="lab-2" class="lab-section hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <section id="lab-2" class="lab-section hidden space-y-4 sm:space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 sm:gap-4">
           <div>
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">
               <span>2D Projectile Motion</span>
             </div>
-            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Projectile Launcher &amp; Complementary Angles</h1>
+            <h1 class="font-serif text-xl sm:text-3xl font-bold text-ink leading-snug">Projectile Launcher &amp; Complementary Angles</h1>
             <p class="text-sm sm:text-base text-muted mt-1 max-w-3xl">
               Watch how horizontal velocity <span class="tex-inline" data-tex="v_x"></span> stays constant while gravity changes vertical velocity <span class="tex-inline" data-tex="v_y"></span>, tracing a symmetric parabola.
             </p>
           </div>
-          <div class="flex items-center gap-2 self-start shrink-0">
-            <button onclick="toggleComplementary()" id="lab3-comp-btn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink border border-slate-200 hover:bg-slate-200 transition">
+          <div class="flex items-center gap-2 w-full sm:w-auto sm:self-start shrink-0">
+            <button onclick="toggleComplementary()" id="lab3-comp-btn" class="w-full sm:w-auto px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink border border-slate-200 hover:bg-slate-200 transition">
               Compare <span class="tex-inline" data-tex="90^\circ - \theta_0"></span> Ghost Arc
             </button>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         <div class="lg:col-span-7 space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs">
-            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style="height: 310px;">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50 canvas-stage-3">
               <canvas id="canvas-lab3" class="w-full h-full block"></canvas>
-              <div class="absolute top-3 left-3 flex flex-wrap gap-2 pointer-events-none">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/95 border border-slate-200 text-cobalt">
+              <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 pointer-events-none">
+                <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-white/95 border border-slate-200 text-cobalt">
                   <span class="tex-inline" data-tex="v_x\text{ constant}"></span>
                 </span>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/95 border border-slate-200 text-coral">
+                <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-white/95 border border-slate-200 text-coral">
                   <span class="tex-inline" data-tex="a_y = -g"></span>
                 </span>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
-              <div class="flex items-center gap-2">
-                <button onclick="fireProjectile()" class="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
-                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-                  Launch Projectile
+            <div class="flex flex-wrap items-center justify-between gap-2.5 mt-3">
+              <div class="flex items-center gap-2 flex-1 sm:flex-initial">
+                <button onclick="fireProjectile()" class="flex-1 sm:flex-initial justify-center px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                  <span>Launch Projectile</span>
                 </button>
                 <button onclick="clearProjectileTrails()" class="px-4 py-2.5 rounded-xl bg-sand hover:bg-slate-200 text-ink text-sm font-semibold transition">
                   Clear Paths
                 </button>
               </div>
-              <div class="text-xs text-muted flex items-center gap-1">
+              <div class="text-xs text-muted flex items-center gap-1 ml-auto sm:ml-0">
                 <span>Target Zone:</span>
                 <span class="font-bold text-emerald tex-stat" id="lab3-target-tex"></span>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-3">
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted">Max Height (<span class="tex-inline" data-tex="h_m"></span>)</div>
-              <div class="text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab3-hm-val"></div>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted">Max Height (<span class="tex-inline" data-tex="h_m"></span>)</div>
+              <div class="text-sm sm:text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab3-hm-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted">Time of Flight (<span class="tex-inline" data-tex="T"></span>)</div>
-              <div class="text-lg font-bold text-amber mt-0.5 tex-stat" id="lab3-tf-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted">Time of Flight (<span class="tex-inline" data-tex="T"></span>)</div>
+              <div class="text-sm sm:text-lg font-bold text-amber mt-0.5 tex-stat" id="lab3-tf-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted">Horizontal Range (<span class="tex-inline" data-tex="R"></span>)</div>
-              <div class="text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab3-r-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted">Horizontal Range (<span class="tex-inline" data-tex="R"></span>)</div>
+              <div class="text-sm sm:text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab3-r-val"></div>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-5 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-4">
             <h2 class="font-serif text-lg font-bold text-ink">Launcher Settings</h2>
 
             <div>
-              <div class="flex justify-between text-sm mb-1.5">
+              <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
                 <label for="lab3-v0" class="font-medium text-ink">Launch Speed (<span class="tex-inline" data-tex="v_0"></span>)</label>
                 <span class="font-semibold text-cobalt tex-stat" id="lab3-v0-val"></span>
               </div>
@@ -622,15 +730,15 @@
             </div>
 
             <div>
-              <div class="flex justify-between text-sm mb-1.5">
+              <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
                 <label for="lab3-ang" class="font-medium text-ink">Launch Angle (<span class="tex-inline" data-tex="\theta_0"></span>)</label>
                 <span class="font-semibold text-coral tex-stat" id="lab3-ang-val"></span>
               </div>
               <input type="range" id="lab3-ang" class="accent-coral" min="10" max="85" step="1" value="35" oninput="updateLab3Params()" />
-              <div class="flex gap-2 mt-2">
-                <button onclick="setLab3Angle(30)" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink"><span class="tex-inline" data-tex="30^\circ"></span></button>
-                <button onclick="setLab3Angle(45)" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink"><span class="tex-inline" data-tex="45^\circ"></span> (Max)</button>
-                <button onclick="setLab3Angle(60)" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink"><span class="tex-inline" data-tex="60^\circ"></span></button>
+              <div class="grid grid-cols-3 sm:flex gap-2 mt-1.5">
+                <button onclick="setLab3Angle(30)" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink"><span class="tex-inline" data-tex="30^\circ"></span></button>
+                <button onclick="setLab3Angle(45)" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink"><span class="tex-inline" data-tex="45^\circ"></span> (Max)</button>
+                <button onclick="setLab3Angle(60)" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sand hover:bg-slate-200 text-ink"><span class="tex-inline" data-tex="60^\circ"></span></button>
               </div>
             </div>
 
@@ -643,12 +751,12 @@
               </div>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
-              <div class="flex items-center justify-between gap-2">
+            <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[11px] font-sans font-semibold uppercase text-muted">Range Formula</span>
                 <button onclick="toggleDerivation(2)" id="deriv-btn-2" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1 focus:outline-none">
                   <span>How did this formula come?</span>
-                  <svg id="deriv-icon-2" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                  <svg id="deriv-icon-2" class="w-3.5 h-3.5 transition-transform shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                 </button>
               </div>
               <div id="lab3-formula-text" class="calc-box text-ink" aria-live="polite"></div>
@@ -656,10 +764,10 @@
             </div>
           </div>
 
-          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-4 sm:p-5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-amber">Try It Yourself Challenge</span>
-              <span id="challenge-badge-2" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200">In Progress</span>
+              <span id="challenge-badge-2" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200 shrink-0">In Progress</span>
             </div>
             <p class="text-sm font-medium text-ink">
               On <strong>Earth</strong> (<span class="tex-inline" data-tex="g = 9.8\text{ m/s}^2"></span>), hit the target at <span class="tex-inline" data-tex="60.0\text{ m}"></span> (within <span class="tex-inline" data-tex="\pm 2\text{ m}"></span>) using <strong>two different launch angles</strong>.
@@ -675,50 +783,50 @@
     <!-- ===================================================================== -->
     <!-- LAB 4: FORCES, FRICTION & BANKED TURNS                                -->
     <!-- ===================================================================== -->
-    <section id="lab-3" class="lab-section hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <section id="lab-3" class="lab-section hidden space-y-4 sm:space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 sm:gap-4">
           <div>
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">
               <span>Forces &amp; Circular Motion</span>
             </div>
-            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Free-Body Forces, Ramp Friction &amp; Banked Turns</h1>
+            <h1 class="font-serif text-xl sm:text-3xl font-bold text-ink leading-snug">Free-Body Forces, Ramp Friction &amp; Banked Turns</h1>
             <p class="text-sm sm:text-base text-muted mt-1 max-w-3xl">
               Explore how static friction holds a block on an inclined ramp up to a critical angle, or test why banked roads help vehicles round curves safely.
             </p>
           </div>
-          <div class="flex bg-sand p-1 rounded-xl self-start shrink-0 border border-slate-200/80">
-            <button onclick="setLab4Mode('ramp')" id="lab4-mode-ramp" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition">
+          <div class="grid grid-cols-2 sm:flex bg-sand p-1 rounded-xl w-full sm:w-auto sm:self-start shrink-0 border border-slate-200/80">
+            <button onclick="setLab4Mode('ramp')" id="lab4-mode-ramp" class="px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition text-center">
               (a) Ramp &amp; Friction
             </button>
-            <button onclick="setLab4Mode('banked')" id="lab4-mode-banked" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition">
+            <button onclick="setLab4Mode('banked')" id="lab4-mode-banked" class="px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition text-center">
               (b) Banked Road Turn
             </button>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         <div class="lg:col-span-7 space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-xs">
-            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50" style="height: 320px;">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50 canvas-stage-4">
               <canvas id="canvas-lab4" class="w-full h-full block"></canvas>
-              <div class="absolute top-3 left-3 pointer-events-none">
-                <span id="lab4-state-pill" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald shadow-xs">
+              <div class="absolute top-2.5 left-2.5 right-2.5 pointer-events-none">
+                <span id="lab4-state-pill" class="inline-block px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald shadow-xs">
                   STATIC EQUILIBRIUM
                 </span>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-muted">
-              <div class="flex flex-wrap gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 mt-3 text-xs text-muted">
+              <div class="flex flex-wrap gap-x-3 gap-y-1">
                 <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-cobalt"></span> Normal (<span class="tex-inline" data-tex="N"></span>)</span>
                 <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-coral"></span> Gravity (<span class="tex-inline" data-tex="mg"></span>)</span>
                 <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald"></span> Friction (<span class="tex-inline" data-tex="f_s"></span>)</span>
               </div>
-              <div class="flex items-center gap-2">
-                <button onclick="toggleLab4Play()" id="lab4-play-btn" class="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
-                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <button onclick="toggleLab4Play()" id="lab4-play-btn" class="flex-1 sm:flex-initial justify-center px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white text-sm font-semibold shadow-xs transition flex items-center gap-1.5">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
                   <span id="lab4-play-label">Release Block</span>
                 </button>
                 <button onclick="resetLab4()" class="px-4 py-2.5 rounded-xl bg-sand hover:bg-slate-200 text-ink text-sm font-semibold transition">
@@ -728,30 +836,30 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-3">
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab4-s1-lbl">Gravity Down Ramp</div>
-              <div class="text-lg font-bold text-coral mt-0.5 tex-stat" id="lab4-s1-val"></div>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab4-s1-lbl">Gravity Down Ramp</div>
+              <div class="text-sm sm:text-lg font-bold text-coral mt-0.5 tex-stat" id="lab4-s1-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab4-s2-lbl">Max Static Friction</div>
-              <div class="text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab4-s2-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab4-s2-lbl">Max Static Friction</div>
+              <div class="text-sm sm:text-lg font-bold text-emerald mt-0.5 tex-stat" id="lab4-s2-val"></div>
             </div>
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3">
-              <div class="text-[11px] font-semibold uppercase text-muted" id="lab4-s3-lbl">Acceleration</div>
-              <div class="text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab4-s3-val"></div>
+            <div class="bg-white rounded-xl border border-slate-200/90 p-2.5 sm:p-3">
+              <div class="text-[10px] sm:text-[11px] font-semibold uppercase text-muted" id="lab4-s3-lbl">Acceleration</div>
+              <div class="text-sm sm:text-lg font-bold text-cobalt mt-0.5 tex-stat" id="lab4-s3-val"></div>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-5 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-4">
             <h2 class="font-serif text-lg font-bold text-ink">Force Parameters</h2>
 
-            <div id="lab4-ramp-controls" class="space-y-4">
+            <div id="lab4-ramp-controls" class="space-y-3">
               <div>
-                <div class="flex justify-between text-sm mb-1.5">
-                  <label class="font-medium text-ink">Ramp Tilt Angle (<span class="tex-inline" data-tex="\theta"></span>)</label>
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
+                  <label for="lab4-theta" class="font-medium text-ink">Ramp Tilt Angle (<span class="tex-inline" data-tex="\theta"></span>)</label>
                   <span class="font-semibold text-cobalt tex-stat" id="lab4-theta-val"></span>
                 </div>
                 <input type="range" id="lab4-theta" min="0" max="45" step="1" value="15" oninput="updateLab4Params()" />
@@ -768,27 +876,27 @@
               </div>
 
               <div>
-                <div class="flex justify-between text-sm mb-1.5">
-                  <label class="font-medium text-ink">Block Mass (<span class="tex-inline" data-tex="m"></span>)</label>
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
+                  <label for="lab4-mass" class="font-medium text-ink">Block Mass (<span class="tex-inline" data-tex="m"></span>)</label>
                   <span class="font-semibold text-ink tex-stat" id="lab4-mass-val"></span>
                 </div>
                 <input type="range" id="lab4-mass" min="2" max="20" step="1" value="10" oninput="updateLab4Params()" />
-                <p class="text-xs text-muted mt-1.5">Try it: does changing the mass change the critical angle?</p>
+                <p class="text-xs text-muted mt-1">Try it: does changing the mass change the critical angle?</p>
               </div>
             </div>
 
-            <div id="lab4-banked-controls" class="hidden space-y-4">
+            <div id="lab4-banked-controls" class="hidden space-y-3">
               <div>
-                <div class="flex justify-between text-sm mb-1.5">
-                  <label class="font-medium text-ink">Car Speed (<span class="tex-inline" data-tex="v"></span>)</label>
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
+                  <label for="lab4-carspeed" class="font-medium text-ink">Car Speed (<span class="tex-inline" data-tex="v"></span>)</label>
                   <span class="font-semibold text-cobalt tex-stat" id="lab4-carspeed-val"></span>
                 </div>
                 <input type="range" id="lab4-carspeed" min="5" max="40" step="1" value="20" oninput="updateLab4Params()" />
               </div>
 
               <div>
-                <div class="flex justify-between text-sm mb-1.5">
-                  <label class="font-medium text-ink">Road Bank Angle (<span class="tex-inline" data-tex="\theta"></span>)</label>
+                <div class="flex justify-between items-center text-sm mb-0.5 gap-2">
+                  <label for="lab4-bankang" class="font-medium text-ink">Road Bank Angle (<span class="tex-inline" data-tex="\theta"></span>)</label>
                   <span class="font-semibold text-coral tex-stat" id="lab4-bankang-val"></span>
                 </div>
                 <input type="range" id="lab4-bankang" class="accent-coral" min="0" max="35" step="1" value="15" oninput="updateLab4Params()" />
@@ -799,12 +907,12 @@
               </p>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
-              <div class="flex items-center justify-between gap-2">
+            <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-ink space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[11px] font-sans font-semibold uppercase text-muted">Key Relation</span>
                 <button onclick="toggleDerivation(3)" id="deriv-btn-3" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1 focus:outline-none">
                   <span>How did this formula come?</span>
-                  <svg id="deriv-icon-3" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                  <svg id="deriv-icon-3" class="w-3.5 h-3.5 transition-transform shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                 </button>
               </div>
               <div id="lab4-formula-text" class="calc-box text-ink" aria-live="polite"></div>
@@ -812,10 +920,10 @@
             </div>
           </div>
 
-          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-5 space-y-2">
-            <div class="flex items-center justify-between">
+          <div class="bg-amber-50/70 rounded-2xl border border-amber-200/90 p-4 sm:p-5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-amber">Try It Yourself Challenge</span>
-              <span id="challenge-badge-3" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200">In Progress</span>
+              <span id="challenge-badge-3" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-amber border border-amber-200 shrink-0">In Progress</span>
             </div>
             <p class="text-sm font-medium text-ink">
               In <strong>Ramp &amp; Friction</strong> mode with <strong>Wood</strong> (<span class="tex-inline" data-tex="\mu_s = 0.35"></span>), find the <strong>smallest whole-degree ramp angle</strong> at which static friction is overcome and the block starts to slide.
@@ -831,15 +939,17 @@
   </main>
 
   <!-- Compact Educational Footer -->
-  <footer class="border-t border-slate-200/80 bg-white/70 mt-10 py-5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
-      <div class="flex items-center gap-2">
+  <footer class="border-t border-slate-200/80 bg-white/70 mt-8 sm:mt-10 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <a href="https://unboringstem.pages.dev/" class="font-semibold text-cobalt hover:underline">Unboring STEM</a>
+        <span>&rsaquo;</span>
         <span class="font-serif font-bold text-ink text-sm">MotionLab</span>
-        <span>•</span>
-        <span>Interactive Mechanics &amp; Forces Explorer for Curious Learners</span>
+        <span class="hidden sm:inline">&bull;</span>
+        <span class="w-full sm:w-auto">Interactive Mechanics &amp; Forces Explorer</span>
       </div>
       <div class="flex items-center gap-4 text-xs text-ink">
-        <button onclick="toggleNotationGuide()" id="notation-guide-btn" class="font-semibold text-cobalt hover:underline focus:outline-none">
+        <button onclick="toggleNotationGuide()" id="notation-guide-btn" class="font-semibold text-cobalt hover:underline focus:outline-none py-1">
           Symbols &amp; Units Guide
         </button>
         <span class="tex-inline" data-tex="g = 9.8\text{ m/s}^2"></span>
@@ -848,19 +958,19 @@
 
     <!-- Expandable Symbols & Units Guide -->
     <div id="notation-guide-panel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-3 text-xs text-slate-700 leading-relaxed">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3 text-xs text-slate-700 leading-relaxed">
         <div class="flex items-center justify-between">
           <h2 class="font-serif text-base font-bold text-ink">Symbols &amp; Units Guide</h2>
-          <button onclick="toggleNotationGuide()" class="text-muted hover:text-ink font-semibold">Close</button>
+          <button onclick="toggleNotationGuide()" class="text-muted hover:text-ink font-semibold px-2 py-1">Close</button>
         </div>
         <div class="grid sm:grid-cols-2 gap-2">
-          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="\vec{A}"></span><span>A vector: it has a size <em>and</em> a direction.</span></div>
-          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="|\vec{A}|"></span><span>The magnitude (size) of vector A.</span></div>
-          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="v_0,\ \theta_0"></span><span>Starting speed and starting angle.</span></div>
-          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="g = 9.8\text{ m/s}^2"></span><span>Gravity on Earth: speed grows by 9.8 m/s every second.</span></div>
-          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="\mu_s,\ \mu_k"></span><span>Static and kinetic friction coefficients (how grippy a surface is).</span></div>
-          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="N"></span><span>Normal force: the push of a surface, perpendicular to it. Also the unit newton.</span></div>
-          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[84px] text-center" data-tex="\text{m/s}^2"></span><span>Metres per second per second (acceleration).</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[76px] sm:min-w-[84px] text-center" data-tex="\vec{A}"></span><span>A vector: it has a size <em>and</em> a direction.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[76px] sm:min-w-[84px] text-center" data-tex="|\vec{A}|"></span><span>The magnitude (size) of vector A.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[76px] sm:min-w-[84px] text-center" data-tex="v_0,\ \theta_0"></span><span>Starting speed and starting angle.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[76px] sm:min-w-[84px] text-center" data-tex="g = 9.8\text{ m/s}^2"></span><span>Gravity on Earth: speed grows by 9.8 m/s every second.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[76px] sm:min-w-[84px] text-center" data-tex="\mu_s,\ \mu_k"></span><span>Static and kinetic friction coefficients (how grippy a surface is).</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[76px] sm:min-w-[84px] text-center" data-tex="N"></span><span>Normal force: the push of a surface, perpendicular to it. Also the unit newton.</span></div>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="tex-inline text-ink min-w-[76px] sm:min-w-[84px] text-center" data-tex="\text{m/s}^2"></span><span>Metres per second per second (acceleration).</span></div>
         </div>
       </div>
     </div>
@@ -871,8 +981,7 @@
   <!-- ======================================================================= -->
   <script>
     // =========================================================================
-    // MotionLab engine (rewritten: correct TeX escaping, real kinematics,
-    // auto-scaling canvases, accessible controls)
+    // MotionLab engine (responsive across mobile, tablet, desktop)
     // =========================================================================
     const $ = (id) => document.getElementById(id);
     const DEG = Math.PI / 180;
@@ -898,8 +1007,6 @@
 
     // -------------------------------------------------------------------------
     // 0. KATEX HELPERS
-    //    All TeX strings are written with proper escaping (\\text in normal
-    //    template literals, or String.raw). No "repair" step is needed.
     // -------------------------------------------------------------------------
     function escapeHtml(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -948,7 +1055,6 @@
       const el = $(id);
       if (el) el.innerHTML = renderTex(latex);
     }
-    const setTexContent = setTex;
 
     function hydrateTex(root = document) {
       root.querySelectorAll('[data-tex]').forEach((node) => {
@@ -957,12 +1063,10 @@
     }
 
     // -------------------------------------------------------------------------
-    // CALCULATION DISPLAY: every formula is shown as
-    //   Formula -> Put in the numbers -> Result, followed by a plain-language
-    //   "Where:" list that explains every symbol and term (with its current value).
+    // CALCULATION DISPLAY
     // -------------------------------------------------------------------------
-    const tx = String.raw;                       // write TeX without doubling backslashes
-    const par = (x, d = 1) => (x < 0 ? `(${fmt(x, d)})` : fmt(x, d));   // wrap negatives: 5 - (-3)
+    const tx = String.raw;
+    const par = (x, d = 1) => (x < 0 ? `(${fmt(x, d)})` : fmt(x, d));
 
     function showCalc(id, { rows, where }) {
       const el = $(id);
@@ -1004,8 +1108,8 @@
       }
     })();
 
-    const SEG_ON = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition';
-    const SEG_OFF = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition';
+    const SEG_ON = 'px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ink shadow-xs transition text-center';
+    const SEG_OFF = 'px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink transition text-center';
     function setSegmented(activeId, otherId) {
       const a = $(activeId);
       const b = $(otherId);
@@ -1013,8 +1117,8 @@
       if (b) { b.className = SEG_OFF; b.setAttribute('aria-pressed', 'false'); }
     }
 
-    const TAB_ON = 'lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cobalt text-white shadow-sm';
-    const TAB_OFF = 'lab-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300';
+    const TAB_ON = 'lab-tab shrink-0 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cobalt text-white shadow-sm';
+    const TAB_OFF = 'lab-tab shrink-0 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-muted border border-slate-200 hover:text-ink hover:border-slate-300';
 
     function updateScoreBadges() {
       const n = solvedChallenges.size;
@@ -1033,7 +1137,7 @@
       const feedback = $(`challenge-feedback-${labIndex}`);
       if (badge) {
         badge.textContent = 'Solved';
-        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald border border-emerald-300';
+        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald border border-emerald-300 shrink-0';
       }
       if (feedback && messageHtml) {
         feedback.innerHTML = messageHtml;
@@ -1041,7 +1145,6 @@
       }
     }
 
-    // Non-solving feedback (never overwrites a "Solved" message)
     function setFeedback(labIndex, html, tone = 'info') {
       if (solvedChallenges.has(labIndex)) return;
       const fb = $(`challenge-feedback-${labIndex}`);
@@ -1082,8 +1185,12 @@
       document.querySelectorAll('.lab-section').forEach((sec, i) => sec.classList.toggle('hidden', i !== index));
       document.querySelectorAll('.lab-tab').forEach((tab, i) => {
         tab.className = i === index ? TAB_ON : TAB_OFF;
-        if (i === index) tab.setAttribute('aria-current', 'page');
-        else tab.removeAttribute('aria-current');
+        if (i === index) {
+          tab.setAttribute('aria-current', 'page');
+          tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          tab.removeAttribute('aria-current');
+        }
       });
       resizeAllCanvases();
       drawActive();
@@ -1094,7 +1201,7 @@
       if (!canvas) return false;
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return false;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       const targetW = Math.round(rect.width * dpr);
       const targetH = Math.round(rect.height * dpr);
       if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -1109,14 +1216,13 @@
       ['canvas-lab1', 'canvas-lab2', 'canvas-lab3', 'canvas-lab4'].forEach((id) => resizeCanvasToDisplaySize($(id)));
     }
 
-    // Returns a prepared 2D context in CSS-pixel coordinates, or null if hidden
     function prepCanvas(id) {
       const canvas = $(id);
       if (!canvas) return null;
       resizeCanvasToDisplaySize(canvas);
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       const w = canvas.width / dpr;
       const h = canvas.height / dpr;
       if (!w || !h) return null;
@@ -1149,7 +1255,6 @@
       ctx.restore();
     }
 
-    // Draw a small text label with a soft white halo so it stays readable on any background
     function drawLabel(ctx, text, x, y, color, align = 'left', font = '700 11px Inter, sans-serif') {
       ctx.save();
       ctx.font = font;
@@ -1165,7 +1270,7 @@
     // -------------------------------------------------------------------------
     // 2. LAB 1: STRAIGHT-LINE MOTION & FREE FALL
     // -------------------------------------------------------------------------
-    const FALL_TIME = 4.5;       // free-fall tower is sized so every planet takes 4.5 s to land
+    const FALL_TIME = 4.5;
     const CROSSWALK_M = 65;
     const ZONE_MIN_M = 58;
 
@@ -1209,7 +1314,7 @@
         const btn = $(`lab1-g-${name}`);
         if (!btn) return;
         const on = Math.abs(lab1State.g - val) < 0.05;
-        btn.className = 'px-2.5 py-1 text-xs font-medium rounded-lg ' + (on ? 'bg-cobalt text-white' : 'bg-sand hover:bg-slate-200 text-ink');
+        btn.className = 'px-2.5 py-1.5 text-xs font-medium rounded-lg ' + (on ? 'bg-cobalt text-white' : 'bg-sand hover:bg-slate-200 text-ink');
         btn.setAttribute('aria-pressed', String(on));
       });
     }
@@ -1219,7 +1324,6 @@
       updateLab1Params();
     }
 
-    // Slider handler: changing any parameter restarts the run so the numbers never jump mid-flight
     function updateLab1Params() {
       lab1State.v0 = parseFloat($('lab1-v0').value);
       lab1State.tr = parseFloat($('lab1-tr').value);
@@ -1403,7 +1507,7 @@
       const m = getLab1MetricsAt(lab1State.simTime);
 
       if (lab1State.mode === 'car') {
-        const roadY = h * 0.64;
+        const roadY = h * 0.68;
         ctx.fillStyle = '#F8FAFC';
         ctx.fillRect(0, 0, w, roadY);
         ctx.fillStyle = '#E2E8F0';
@@ -1411,10 +1515,9 @@
         ctx.fillStyle = '#94A3B8';
         ctx.fillRect(0, roadY, w, 3);
 
-        // Auto-scale so the full stopping distance always fits on screen
         const maxMeters = Math.max(100, Math.ceil((m.totalStopDist + 8) / 20) * 20);
-        const tickStep = maxMeters > 200 ? 50 : 20;
-        const padLeft = 36, padRight = 24;
+        const tickStep = maxMeters > 200 ? 50 : (w < 400 ? 25 : 20);
+        const padLeft = w < 400 ? 28 : 36, padRight = w < 400 ? 18 : 24;
         const usableW = Math.max(100, w - padLeft - padRight);
         const meterToX = (mm) => padLeft + (mm / maxMeters) * usableW;
 
@@ -1443,12 +1546,8 @@
         ctx.lineTo(cwX, roadY + 8);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#B45309';
-        ctx.font = '700 10px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`CROSSWALK ${CROSSWALK_M}m`, cwX, roadY - 61);
+        drawLabel(ctx, `CROSSWALK ${CROSSWALK_M}m`, cwX, roadY - 61, '#B45309', 'center', '700 10px Inter, sans-serif');
 
-        // Planned reaction (amber) and braking (coral) distances
         const startX = meterToX(0);
         const reactEndX = meterToX(m.dReactTotal);
         const stopEndX = meterToX(m.totalStopDist);
@@ -1457,21 +1556,19 @@
         ctx.fillStyle = 'rgba(234, 88, 12, 0.28)';
         ctx.fillRect(reactEndX, roadY - 12, Math.max(0, stopEndX - reactEndX), 12);
 
-        // Car: the FRONT bumper sits at the measured position
         const carX = meterToX(m.pos);
         ctx.fillStyle = '#2563EB';
         ctx.beginPath();
-        ctx.roundRect(carX - 32, roadY - 26, 32, 16, 4);
+        ctx.roundRect(carX - 30, roadY - 25, 30, 15, 4);
         ctx.fill();
         ctx.fillStyle = '#BFDBFE';
-        ctx.fillRect(carX - 12, roadY - 24, 8, 6);
+        ctx.fillRect(carX - 11, roadY - 23, 7, 5);
         ctx.fillStyle = '#18222F';
-        [carX - 24, carX - 7].forEach((wx) => { ctx.beginPath(); ctx.arc(wx, roadY - 9, 4, 0, Math.PI * 2); ctx.fill(); });
+        [carX - 22, carX - 7].forEach((wx) => { ctx.beginPath(); ctx.arc(wx, roadY - 9, 3.8, 0, Math.PI * 2); ctx.fill(); });
 
-        // v-t mini graph (hidden on narrow screens so it never covers the status text)
-        if (w >= 520) {
-          const miniW = Math.min(236, Math.max(170, w * 0.36));
-          const miniH = 84;
+        if (w >= 480) {
+          const miniW = Math.min(236, Math.max(168, w * 0.36));
+          const miniH = 82;
           const miniX = w - miniW - 12;
           const miniY = 10;
           ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
@@ -1531,10 +1628,9 @@
           ctx.fill();
         }
       } else {
-        // Galileo tower. Height scales with g so the fall always lasts FALL_TIME seconds.
         const towerX = Math.min(w * 0.34, 230);
-        const topY = 30;
-        const bottomY = h - 34;
+        const topY = 34;
+        const bottomY = h - 32;
         const span = Math.max(60, bottomY - topY);
         const toY = (meters) => topY + Math.min(1, meters / m.height) * span;
 
@@ -1562,31 +1658,31 @@
           cum += odd * unit;
           const y1 = toY(prev), y2 = toY(cum);
           ctx.fillStyle = bandColors[idx];
-          ctx.fillRect(towerX - 26, y1, 52, Math.max(2, y2 - y1));
+          ctx.fillRect(towerX - 24, y1, 48, Math.max(2, y2 - y1));
           ctx.strokeStyle = '#94A3B8';
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.moveTo(towerX - 30, y2);
-          ctx.lineTo(towerX + 30, y2);
+          ctx.moveTo(towerX - 28, y2);
+          ctx.lineTo(towerX + 28, y2);
           ctx.stroke();
           ctx.fillStyle = '#334155';
           ctx.font = '600 10px "JetBrains Mono", monospace';
           ctx.textAlign = 'left';
-          ctx.fillText(`t = ${idx + 1} s \u00B7 ${cum.toFixed(1)} m`, towerX + 38, y2 + 3);
+          ctx.fillText(`t=${idx + 1}s \u00B7 ${cum.toFixed(1)}m`, towerX + 34, y2 + 3);
           ctx.fillStyle = '#64748B';
           ctx.textAlign = 'right';
-          ctx.fillText(`${odd} unit${odd > 1 ? 's' : ''}`, towerX - 34, (y1 + y2) / 2 + 3);
+          ctx.fillText(`${odd}u`, towerX - 30, (y1 + y2) / 2 + 3);
         });
 
-        drawLabel(ctx, `1 unit = \u00BDg = ${unit.toFixed(1)} m (the drop in the 1st second)`, 12, h - 10, '#475569', 'left', '600 10px Inter, sans-serif');
+        drawLabel(ctx, `1u = \u00BDg = ${unit.toFixed(1)} m (1st sec drop)`, 10, h - 10, '#475569', 'left', '600 10px Inter, sans-serif');
         ctx.fillStyle = '#64748B';
         ctx.font = '600 10px "JetBrains Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`ground \u00B7 ${m.height.toFixed(1)} m`, towerX + 38, bottomY - 5);
+        ctx.fillText(`ground \u00B7 ${m.height.toFixed(1)} m`, towerX + 34, bottomY - 5);
 
         ctx.fillStyle = '#EA580C';
         ctx.beginPath();
-        ctx.arc(towerX, toY(m.pos), 9, 0, Math.PI * 2);
+        ctx.arc(towerX, toY(m.pos), 8.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 2;
@@ -1597,7 +1693,7 @@
     // -------------------------------------------------------------------------
     // 3. LAB 2: VECTORS & RIVER BOAT CROSSING
     // -------------------------------------------------------------------------
-    const VEC_MAX = 6; // |A|,|B| <= 6 so that A+B (<= 12) always fits on the grid
+    const VEC_MAX = 6;
     const lab2State = {
       mode: 'sandbox', op: 'add',
       ax: 5, ay: 0, bx: 0, by: 4, dragging: null,
@@ -1607,7 +1703,7 @@
 
     function riverKin() {
       const rad = lab2State.bThetaDeg * DEG;
-      const vCross = lab2State.vb * Math.cos(rad);            // >= 1 m/s for the allowed ranges
+      const vCross = lab2State.vb * Math.cos(rad);
       const vDrift = lab2State.vr + lab2State.vb * Math.sin(rad);
       const tCross = lab2State.riverWidth / vCross;
       return { vCross, vDrift, tCross, drift: vDrift * tCross };
@@ -1654,8 +1750,8 @@
 
     function setLab2Op(op) {
       lab2State.op = op;
-      const on = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cobalt text-white transition';
-      const off = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink hover:bg-slate-200 transition';
+      const on = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cobalt text-white transition';
+      const off = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink hover:bg-slate-200 transition';
       $('lab2-op-add').className = op === 'add' ? on : off;
       $('lab2-op-sub').className = op === 'sub' ? on : off;
       $('lab2-op-add').setAttribute('aria-pressed', String(op === 'add'));
@@ -1664,8 +1760,6 @@
       drawLab2();
     }
 
-    // Only the slider that moved changes its vector (and only that component),
-    // so the other vector can never "jump" because of slider rounding.
     function syncLab2FromSliders(which, kind) {
       const k = which.toLowerCase();
       let mag = Math.hypot(lab2State[k + 'x'], lab2State[k + 'y']);
@@ -1719,7 +1813,6 @@
       if (!lab2State.lastTs) lab2State.lastTs = ts;
       const dt = Math.min(0.05, (ts - lab2State.lastTs) / 1000);
       lab2State.lastTs = ts;
-      // Crossings can take 25+ s at low speeds: play back faster so it never drags
       const k = riverKin();
       lab2State.riverT += dt * Math.max(1, k.tCross / 8);
 
@@ -1763,11 +1856,9 @@
         setTex('lab2-s1-val', `${fmt(magA, 1)}\\text{ @ }${fmt(angA, 0)}^\\circ`);
         setTex('lab2-s2-val', `${fmt(magB, 1)}\\text{ @ }${fmt(angB, 0)}^\\circ`);
         setTex('lab2-s3-val', fmt(magR, 2));
-        setTex('lab2-s4-val', magR < 1e-6 ? '\\text{none (zero vector)}' : `${fmt(angR, 1)}^\\circ`);
-        const op = lab2State.op === 'add' ? '+' : '-';
+        setTex('lab2-s4-val', magR < 1e-6 ? '\\text{none}' : `${fmt(angR, 1)}^\\circ`);
         const A = { m: magA, a: angA }, Bv = { m: magB, a: angB };
         const opS = lab2State.op === 'add' ? '+' : '-';
-        const bxE = sign * lab2State.bx, byE = sign * lab2State.by;
         const rows = [
           ['Formula', tx`R_x = A_x ${opS} B_x,\quad R_y = A_y ${opS} B_y`],
           ['Split A', tx`A_x = ${fmt(A.m, 1)}\cos(${fmt(A.a, 0)}^\circ) = ${par(lab2State.ax)},\quad A_y = ${fmt(A.m, 1)}\sin(${fmt(A.a, 0)}^\circ) = ${par(lab2State.ay)}`],
@@ -1819,7 +1910,6 @@
       renderLab2Derivation();
     }
 
-    // Shared geometry for the vector sandbox (used by drawing AND pointer hit-testing)
     function lab2View(w, h) {
       return { cx: w / 2, cy: h / 2, s: Math.min((h / 2 - 22) / 12, (w / 2 - 22) / 12) };
     }
@@ -1837,7 +1927,6 @@
       const toX = (x) => cx + x * s;
       const toY = (y) => cy - y * s;
 
-      // Full-canvas grid, 1 unit per cell
       ctx.lineWidth = 1;
       for (let gx = -Math.ceil(cx / s); gx <= Math.ceil(cx / s); gx++) {
         ctx.strokeStyle = gx % 5 === 0 ? '#CBD5E1' : '#EDF1F6';
@@ -1853,7 +1942,8 @@
       ctx.fillStyle = '#94A3B8';
       ctx.font = '600 9px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
-      for (let t = -10; t <= 10; t += 2) {
+      const labelStep = s < 14 ? 4 : 2;
+      for (let t = -10; t <= 10; t += labelStep) {
         if (t === 0) continue;
         ctx.fillText(String(t), toX(t), cy + 12);
         ctx.textAlign = 'right';
@@ -1862,14 +1952,14 @@
       }
 
       const sign = lab2State.op === 'add' ? 1 : -1;
-      const ex = sign * lab2State.bx, ey = sign * lab2State.by;     // effective second vector
+      const ex = sign * lab2State.bx, ey = sign * lab2State.by;
       const rx = lab2State.ax + ex, ry = lab2State.ay + ey;
 
       if ($('lab2-para-toggle') && $('lab2-para-toggle').checked) {
         drawArrow(ctx, toX(lab2State.ax), toY(lab2State.ay), toX(rx), toY(ry), '#EA580C', 1.8, true);
         drawArrow(ctx, toX(ex), toY(ey), toX(rx), toY(ry), '#2563EB', 1.8, true);
       }
-      if (sign < 0) drawArrow(ctx, cx, cy, toX(ex), toY(ey), 'rgba(234,88,12,0.45)', 2.5, true);  // the -B arrow
+      if (sign < 0) drawArrow(ctx, cx, cy, toX(ex), toY(ey), 'rgba(234,88,12,0.45)', 2.5, true);
 
       drawArrow(ctx, cx, cy, toX(lab2State.ax), toY(lab2State.ay), '#2563EB', 3);
       drawArrow(ctx, cx, cy, toX(lab2State.bx), toY(lab2State.by), '#EA580C', 3);
@@ -1879,7 +1969,7 @@
         ctx.fillStyle = c;
         ctx.strokeStyle = '#fff';
         ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(toX(vx), toY(vy), 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(toX(vx), toY(vy), 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         drawLabel(ctx, name, toX(vx) + 10, toY(vy) - 8, c);
       });
       if (sign < 0) drawLabel(ctx, '\u2212B', toX(ex) + 10, toY(ey) - 8, '#EA580C');
@@ -1890,7 +1980,6 @@
       const k = riverKin();
       const W = lab2State.riverWidth;
       const bankMin = 34;
-      // One uniform scale (m -> px) so headings look right, shrunk if the drift would leave the canvas
       const scale = Math.min((h - 2 * bankMin) / W, (w - 70) / Math.max(Math.abs(k.drift), 30));
       const riverH = W * scale;
       const topY = (h - riverH) / 2;
@@ -1907,7 +1996,6 @@
       ctx.fillText('FAR BANK', 12, topY - 10);
       ctx.fillText('START BANK', 12, botY + 20);
 
-      // Flow arrows (length proportional to river speed)
       if (lab2State.vr > 0) {
         for (let fy = topY + riverH * 0.15; fy < botY; fy += riverH * 0.28) {
           for (let fx = w * 0.12; fx < w - 40; fx += w * 0.3) {
@@ -1917,7 +2005,6 @@
       }
 
       const startX = w / 2 - (k.drift * scale) / 2;
-      // Where a zero-drift crossing would land, and where this one lands
       ctx.strokeStyle = '#059669';
       ctx.setLineDash([3, 4]);
       ctx.lineWidth = 1.5;
@@ -1928,10 +2015,9 @@
       ctx.fillStyle = 'rgba(30,41,59,0.35)';
       ctx.beginPath(); ctx.arc(landX, topY, 5, 0, Math.PI * 2); ctx.fill();
 
-      // River-width marker
       ctx.strokeStyle = '#64748B';
       ctx.lineWidth = 1;
-      const mx = w - 22;
+      const mx = w - 20;
       ctx.beginPath(); ctx.moveTo(mx, topY); ctx.lineTo(mx, botY); ctx.stroke();
       drawLabel(ctx, `${W} m`, mx - 6, (topY + botY) / 2, '#475569', 'right', '600 10px "JetBrains Mono", monospace');
 
@@ -1945,7 +2031,6 @@
       ctx.beginPath(); ctx.moveTo(startX, botY); ctx.lineTo(boatX, boatY); ctx.stroke();
       ctx.setLineDash([]);
 
-      // Boat (triangle pointing along its heading)
       const heading = Math.atan2(-Math.cos(lab2State.bThetaDeg * DEG), Math.sin(lab2State.bThetaDeg * DEG));
       ctx.save();
       ctx.translate(boatX, boatY);
@@ -1956,21 +2041,20 @@
       ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(-8, -6); ctx.lineTo(-8, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.restore();
 
-      // Velocity arrows: 8 px per m/s
       const k8 = 8;
       const hx = Math.sin(lab2State.bThetaDeg * DEG), hy = Math.cos(lab2State.bThetaDeg * DEG);
       drawArrow(ctx, boatX, boatY, boatX + lab2State.vb * hx * k8, boatY - lab2State.vb * hy * k8, '#2563EB', 2.4);
       if (lab2State.vr > 0) drawArrow(ctx, boatX, boatY, boatX + lab2State.vr * k8, boatY, '#EA580C', 2.4);
       drawArrow(ctx, boatX, boatY, boatX + k.vDrift * k8, boatY - k.vCross * k8, '#18222F', 2.8);
 
-      // Legend
+      const legY = w < 440 ? topY + 6 : 10;
       [['v boat (water)', '#2563EB'], ['v river', '#EA580C'], ['v ground', '#18222F']].forEach(([txt, c], i) => {
         ctx.fillStyle = c;
-        ctx.fillRect(w - 118, 10 + i * 15, 10, 10);
+        ctx.fillRect(w - 114, legY + i * 15, 10, 10);
         ctx.fillStyle = '#334155';
         ctx.font = '600 10px Inter, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(txt, w - 103, 19 + i * 15);
+        ctx.fillText(txt, w - 99, legY + 9 + i * 15);
       });
     }
 
@@ -1981,16 +2065,17 @@
         const r = canvas.getBoundingClientRect();
         return { x: evt.clientX - r.left, y: evt.clientY - r.top, w: r.width, h: r.height };
       };
-      const hit = (p) => {
+      const hit = (p, radius = 26) => {
         const { cx, cy, s } = lab2View(p.w, p.h);
-        if (Math.hypot(p.x - (cx + lab2State.ax * s), p.y - (cy - lab2State.ay * s)) < 22) return 'A';
-        if (Math.hypot(p.x - (cx + lab2State.bx * s), p.y - (cy - lab2State.by * s)) < 22) return 'B';
+        if (Math.hypot(p.x - (cx + lab2State.ax * s), p.y - (cy - lab2State.ay * s)) < radius) return 'A';
+        if (Math.hypot(p.x - (cx + lab2State.bx * s), p.y - (cy - lab2State.by * s)) < radius) return 'B';
         return null;
       };
 
       canvas.addEventListener('pointerdown', (evt) => {
         if (lab2State.mode !== 'sandbox') return;
-        const which = hit(getPos(evt));
+        const radius = evt.pointerType === 'touch' ? 34 : 24;
+        const which = hit(getPos(evt), radius);
         if (!which) return;
         lab2State.dragging = which;
         canvas.style.cursor = 'grabbing';
@@ -2063,8 +2148,8 @@
       const btn = $('lab3-comp-btn');
       if (btn) {
         btn.className = lab3State.showGhost
-          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald border border-emerald-300 transition'
-          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink border border-slate-200 hover:bg-slate-200 transition';
+          ? 'w-full sm:w-auto px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald border border-emerald-300 transition'
+          : 'w-full sm:w-auto px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand text-ink border border-slate-200 hover:bg-slate-200 transition';
         btn.setAttribute('aria-pressed', String(lab3State.showGhost));
       }
       drawLab3();
@@ -2115,11 +2200,11 @@
 
     function fireProjectile() {
       const st = computeProjectileStats(lab3State.v0, lab3State.angleDeg, lab3State.g);
-      const id = ++lab3State.flightId;   // any earlier animation loop sees a stale id and stops
+      const id = ++lab3State.flightId;
       lab3State.activeFlight = {
         v0: lab3State.v0, angleDeg: lab3State.angleDeg, g: lab3State.g,
         t: 0, tf: st.tf, range: st.range, hm: st.hm,
-        playScale: Math.max(1, st.tf / 4),      // long flights (Moon!) are played back faster
+        playScale: Math.max(1, st.tf / 4),
         points: [{ x: 0, y: 0 }],
       };
       lab3State.lastTs = performance.now();
@@ -2191,19 +2276,17 @@
       const { ctx, w, h } = prep;
       const { v0, angleDeg, g, targetX, tol } = lab3State;
 
-      const groundY = h - 34, padLeft = 34, padRight = 20;
+      const groundY = h - 34, padLeft = w < 400 ? 24 : 34, padRight = w < 400 ? 16 : 20;
       const cur = computeProjectileStats(v0, angleDeg, g);
       const ghostAng = 90 - angleDeg;
       const ghost = computeProjectileStats(v0, ghostAng, g);
 
-      // Auto-scale so every path (preview, ghost, past shots, target) is visible.
-      // ONE scale for both axes keeps the parabola the correct shape.
       let needX = Math.max(cur.range, targetX + 12), needY = Math.max(cur.hm, 10);
       if (lab3State.showGhost) { needX = Math.max(needX, ghost.range); needY = Math.max(needY, ghost.hm); }
       lab3State.trails.forEach((tr) => tr.points.forEach((p) => { needX = Math.max(needX, p.x); needY = Math.max(needY, p.y); }));
       if (lab3State.activeFlight) { needX = Math.max(needX, lab3State.activeFlight.range); needY = Math.max(needY, lab3State.activeFlight.hm); }
       const maxX = niceCeil(needX * 1.08), maxY = niceCeil(needY * 1.15);
-      const scale = Math.min((w - padLeft - padRight) / maxX, (groundY - 24) / maxY);
+      const scale = Math.min((w - padLeft - padRight) / maxX, (groundY - 26) / maxY);
       const toPx = (x, y) => ({ x: padLeft + x * scale, y: groundY - y * scale });
 
       ctx.fillStyle = '#E2E8F0';
@@ -2212,8 +2295,8 @@
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(w, groundY); ctx.stroke();
 
-      // Distance ticks
-      const tick = [10, 20, 50, 100, 200, 500].find((t) => maxX / t <= 8) || 500;
+      const maxTicks = w < 400 ? 5 : 8;
+      const tick = [10, 20, 50, 100, 200, 500].find((t) => maxX / t <= maxTicks) || 500;
       ctx.fillStyle = '#64748B';
       ctx.font = '600 10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
@@ -2225,10 +2308,9 @@
         ctx.fillText(`${x}`, p.x, groundY + 16);
       }
 
-      // Target zone: exactly the +/- tolerance used by the challenge
       const tL = toPx(targetX - tol, 0).x, tR = toPx(targetX + tol, 0).x;
       ctx.fillStyle = 'rgba(5, 150, 105, 0.35)';
-      ctx.fillRect(tL, groundY - 7, Math.max(3, tR - tL), 7);
+      ctx.fillRect(tL, groundY - 7, Math.max(4, tR - tL), 7);
       drawLabel(ctx, `Target ${targetX.toFixed(0)} m`, (tL + tR) / 2, groundY + 28, '#047857', 'center', '700 10px Inter, sans-serif');
 
       const drawCurve = (st, ang, stroke, dash, lw) => {
@@ -2278,12 +2360,12 @@
 
         const vxNow = f.v0 * Math.cos(f.angleDeg * DEG);
         const vyNow = f.v0 * Math.sin(f.angleDeg * DEG) - f.g * Math.min(f.t, f.tf);
-        drawArrow(ctx, pt.x, pt.y, pt.x + vxNow * 1.4, pt.y, '#2563EB', 2);
-        drawArrow(ctx, pt.x, pt.y, pt.x, pt.y - vyNow * 1.4, '#EA580C', 2);
+        drawArrow(ctx, pt.x, pt.y, pt.x + vxNow * 1.3, pt.y, '#2563EB', 2);
+        drawArrow(ctx, pt.x, pt.y, pt.x, pt.y - vyNow * 1.3, '#EA580C', 2);
         ctx.fillStyle = '#059669';
         ctx.beginPath(); ctx.arc(pt.x, pt.y, 6.5, 0, Math.PI * 2); ctx.fill();
         if (f.playScale > 1.05) {
-          drawLabel(ctx, `Playback \u00D7${f.playScale.toFixed(1)} (long flight sped up)`, w - 12, 20, '#64748B', 'right', '600 10px Inter, sans-serif');
+          drawLabel(ctx, `Playback \u00D7${f.playScale.toFixed(1)}`, w - 10, 20, '#64748B', 'right', '600 10px Inter, sans-serif');
         }
       }
     }
@@ -2295,13 +2377,13 @@
     const lab4State = {
       mode: 'ramp', thetaDeg: 15, muS: 0.35, muK: 0.25, surfaceName: 'Wood', mass: 10,
       carSpeed: 20, bankAngleDeg: 15, turnRadius: 100, bankMuS: 0.30,
-      rampLenM: 4, blockM: 0.5,        // ramp length and block width in metres
-      s: 0, v: 0,                      // metres slid down from the start point, and speed (m/s)
-      released: false, paused: false,  // has the user pressed Play? is it paused?
-      bankTheta: 0, bankDr: 0, bankOff: false,   // banked mode: angle around the circle, radial offset (m), left the road?
+      rampLenM: 4, blockM: 0.5,
+      s: 0, v: 0,
+      released: false, paused: false,
+      bankTheta: 0, bankDr: 0, bankOff: false,
       raf: false, lastTs: null,
     };
-    const BANK_PLAYBACK = 3;             // top-view laps are played 3x faster than real time
+    const BANK_PLAYBACK = 3;
 
     function lab4SMax() { return lab4State.rampLenM - 2 * lab4State.blockM + 0.1; }
 
@@ -2312,14 +2394,13 @@
       return { m, N, F: m * G * Math.sin(rad), fsMax: lab4State.muS * N, fk: lab4State.muK * N };
     }
 
-    // Banked-turn physics, per unit weight (mg = 1). Positive f = friction down the slope (toward the centre).
     function lab4BankPhysics() {
       const R = lab4State.turnRadius, mu = lab4State.bankMuS, v = lab4State.carSpeed;
       const th = lab4State.bankAngleDeg * DEG;
       const t = Math.tan(th), c = Math.cos(th), s = Math.sin(th);
       const vOpt = Math.sqrt(R * G * t);
       const vMax = Math.sqrt(R * G * (t + mu) / (1 - mu * t));
-      const vMin = t > mu ? Math.sqrt(R * G * (t - mu) / (1 + mu * t)) : 0;   // slower than this: slides DOWN the bank
+      const vMin = t > mu ? Math.sqrt(R * G * (t - mu) / (1 + mu * t)) : 0;
       const q = (v * v) / (R * G);
       let N, f, regime;
       if (v > vMax) { regime = 'out'; N = 1 / (c - mu * s); f = mu * N; }
@@ -2376,14 +2457,12 @@
       updateLab4Params();
     }
 
-    // "Reset Position" puts the block back at the top (it will slide again if the ramp is steep enough)
     function lab4ResetMotion() {
       const st = lab4State;
       st.s = 0; st.v = 0; st.released = false; st.paused = false;
       st.bankTheta = 0; st.bankDr = 0; st.bankOff = false;
     }
 
-    // "Reset" puts everything back at the start and waits for Play
     function resetLab4() {
       lab4ResetMotion();
       updateLab4Params();
@@ -2407,7 +2486,6 @@
       label.textContent = t;
     }
 
-    // One Play button for both modes: start -> pause -> resume -> (again)
     function toggleLab4Play() {
       const st = lab4State;
       if (!st.released || (!lab4IsMoving() && !st.paused)) {
@@ -2430,8 +2508,6 @@
       requestAnimationFrame(stepLab4);
     }
 
-    // At rest: does the block start to slide? (static friction exceeded)
-    // At rest after "Release": does the block start to slide? (static friction exceeded)
     function lab4TryStart() {
       const st = lab4State;
       if (!st.released || st.paused) return;
@@ -2439,7 +2515,6 @@
       if (st.v <= 0 && st.s < lab4SMax() && f.F > f.fsMax) {
         st.v = 1e-4;
         const deg = st.thetaDeg;
-        // Challenge: Wood, and this is the FIRST whole-degree angle where it slips
         if (st.surfaceName === 'Wood' && Math.abs(st.muS - 0.35) < 0.001 && deg >= 1 && Math.tan((deg - 1) * DEG) <= st.muS) {
           markChallengeSolved(3, `Critical angle found: <strong>${deg}\u00B0</strong>! Down-slope pull (${f.F.toFixed(1)} N) now exceeds max static friction (${f.fsMax.toFixed(1)} N). The exact value is tan\u207B\u00B9(0.35) \u2248 19.3\u00B0, so 20\u00B0 is the first whole degree that slips.`);
         }
@@ -2457,7 +2532,7 @@
       if (st.mode === 'ramp') {
         if (st.v <= 0) { st.raf = false; st.lastTs = null; updateLab4Pill(); drawLab4(); return; }
         const f = lab4RampForces();
-        const a = (f.F - f.fk) / f.m;                 // kinetic friction acts while sliding
+        const a = (f.F - f.fk) / f.m;
         st.v = Math.max(0, st.v + a * dt);
         st.s += st.v * dt;
         if (st.s >= lab4SMax()) { st.s = lab4SMax(); st.v = 0; }
@@ -2466,7 +2541,6 @@
         if (st.v > 0) requestAnimationFrame(stepLab4);
         else { st.raf = false; st.lastTs = null; updateLab4Params(); }
       } else {
-        // Top view: the car goes round at v/R rad/s. Too fast -> drifts outward; too slow on a steep bank -> slides inward.
         const b = lab4BankPhysics();
         st.bankTheta += (st.carSpeed / st.turnRadius) * dt * BANK_PLAYBACK;
         if (b.regime === 'out') st.bankDr += 0.25 * (st.carSpeed - b.vMax + 1) * dt * BANK_PLAYBACK;
@@ -2482,7 +2556,7 @@
     function updateLab4Pill() {
       const pill = $('lab4-state-pill');
       if (!pill) return;
-      const base = 'px-3 py-1 rounded-lg text-xs font-bold border shadow-xs ';
+      const base = 'inline-block px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-bold border shadow-xs ';
       const GREEN = base + 'bg-emerald-50 border-emerald-200 text-emerald';
       const RED = base + 'bg-red-50 border-red-200 text-coral';
       const BLUE = base + 'bg-blue-50 border-blue-200 text-cobalt';
@@ -2492,13 +2566,13 @@
         const f = lab4RampForces();
         if (!lab4State.released) { text = 'READY \u00B7 press Release Block'; cls = BLUE; }
         else if (lab4State.v > 0) { text = `SLIDING DOWN \u00B7 v = ${lab4State.v.toFixed(1)} m/s`; cls = RED; }
-        else if (lab4State.s >= lab4SMax() - 1e-6 && f.F > f.fsMax) { text = 'REACHED THE BOTTOM \u00B7 press Release Again'; cls = AMBER; }
+        else if (lab4State.s >= lab4SMax() - 1e-6 && f.F > f.fsMax) { text = 'AT BOTTOM \u00B7 press Release Again'; cls = AMBER; }
         else { text = 'STATIC EQUILIBRIUM \u00B7 friction holds'; cls = GREEN; }
       } else {
         const b = lab4BankPhysics();
         if (lab4State.bankOff) { text = 'LEFT THE ROAD \u00B7 press Drive Again'; cls = RED; }
         else if (b.regime === 'out') { text = 'SKIDDING OUTWARD (v > v max)'; cls = RED; }
-        else if (b.regime === 'in') { text = 'SLIDING DOWN THE BANK (v < v min)'; cls = RED; }
+        else if (b.regime === 'in') { text = 'SLIDING DOWN BANK (v < v min)'; cls = RED; }
         else if (b.regime === 'opt') { text = 'OPTIMUM BANK SPEED (v \u2248 v\u2080)'; cls = GREEN; }
         else { text = 'SAFE CORNERING (friction helps)'; cls = BLUE; }
       }
@@ -2529,7 +2603,7 @@
         setTex('lab4-s2-val', `${f.fsMax.toFixed(1)}\\text{ N}`);
         setTex('lab4-s3-val', `${accel.toFixed(2)}\\text{ m/s}^2`);
         {
-          const th = lab4State.thetaDeg, mg = f.m * G;
+          const th = lab4State.thetaDeg;
           const slides = f.F > f.fsMax;
           const rows = [
             ['Pull down-slope', tx`F_{\parallel} = mg\sin\theta = ${f.m}\times ${G}\times\sin ${th}^\circ = ${f.F.toFixed(1)}\text{ N}`],
@@ -2553,10 +2627,9 @@
           });
         }
 
-        // Live hint for the challenge (plain text; never overwrites a solved message)
         if (lab4State.surfaceName === 'Wood' && Math.abs(lab4State.muS - 0.35) < 0.001) {
           const tn = Math.tan(lab4State.thetaDeg * DEG);
-                    setFeedback(3, `${lab4State.released ? '' : '<strong>Press Release Block</strong>, then raise the angle. '}At ${lab4State.thetaDeg}\u00B0 the ramp\u2019s steepness is tan ${lab4State.thetaDeg}\u00B0 = ${tn.toFixed(3)} (height \u00F7 horizontal distance), compared with the surface grip \u03BC\u209B = 0.35 \u2192 ${tn > lab4State.muS ? 'steepness is bigger than the grip, so the block slides.' : 'grip is still bigger, so friction holds the block.'}`, 'info');
+          setFeedback(3, `${lab4State.released ? '' : '<strong>Press Release Block</strong>, then raise the angle. '}At ${lab4State.thetaDeg}\u00B0 the ramp\u2019s steepness is tan ${lab4State.thetaDeg}\u00B0 = ${tn.toFixed(3)}, compared with grip \u03BC\u209B = 0.35 \u2192 ${tn > lab4State.muS ? 'steepness beats grip, so the block slides.' : 'grip still wins, so friction holds.'}`, 'info');
         } else {
           setFeedback(3, 'Choose <strong>Wood</strong> (\u03BC\u209B = 0.35) for the challenge, then raise the ramp angle from 15\u00B0.', 'info');
         }
@@ -2604,126 +2677,122 @@
 
     function drawLab4Ramp(ctx, w, h) {
       const rad = lab4State.thetaDeg * DEG;
-      const baseX = 30, baseY = h - 40;
-      const rampPx = Math.min(w * 0.5, 280);
+      const baseX = w < 400 ? 18 : 30, baseY = h - 34;
+      const rampPx = Math.min(w * 0.46, 260, (baseY - 48) / Math.max(Math.sin(rad), 0.72));
       const ppm = rampPx / lab4State.rampLenM;
       const topX = baseX + rampPx * Math.cos(rad);
       const topY = baseY - rampPx * Math.sin(rad);
-      const ux = Math.cos(rad), uy = -Math.sin(rad);         // unit vector UP the slope (canvas coords)
+      const ux = Math.cos(rad), uy = -Math.sin(rad);
 
       ctx.fillStyle = '#E2E8F0';
       ctx.beginPath(); ctx.moveTo(baseX, baseY); ctx.lineTo(topX, topY); ctx.lineTo(topX, baseY); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(baseX, baseY); ctx.lineTo(topX, topY); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(baseX - 10, baseY); ctx.lineTo(topX + 10, baseY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(baseX - 8, baseY); ctx.lineTo(topX + 8, baseY); ctx.stroke();
 
-      // Angle marker
       ctx.strokeStyle = '#64748B';
       ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(baseX, baseY, 40, -rad, 0); ctx.stroke();
-      drawLabel(ctx, `${lab4State.thetaDeg}\u00B0`, baseX + 46, baseY - 5, '#334155');
+      ctx.beginPath(); ctx.arc(baseX, baseY, Math.min(36, rampPx * 0.25), -rad, 0); ctx.stroke();
+      drawLabel(ctx, `${lab4State.thetaDeg}\u00B0`, baseX + Math.min(42, rampPx * 0.3), baseY - 5, '#334155');
 
-      // Block: centre is measured along the slope from the top edge
       const dTop = lab4State.blockM * 0.9 + lab4State.s;
       const cx0 = topX - ux * dTop * ppm;
       const cy0 = topY - uy * dTop * ppm;
       const bw = lab4State.blockM * ppm, bh = bw * 0.65;
       ctx.save();
       ctx.translate(cx0, cy0);
-      ctx.rotate(-rad);                                      // slope rises to the right
+      ctx.rotate(-rad);
       ctx.fillStyle = '#F59E0B';
       ctx.strokeStyle = '#92400E';
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.roundRect(-bw / 2, -bh, bw, bh, 4); ctx.fill(); ctx.stroke();
-      if (!lab4State.released) { ctx.fillStyle = '#64748B'; ctx.fillRect(-bw / 2 - 6, -bh * 1.1, 6, bh * 1.1); }   // stopper
+      if (!lab4State.released) { ctx.fillStyle = '#64748B'; ctx.fillRect(-bw / 2 - 5, -bh * 1.1, 5, bh * 1.1); }
       ctx.restore();
 
-      // Free-body diagram (separate from the ramp so arrows never run off the canvas)
       const f = lab4RampForces();
       const moving = lab4State.v > 0;
       const wouldSlide = f.F > f.fsMax && lab4State.s < lab4SMax();
-      const fric = (moving || wouldSlide) ? f.fk : f.F;       // static: balances gravity; sliding: kinetic
-      const maxArrow = Math.min(84, w * 0.15);
-      const k = maxArrow / (20 * G);                         // px per newton (same scale for all arrows)
-      const fx = w - maxArrow - 34, fy = 62 + maxArrow + 8;
+      const fric = (moving || wouldSlide) ? f.fk : f.F;
+      const maxArrow = Math.min(76, w * 0.16, (h - 90) * 0.44);
+      const k = maxArrow / (20 * G);
+      const fx = w - maxArrow - (w < 400 ? 18 : 30), fy = 70 + maxArrow;
 
       ctx.fillStyle = '#64748B';
       ctx.font = '700 10px Inter, sans-serif';
       ctx.textAlign = 'right';
-      ctx.fillText('FREE-BODY DIAGRAM', w - 12, 18);
-      drawLabel(ctx, `mg = ${(f.m * G).toFixed(0)} N`, w - 12, 33, '#EA580C', 'right', '700 10px "JetBrains Mono", monospace');
-      drawLabel(ctx, `N = ${f.N.toFixed(0)} N`, w - 12, 46, '#2563EB', 'right', '700 10px "JetBrains Mono", monospace');
-      drawLabel(ctx, `f = ${fric.toFixed(0)} N`, w - 12, 59, '#059669', 'right', '700 10px "JetBrains Mono", monospace');
+      ctx.fillText('FREE-BODY DIAGRAM', w - 10, 18);
+      drawLabel(ctx, `mg = ${(f.m * G).toFixed(0)} N`, w - 10, 32, '#EA580C', 'right', '700 10px "JetBrains Mono", monospace');
+      drawLabel(ctx, `N = ${f.N.toFixed(0)} N`, w - 10, 45, '#2563EB', 'right', '700 10px "JetBrains Mono", monospace');
+      drawLabel(ctx, `f = ${fric.toFixed(0)} N`, w - 10, 58, '#059669', 'right', '700 10px "JetBrains Mono", monospace');
 
       ctx.fillStyle = '#F59E0B';
       ctx.fillRect(fx - 6, fy - 6, 12, 12);
-      drawArrow(ctx, fx, fy, fx, fy + f.m * G * k, '#EA580C', 2.5);                                    // gravity
-      drawArrow(ctx, fx, fy, fx - Math.sin(rad) * f.N * k, fy - Math.cos(rad) * f.N * k, '#2563EB', 2.5); // normal (perpendicular to ramp)
-      drawArrow(ctx, fx, fy, fx + ux * fric * k, fy + uy * fric * k, '#059669', 2.5);                  // friction, up the slope
+      drawArrow(ctx, fx, fy, fx, fy + f.m * G * k, '#EA580C', 2.5);
+      drawArrow(ctx, fx, fy, fx - Math.sin(rad) * f.N * k, fy - Math.cos(rad) * f.N * k, '#2563EB', 2.5);
+      drawArrow(ctx, fx, fy, fx + ux * fric * k, fy + uy * fric * k, '#059669', 2.5);
     }
 
     function drawLab4Bank(ctx, w, h) {
       const b = lab4BankPhysics();
       const th = b.th;
-      const roadY = h - 50;
-      const roadStartX = w * 0.2;
-      const roadLen = Math.min(w * 0.5, 260);
+      const roadY = h - 42;
+      const roadStartX = w < 420 ? w * 0.12 : w * 0.18;
+      const roadLen = Math.min(w * 0.45, 240);
       const roadEndX = roadStartX + roadLen * Math.cos(th);
       const roadEndY = roadY - roadLen * Math.sin(th);
 
       ctx.fillStyle = '#E2E8F0';
       ctx.beginPath(); ctx.moveTo(roadStartX, roadY); ctx.lineTo(roadEndX, roadEndY); ctx.lineTo(roadEndX, roadY); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 4.5;
       ctx.beginPath(); ctx.moveTo(roadStartX, roadY); ctx.lineTo(roadEndX, roadEndY); ctx.stroke();
       ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(roadStartX - 40, roadY); ctx.lineTo(roadEndX + 10, roadY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(roadStartX - 24, roadY); ctx.lineTo(roadEndX + 8, roadY); ctx.stroke();
 
-      drawLabel(ctx, '\u2190 toward the centre of the turn (R = 100 m)', 14, 66, '#64748B', 'left', '600 11px Inter, sans-serif');
+      drawLabel(ctx, '\u2190 toward turn centre (R = 100 m)', 12, 46, '#64748B', 'left', '600 10px Inter, sans-serif');
 
       const midX = (roadStartX + roadEndX) / 2, midY = (roadY + roadEndY) / 2;
       ctx.save();
       ctx.translate(midX, midY);
       ctx.rotate(-th);
       ctx.fillStyle = '#2563EB';
-      ctx.beginPath(); ctx.roundRect(-20, -17, 40, 17, 4); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-18, -15, 36, 15, 4); ctx.fill();
       ctx.restore();
 
-      // Forces act at the car's centre (a point a little above the road, along the normal)
-      const gx = midX - Math.sin(th) * 12, gy = midY - Math.cos(th) * 12;
-      const L = 60;                                              // px for one weight (mg)
-      drawArrow(ctx, gx, gy, gx, gy + L, '#EA580C', 2.5);                                                // mg
-      drawArrow(ctx, gx, gy, gx - Math.sin(th) * b.N * L, gy - Math.cos(th) * b.N * L, '#2563EB', 2.5);  // normal
-      drawArrow(ctx, gx, gy, gx - Math.cos(th) * b.f * L, gy + Math.sin(th) * b.f * L, '#059669', 2.5);   // friction along slope (+ = toward centre)
-      const netIn = b.N * Math.sin(th) + b.f * Math.cos(th);      // actual inward force / mg
-      drawArrow(ctx, gx, gy, gx - netIn * L, gy, '#7C3AED', 2, true);                                     // net (centripetal)
+      const gx = midX - Math.sin(th) * 11, gy = midY - Math.cos(th) * 11;
+      const L = Math.min(54, h * 0.18);
+      drawArrow(ctx, gx, gy, gx, gy + L, '#EA580C', 2.4);
+      drawArrow(ctx, gx, gy, gx - Math.sin(th) * b.N * L, gy - Math.cos(th) * b.N * L, '#2563EB', 2.4);
+      drawArrow(ctx, gx, gy, gx - Math.cos(th) * b.f * L, gy + Math.sin(th) * b.f * L, '#059669', 2.4);
+      const netIn = b.N * Math.sin(th) + b.f * Math.cos(th);
+      drawArrow(ctx, gx, gy, gx - netIn * L, gy, '#7C3AED', 2, true);
 
-      // ---- top view: the car circling the bend (press Start Driving) ----
-      const r = Math.min(58, w * 0.14), tcx = w - r - 26, tcy = h - r - 34, trackW = 14;
+      const r = Math.min(50, w * 0.125, h * 0.18), tcx = w - r - 20, tcy = h - r - 30, trackW = 12;
       ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = trackW;
       ctx.beginPath(); ctx.arc(tcx, tcy, r, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.arc(tcx, tcy, r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#64748B'; ctx.beginPath(); ctx.arc(tcx, tcy, 2.5, 0, Math.PI * 2); ctx.fill();
-      drawLabel(ctx, 'centre', tcx, tcy + 14, '#64748B', 'center', '600 9px Inter, sans-serif');
+      drawLabel(ctx, 'centre', tcx, tcy + 13, '#64748B', 'center', '600 9px Inter, sans-serif');
       const rr = r + lab4State.bankDr * (trackW / 12);
       const ang = lab4State.bankTheta;
       const carPx = tcx + rr * Math.cos(ang), carPy = tcy - rr * Math.sin(ang);
-      const heading = { x: -Math.sin(ang), y: -Math.cos(ang) };     // anticlockwise tangent
+      const heading = { x: -Math.sin(ang), y: -Math.cos(ang) };
       const carColor = lab4State.bankOff || b.regime === 'out' || b.regime === 'in' ? '#EA580C' : '#2563EB';
-      drawArrow(ctx, carPx, carPy, carPx + heading.x * 16, carPy + heading.y * 16, '#18222F', 2, false, 6);
+      drawArrow(ctx, carPx, carPy, carPx + heading.x * 14, carPy + heading.y * 14, '#18222F', 2, false, 5);
       ctx.fillStyle = carColor; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(carPx, carPy, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      drawLabel(ctx, lab4State.released ? 'Top view (\u00D73 speed)' : 'Top view: press Start Driving', tcx, h - 8, '#475569', 'center', '600 9px Inter, sans-serif');
+      ctx.beginPath(); ctx.arc(carPx, carPy, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      drawLabel(ctx, lab4State.released ? 'Top view (\u00D73)' : 'Top view', tcx, h - 8, '#475569', 'center', '600 9px Inter, sans-serif');
 
+      const readY = w < 440 ? 64 : 18;
       const items = [
-        [`mg = 1.00 weight`, '#EA580C'],
-        [`N = ${b.N.toFixed(2)} weight`, '#2563EB'],
-        [`f = ${fmt(b.f, 2)} weight ${b.f >= 0 ? '(inward)' : '(outward)'}`, '#059669'],
-        [`net inward = ${fmt(netIn, 2)} weight`, '#7C3AED'],
+        [`mg = 1.00 w`, '#EA580C'],
+        [`N = ${b.N.toFixed(2)} w`, '#2563EB'],
+        [`f = ${fmt(b.f, 2)} w ${b.f >= 0 ? '(in)' : '(out)'}`, '#059669'],
+        [`net = ${fmt(netIn, 2)} w`, '#7C3AED'],
       ];
-      items.forEach(([t, c], i) => drawLabel(ctx, t, w - 12, 20 + i * 14, c, 'right', '700 10px "JetBrains Mono", monospace'));
+      items.forEach(([t, c], i) => drawLabel(ctx, t, w - 10, readY + i * 13, c, 'right', '700 10px "JetBrains Mono", monospace'));
     }
 
     // -------------------------------------------------------------------------
@@ -2780,6 +2849,14 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMotionLab);
     else initMotionLab();
     window.addEventListener('resize', () => { resizeAllCanvases(); drawActive(); });
+    window.addEventListener('orientationchange', () => setTimeout(() => { resizeAllCanvases(); drawActive(); }, 150));
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => { resizeAllCanvases(); drawActive(); });
+      ['canvas-lab1', 'canvas-lab2', 'canvas-lab3', 'canvas-lab4'].forEach((id) => {
+        const c = $(id);
+        if (c) ro.observe(c);
+      });
+    }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawActive);
   </script>
 </body>
