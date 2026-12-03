@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>Types of Chemical Bonds — Interactive Chemistry Studio</title>
+  <meta
+    name="description"
+    content="Explore Ionic, Covalent, Polar Covalent, and Metallic bonds interactively across four learning levels with live electron simulations, shapes, and chemistry challenges."
+  />
+  <link rel="canonical" href="https://unboringstem.pages.dev/bonds" />
+
+  <!-- Open Graph / Social Media Preview Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="UnboringSTEM" />
+  <meta property="og:title" content="Types of Chemical Bonds — Interactive Chemistry Studio" />
+  <meta
+    property="og:description"
+    content="Explore Ionic, Covalent, Polar Covalent, and Metallic bonds interactively across four learning levels with live electron simulations, shapes, and chemistry challenges."
+  />
+  <meta property="og:url" content="https://unboringstem.pages.dev/bonds" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/social.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:alt" content="Chemical Bonds: ionic NaCl, covalent H2 and metallic bonding diagrams beside a water molecule" />
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Types of Chemical Bonds — Interactive Chemistry Studio" />
+  <meta
+    name="twitter:description"
+    content="Explore Ionic, Covalent, Polar Covalent, and Metallic bonds interactively across four learning levels with live electron simulations, shapes, and chemistry challenges."
+  />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/social.jpg" />
+  <meta name="twitter:image:alt" content="Chemical Bonds: ionic NaCl, covalent H2 and metallic bonding diagrams beside a water molecule" />
+
+  <!-- Google Fonts: Newsreader (editorial serif) + Inter (crisp UI sans) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="bonds.css" />
+
+  <!-- KaTeX + mhchem extension for fast, reliable chemical typesetting -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <style>
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #FAF8F5;
+      color: #161A22;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* overflow-x: hidden on BOTH html and body turns body into its own scroll container, which stops
+       the sticky header from sticking. clip hides sideways overflow without creating a scroll container. */
+    @supports (overflow: clip) {
+      html, body { overflow-x: clip; }
+    }
+
+    button { touch-action: manipulation; }
+
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, Cambria, serif;
+    }
+
+    /* Custom accessible range slider styling */
+    input[type='range'].chem-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      box-sizing: content-box;
+      width: 100%;
+      height: 10px;
+      padding: 17px 0;              /* 44px tall touch target; the visible track stays 10px */
+      border-radius: 999px;
+      background: #E5E7EB;
+      background-clip: content-box !important; /* inline gradient would otherwise paint under the padding */
+      outline: none;
+      cursor: pointer;
+      touch-action: pan-y;          /* horizontal drags move the slider, vertical drags still scroll the page */
+    }
+
+    input[type='range'].chem-slider:focus-visible::-webkit-slider-thumb {
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.45), 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    input[type='range'].chem-slider:focus-visible::-moz-range-thumb {
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.45), 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    @media (pointer: coarse) {
+      input[type='range'].chem-slider::-webkit-slider-thumb { width: 30px; height: 30px; }
+      input[type='range'].chem-slider::-moz-range-thumb { width: 30px; height: 30px; }
+    }
+
+    input[type='range'].chem-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #161A22;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type='range'].chem-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    input[type='range'].chem-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #161A22;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    /* Canvas responsive container */
+    .sim-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 56vh;
+      height: 56svh;
+      min-height: 340px;
+      max-height: 460px;
+    }
+
+    @media (min-width: 1024px) {
+      .sim-canvas-wrap {
+        height: 450px;
+        max-height: none;
+      }
+    }
+
+    canvas.bond-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    /* KaTeX responsive safety */
+    .katex-display {
+      margin: 0.25rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+    }
+
+    .katex {
+      font-size: 1.02em;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-blue-100 selection:text-blue-900">
+  <noscript><p style="font-family:sans-serif;padding:2rem;color:#525B6E">This interactive chemistry studio needs JavaScript. Please enable it and reload.</p></noscript>
+  <div id="root"><p style="font-family:sans-serif;padding:2rem;color:#525B6E">Loading… If this message stays, <b>bonds.js</b> and <b>bonds.css</b> are not in the same folder as this index.html.</p></div>
+  <script src="bonds.js" defer></script>
+</body>
+</html>
