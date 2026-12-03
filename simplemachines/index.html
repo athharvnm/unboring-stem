@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Simple Machines — Unboring STEM</title>
+  <meta name="description" content="An interactive, animated physics playground exploring Simple Machines, Forces, Work, Energy, and Power for Grades 5 to 9 and curious minds beyond." />
+  <link rel="canonical" href="https://unboringstem.pages.dev/simplemachines" />
+
+  <!-- Open Graph & Twitter Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Unboring STEM" />
+  <meta property="og:title" content="Simple Machines — Unboring STEM" />
+  <meta property="og:description" content="Play with Levers, Pulleys, Ramps, Work, Energy & Power through interactive, animated physics labs." />
+  <meta property="og:url" content="https://unboringstem.pages.dev/simplemachines" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/simplemachines/social.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Simple Machines — Unboring STEM" />
+  <meta name="twitter:description" content="Play with Levers, Pulleys, Ramps, Work, Energy & Power through interactive, animated physics labs." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/simplemachines/social.png" />
+
+  <!-- Inline SVG Data-URI Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ccircle cx='24' cy='26' r='12' fill='none' stroke='%23F59E0B' stroke-width='5' stroke-dasharray='6 3'/%3E%3Ccircle cx='24' cy='26' r='4' fill='%23F59E0B'/%3E%3Cline x1='12' y1='48' x2='54' y2='36' stroke='%2306B6D4' stroke-width='5' stroke-linecap='round'/%3E%3Cpolygon points='34,42 28,54 40,54' fill='%2310B981'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts & Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .neo-card {
+      background: #FFFFFF;
+      border: 2.5px solid #0F172A;
+      box-shadow: 5px 5px 0px #0F172A;
+      border-radius: 1.25rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .neo-btn {
+      border: 2px solid #0F172A;
+      box-shadow: 3px 3px 0px #0F172A;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+    .neo-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #0F172A;
+    }
+    input[type="range"] {
+      accent-color: #0F172A;
+      height: 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .nav-pill.active {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      border-color: #0F172A;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ---- Typography consistency ---- */
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; }
+    .font-mono, code, kbd { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    svg text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; }
+    /* ---- Responsive / touch / a11y polish ---- */
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { min-height: 100dvh; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); padding-bottom: env(safe-area-inset-bottom); -webkit-tap-highlight-color: transparent; }
+    header.sticky { padding-top: env(safe-area-inset-top); }
+    button, a, input, select { touch-action: manipulation; }
+    svg { max-width: 100%; height: auto; -webkit-user-select: none; user-select: none; }
+    #pulley-svg, #pulley-svg * { touch-action: none; }
+    img, video, canvas { max-width: 100%; }
+    .neo-card { max-width: 100%; }
+    h1, h2, h3, p, li { overflow-wrap: anywhere; }
+    #top-nav { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    #top-nav > * { scroll-snap-align: center; flex-shrink: 0; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+    .neo-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #0F172A; }
+    .neo-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #0F172A; }
+    .neo-btn:disabled { opacity: .5; cursor: not-allowed; }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: #CBD5E1; border: 2px solid #0F172A; min-height: 12px; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #F59E0B; border: 2.5px solid #0F172A; }
+    input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #F59E0B; border: 2.5px solid #0F172A; }
+    @media (pointer: coarse) {
+      button, .neo-btn, .nav-pill { min-height: 44px; }
+      input[type="range"] { height: 14px; margin: 10px 0; }
+      input[type="range"]::-webkit-slider-thumb { width: 30px; height: 30px; }
+      input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; }
+    }
+    @media (max-width: 480px) {
+      .neo-card { box-shadow: 3px 3px 0 #0F172A; border-width: 2px; border-radius: 1rem; }
+      main, section { min-width: 0; }
+    }
+    @media (min-width: 1536px) { html { font-size: 17px; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-slate-900">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <a href="https://unboringstem.pages.dev" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center border-2 border-slate-900 shadow-[2px_2px_0px_#F59E0B] group-hover:rotate-6 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none">
+            <circle cx="24" cy="25" r="11" stroke="#F59E0B" stroke-width="5" stroke-dasharray="6 3" />
+            <circle cx="24" cy="25" r="3.5" fill="#F59E0B" />
+            <line x1="12" y1="49" x2="54" y2="37" stroke="#06B6D4" stroke-width="5" stroke-linecap="round" />
+            <polygon points="34,43 28,55 40,55" fill="#10B981" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 block leading-none">
+            Unboring<span class="text-amber-500">STEM</span>
+          </span>
+          <span class="text-[11px] font-mono text-slate-500 font-semibold">SIMPLE MACHINES LAB</span>
+        </div>
+      </a>
+
+      <!-- Section Scroll-Spy Pills -->
+      <nav id="top-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" aria-label="Module Sections">
+        <a href="#machines" data-sec="machines" class="nav-pill active px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-transparent hover:border-slate-300 whitespace-nowrap">⚙️ Machines</a>
+        <a href="#work" data-sec="work" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-transparent hover:border-slate-300 whitespace-nowrap">📐 Force &amp; Work</a>
+        <a href="#energy" data-sec="energy" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-transparent hover:border-slate-300 whitespace-nowrap">⚡ Energy</a>
+        <a href="#power" data-sec="power" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-transparent hover:border-slate-300 whitespace-nowrap">🚀 Power</a>
+        <a href="#ponder" data-sec="ponder" class="nav-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-transparent hover:border-slate-300 whitespace-nowrap">💡 Ponder &amp; Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 pb-20 space-y-12 sm:space-y-16">
+
+    <!-- Breadcrumb & Hero Banner -->
+    <section class="space-y-5">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold text-slate-600">
+        <a href="https://unboringstem.pages.dev" class="hover:text-amber-600 underline decoration-2 underline-offset-4">UnboringSTEM</a>
+        <span>/</span>
+        <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-slate-900 border border-slate-900">Simple Machines</span>
+      </nav>
+
+      <div class="neo-card p-6 sm:p-10 bg-gradient-to-br from-white via-amber-50/40 to-cyan-50/50 relative overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-mono font-bold">
+              <span>GRADES 5 TO 9 &amp; CURIOUS MINDS</span>
+              <span>•</span>
+              <span>100% INTERACTIVE LABS</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Simple Machines &amp; The Physics of <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-cyan-600">Effortless Motion</span>
+            </h1>
+            <p class="text-slate-700 text-base sm:text-lg max-w-2xl leading-relaxed">
+              How can a kid lift a heavy boulder, hoist a baby elephant, or crack a tough walnut with bare hands? Simple machines don’t create free energy—they trade <strong>distance</strong> for <strong>force</strong>! Pull levers, drag pulleys, slide ramps, and race climbers below.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#machines" class="neo-btn px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 font-bold text-slate-900 text-sm sm:text-base">
+                🔧 Enter Simple Machines Workshop
+              </a>
+              <a href="#ponder" class="neo-btn px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 font-bold text-slate-900 text-sm sm:text-base">
+                🧠 Test Your Brain (Quiz)
+              </a>
+            </div>
+          </div>
+
+          <!-- Key Formula Golden Rule Card -->
+          <div class="lg:col-span-4 bg-slate-900 text-white p-5 rounded-2xl border-2 border-slate-900 shadow-[4px_4px_0px_#F59E0B] space-y-3">
+            <div class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">The Golden Rule of Machines</div>
+            <div class="font-mono text-sm sm:text-base bg-slate-800 p-3 rounded-xl border border-slate-700 text-center space-y-1">
+              <div class="tex-render" data-tex="W_{\text{in}} = W_{\text{out}}" data-display="true"></div>
+              <div class="text-cyan-300 font-bold tex-render" data-tex="E \cdot d_E = L \cdot d_L" data-display="true"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Reduce the <strong>Effort Force</strong> needed by moving your hand over a <strong>longer distance</strong>. Mechanical Advantage: <span class="tex-render text-amber-300 font-bold" data-tex="\text{MA} = \frac{L}{E}"></span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: SIMPLE MACHINES WORKSHOP (LEVERS, PULLEY, RAMP) -->
+    <!-- ========================================================= -->
+    <section id="machines" class="scroll-mt-20 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Interactive Workshop</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">1. Levers, Pulleys &amp; Inclined Planes</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Every machine below responds to your sliders and buttons—watch the real-world mechanical payoff happen!
+        </p>
+      </div>
+
+      <!-- 1A: REALISTIC LEVER LAB (CLASS I, II & III) -->
+      <div class="neo-card p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b-2 border-slate-100 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-mono text-xs font-bold mb-1">
+              LEVER LAB • 9 REAL-WORLD MACHINES
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Class I, Class II &amp; Class III Levers</h3>
+            <p id="lever-class-desc" class="text-sm text-slate-600 mt-0.5">
+              <strong>Class I (Fulcrum in Middle):</strong> Pivot sits between Effort and Load — e.g., Crowbar, Scissors, Pliers.
+            </p>
+          </div>
+
+          <!-- Class Switcher Tabs -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-lever-class="1" class="lever-class-btn neo-btn px-3.5 py-2 rounded-xl bg-amber-400 font-bold text-xs sm:text-sm">
+              Class I (F in Middle)
+            </button>
+            <button type="button" data-lever-class="2" class="lever-class-btn neo-btn px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 font-bold text-xs sm:text-sm">
+              Class II (L in Middle)
+            </button>
+            <button type="button" data-lever-class="3" class="lever-class-btn neo-btn px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 font-bold text-xs sm:text-sm">
+              Class III (E in Middle)
+            </button>
+          </div>
+        </div>
+
+        <!-- Preset Tool Buttons (3 Real Machines per Class) -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="lever-presets" class="flex flex-wrap gap-2"></div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-lever-actuate" class="neo-btn px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm">
+              ▶ Actuate Lever
+            </button>
+            <button type="button" id="btn-lever-balance" class="neo-btn px-3.5 py-2 rounded-xl bg-cyan-100 hover:bg-cyan-200 text-slate-900 font-bold text-xs sm:text-sm">
+              ⚖️ Auto-Match Effort
+            </button>
+          </div>
+        </div>
+
+        <!-- Lever Stage + Sliders Grid -->
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive SVG Stage -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border-2 border-slate-900 p-2 sm:p-3">
+            <svg id="lever-svg" viewBox="0 0 620 270" class="w-full h-auto block select-none" role="img" aria-label="Interactive Lever Animation"></svg>
+          </div>
+
+          <!-- Controls & Readouts -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-amber-50 border-2 border-slate-900">
+                <div class="text-[11px] font-mono text-slate-500">EFFORT ARM</div>
+                <div id="lever-ea-val" class="font-mono font-extrabold text-base sm:text-lg text-slate-900">1.50 m</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50 border-2 border-slate-900">
+                <div class="text-[11px] font-mono text-slate-500">LOAD ARM</div>
+                <div id="lever-la-val" class="font-mono font-extrabold text-base sm:text-lg text-slate-900">0.50 m</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-cyan-50 border-2 border-slate-900">
+                <div class="text-[11px] font-mono text-slate-500">MECH. ADV.</div>
+                <div id="lever-ma-val" class="font-mono font-extrabold text-base sm:text-lg text-cyan-700">3.00×</div>
+              </div>
+            </div>
+
+            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border-2 border-slate-200">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Effort Arm Length (d<sub>E</sub>)</span>
+                  <span id="lever-ea-lbl" class="font-mono text-red-600">1.5 m</span>
+                </div>
+                <input id="lever-ea-slider" type="range" min="0.4" max="2.4" step="0.1" value="1.5" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Load Arm Length (d<sub>L</sub>)</span>
+                  <span id="lever-la-lbl" class="font-mono text-emerald-700">0.5 m</span>
+                </div>
+                <input id="lever-la-slider" type="range" min="0.3" max="2.0" step="0.1" value="0.5" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Load Resistance (L)</span>
+                  <span id="lever-load-lbl" class="font-mono text-emerald-700">300 N</span>
+                </div>
+                <input id="lever-load-slider" type="range" min="60" max="600" step="20" value="300" class="w-full" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Applied Effort Force (E)</span>
+                  <span id="lever-eff-lbl" class="font-mono text-red-600">120 N</span>
+                </div>
+                <input id="lever-eff-slider" type="range" min="20" max="600" step="10" value="120" class="w-full" />
+              </div>
+            </div>
+
+            <div id="lever-status-banner" class="p-3 rounded-xl bg-emerald-100 border-2 border-slate-900 text-xs sm:text-sm font-semibold text-slate-900">
+              ✅ Effort overcomes Load! Click <strong>Actuate Lever</strong> to see the machine in action.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B: PULLEY HOIST CHALLENGE & 1C: INCLINED PLANE RAMP -->
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- PULLEY HOIST CHALLENGE -->
+        <div class="neo-card p-5 sm:p-6 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-md bg-cyan-100 text-cyan-900 font-mono text-xs font-bold">PULLEY CHALLENGE</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-1">Pulley Hoist &amp; Rope Tension</h3>
+              </div>
+              <button type="button" id="btn-pulley-hoist" class="neo-btn px-3.5 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 font-bold text-xs">
+                ↕ Hoist / Lower
+              </button>
+            </div>
+
+            <!-- Pulley Rig Selector -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-pulley-ma="1" class="pulley-ma-btn neo-btn py-2 px-2 rounded-xl bg-white text-xs font-bold">
+                1. Fixed (MA=1)
+              </button>
+              <button type="button" data-pulley-ma="2" class="pulley-ma-btn neo-btn py-2 px-2 rounded-xl bg-cyan-300 text-xs font-bold">
+                2. Movable (MA=2)
+              </button>
+              <button type="button" data-pulley-ma="4" class="pulley-ma-btn neo-btn py-2 px-2 rounded-xl bg-white text-xs font-bold">
+                3. Block &amp; Tackle (4×)
+              </button>
+            </div>
+
+            <!-- Fun Cargo Presets -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-cargo="100" class="cargo-btn px-2.5 py-1 rounded-lg border-2 border-slate-900 bg-amber-100 text-xs font-bold">🎒 Crate (100N)</button>
+              <button type="button" data-cargo="250" class="cargo-btn px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white text-xs font-bold">🛵 Scooter (250N)</button>
+              <button type="button" data-cargo="400" class="cargo-btn px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white text-xs font-bold">🎹 Piano (400N)</button>
+              <button type="button" data-cargo="600" class="cargo-btn px-2.5 py-1 rounded-lg border-2 border-slate-300 bg-white text-xs font-bold">🐘 Baby Elephant (600N)</button>
+            </div>
+
+            <!-- Interactive SVG Stage -->
+            <div class="bg-slate-50 rounded-2xl border-2 border-slate-900 p-2">
+              <svg id="pulley-svg" viewBox="0 0 460 280" class="w-full h-auto block select-none cursor-ns-resize" role="img" aria-label="Interactive Pulley Hoist"></svg>
+            </div>
+          </div>
+
+          <!-- Human Strength Limit Meter -->
+          <div class="space-y-2 pt-1">
+            <div class="flex justify-between text-xs font-mono font-bold">
+              <span>Effort Needed: <span id="pulley-effort-readout" class="text-cyan-700">125 N</span></span>
+              <span>Human Strength Limit: <span class="text-rose-600">180 N</span></span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-200 rounded-full border border-slate-900 overflow-hidden relative">
+              <div id="pulley-strength-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 50%"></div>
+              <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900" style="left: 60%" title="180 N Human Limit"></div>
+            </div>
+            <p id="pulley-verdict" class="text-xs font-semibold text-emerald-700">
+              ✅ Easy lift! 2 supporting rope strands split the load in half, though you pull 2× the rope length.
+            </p>
+          </div>
+        </div>
+
+        <!-- INCLINED PLANE RAMP LAB -->
+        <div class="neo-card p-5 sm:p-6 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-mono text-xs font-bold">INCLINED PLANE</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-1">Truck Loading Ramp</h3>
+              </div>
+              <button type="button" id="btn-ramp-push" class="neo-btn px-3.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 font-bold text-xs">
+                ▶ Push Crate Up Ramp
+              </button>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl border-2 border-slate-900 p-2">
+              <svg id="ramp-svg" viewBox="0 0 460 280" class="w-full h-auto block select-none" role="img" aria-label="Inclined Plane Ramp Simulator"></svg>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Ramp Length (L)</span>
+                  <span id="ramp-len-lbl" class="font-mono text-emerald-700">4.0 m</span>
+                </div>
+                <input id="ramp-len-slider" type="range" min="2.0" max="6.0" step="0.5" value="4.0" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Platform Height (h)</span>
+                  <span id="ramp-h-lbl" class="font-mono text-amber-700">1.5 m</span>
+                </div>
+                <input id="ramp-h-slider" type="range" min="1.0" max="2.0" step="0.25" value="1.5" class="w-full" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">
+              <div class="p-2 rounded-xl bg-slate-100 border border-slate-300">
+                <span class="text-slate-500 block">MA = L / h</span>
+                <strong id="ramp-ma-val" class="text-sm text-slate-900">2.67×</strong>
+              </div>
+              <div class="p-2 rounded-xl bg-cyan-50 border border-cyan-300">
+                <span class="text-slate-500 block">Push Force</span>
+                <strong id="ramp-force-val" class="text-sm text-cyan-800">188 N</strong>
+              </div>
+              <div class="p-2 rounded-xl bg-amber-50 border border-amber-300">
+                <span class="text-slate-500 block">Work (mgh)</span>
+                <strong id="ramp-work-val" class="text-sm text-amber-800">750 J</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1D: THE 6 CLASSICAL SIMPLE MACHINES ATLAS -->
+      <div class="neo-card p-5 sm:p-6 bg-slate-900 text-white space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono text-amber-400 font-bold uppercase">Complete Family</span>
+            <h3 class="text-xl font-bold">The 6 Classical Simple Machines (Compound Machines Combine These!)</h3>
+          </div>
+          <span class="text-xs font-mono text-slate-400">2 Families: Lever Family &amp; Inclined Plane Family</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
+            <div class="text-2xl">⚖️</div>
+            <div class="font-bold text-amber-300">1. Lever</div>
+            <p class="text-slate-300">Rigid bar rotating on a fulcrum (crowbar, seesaw, forearm).</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
+            <div class="text-2xl">🎡</div>
+            <div class="font-bold text-cyan-300">2. Wheel &amp; Axle</div>
+            <p class="text-slate-300">Circular lever! Turning a large wheel turns a small axle (doorknob, steering wheel).</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
+            <div class="text-2xl">🏗️</div>
+            <div class="font-bold text-emerald-300">3. Pulley</div>
+            <p class="text-slate-300">Grooved wheel + rope redirecting or multiplying force (cranes, flagpoles).</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
+            <div class="text-2xl">📐</div>
+            <div class="font-bold text-amber-300">4. Inclined Plane</div>
+            <p class="text-slate-300">Sloped surface trading longer distance for smaller push force (ramps, hill roads).</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
+            <div class="text-2xl">🪓</div>
+            <div class="font-bold text-cyan-300">5. Wedge</div>
+            <p class="text-slate-300">Two back-to-back moving inclined planes splitting objects apart (axe, knife, zipper).</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
+            <div class="text-2xl">🔩</div>
+            <div class="font-bold text-emerald-300">6. Screw</div>
+            <p class="text-slate-300">An inclined plane wrapped spirally around a cylinder (jar lid, jackscrew, drill bit).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1E: DETAILED INTERACTIVE STUDIO FOR ALL 6 SIMPLE MACHINES -->
+      <div id="six-studio" class="neo-card p-5 sm:p-7 space-y-6 bg-gradient-to-br from-white via-slate-50 to-amber-50/40">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b-2 border-slate-200 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono text-xs font-bold mb-1">
+              6-MACHINE DEEP DIVE • ANIMATED WORKING &amp; EQUATIONS
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              How Every One of the 6 Simple Machines Works
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Pick any machine below to watch its real mechanical motion, tune its dimensions, and read the step-by-step equation meaning.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="btn-six-toggle" class="neo-btn px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs sm:text-sm">
+              ⏸ Pause Motion
+            </button>
+            <button type="button" id="btn-six-pulse" class="neo-btn px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm">
+              ▶ Boost Cycle
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Machine Selector Tabs -->
+        <div id="six-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <button type="button" data-six-key="lever" class="six-tab-btn neo-btn px-3 py-2.5 rounded-xl bg-slate-900 text-amber-300 font-bold text-xs text-center">
+            ⚖️ 1. Lever
+          </button>
+          <button type="button" data-six-key="wheel" class="six-tab-btn neo-btn px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs text-center">
+            🎡 2. Wheel &amp; Axle
+          </button>
+          <button type="button" data-six-key="pulley" class="six-tab-btn neo-btn px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs text-center">
+            🏗️ 3. Pulley
+          </button>
+          <button type="button" data-six-key="plane" class="six-tab-btn neo-btn px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs text-center">
+            📐 4. Inclined Plane
+          </button>
+          <button type="button" data-six-key="wedge" class="six-tab-btn neo-btn px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs text-center">
+            🪓 5. Wedge
+          </button>
+          <button type="button" data-six-key="screw" class="six-tab-btn neo-btn px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs text-center">
+            🔩 6. Screw
+          </button>
+        </div>
+
+        <!-- Main Studio Grid: Left Animation + Right Controls & Equation Breakdown -->
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Animated SVG Stage -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-white rounded-2xl border-2 border-slate-900 p-2 sm:p-3">
+              <svg id="six-svg" viewBox="0 0 580 265" class="w-full h-auto block select-none" role="img" aria-label="Detailed 6 Simple Machines Animation"></svg>
+            </div>
+            <div id="six-working-steps" class="grid sm:grid-cols-3 gap-2.5 text-xs"></div>
+          </div>
+
+          <!-- Interactive Parameters, Live Readouts & Equation Guide -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-2xl bg-white border-2 border-slate-900 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 id="six-title" class="text-lg font-extrabold text-slate-900">1. Lever</h4>
+                <span id="six-ma-badge" class="px-2.5 py-1 rounded-lg bg-cyan-100 border border-slate-900 font-mono font-extrabold text-xs text-cyan-900">
+                  MA = 3.00×
+                </span>
+              </div>
+              <p id="six-summary" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+
+              <!-- Slider A -->
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span id="six-s1-label">Effort Arm (d₁)</span>
+                  <span id="six-s1-val" class="font-mono text-amber-700">1.8 m</span>
+                </div>
+                <input id="six-s1-slider" type="range" min="1" max="10" step="0.5" value="3.6" class="w-full" />
+              </div>
+
+              <!-- Slider B -->
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span id="six-s2-label">Load Arm (d₂)</span>
+                  <span id="six-s2-val" class="font-mono text-cyan-700">0.6 m</span>
+                </div>
+                <input id="six-s2-slider" type="range" min="1" max="10" step="0.5" value="1.2" class="w-full" />
+              </div>
+
+              <!-- Live Computed Forces -->
+              <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300">
+                  <span class="text-slate-600 block text-[10px]">LOAD (RESISTANCE)</span>
+                  <strong id="six-load-out" class="text-sm text-emerald-900">300 N</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300">
+                  <span class="text-slate-600 block text-[10px]">REQUIRED EFFORT</span>
+                  <strong id="six-effort-out" class="text-sm text-amber-900">100 N</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Equation & Plain-English Breakdown Box -->
+            <div class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-slate-900 space-y-2.5">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold">
+                Equation Breakdown &amp; Why It Works
+              </div>
+              <div id="six-formula-box" class="text-xs sm:text-sm bg-slate-800 p-3 rounded-xl border border-slate-700 text-cyan-300 font-bold overflow-x-auto"></div>
+              <p id="six-equation-explain" class="text-xs text-slate-300 leading-relaxed"></p>
+              <div id="six-examples" class="text-[11px] font-mono text-amber-200 pt-1 border-t border-slate-800"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: FORCE & SCIENTIFIC WORK LAB                    -->
+    <!-- ========================================================= -->
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: FORCE & SCIENTIFIC WORK LAB                    -->
+    <!-- ========================================================= -->
+    <section id="work" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-600">When Does Force Do Work?</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">2. Force, Displacement &amp; Work (W = F × s)</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Interactive Scenario Simulator -->
+        <div class="lg:col-span-7 neo-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-work-mode="positive" class="work-mode-btn neo-btn px-3 py-1.5 rounded-xl bg-emerald-300 text-xs font-bold">
+                + Positive Work (Push Cart)
+              </button>
+              <button type="button" data-work-mode="zero-wall" class="work-mode-btn neo-btn px-3 py-1.5 rounded-xl bg-white text-xs font-bold">
+                0 Work (Rigid Wall)
+              </button>
+              <button type="button" data-work-mode="zero-perp" class="work-mode-btn neo-btn px-3 py-1.5 rounded-xl bg-white text-xs font-bold">
+                0 Work (Carry Box 90°)
+              </button>
+              <button type="button" data-work-mode="negative" class="work-mode-btn neo-btn px-3 py-1.5 rounded-xl bg-white text-xs font-bold">
+                − Negative Work (Goalkeeper)
+              </button>
+            </div>
+            <button type="button" id="btn-work-play" class="neo-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">
+              ▶ Replay Action
+            </button>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl border-2 border-slate-900 p-2">
+            <svg id="work-svg" viewBox="0 0 560 220" class="w-full h-auto block" role="img" aria-label="Work Scenarios Animation"></svg>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>Applied Force (F)</span>
+                <span id="work-f-lbl" class="font-mono">50 N</span>
+              </div>
+              <input id="work-f-slider" type="range" min="10" max="200" step="10" value="50" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>Displacement (s)</span>
+                <span id="work-s-lbl" class="font-mono">4.0 m</span>
+              </div>
+              <input id="work-s-slider" type="range" min="1" max="8" step="0.5" value="4" class="w-full" />
+            </div>
+          </div>
+
+          <div id="work-explanation" class="p-3.5 rounded-xl bg-emerald-50 border-2 border-slate-900 text-xs sm:text-sm font-medium text-slate-800">
+            <strong>Positive Work (+200 J):</strong> Force and displacement point in the <strong>same direction</strong>, adding energy to the cart.
+          </div>
+        </div>
+
+        <!-- Area Under Force-Displacement Graph -->
+        <div class="lg:col-span-5 neo-card p-5 sm:p-6 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-amber-100 font-mono text-xs font-bold">GRAPHICAL METHOD</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-1">Work = Area Under F–s Graph</h3>
+              </div>
+              <button type="button" id="btn-graph-toggle" class="neo-btn px-3 py-1.5 rounded-xl bg-amber-300 text-xs font-bold">
+                Switch: Trapezoid Force
+              </button>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl border-2 border-slate-900 p-2">
+              <svg id="fs-graph-svg" viewBox="0 0 400 230" class="w-full h-auto block" role="img" aria-label="Force Displacement Graph"></svg>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900 text-white font-mono text-xs space-y-1">
+            <div class="text-amber-400 font-bold">SHADED AREA = WORK DONE</div>
+            <div id="fs-area-formula" class="text-cyan-200 overflow-x-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: ENERGY & CONSERVATION LAB                      -->
+    <!-- ========================================================= -->
+    <section id="energy" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Kinetic, Potential &amp; Elastic</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">3. Conservation of Mechanical Energy</h2>
+      </div>
+
+      <div class="neo-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-energy-sys="pendulum" class="energy-sys-btn neo-btn px-3.5 py-2 rounded-xl bg-amber-400 text-xs sm:text-sm font-bold">
+              🕰️ Swinging Pendulum (P–Q–R)
+            </button>
+            <button type="button" data-energy-sys="slide" class="energy-sys-btn neo-btn px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm font-bold">
+              🛝 Playground Slide (<span class="tex-render" data-tex="v = \sqrt{2gh}"></span>)
+            </button>
+            <button type="button" data-energy-sys="spring" class="energy-sys-btn neo-btn px-3.5 py-2 rounded-xl bg-white text-xs sm:text-sm font-bold">
+              🌀 Helical Spring Launcher
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-energy-action" class="neo-btn px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-xs sm:text-sm font-bold">
+              ⏸ Pause / Launch
+            </button>
+            <button type="button" id="btn-energy-reset" class="neo-btn px-3 py-2 rounded-xl bg-white text-xs sm:text-sm font-bold">
+              ↺ Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border-2 border-slate-900 p-2">
+            <svg id="energy-svg" viewBox="0 0 560 250" class="w-full h-auto block" role="img" aria-label="Energy Conservation Animation"></svg>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <!-- Live Energy Bars -->
+            <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+              <div class="flex justify-between text-xs font-mono">
+                <span class="text-amber-400 font-bold">LIVE ENERGY LEDGER</span>
+                <span id="energy-total-lbl">Total E = 100 J</span>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-cyan-300">Potential Energy (U)</span>
+                  <span id="pe-val">50 J</span>
+                </div>
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="pe-bar" class="h-full bg-cyan-400 transition-all duration-75" style="width: 50%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-emerald-300">Kinetic Energy (<span class="tex-render" data-tex="K = \tfrac{1}{2}mv^2"></span>)</span>
+                  <span id="ke-val">50 J</span>
+                </div>
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="ke-bar" class="h-full bg-emerald-400 transition-all duration-75" style="width: 50%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1">
+                  <span class="text-rose-300">Thermal Energy (Friction)</span>
+                  <span id="th-val">0 J</span>
+                </div>
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="th-bar" class="h-full bg-rose-400 transition-all duration-75" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border-2 border-slate-200">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span id="energy-param1-name">Release Height / Stretch</span>
+                  <span id="energy-param1-lbl" class="font-mono">2.0 m</span>
+                </div>
+                <input id="energy-param1-slider" type="range" min="1" max="5" step="0.5" value="2.5" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Surface Friction &amp; Air Drag</span>
+                  <span id="energy-fric-lbl" class="font-mono">0% (Ideal)</span>
+                </div>
+                <input id="energy-fric-slider" type="range" min="0" max="40" step="5" value="0" class="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: POWER ARENA (STAIR CLIMB RACE)                 -->
+    <!-- ========================================================= -->
+    <section id="power" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-rose-600">How Fast Is Work Done?</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+          4. Power Arena (<span class="tex-render" data-tex="P = \frac{W}{t}"></span>)
+        </h2>
+      </div>
+
+      <div class="neo-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-sm text-slate-700 max-w-2xl">
+            Both climbers carry the same backpack up the exact same flight of stairs—so both do the <strong>exact same Work (<span class="tex-render" data-tex="W = mgh"></span>)</strong>! Climbing faster demands higher <strong>Power (Watts)</strong>.
+          </p>
+          <button type="button" id="btn-stair-race" class="neo-btn px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs sm:text-sm shrink-0">
+            🏁 Race Both Climbers Up the Stairs!
+          </button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border-2 border-slate-900 p-2">
+            <svg id="power-svg" viewBox="0 0 540 230" class="w-full h-auto block" role="img" aria-label="Stair Climb Power Race"></svg>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-3.5 rounded-xl bg-cyan-50 border-2 border-slate-900 space-y-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span>🚶 Climber A (Steady Walk)</span>
+                <span id="power-a-time-lbl" class="font-mono text-cyan-800">10 s</span>
+              </div>
+              <input id="power-a-slider" type="range" min="4" max="20" step="1" value="10" class="w-full" />
+              <div id="power-a-stats" class="font-mono text-xs font-bold text-slate-900">Work: 3,000 J • Power: 300 W (0.40 hp)</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-50 border-2 border-slate-900 space-y-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span>🏃 Climber B (Sprint Up!)</span>
+                <span id="power-b-time-lbl" class="font-mono text-amber-800">4 s</span>
+              </div>
+              <input id="power-b-slider" type="range" min="2" max="15" step="1" value="4" class="w-full" />
+              <div id="power-b-stats" class="font-mono text-xs font-bold text-slate-900">Work: 3,000 J • Power: 750 W (1.01 hp)</div>
+            </div>
+
+            <div class="text-xs font-mono text-slate-600 bg-slate-100 p-3 rounded-xl border border-slate-300">
+              💡 <strong>1 Watt (W) = 1 Joule / second</strong> • <strong>1 Horsepower (hp) = 746 W</strong> (named in honour of James Watt).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: PAUSE & PONDER + INTERACTIVE QUIZ              -->
+    <!-- ========================================================= -->
+    <section id="ponder" class="scroll-mt-20 space-y-8">
+      <!-- Pause & Ponder Cards -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600">Curiosity Checkpoints</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Pause &amp; Ponder</h2>
+        </div>
+        <div id="ponder-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Interactive Quiz -->
+      <div class="neo-card p-5 sm:p-7 space-y-5 bg-gradient-to-br from-white to-amber-50/40">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-slate-200 pb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono text-xs font-bold">INTERACTIVE CHALLENGE</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Simple Machines &amp; Physics Mastery Quiz</h2>
+          </div>
+          <div id="quiz-score-badge" class="px-4 py-2 rounded-xl bg-amber-300 border-2 border-slate-900 font-mono font-extrabold text-sm">
+            Score: 0 / 8
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t-2 border-slate-900 bg-white py-6 px-4 text-center text-xs sm:text-sm text-slate-600">
+    <p class="font-bold text-slate-900">Unboring STEM — Simple Machines Interactive Module</p>
+    <p class="font-mono text-xs mt-1">Hosted at <a href="https://unboringstem.pages.dev/simplemachines" class="underline font-bold text-amber-600">unboringstem.pages.dev/simplemachines</a></p>
+  </footer>
+
+  <!-- Main Interactive Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* rAF-driven interval: display-synced, pauses in hidden tabs, catches up after jank */
+      const _timers = new Map();
+      let _tid = 0;
+      function setInterval(fn, ms) {
+        const id = ++_tid;
+        const t = { fn, ms: Math.max(8, ms), last: performance.now(), raf: 0 };
+        const tick = (now) => {
+          if (!_timers.has(id)) return;
+          let n = 0;
+          while (now - t.last >= t.ms && n < 4) { t.last += t.ms; n++; try { t.fn(); } catch (e) { console.error(e); } if (!_timers.has(id)) return; }
+          if (now - t.last > t.ms * 4) t.last = now;
+          t.raf = requestAnimationFrame(tick);
+        };
+        _timers.set(id, t);
+        t.raf = requestAnimationFrame(tick);
+        return id;
+      }
+      function clearInterval(id) {
+        const t = _timers.get(id);
+        if (t) { cancelAnimationFrame(t.raf); _timers.delete(id); }
+      }
+      const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ============================================================
+         0. KATEX HELPER FOR CLEAN MATHEMATICAL NOTATION
+      ============================================================ */
+      function renderMath(el, latex, displayMode = false) {
+        if (!el) return;
+        if (window.katex && typeof window.katex.render === 'function') {
+          try {
+            window.katex.render(latex, el, {
+              throwOnError: false,
+              displayMode
+            });
+            return;
+          } catch (_) {
+            // Fall back to plain text if KaTeX throws
+          }
+        }
+        el.textContent = latex;
+      }
+
+      function renderStaticMathElements() {
+        document.querySelectorAll('.tex-render').forEach((el) => {
+          const latex = el.dataset.tex || '';
+          const isDisplay = el.dataset.display === 'true';
+          renderMath(el, latex, isDisplay);
+        });
+      }
+
+      /* ============================================================
+         1. LEVER LAB (CLASS I, II & III WITH 9 REALISTIC MACHINES)
+      ============================================================ */
+      const LEVER_DATA = {
+        1: {
+          desc: '<strong>Class I (Fulcrum in Middle):</strong> Pivot sits between Effort and Load — e.g., Crowbar, Scissors, Pliers.',
+          presets: [
+            { name: '🪨 Crowbar', ea: 1.8, la: 0.4, L: 360, E: 100 },
+            { name: '✂️ Tailor Scissors', ea: 1.1, la: 0.7, L: 120, E: 90 },
+            { name: '🔧 Mechanic Pliers', ea: 1.5, la: 0.4, L: 280, E: 90 }
+          ]
+        },
+        2: {
+          desc: '<strong>Class II (Load in Middle):</strong> Load sits between Fulcrum and Effort — always multiplies force (MA > 1)!',
+          presets: [
+            { name: '🛒 Wheelbarrow', ea: 1.8, la: 0.6, L: 360, E: 140 },
+            { name: '🌰 Metal Nutcracker', ea: 1.6, la: 0.4, L: 320, E: 100 },
+            { name: '🍾 Bottle Opener', ea: 1.5, la: 0.3, L: 250, E: 65 }
+          ]
+        },
+        3: {
+          desc: '<strong>Class III (Effort in Middle):</strong> Effort is applied between Fulcrum and Load — trades force for speed &amp; reach!',
+          presets: [
+            { name: '🎣 Fishing Rod', ea: 0.5, la: 1.7, L: 60, E: 240 },
+            { name: '🥢 BBQ Tongs', ea: 0.7, la: 1.5, L: 50, E: 130 },
+            { name: '💪 Human Bicep & Arm', ea: 0.4, la: 1.5, L: 80, E: 340 }
+          ]
+        }
+      };
+
+      const leverState = {
+        cls: 1,
+        presetIdx: 0,
+        ea: 1.8,
+        la: 0.4,
+        L: 360,
+        E: 100,
+        actuation: 0,
+        animating: false
+      };
+
+      function renderLeverPresets() {
+        const container = document.getElementById('lever-presets');
+        const desc = document.getElementById('lever-class-desc');
+        if (!container) return;
+        desc.innerHTML = LEVER_DATA[leverState.cls].desc;
+        container.innerHTML = '';
+        LEVER_DATA[leverState.cls].presets.forEach((p, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `neo-btn px-3 py-1.5 rounded-xl text-xs font-bold ${
+            idx === leverState.presetIdx ? 'bg-slate-900 text-amber-300' : 'bg-white text-slate-900 hover:bg-slate-50'
+          }`;
+          btn.textContent = p.name;
+          btn.addEventListener('click', () => selectLeverPreset(idx));
+          container.appendChild(btn);
+        });
+      }
+
+      function selectLeverPreset(idx) {
+        leverState.presetIdx = idx;
+        leverState.actuation = 0;
+        const p = LEVER_DATA[leverState.cls].presets[idx];
+        leverState.ea = p.ea;
+        leverState.la = p.la;
+        leverState.L = p.L;
+        leverState.E = p.E;
+
+        document.getElementById('lever-ea-slider').value = p.ea;
+        document.getElementById('lever-la-slider').value = p.la;
+        document.getElementById('lever-load-slider').value = p.L;
+        document.getElementById('lever-eff-slider').value = p.E;
+
+        renderLeverPresets();
+        updateLeverLab();
+      }
+
+      function setLeverClass(cls) {
+        leverState.cls = cls;
+        document.querySelectorAll('.lever-class-btn').forEach((btn) => {
+          const active = Number(btn.dataset.leverClass) === cls;
+          btn.classList.toggle('bg-amber-400', active);
+          btn.classList.toggle('bg-white', !active);
+        });
+        selectLeverPreset(0);
+      }
+
+      function autoBalanceLever() {
+        const neededE = Math.min(600, Math.max(20, Math.ceil(((leverState.L * leverState.la) / leverState.ea) / 10) * 10 + 10));
+        leverState.E = neededE;
+        document.getElementById('lever-eff-slider').value = neededE;
+        updateLeverLab();
+      }
+
+      function pulseLeverAction() {
+        if (leverState.animating) return;
+        leverState.animating = true;
+        let step = 0;
+        const totalSteps = 26;
+        const timer = setInterval(() => {
+          step++;
+          if (step <= 14) {
+            leverState.actuation = step / 14;
+          } else if (step <= 20) {
+            leverState.actuation = 1;
+          } else {
+            leverState.actuation = Math.max(0, 1 - (step - 20) / 6);
+          }
+          updateLeverLab();
+          if (step >= totalSteps) {
+            clearInterval(timer);
+            leverState.actuation = 0;
+            leverState.animating = false;
+            updateLeverLab();
+          }
+        }, 38);
+      }
+
+      function updateLeverLab() {
+        const { cls, presetIdx, ea, la, L, E, actuation } = leverState;
+        const ma = ea / la;
+        const effortTorque = E * ea;
+        const loadTorque = L * la;
+        const canLift = effortTorque >= loadTorque;
+        const act = canLift ? actuation : actuation * 0.18;
+        const isSuccess = canLift && actuation > 0.72;
+
+        document.getElementById('lever-ea-val').textContent = `${ea.toFixed(2)} m`;
+        document.getElementById('lever-la-val').textContent = `${la.toFixed(2)} m`;
+        document.getElementById('lever-ma-val').textContent = `${ma.toFixed(2)}×`;
+        document.getElementById('lever-ea-lbl').textContent = `${ea.toFixed(1)} m`;
+        document.getElementById('lever-la-lbl').textContent = `${la.toFixed(1)} m`;
+        document.getElementById('lever-load-lbl').textContent = `${L} N`;
+        document.getElementById('lever-eff-lbl').textContent = `${E} N`;
+
+        const banner = document.getElementById('lever-status-banner');
+        if (canLift) {
+          banner.className = 'p-3 rounded-xl bg-emerald-100 border-2 border-slate-900 text-xs sm:text-sm font-semibold text-slate-900';
+          banner.innerHTML = `✅ Effort Torque (<strong>${effortTorque.toFixed(0)} N·m</strong>) ≥ Load Torque (<strong>${loadTorque.toFixed(0)} N·m</strong>). Click <strong>▶ Actuate Lever</strong>!`;
+        } else {
+          const reqE = Math.ceil((L * la) / ea);
+          banner.className = 'p-3 rounded-xl bg-rose-100 border-2 border-slate-900 text-xs sm:text-sm font-semibold text-slate-900';
+          banner.innerHTML = `⚠️ Too heavy! Need at least <strong>${reqE} N</strong> of effort (or a longer Effort Arm) to overcome <strong>${L} N</strong>.`;
+        }
+
+        const svg = document.getElementById('lever-svg');
+        if (!svg) return;
+
+        // Coordinate mapping on 620x270 canvas
+        const scale = 135;
+        let fx, lx, ex;
+        const barY = 175;
+
+        if (cls === 1) {
+          fx = 250;
+          lx = Math.max(85, fx - la * scale);
+          ex = Math.min(545, fx + ea * scale);
+        } else if (cls === 2) {
+          fx = 120;
+          lx = Math.min(420, fx + la * scale);
+          ex = Math.min(550, Math.max(lx + 45, fx + ea * scale));
+        } else {
+          fx = 120;
+          ex = Math.min(380, fx + ea * scale);
+          lx = Math.min(545, Math.max(ex + 50, fx + la * scale));
+        }
+
+        let machineArt = '';
+
+        if (cls === 1 && presetIdx === 0) {
+          // 1.0 STRAIGHT INCLINED CROWBAR PRYING BOULDER TO REVEAL TREASURE CHEST
+          const groundY = 230;
+          const liftH = isSuccess ? 38 : act * 26;
+          const angle = -0.22 + act * 0.34;
+          const tipX = lx - 10;
+          const tipY = groundY - 4 - liftH;
+          const handleX = ex;
+          const handleY = tipY + Math.tan(angle) * (handleX - tipX);
+          const fulcY = tipY + Math.tan(angle) * (fx - tipX);
+
+          const chestArt = isSuccess
+            ? `
+              <g transform="translate(${lx - 26}, ${groundY - 26})">
+                <rect x="0" y="8" width="44" height="18" rx="3" fill="#B45309" stroke="#0F172A" stroke-width="2" />
+                <path d="M 0 8 Q 22 -4 44 8 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="2" />
+                <circle cx="22" cy="14" r="4" fill="#FDE047" stroke="#0F172A" stroke-width="1.5" />
+                <text x="22" y="-10" text-anchor="middle" fill="#D97706" font-family="JetBrains Mono" font-weight="700" font-size="11">✨ TREASURE!</text>
+              </g>
+            `
+            : '';
+
+          machineArt = `
+            <line x1="20" y1="${groundY}" x2="600" y2="${groundY}" stroke="#64748B" stroke-width="3" />
+            ${chestArt}
+            <polygon points="${fx - 22},${groundY} ${fx + 22},${groundY} ${fx},${Math.max(130, fulcY + 5)}" fill="#64748B" stroke="#0F172A" stroke-width="2.5" />
+            <line x1="${tipX}" y1="${tipY}" x2="${handleX}" y2="${handleY}" stroke="#334155" stroke-width="11" stroke-linecap="round" />
+            <line x1="${tipX}" y1="${tipY}" x2="${handleX}" y2="${handleY}" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+            <line x1="${handleX - 42}" y1="${handleY - Math.tan(angle) * 42}" x2="${handleX}" y2="${handleY}" stroke="#EF4444" stroke-width="13" stroke-linecap="round" />
+            <g transform="translate(${lx}, ${tipY - 28})">
+              <path d="M -38 26 C -44 -5, -18 -32, 8 -30 C 34 -28, 46 -2, 38 26 Z" fill="#94A3B8" stroke="#0F172A" stroke-width="2.5" />
+              <text x="0" y="6" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono" font-weight="700" font-size="11">Load ${L}N</text>
+            </g>
+            <text x="${handleX}" y="${handleY - 16}" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">↓ Effort ${E}N</text>
+          `;
+        } else if (cls === 1 && presetIdx === 1) {
+          // 1.1 TAILOR SCISSORS SHEARING HORIZONTAL PAPER SHEET (TURNED 90 DEGREES)
+          const openAng = (1 - act) * 0.34 + 0.04;
+          const deg = (openAng * 180) / Math.PI;
+          const sheetShift = isSuccess ? 14 : 0;
+          const cutBanner = isSuccess
+            ? `<text x="${lx}" y="46" text-anchor="middle" fill="#059669" font-family="JetBrains Mono" font-weight="700" font-size="12">✂️ CLEAN HORIZONTAL CUT!</text>`
+            : '';
+
+          machineArt = `
+            ${cutBanner}
+            <g transform="translate(0, ${-sheetShift})">
+              <rect x="${lx - 55}" y="${barY - 34}" width="110" height="32" rx="3" fill="#FEF3C7" stroke="#0F172A" stroke-width="2" />
+              <text x="${lx}" y="${barY - 15}" text-anchor="middle" fill="#92400E" font-family="JetBrains Mono" font-weight="700" font-size="10">CARDBOARD SHEET</text>
+            </g>
+            <g transform="translate(0, ${sheetShift})">
+              <rect x="${lx - 55}" y="${barY + 2}" width="110" height="32" rx="3" fill="#FDE68A" stroke="#0F172A" stroke-width="2" />
+              <text x="${lx}" y="${barY + 21}" text-anchor="middle" fill="#92400E" font-family="JetBrains Mono" font-weight="700" font-size="10">Load ${L}N</text>
+            </g>
+            <line x1="${lx - 60}" y1="${barY}" x2="${lx + 60}" y2="${barY}" stroke="#EF4444" stroke-width="2" stroke-dasharray="5 4" />
+
+            <g transform="translate(${fx}, ${barY}) rotate(${-deg})">
+              <polygon points="0,-6 ${lx - fx - 12},-2 ${lx - fx - 12},4 0,4" fill="#CBD5E1" stroke="#0F172A" stroke-width="2" />
+              <line x1="0" y1="2" x2="${ex - fx - 18}" y2="24" stroke="#1E293B" stroke-width="7" stroke-linecap="round" />
+              <ellipse cx="${ex - fx}" cy="28" rx="20" ry="13" fill="none" stroke="#EF4444" stroke-width="6" />
+            </g>
+
+            <g transform="translate(${fx}, ${barY}) rotate(${deg})">
+              <polygon points="0,6 ${lx - fx - 12},2 ${lx - fx - 12},-4 0,-4" fill="#94A3B8" stroke="#0F172A" stroke-width="2" />
+              <line x1="0" y1="-2" x2="${ex - fx - 18}" y2="-24" stroke="#1E293B" stroke-width="7" stroke-linecap="round" />
+              <ellipse cx="${ex - fx}" cy="-28" rx="20" ry="13" fill="none" stroke="#EF4444" stroke-width="6" />
+            </g>
+
+            <circle cx="${fx}" cy="${barY}" r="8" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+            <circle cx="${fx}" cy="${barY}" r="2.5" fill="#0F172A" />
+            <text x="${ex}" y="${barY - 52}" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">Squeeze E=${E}N</text>
+          `;
+        } else if (cls === 1 && presetIdx === 2) {
+          // 1.2 COMBINATION PLIER CLAMPING, HOLDING & TURNING THE HEX NUT
+          const clampPhase = Math.min(1, act * 1.8);
+          const turnPhase = act > 0.45 ? (act - 0.45) / 0.55 : 0;
+          const jawSpread = isSuccess ? 0.005 : Math.max(0.005, (1 - clampPhase) * 0.14 + 0.008);
+          const jawDeg = (jawSpread * 180) / Math.PI;
+          const boltRot = isSuccess ? 58 : turnPhase * 52;
+          const twistArcDeg = isSuccess ? 26 : turnPhase * 22;
+          const nutX = fx + Math.max(48, Math.min(82, lx - fx + 24));
+          const jawTipX = nutX + 18;
+          const handleReach = Math.max(145, ex - fx + 22);
+          const boltFx = isSuccess
+            ? `<text x="${nutX}" y="${barY - 54}" text-anchor="middle" fill="#059669" font-family="JetBrains Mono" font-weight="700" font-size="11">🔩 TURNED &amp; LOOSENED!</text>`
+            : turnPhase > 0.05
+              ? `<text x="${nutX}" y="${barY - 54}" text-anchor="middle" fill="#0284C7" font-family="JetBrains Mono" font-weight="700" font-size="11">↻ TWISTING NUT (${boltRot.toFixed(0)}°)</text>`
+              : '';
+
+          let upperTeeth = '';
+          let lowerTeeth = '';
+          for (let tx = 22; tx <= jawTipX - 6; tx += 7) {
+            upperTeeth += `<polygon points="${tx},0 ${tx + 3.5},3.5 ${tx + 7},0" fill="#334155" />`;
+            lowerTeeth += `<polygon points="${tx},0 ${tx + 3.5},-3.5 ${tx + 7},0" fill="#334155" />`;
+          }
+
+          machineArt = `
+            <defs>
+              <linearGradient id="comboSteel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F8FAFC" />
+                <stop offset="50%" stop-color="#CBD5E1" />
+                <stop offset="100%" stop-color="#64748B" />
+              </linearGradient>
+              <linearGradient id="redBlackGrip" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#DC2626" />
+                <stop offset="55%" stop-color="#EF4444" />
+                <stop offset="100%" stop-color="#1E293B" />
+              </linearGradient>
+            </defs>
+            ${boltFx}
+
+            <path d="M ${nutX + 26} ${barY - 18} A 30 30 0 0 1 ${nutX + 22} ${barY + 22}" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="4 3" />
+            <polygon points="${nutX + 22},${barY + 22} ${nutX + 29},${barY + 17} ${nutX + 18},${barY + 14}" fill="#0284C7" />
+
+            <g transform="translate(${nutX}, ${barY}) rotate(${twistArcDeg}) translate(${-nutX}, ${-barY})">
+              <g transform="translate(${nutX}, ${barY})">
+                <rect x="-7" y="-28" width="14" height="56" rx="2" fill="#64748B" stroke="#0F172A" stroke-width="2" />
+                <line x1="-7" y1="-19" x2="7" y2="-19" stroke="#334155" stroke-width="1.5" />
+                <line x1="-7" y1="19" x2="7" y2="19" stroke="#334155" stroke-width="1.5" />
+                <g transform="rotate(${boltRot})">
+                  <polygon points="-14,-11 0,-18 14,-11 14,11 0,18 -14,11" fill="#E2E8F0" stroke="#0F172A" stroke-width="2.2" />
+                  <circle cx="0" cy="0" r="5" fill="#475569" stroke="#0F172A" stroke-width="1.6" />
+                </g>
+              </g>
+
+              <g transform="translate(${fx}, ${barY}) rotate(${-jawDeg})">
+                <path d="M 0 -4 L 18 -11 L 24 -7 L 30 -11 L ${nutX - fx - 12} -13 C ${nutX - fx - 4} -14, ${nutX - fx + 8} -12, ${jawTipX - fx} -2 L ${jawTipX - fx} 0 L 0 0 Z" fill="url(#comboSteel)" stroke="#0F172A" stroke-width="2" />
+                ${upperTeeth}
+                <path d="M -10 5 C -46 18, -92 48, ${-handleReach} 74 C ${-handleReach - 14} 80, ${-handleReach - 20} 66, ${-handleReach - 6} 60 C -82 36, -42 8, -5 -3 Z" fill="url(#redBlackGrip)" stroke="#0F172A" stroke-width="2.2" />
+                <path d="M -8 4 C -19 13, -25 23, -32 21 C -27 11, -18 4, -10 2 Z" fill="#DC2626" stroke="#0F172A" stroke-width="1.8" />
+              </g>
+
+              <g transform="translate(${fx}, ${barY}) rotate(${jawDeg})">
+                <path d="M 0 4 L 18 11 L 24 7 L 30 11 L ${nutX - fx - 12} 13 C ${nutX - fx - 4} 14, ${nutX - fx + 8} 12, ${jawTipX - fx} 2 L ${jawTipX - fx} 0 L 0 0 Z" fill="url(#comboSteel)" stroke="#0F172A" stroke-width="2" />
+                ${lowerTeeth}
+                <path d="M -10 -5 C -48 -28, -86 -66, ${-handleReach + 24} -106 C ${-handleReach + 12} -118, ${-handleReach + 26} -128, ${-handleReach + 36} -116 C -74 -74, -40 -38, -5 3 Z" fill="url(#redBlackGrip)" stroke="#0F172A" stroke-width="2.2" />
+                <path d="M -8 -4 C -19 -13, -25 -23, -32 -21 C -27 -11, -18 -4, -10 -2 Z" fill="#DC2626" stroke="#0F172A" stroke-width="1.8" />
+              </g>
+
+              <circle cx="${fx}" cy="${barY}" r="14" fill="url(#comboSteel)" stroke="#0F172A" stroke-width="2.5" />
+              <circle cx="${fx}" cy="${barY}" r="6.5" fill="#94A3B8" stroke="#0F172A" stroke-width="1.6" />
+              <circle cx="${fx}" cy="${barY}" r="2.8" fill="#0F172A" />
+            </g>
+
+            <text x="${nutX}" y="${barY + 50}" text-anchor="middle" fill="#047857" font-family="JetBrains Mono" font-weight="700" font-size="11">Nut Load L=${L}N</text>
+            <text x="${ex}" y="${barY + 66}" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">Grip E=${E}N</text>
+          `;
+        } else if (cls === 2 && presetIdx === 0) {
+          // 2.0 CONSTRUCTION WHEELBARROW LIFTING & DUMPING BRICKS
+          const groundY = 230;
+          const liftAng = isSuccess ? -0.34 : -act * 0.24;
+          const deg = (liftAng * 180) / Math.PI;
+          const dumpFx = isSuccess
+            ? `
+              <g transform="translate(${fx - 46}, ${groundY - 24})">
+                <rect x="0" y="12" width="24" height="12" rx="2" fill="#DC2626" stroke="#0F172A" stroke-width="1.5" />
+                <rect x="26" y="12" width="24" height="12" rx="2" fill="#B91C1C" stroke="#0F172A" stroke-width="1.5" />
+                <rect x="13" y="0" width="24" height="12" rx="2" fill="#EF4444" stroke="#0F172A" stroke-width="1.5" />
+                <text x="25" y="-10" text-anchor="middle" fill="#059669" font-family="JetBrains Mono" font-weight="700" font-size="11">🧱 LOAD DELIVERED!</text>
+              </g>
+            `
+            : '';
+
+          machineArt = `
+            <line x1="20" y1="${groundY}" x2="600" y2="${groundY}" stroke="#64748B" stroke-width="3" />
+            ${dumpFx}
+            <g transform="translate(${fx}, ${groundY - 24}) rotate(${deg})">
+              <path d="M ${(lx - fx) + 25} 6 L ${(lx - fx) + 42} 24 L ${(lx - fx) + 55} 24" fill="none" stroke="#1E293B" stroke-width="5" stroke-linejoin="round" />
+              <polygon points="10,-6 ${(lx - fx) + 55},-16 ${(lx - fx) + 38},12 18,12" fill="#0284C7" stroke="#0F172A" stroke-width="2.5" />
+              ${
+                !isSuccess
+                  ? `<rect x="${(lx - fx) - 18}" y="-26" width="38" height="14" rx="2" fill="#DC2626" stroke="#0F172A" stroke-width="2" />
+                     <rect x="${(lx - fx) - 10}" y="-38" width="34" height="12" rx="2" fill="#EF4444" stroke="#0F172A" stroke-width="2" />`
+                  : ''
+              }
+              <line x1="0" y1="0" x2="${ex - fx}" y2="-8" stroke="#475569" stroke-width="7" stroke-linecap="round" />
+              <line x1="${ex - fx - 35}" y1="-8" x2="${ex - fx}" y2="-8" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" />
+              <text x="${lx - fx}" y="-48" text-anchor="middle" fill="#047857" font-family="JetBrains Mono" font-weight="700" font-size="11">Load ${L}N</text>
+              <text x="${ex - fx}" y="-22" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">↑ Effort ${E}N</text>
+            </g>
+            <circle cx="${fx}" cy="${groundY - 24}" r="22" fill="#1E293B" stroke="#0F172A" stroke-width="2.5" />
+            <circle cx="${fx}" cy="${groundY - 24}" r="9" fill="#F59E0B" stroke="#0F172A" stroke-width="2" />
+          `;
+        } else if (cls === 2 && presetIdx === 1) {
+          // 2.1 METAL NUTCRACKER CRACKING WALNUT OPEN
+          const openAng = isSuccess ? 0.03 : (1 - act) * 0.24 + 0.07;
+          const deg = (openAng * 180) / Math.PI;
+
+          const walnutArt = isSuccess
+            ? `
+              <g transform="translate(${lx}, ${barY})">
+                <path d="M -18 -4 C -18 -22, 18 -22, 18 -4 L 8 -8 L 0 -3 L -8 -8 Z" fill="#92400E" stroke="#0F172A" stroke-width="2" transform="translate(-4, -10) rotate(-18)" />
+                <path d="M -18 4 C -18 22, 18 22, 18 4 L 8 8 L 0 3 L -8 8 Z" fill="#78350F" stroke="#0F172A" stroke-width="2" transform="translate(4, 10) rotate(16)" />
+                <ellipse cx="0" cy="0" rx="12" ry="8" fill="#FBBF24" stroke="#78350F" stroke-width="1.8" />
+                <path d="M -6 0 Q 0 -4 6 0 Q 0 4 -6 0" fill="none" stroke="#92400E" stroke-width="1.3" />
+                <text x="0" y="-36" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="800" font-size="13">💥 CRACK!</text>
+              </g>
+            `
+            : `
+              <g transform="translate(${lx}, ${barY})">
+                <ellipse cx="0" cy="0" rx="19" ry="16" fill="#92400E" stroke="#0F172A" stroke-width="2.2" />
+                <path d="M -16 0 L 16 0 M -6 -14 Q 0 0 -6 14 M 6 -14 Q 0 0 6 14" fill="none" stroke="#451A03" stroke-width="1.5" />
+              </g>
+            `;
+
+          machineArt = `
+            ${walnutArt}
+            <g transform="translate(${fx}, ${barY}) rotate(${-deg})">
+              <rect x="0" y="-12" width="${ex - fx}" height="10" rx="5" fill="#CBD5E1" stroke="#0F172A" stroke-width="2" />
+              <rect x="${ex - fx - 60}" y="-14" width="62" height="14" rx="6" fill="#EF4444" stroke="#0F172A" stroke-width="2" />
+            </g>
+            <g transform="translate(${fx}, ${barY}) rotate(${deg})">
+              <rect x="0" y="2" width="${ex - fx}" height="10" rx="5" fill="#94A3B8" stroke="#0F172A" stroke-width="2" />
+              <rect x="${ex - fx - 60}" y="0" width="62" height="14" rx="6" fill="#EF4444" stroke="#0F172A" stroke-width="2" />
+            </g>
+            <circle cx="${fx}" cy="${barY}" r="11" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+            <circle cx="${fx}" cy="${barY}" r="4" fill="#0F172A" />
+            <text x="${lx}" y="${barY + 38}" text-anchor="middle" fill="#047857" font-family="JetBrains Mono" font-weight="700" font-size="11">Walnut L=${L}N</text>
+            <text x="${ex - 25}" y="${barY - 46}" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">↓ Squeeze E=${E}N ↑</text>
+          `;
+        } else if (cls === 2 && presetIdx === 2) {
+          // 2.2 FULL GENERIC BOTTLE WITH BOTTLE OPENER HOLLOW RING COVERING CAP
+          const groundY = 236;
+          const capBaseY = 104;
+          const liftDeg = isSuccess ? -26 : -act * 17;
+          const capY = isSuccess ? capBaseY - 34 : capBaseY;
+          const capRot = isSuccess ? 24 : 0;
+          const handleLen = Math.max(105, Math.min(150, ex - fx + 24));
+          const ringCenterX = lx;
+          const ringCenterY = capY - 2;
+
+          const popFx = isSuccess
+            ? `
+              <circle cx="${lx + 18}" cy="${capY - 22}" r="2.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1" />
+              <circle cx="${lx + 26}" cy="${capY - 30}" r="3.2" fill="#E0F2FE" stroke="#0284C7" stroke-width="1" />
+              <circle cx="${lx + 31}" cy="${capY - 16}" r="2.1" fill="#E0F2FE" stroke="#0284C7" stroke-width="1" />
+              <line x1="${lx + 15}" y1="${capY - 10}" x2="${lx + 26}" y2="${capY - 20}" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" />
+              <text x="${lx}" y="44" text-anchor="middle" fill="#059669" font-family="JetBrains Mono" font-weight="800" font-size="12">🎉 POP! CAP OFF!</text>
+            `
+            : '';
+
+          machineArt = `
+            <defs>
+              <linearGradient id="sodaGlass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0F766E" stop-opacity="0.88" />
+                <stop offset="30%" stop-color="#5EEAD4" stop-opacity="0.52" />
+                <stop offset="70%" stop-color="#0D9488" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#134E4A" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="steelOpenerHead" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F8FAFC" />
+                <stop offset="55%" stop-color="#CBD5E1" />
+                <stop offset="100%" stop-color="#64748B" />
+              </linearGradient>
+              <linearGradient id="yellowGripHandle" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FDE047" />
+                <stop offset="55%" stop-color="#FACC15" />
+                <stop offset="100%" stop-color="#CA8A04" />
+              </linearGradient>
+            </defs>
+
+            <line x1="20" y1="${groundY}" x2="600" y2="${groundY}" stroke="#64748B" stroke-width="3" />
+
+            <g transform="translate(${lx}, ${capBaseY + 2})">
+              <rect x="-10" y="0" width="20" height="24" rx="2" fill="url(#sodaGlass)" stroke="#0F172A" stroke-width="2.2" />
+              <rect x="-13" y="0" width="26" height="5" rx="2" fill="#99F6E4" stroke="#0F172A" stroke-width="2" />
+              <path d="M -10 24 C -19 32, -30 38, -30 52 L -30 124 C -30 129, -26 132, -21 132 L 21 132 C 26 132, 30 129, 30 124 L 30 52 C 30 38, 19 32, 10 24 Z" fill="url(#sodaGlass)" stroke="#0F172A" stroke-width="2.5" />
+              <path d="M -20 42 L -20 120" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+              <rect x="-27" y="66" width="54" height="28" rx="4" fill="#F8FAFC" fill-opacity="0.88" stroke="#0F172A" stroke-width="1.6" />
+              <text x="0" y="83" text-anchor="middle" fill="#0F172A" font-family="JetBrains Mono" font-weight="700" font-size="9">FIZZ BOTTLE</text>
+            </g>
+
+            <g transform="translate(${lx}, ${capY}) rotate(${capRot})">
+              <rect x="-15" y="-5" width="30" height="8" rx="2" fill="#E2E8F0" stroke="#0F172A" stroke-width="2" />
+              <line x1="-12" y1="-1" x2="12" y2="-1" stroke="#475569" stroke-width="1.4" stroke-dasharray="2.5 2" />
+            </g>
+
+            ${popFx}
+
+            <g transform="translate(${ringCenterX}, ${ringCenterY}) rotate(${liftDeg})">
+              <path d="M 0 -17 A 19 19 0 1 0 0 21 A 19 19 0 1 0 0 -17 Z M 0 -11 A 13 13 0 1 1 0 15 A 13 13 0 1 1 0 -11 Z" fill="url(#steelOpenerHead)" fill-rule="evenodd" stroke="#0F172A" stroke-width="2.2" />
+              <path d="M -12 13 L -7 21 L -2 13 Z" fill="#94A3B8" stroke="#0F172A" stroke-width="1.8" />
+
+              <g transform="translate(-18, 9) rotate(28)">
+                <rect x="-9" y="-7" width="9" height="14" rx="2.5" fill="#F8FAFC" stroke="#0F172A" stroke-width="2" />
+                <path d="M -9 -6 L ${-handleLen} -5.5 C ${-handleLen - 10} -5.5, ${-handleLen - 11} 5.5, ${-handleLen} 5.5 L -9 6 Z" fill="url(#yellowGripHandle)" stroke="#0F172A" stroke-width="2.2" />
+                <line x1="-14" y1="-2" x2="${-handleLen + 10}" y2="-2" stroke="#FEF9C3" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+
+              <text x="${-handleLen * 0.55}" y="48" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">↑ Pull E=${E}N</text>
+            </g>
+
+            <circle cx="${ringCenterX}" cy="${ringCenterY - 14}" r="4.5" fill="#F59E0B" stroke="#0F172A" stroke-width="2" />
+            <text x="${lx}" y="72" text-anchor="middle" fill="#047857" font-family="JetBrains Mono" font-weight="700" font-size="11">Cap Load L=${L}N</text>
+          `;
+        } else if (cls === 3 && presetIdx === 0) {
+          // 3.0 ANGLER FISHING ROD LANDING JUMPING FISH
+          const tipLift = isSuccess ? 68 : act * 42;
+          const tipX = lx;
+          const tipY = barY - 28 - tipLift;
+          const fishY = isSuccess ? tipY + 46 : 225 - act * 25;
+          const splashArt = isSuccess
+            ? `<text x="${tipX}" y="${tipY - 14}" text-anchor="middle" fill="#059669" font-family="JetBrains Mono" font-weight="700" font-size="11">🐟 CATCH LANDED!</text>`
+            : '';
+
+          machineArt = `
+            <rect x="280" y="218" width="320" height="36" rx="8" fill="#BAE6FD" stroke="#0284C7" stroke-width="2" />
+            ${splashArt}
+            <path d="M ${fx} ${barY + 20} Q ${(fx + tipX) * 0.52} ${barY - 10 - tipLift * 0.35} ${tipX} ${tipY}" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round" />
+            <line x1="${fx}" y1="${barY + 20}" x2="${ex}" y2="${barY + 6}" stroke="#D97706" stroke-width="11" stroke-linecap="round" />
+            <circle cx="${fx + 22}" cy="${barY + 24}" r="9" fill="#94A3B8" stroke="#0F172A" stroke-width="2" />
+            <line x1="${tipX}" y1="${tipY}" x2="${tipX}" y2="${fishY}" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="3 2" />
+            <g transform="translate(${tipX}, ${fishY}) rotate(${isSuccess ? -25 : 0})">
+              <ellipse cx="0" cy="0" rx="22" ry="11" fill="#F97316" stroke="#0F172A" stroke-width="2" />
+              <polygon points="-20,0 -32,-10 -32,10" fill="#FB923C" stroke="#0F172A" stroke-width="2" />
+              <circle cx="11" cy="-3" r="2.5" fill="#0F172A" />
+            </g>
+            <text x="${ex}" y="${barY - 14}" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">↑ Pull E=${E}N</text>
+            <text x="${tipX - 55}" y="${fishY + 4}" text-anchor="end" fill="#047857" font-family="JetBrains Mono" font-weight="700" font-size="11">Fish L=${L}N</text>
+          `;
+        } else if (cls === 3 && presetIdx === 1) {
+          // 3.1 KITCHEN BBQ TONGS GRABBING & LIFTING BURGER PATTY
+          const pinch = (1 - act) * 0.16 + 0.02;
+          const deg = (pinch * 180) / Math.PI;
+          const liftY = isSuccess ? -28 : 0;
+          const grabFx = isSuccess
+            ? `<text x="${lx}" y="${barY - 46}" text-anchor="middle" fill="#059669" font-family="JetBrains Mono" font-weight="700" font-size="11">🍔 GRABBED &amp; LIFTED!</text>`
+            : '';
+
+          machineArt = `
+            ${grabFx}
+            <rect x="${lx - 42}" y="${barY + 24}" width="84" height="8" rx="4" fill="#475569" stroke="#0F172A" stroke-width="2" />
+            <g transform="translate(0, ${liftY})">
+              <rect x="${lx - 22}" y="${barY - 10}" width="44" height="20" rx="9" fill="#92400E" stroke="#0F172A" stroke-width="2.2" />
+              <g transform="translate(${fx}, ${barY}) rotate(${-deg})">
+                <line x1="0" y1="0" x2="${lx - fx}" y2="-11" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round" />
+                <line x1="0" y1="0" x2="${lx - fx}" y2="-11" stroke="#0F172A" stroke-width="2" />
+              </g>
+              <g transform="translate(${fx}, ${barY}) rotate(${deg})">
+                <line x1="0" y1="0" x2="${lx - fx}" y2="11" stroke="#94A3B8" stroke-width="7" stroke-linecap="round" />
+                <line x1="0" y1="0" x2="${lx - fx}" y2="11" stroke="#0F172A" stroke-width="2" />
+              </g>
+              <circle cx="${fx}" cy="${barY}" r="9" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+            </g>
+            <text x="${ex}" y="${barY - 34}" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">↓ Pinch E=${E}N ↑</text>
+            <text x="${lx}" y="${barY + 48}" text-anchor="middle" fill="#047857" font-family="JetBrains Mono" font-weight="700" font-size="11">Load L=${L}N</text>
+          `;
+        } else {
+          // 3.2 ANATOMICALLY ACCURATE HUMAN ARM, BICEP TENDON & 5-FINGERED HAND GRIPPING DUMBBELL
+          const curlAng = isSuccess ? -0.82 : (-0.06 - act * 0.42);
+          const curlDeg = (curlAng * 180) / Math.PI;
+          const wristDist = Math.max(85, lx - fx - 18);
+          const handDist = lx - fx;
+          const handX = fx + Math.cos(curlAng) * handDist;
+          const handY = barY + Math.sin(curlAng) * handDist;
+          const insDist = ex - fx;
+          const insX = fx + Math.cos(curlAng) * insDist;
+          const insY = barY + Math.sin(curlAng) * insDist;
+          const bicepPeak = isSuccess ? 31 : 17 + act * 11;
+          const flexFx = isSuccess
+            ? `
+              <path d="M ${fx - 14} ${barY - 62} Q ${fx - 26} ${barY - 48} ${fx - 14} ${barY - 34}" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+              <path d="M ${fx + 28} ${barY - 66} Q ${fx + 40} ${barY - 52} ${fx + 28} ${barY - 38}" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+              <text x="${handX}" y="${handY - 34}" text-anchor="middle" fill="#059669" font-family="JetBrains Mono" font-weight="700" font-size="11">💪 REP COMPLETE!</text>
+            `
+            : '';
+
+          machineArt = `
+            <defs>
+              <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F6C8A5" />
+                <stop offset="100%" stop-color="#E2A478" />
+              </linearGradient>
+              <linearGradient id="skinShadow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DF9E71" />
+                <stop offset="100%" stop-color="#C68052" />
+              </linearGradient>
+            </defs>
+            ${flexFx}
+
+            <path d="M ${fx - 20} 36 Q ${fx} 24 ${fx + 22} 38 L ${fx + 19} ${barY - 6} Q ${fx} ${barY + 14} ${fx - 18} ${barY - 4} Z" fill="url(#skinTone)" stroke="#0F172A" stroke-width="2" />
+            <line x1="${fx}" y1="44" x2="${fx}" y2="${barY}" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="4 4" opacity="0.7" />
+            <path d="M ${fx - 18} 54 Q ${fx - 26} ${barY - 46} ${fx - 15} ${barY - 8}" fill="none" stroke="#C68052" stroke-width="3" stroke-linecap="round" />
+
+            <path d="M ${fx + 10} 46 Q ${fx + 16 + bicepPeak} ${barY - 52} ${fx + 13} ${barY - 22}" fill="#EF4444" stroke="#0F172A" stroke-width="2" />
+            <path d="M ${fx + 13} ${barY - 22} L ${insX} ${insY}" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round" />
+            <path d="M ${fx + 13} ${barY - 22} L ${insX} ${insY}" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 2" />
+
+            <g transform="translate(${fx}, ${barY}) rotate(${curlDeg})">
+              <path d="M -6 -13 Q ${wristDist * 0.35} -16 ${wristDist} -8 L ${wristDist} 8 Q ${wristDist * 0.35} 15 -4 14 Q -16 8 -16 0 Q -16 -9 -6 -13 Z" fill="url(#skinTone)" stroke="#0F172A" stroke-width="2" />
+              <path d="M 12 -6 Q ${wristDist * 0.45} -9 ${wristDist - 12} -4" fill="none" stroke="#C68052" stroke-width="1.8" stroke-linecap="round" />
+
+              <path d="M ${wristDist - 2} -8 C ${wristDist + 8} -12, ${wristDist + 24} -11, ${wristDist + 28} -4 C ${wristDist + 30} 4, ${wristDist + 25} 12, ${wristDist + 14} 12 C ${wristDist + 6} 12, ${wristDist + 2} 9, ${wristDist - 2} 8 Z" fill="url(#skinTone)" stroke="#0F172A" stroke-width="2" />
+              <path d="M ${wristDist + 9} -5 Q ${wristDist + 14} 1 ${wristDist + 10} 7" fill="none" stroke="#B47247" stroke-width="1.3" stroke-linecap="round" />
+
+              <rect x="${wristDist + 15}" y="-26" width="9" height="52" rx="3" fill="#1E293B" stroke="#0F172A" stroke-width="2" />
+              <rect x="${wristDist + 11}" y="-20" width="4" height="40" rx="1.5" fill="#475569" stroke="#0F172A" stroke-width="1.5" />
+              <rect x="${wristDist + 24}" y="-20" width="4" height="40" rx="1.5" fill="#475569" stroke="#0F172A" stroke-width="1.5" />
+              <rect x="${wristDist + 16}" y="-11" width="7" height="22" fill="#94A3B8" stroke="#0F172A" stroke-width="1.5" />
+
+              <rect x="${wristDist + 13}" y="-11" width="13" height="5.2" rx="2.6" fill="url(#skinTone)" stroke="#0F172A" stroke-width="1.5" />
+              <rect x="${wristDist + 13}" y="-5.8" width="14" height="5.5" rx="2.7" fill="url(#skinTone)" stroke="#0F172A" stroke-width="1.5" />
+              <rect x="${wristDist + 13}" y="-0.3" width="13.5" height="5.2" rx="2.6" fill="url(#skinTone)" stroke="#0F172A" stroke-width="1.5" />
+              <rect x="${wristDist + 13}" y="4.9" width="11.5" height="4.8" rx="2.4" fill="url(#skinTone)" stroke="#0F172A" stroke-width="1.5" />
+              <line x1="${wristDist + 19.5}" y1="-10.5" x2="${wristDist + 19.5}" y2="9" stroke="#B47247" stroke-width="1" />
+
+              <path d="M ${wristDist + 5} -8 Q ${wristDist + 12} -15 ${wristDist + 21} -9 Q ${wristDist + 23} -5 ${wristDist + 18} -4 Q ${wristDist + 12} -6 ${wristDist + 8} -3 Z" fill="url(#skinShadow)" stroke="#0F172A" stroke-width="1.6" />
+            </g>
+
+            <circle cx="${fx}" cy="${barY}" r="9" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+            <circle cx="${fx}" cy="${barY}" r="3.5" fill="#0F172A" />
+
+            <circle cx="${insX}" cy="${insY}" r="5" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.5" />
+            <text x="${insX}" y="${Math.min(insY - 18, barY - 24)}" text-anchor="middle" fill="#B91C1C" font-family="JetBrains Mono" font-weight="700" font-size="11">↑ Tendon E=${E}N</text>
+
+            <text x="${handX}" y="${Math.min(234, handY + 42)}" text-anchor="middle" fill="#047857" font-family="JetBrains Mono" font-weight="700" font-size="11">Load L=${L}N</text>
+          `;
+        }
+
+        const fleStrip = `
+          <line x1="60" y1="252" x2="560" y2="252" stroke="#CBD5E1" stroke-width="2" />
+          <g transform="translate(${fx}, 252)">
+            <polygon points="-7,10 7,10 0,-2" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5" />
+            <text x="0" y="-6" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="#B45309">F</text>
+          </g>
+          <g transform="translate(${lx}, 252)">
+            <circle cx="0" cy="4" r="5" fill="#10B981" stroke="#0F172A" stroke-width="1.5" />
+            <text x="0" y="-6" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="#047857">L</text>
+          </g>
+          <g transform="translate(${ex}, 252)">
+            <circle cx="0" cy="4" r="5" fill="#EF4444" stroke="#0F172A" stroke-width="1.5" />
+            <text x="0" y="-6" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="#B91C1C">E</text>
+          </g>
+        `;
+
+        svg.innerHTML = machineArt + fleStrip;
+      }
+
+      /* ============================================================
+         2. PULLEY HOIST CHALLENGE (DRAGGABLE ROPE + HUMAN LIMIT)
+      ============================================================ */
+      const pulleyState = {
+        ma: 2,
+        cargoLoad: 100,
+        liftPct: 0.35,
+        dragging: false
+      };
+
+      function setPulleyMA(ma) {
+        pulleyState.ma = ma;
+        document.querySelectorAll('.pulley-ma-btn').forEach((btn) => {
+          const active = Number(btn.dataset.pulleyMa) === ma;
+          btn.classList.toggle('bg-cyan-300', active);
+          btn.classList.toggle('bg-white', !active);
+        });
+        updatePulleyLab();
+      }
+
+      function setPulleyCargo(load) {
+        pulleyState.cargoLoad = load;
+        document.querySelectorAll('.cargo-btn').forEach((btn) => {
+          const active = Number(btn.dataset.cargo) === load;
+          btn.classList.toggle('bg-amber-100', active);
+          btn.classList.toggle('border-slate-900', active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('border-slate-300', !active);
+        });
+        updatePulleyLab();
+      }
+
+      function updatePulleyLab() {
+        const { ma, cargoLoad, liftPct } = pulleyState;
+        const effort = cargoLoad / ma;
+        const canHumanLift = effort <= 180;
+
+        document.getElementById('pulley-effort-readout').textContent = `${effort.toFixed(0)} N`;
+        const barPct = Math.min(100, (effort / 300) * 100);
+        const bar = document.getElementById('pulley-strength-bar');
+        bar.style.width = `${barPct}%`;
+        bar.className = `h-full transition-all duration-200 ${canHumanLift ? 'bg-emerald-500' : 'bg-rose-500'}`;
+
+        const verdict = document.getElementById('pulley-verdict');
+        if (canHumanLift) {
+          verdict.className = 'text-xs font-semibold text-emerald-700';
+          verdict.textContent =
+            ma === 1
+              ? `✅ Liftable! Fixed pulley redirects force downward (MA = 1), requiring ${effort.toFixed(0)} N.`
+              : `✅ Liftable! ${ma} supporting rope strands share the ${cargoLoad} N load (${effort.toFixed(0)} N each). Pull ${ma}× rope distance!`;
+        } else {
+          verdict.className = 'text-xs font-semibold text-rose-600';
+          verdict.textContent = `⚠️ Too heavy for 180 N human strength (${effort.toFixed(0)} N required)! Add more pulley strands to multiply force.`;
+        }
+
+        const svg = document.getElementById('pulley-svg');
+        if (!svg) return;
+
+        const cargoY = 215 - (liftPct * 125) / ma;
+        const handleY = 105 + liftPct * 125;
+        const cargoLabel =
+          cargoLoad === 100 ? '🎒 100N' : cargoLoad === 250 ? '🛵 250N' : cargoLoad === 400 ? '🎹 400N' : '🐘 600N';
+
+        let rigSVG = '';
+        if (ma === 1) {
+          rigSVG = `
+            <circle cx="190" cy="52" r="24" fill="#CBD5E1" stroke="#0F172A" stroke-width="3" />
+            <circle cx="190" cy="52" r="7" fill="#F59E0B" stroke="#0F172A" stroke-width="2" />
+            <line x1="190" y1="18" x2="190" y2="52" stroke="#0F172A" stroke-width="4" />
+            <line x1="166" y1="52" x2="166" y2="${cargoY}" stroke="#06B6D4" stroke-width="4" />
+            <text x="156" y="${(52 + cargoY) / 2}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="11" fill="#0E7490">${cargoLoad}N</text>
+            <line x1="214" y1="52" x2="290" y2="${handleY}" stroke="#EF4444" stroke-width="4" />
+          `;
+        } else if (ma === 2) {
+          const movY = cargoY - 36;
+          rigSVG = `
+            <circle cx="235" cy="48" r="20" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.5" />
+            <circle cx="235" cy="48" r="6" fill="#F59E0B" stroke="#0F172A" stroke-width="2" />
+            <line x1="235" y1="18" x2="235" y2="48" stroke="#0F172A" stroke-width="4" />
+            <circle cx="195" cy="${movY}" r="20" fill="#94A3B8" stroke="#0F172A" stroke-width="2.5" />
+            <circle cx="195" cy="${movY}" r="6" fill="#10B981" stroke="#0F172A" stroke-width="2" />
+            <line x1="195" y1="${movY}" x2="195" y2="${cargoY}" stroke="#0F172A" stroke-width="4" />
+            <line x1="175" y1="18" x2="175" y2="${movY}" stroke="#06B6D4" stroke-width="4" />
+            <line x1="215" y1="48" x2="215" y2="${movY}" stroke="#06B6D4" stroke-width="4" />
+            <text x="165" y="${(18 + movY) / 2}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="#0E7490">½ (${effort}N)</text>
+            <text x="223" y="${(48 + movY) / 2}" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="#0E7490">½</text>
+            <line x1="255" y1="48" x2="315" y2="${handleY}" stroke="#EF4444" stroke-width="4" />
+          `;
+        } else {
+          const movY = cargoY - 38;
+          rigSVG = `
+            <rect x="166" y="28" width="68" height="32" rx="14" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.5" />
+            <line x1="200" y1="18" x2="200" y2="28" stroke="#0F172A" stroke-width="4" />
+            <rect x="166" y="${movY - 16}" width="68" height="32" rx="14" fill="#94A3B8" stroke="#0F172A" stroke-width="2.5" />
+            <line x1="200" y1="${movY + 16}" x2="200" y2="${cargoY}" stroke="#0F172A" stroke-width="4" />
+            <line x1="176" y1="48" x2="176" y2="${movY}" stroke="#06B6D4" stroke-width="3.5" />
+            <line x1="192" y1="48" x2="192" y2="${movY}" stroke="#06B6D4" stroke-width="3.5" />
+            <line x1="208" y1="48" x2="208" y2="${movY}" stroke="#06B6D4" stroke-width="3.5" />
+            <line x1="224" y1="48" x2="224" y2="${movY}" stroke="#06B6D4" stroke-width="3.5" />
+            <text x="160" y="${(48 + movY) / 2}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="#0E7490">4× ¼ (${effort}N)</text>
+            <line x1="234" y1="44" x2="315" y2="${handleY}" stroke="#EF4444" stroke-width="4" />
+          `;
+        }
+
+        svg.innerHTML = `
+          <rect x="80" y="8" width="280" height="12" rx="4" fill="#334155" stroke="#0F172A" stroke-width="2" />
+          ${rigSVG}
+          <g transform="translate(150, ${cargoY})">
+            <rect x="0" y="0" width="90" height="44" rx="8" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+            <text x="45" y="27" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="13" fill="#0F172A">${cargoLabel}</text>
+          </g>
+          <g id="pulley-handle" transform="translate(${ma === 1 ? 290 : 315}, ${handleY})">
+            <circle cx="0" cy="0" r="15" fill="#EF4444" stroke="#0F172A" stroke-width="2.5" />
+            <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13">↕</text>
+            <text x="22" y="4" font-family="JetBrains Mono" font-weight="700" font-size="11" fill="#B91C1C">Drag (${effort.toFixed(0)}N)</text>
+          </g>
+        `;
+      }
+
+      function initPulleyDrag() {
+        const svg = document.getElementById('pulley-svg');
+        if (!svg) return;
+        const updateFromClientY = (clientY) => {
+          const rect = svg.getBoundingClientRect();
+          const relY = ((clientY - rect.top) / rect.height) * 280;
+          const pct = Math.min(1, Math.max(0, (relY - 105) / 125));
+          pulleyState.liftPct = pct;
+          updatePulleyLab();
+        };
+
+        svg.addEventListener('pointerdown', (e) => {
+          pulleyState.dragging = true;
+          svg.setPointerCapture(e.pointerId);
+          updateFromClientY(e.clientY);
+        });
+        svg.addEventListener('pointermove', (e) => {
+          if (pulleyState.dragging) updateFromClientY(e.clientY);
+        });
+        const endDrag = () => { pulleyState.dragging = false; };
+        svg.addEventListener('pointerup', endDrag);
+        svg.addEventListener('pointercancel', endDrag);
+        svg.addEventListener('lostpointercapture', endDrag);
+        svg.style.touchAction = 'none';
+      }
+
+      /* ============================================================
+         3. INCLINED PLANE RAMP LAB
+      ============================================================ */
+      const rampState = {
+        length: 4.0,
+        height: 1.5,
+        progress: 0.25,
+        animating: false
+      };
+
+      function updateRampLab() {
+        if (rampState.height > rampState.length * 0.9) {
+          rampState.height = Math.floor(rampState.length * 0.9 * 4) / 4;
+          const hs = document.getElementById('ramp-h-slider');
+          if (hs) hs.value = rampState.height;
+        }
+        const { length, height, progress } = rampState;
+        const weight = 500;
+        const ma = length / height;
+        const force = weight / ma;
+        const work = weight * height;
+
+        document.getElementById('ramp-len-lbl').textContent = `${length.toFixed(1)} m`;
+        document.getElementById('ramp-h-lbl').textContent = `${height.toFixed(2)} m`;
+        document.getElementById('ramp-ma-val').textContent = `${ma.toFixed(2)}×`;
+        document.getElementById('ramp-force-val').textContent = `${force.toFixed(0)} N`;
+        document.getElementById('ramp-work-val').textContent = `${work.toFixed(0)} J`;
+
+        const svg = document.getElementById('ramp-svg');
+        if (!svg) return;
+
+        const groundY = 235;
+        const topX = 350;
+        const topY = groundY - height * 50;
+        const runPx = Math.sqrt(Math.max(400, (length * 50) ** 2 - (height * 50) ** 2));
+        const botX = Math.max(40, topX - runPx);
+        const angleRad = Math.atan2(topY - groundY, topX - botX);
+        const angleDeg = (angleRad * 180) / Math.PI;
+
+        const crateX = botX + (topX - botX) * progress;
+        const crateY = groundY + (topY - groundY) * progress;
+
+        svg.innerHTML = `
+          <line x1="20" y1="${groundY}" x2="440" y2="${groundY}" stroke="#475569" stroke-width="3" />
+          <rect x="${topX}" y="${topY}" width="85" height="${groundY - topY}" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.5" />
+          <text x="${topX + 42}" y="${topY + 25}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="11" fill="#0F172A">h=${height}m</text>
+          <polygon points="${botX},${groundY} ${topX},${topY} ${topX},${groundY}" fill="#D97706" stroke="#0F172A" stroke-width="2.5" />
+          <g transform="translate(${crateX}, ${crateY}) rotate(${angleDeg})">
+            <rect x="-20" y="-36" width="40" height="36" rx="5" fill="#10B981" stroke="#0F172A" stroke-width="2.5" />
+            <text x="0" y="-14" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="#FFFFFF">500N</text>
+            <line x1="-55" y1="-18" x2="-24" y2="-18" stroke="#EF4444" stroke-width="4" />
+            <polygon points="-22,-18 -30,-23 -30,-13" fill="#EF4444" />
+            <text x="-42" y="-26" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="#B91C1C">${force.toFixed(0)}N</text>
+          </g>
+        `;
+      }
+
+      function animateRampPush() {
+        if (rampState.animating) return;
+        rampState.animating = true;
+        rampState.progress = 0.05;
+        const timer = setInterval(() => {
+          rampState.progress += 0.035 * (0.6 + 0.4 * (1 - rampState.progress));
+          if (rampState.progress >= 0.95) {
+            rampState.progress = 0.95;
+            updateRampLab();
+            clearInterval(timer);
+            setTimeout(() => {
+              rampState.progress = 0.25;
+              rampState.animating = false;
+              updateRampLab();
+            }, 600);
+          } else {
+            updateRampLab();
+          }
+        }, 30);
+      }
+
+      /* ============================================================
+         4. FORCE & WORK LAB + F-S GRAPH
+      ============================================================ */
+      const workState = {
+        mode: 'positive',
+        force: 50,
+        disp: 4.0,
+        animT: 0.65,
+        trapezoid: false
+      };
+
+      function setWorkMode(mode) {
+        workState.mode = mode;
+        document.querySelectorAll('.work-mode-btn').forEach((btn) => {
+          const active = btn.dataset.workMode === mode;
+          btn.classList.toggle('bg-emerald-300', active);
+          btn.classList.toggle('bg-white', !active);
+        });
+        playWorkAnim();
+      }
+
+      function playWorkAnim() {
+        workState.animT = 0;
+        const timer = setInterval(() => {
+          workState.animT += 0.05;
+          if (workState.animT >= 1) {
+            workState.animT = 1;
+            clearInterval(timer);
+          }
+          updateWorkLab();
+        }, 28);
+      }
+
+      function updateWorkLab() {
+        const { mode, force, disp, animT, trapezoid } = workState;
+        document.getElementById('work-f-lbl').textContent = `${force} N`;
+        document.getElementById('work-s-lbl').textContent = `${disp.toFixed(1)} m`;
+
+        const exp = document.getElementById('work-explanation');
+        const svg = document.getElementById('work-svg');
+        let workVal = 0;
+        let scene = '';
+
+        if (mode === 'positive') {
+          workVal = force * disp;
+          const x = 110 + animT * (disp * 36);
+          exp.className = 'p-3.5 rounded-xl bg-emerald-50 border-2 border-slate-900 text-xs sm:text-sm font-medium text-slate-800';
+          exp.innerHTML = `<strong>Positive Work (+${workVal.toFixed(0)} J):</strong> Force (${force} N) and displacement (${disp} m) point in the <strong>same direction</strong>, adding kinetic energy!`;
+          scene = `
+            <line x1="30" y1="175" x2="530" y2="175" stroke="#475569" stroke-width="3" />
+            <rect x="${x}" y="115" width="70" height="58" rx="8" fill="#10B981" stroke="#0F172A" stroke-width="2.5" />
+            <text x="${x + 35}" y="148" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-weight="700" font-size="12">CART</text>
+            <line x1="${x - 55}" y1="144" x2="${x - 8}" y2="144" stroke="#EF4444" stroke-width="5" />
+            <polygon points="${x - 4},144 ${x - 16},137 ${x - 16},151" fill="#EF4444" />
+            <text x="${x - 35}" y="130" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">F = ${force}N →</text>
+            <line x1="110" y1="195" x2="${x}" y2="195" stroke="#0284C7" stroke-width="3" stroke-dasharray="5 3" />
+            <text x="${(110 + x) / 2}" y="212" text-anchor="middle" fill="#0369A1" font-family="JetBrains Mono" font-weight="700" font-size="11">s = ${(disp * animT).toFixed(1)} m →</text>
+          `;
+        } else if (mode === 'zero-wall') {
+          const shake = Math.sin(animT * Math.PI * 6) * 3;
+          exp.className = 'p-3.5 rounded-xl bg-amber-50 border-2 border-slate-900 text-xs sm:text-sm font-medium text-slate-800';
+          exp.innerHTML = `<strong>Zero Scientific Work (0 J):</strong> You push hard (${force} N), but the brick wall does not move (<strong>s = 0 m</strong>). Since W = F × 0, work done on the wall is <strong>0 J</strong>!`;
+          scene = `
+            <line x1="30" y1="175" x2="530" y2="175" stroke="#475569" stroke-width="3" />
+            <rect x="350" y="45" width="55" height="130" fill="#B91C1C" stroke="#0F172A" stroke-width="2.5" />
+            <circle cx="${275 + shake}" cy="95" r="16" fill="#FDE68A" stroke="#0F172A" stroke-width="2" />
+            <line x1="${275 + shake}" y1="111" x2="${275 + shake}" y2="150" stroke="#0F172A" stroke-width="4" />
+            <line x1="${275 + shake}" y1="122" x2="348" y2="122" stroke="#0F172A" stroke-width="4" />
+            <line x1="250" y1="75" x2="342" y2="75" stroke="#EF4444" stroke-width="4" />
+            <text x="295" y="65" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">F = ${force}N, s = 0m ⇒ W = 0 J</text>
+          `;
+        } else if (mode === 'zero-perp') {
+          const x = 110 + animT * (disp * 36);
+          exp.className = 'p-3.5 rounded-xl bg-amber-50 border-2 border-slate-900 text-xs sm:text-sm font-medium text-slate-800';
+          exp.innerHTML = `<strong>Zero Work (0 J — Perpendicular Force):</strong> Upward lifting force (${force} N ↑) is at <strong>90°</strong> to horizontal displacement (${disp} m →), so no work is done against gravity!`;
+          scene = `
+            <line x1="30" y1="175" x2="530" y2="175" stroke="#475569" stroke-width="3" />
+            <rect x="${x}" y="95" width="56" height="44" rx="6" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+            <line x1="${x + 28}" y1="92" x2="${x + 28}" y2="48" stroke="#EF4444" stroke-width="4" />
+            <polygon points="${x + 28},42 ${x + 22},54 ${x + 34},54" fill="#EF4444" />
+            <text x="${x + 28}" y="35" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">↑ F = ${force}N (90°)</text>
+            <line x1="${x + 62}" y1="118" x2="${x + 115}" y2="118" stroke="#0284C7" stroke-width="4" />
+            <text x="${x + 90}" y="135" text-anchor="middle" fill="#0369A1" font-family="JetBrains Mono" font-weight="700" font-size="11">s →</text>
+          `;
+        } else {
+          workVal = -force * disp;
+          const ballX = 120 + animT * 210;
+          exp.className = 'p-3.5 rounded-xl bg-rose-50 border-2 border-slate-900 text-xs sm:text-sm font-medium text-slate-800';
+          exp.innerHTML = `<strong>Negative Work (${workVal.toFixed(0)} J):</strong> Goalkeeper pushes <strong>left (←)</strong> while the ball moves <strong>right (→)</strong>, removing the ball’s kinetic energy!`;
+          scene = `
+            <line x1="30" y1="175" x2="530" y2="175" stroke="#475569" stroke-width="3" />
+            <rect x="345" y="95" width="26" height="78" rx="8" fill="#0284C7" stroke="#0F172A" stroke-width="2.5" />
+            <circle cx="${ballX}" cy="135" r="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5" />
+            <line x1="${ballX - 24}" y1="110" x2="${ballX + 24}" y2="110" stroke="#0284C7" stroke-width="3" />
+            <text x="${ballX}" y="102" text-anchor="middle" fill="#0369A1" font-family="JetBrains Mono" font-weight="700" font-size="10">Motion s →</text>
+            <line x1="340" y1="158" x2="285" y2="158" stroke="#EF4444" stroke-width="4" />
+            <text x="312" y="196" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="700" font-size="11">← Braking Force F = ${force}N</text>
+          `;
+        }
+
+        svg.innerHTML = scene;
+        renderFSGraph();
+      }
+
+      function renderFSGraph() {
+        const svg = document.getElementById('fs-graph-svg');
+        if (!svg) return;
+        const { force, disp, trapezoid } = workState;
+        const ox = 52;
+        const oy = 185;
+        const w = 310;
+        const h = 145;
+        const barW = (disp / 8) * w;
+        const barH = (force / 200) * h;
+
+        let shapeSVG = '';
+        if (!trapezoid) {
+          const area = force * disp;
+          renderMath(
+            document.getElementById('fs-area-formula'),
+            `\\text{Rectangle Area} = ${force}\\text{ N} \\times ${disp.toFixed(1)}\\text{ m} = ${area.toFixed(0)}\\text{ J}`
+          );
+          shapeSVG = `
+            <rect x="${ox}" y="${oy - barH}" width="${barW}" height="${barH}" fill="rgba(6, 182, 212, 0.28)" stroke="#0284C7" stroke-width="3" />
+            <text x="${ox + barW / 2}" y="${oy - barH / 2 + 4}" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="13" fill="#0F172A">${area.toFixed(0)} J</text>
+          `;
+        } else {
+          const x1 = ox + barW * 0.25;
+          const x2 = ox + barW * 0.75;
+          const x3 = ox + barW;
+          const area = 0.75 * force * disp;
+          renderMath(
+            document.getElementById('fs-area-formula'),
+            `\\text{Trapezoid Area} = \\tfrac{1}{2}(${disp.toFixed(1)} + ${(disp * 0.5).toFixed(1)}) \\times ${force} = ${area.toFixed(0)}\\text{ J}`
+          );
+          shapeSVG = `
+            <polygon points="${ox},${oy} ${x1},${oy - barH} ${x2},${oy - barH} ${x3},${oy}" fill="rgba(245, 158, 11, 0.32)" stroke="#D97706" stroke-width="3" />
+            <text x="${ox + barW / 2}" y="${oy - barH / 2 + 6}" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="13" fill="#0F172A">${area.toFixed(0)} J</text>
+          `;
+        }
+
+        svg.innerHTML = `
+          <line x1="${ox}" y1="25" x2="${ox}" y2="${oy}" stroke="#0F172A" stroke-width="2.5" />
+          <line x1="${ox}" y1="${oy}" x2="${ox + w + 15}" y2="${oy}" stroke="#0F172A" stroke-width="2.5" />
+          ${shapeSVG}
+          <text x="16" y="110" transform="rotate(-90 16 110)" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="11" fill="#0F172A">Force (N)</text>
+          <text x="${ox + w / 2}" y="215" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="11" fill="#0F172A">Displacement (m)</text>
+        `;
+      }
+
+      /* ============================================================
+         5. ENERGY & CONSERVATION LAB (PENDULUM, SLIDE, HELICAL SPRING)
+      ============================================================ */
+      const energyState = {
+        sys: 'pendulum',
+        running: true,
+        t: 0,
+        param: 2.5,
+        friction: 0,
+        springLaunched: false,
+        springPhase: 0
+      };
+
+      function setEnergySystem(sys) {
+        energyState.sys = sys;
+        energyState.t = 0;
+        energyState.running = true;
+        energyState.springLaunched = false;
+        energyState.springPhase = 0;
+
+        document.querySelectorAll('.energy-sys-btn').forEach((btn) => {
+          const active = btn.dataset.energySys === sys;
+          btn.classList.toggle('bg-amber-400', active);
+          btn.classList.toggle('bg-white', !active);
+        });
+
+        const p1Name = document.getElementById('energy-param1-name');
+        p1Name.textContent =
+          sys === 'pendulum' ? 'Swing Amplitude (Height)' : sys === 'slide' ? 'Slide Top Height (h)' : 'Spring Compression (x)';
+      }
+
+      function updateEnergyFrame() {
+        const { sys, running, param, friction } = energyState;
+        if (running) {
+          energyState.t += 0.04;
+          if (sys === 'spring' && energyState.springLaunched) {
+            energyState.springPhase = Math.min(1, energyState.springPhase + 0.045);
+          }
+        }
+
+        const totalE = Math.round(param * 40);
+        const damp = Math.exp(-(friction / 100) * energyState.t * 0.45);
+        let pe = 0;
+        let ke = 0;
+        let th = 0;
+        const svg = document.getElementById('energy-svg');
+        if (!svg) return;
+
+        if (sys === 'pendulum') {
+          const maxAng = 0.25 + (param / 5) * 0.55;
+          const ang = maxAng * damp * Math.cos(energyState.t * 2.2);
+          const curMax = Math.max(1e-4, maxAng * damp);
+          const normH = Math.min(1, (1 - Math.cos(ang)) / (1 - Math.cos(curMax)));
+          const activeMech = totalE * (damp * damp);
+          pe = Math.max(0, activeMech * normH);
+          ke = Math.max(0, activeMech - pe);
+          th = Math.max(0, totalE - activeMech);
+
+          const px = 280;
+          const py = 28;
+          const len = 165;
+          const bx = px + Math.sin(ang) * len;
+          const by = py + Math.cos(ang) * len;
+
+          svg.innerHTML = `
+            <line x1="140" y1="${py}" x2="420" y2="${py}" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+            <line x1="${px}" y1="${py}" x2="${bx}" y2="${by}" stroke="#0F172A" stroke-width="3" />
+            <circle cx="${bx}" cy="${by}" r="20" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+            <text x="145" y="130" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0284C7">R (Max PE)</text>
+            <text x="280" y="225" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#059669">Q (Max KE)</text>
+            <text x="415" y="130" text-anchor="end" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0284C7">P (Max PE)</text>
+          `;
+        } else if (sys === 'slide') {
+          const raw = (energyState.t * 0.32) % 1.25;
+          const cycle = Math.min(1, raw);
+          const u = Math.pow(cycle, 1.6); // starts from rest, accelerates down the curve
+          const inv = 1 - u;
+          const sx = inv * inv * 90 + 2 * inv * u * 190 + u * u * 450;
+          const sy = inv * inv * 55 + 2 * inv * u * 195 + u * u * 210;
+          // energy bars follow the ball's actual height on the track
+          const hFrac = Math.min(1, Math.max(0, (210 - sy) / 155));
+          const lost = (friction / 100) * (1 - hFrac) * totalE;
+          pe = totalE * hFrac;
+          ke = Math.max(0, totalE - pe - lost);
+          th = lost;
+
+          const dx = 2 * inv * (190 - 90) + 2 * u * (450 - 190);
+          const dy = 2 * inv * (195 - 55) + 2 * u * (210 - 195);
+          const slopeDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+          svg.innerHTML = `
+            <path d="M 90 55 Q 190 195 450 210" fill="none" stroke="#0284C7" stroke-width="10" stroke-linecap="round" />
+            <line x1="90" y1="55" x2="90" y2="215" stroke="#475569" stroke-width="4" />
+            <line x1="50" y1="215" x2="500" y2="215" stroke="#475569" stroke-width="3" />
+            <g transform="translate(${sx}, ${sy - 5}) rotate(${slopeDeg})">
+              <line x1="4" y1="-8" x2="22" y2="-4" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" />
+              <line x1="22" y1="-4" x2="29" y2="-13" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="0" y1="-4" x2="-9" y2="-24" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" />
+              <line x1="-6" y1="-19" x2="7" y2="-13" stroke="#F6C8A5" stroke-width="4" stroke-linecap="round" />
+              <circle cx="-11" cy="-32" r="8" fill="#F6C8A5" stroke="#0F172A" stroke-width="2" />
+            </g>
+            <text x="105" y="42" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0284C7">Top: PE = mgh</text>
+            <text x="440" y="190" text-anchor="end" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#059669">Bottom: v = √(2gh)</text>
+          `;
+        } else {
+          const launched = energyState.springLaunched;
+          const rel = launched ? 1 - Math.min(1, energyState.springPhase / 0.3) : 1;
+          const fly = launched ? Math.max(0, energyState.springPhase - 0.3) / 0.7 : 0;
+          const springLen = 175 - (param / 5) * rel * 95;
+          const ballX = 65 + springLen + fly * 240;
+          const lost = launched ? (friction / 100) * fly * totalE : 0;
+          pe = totalE * rel * rel;
+          ke = Math.max(0, totalE - pe - lost);
+          th = lost;
+
+          const coils = 10;
+          let springPath = `M 65 150 `;
+          for (let i = 1; i <= coils; i++) {
+            const x = 65 + (springLen / coils) * i;
+            const prevX = 65 + (springLen / coils) * (i - 0.5);
+            const yOff = i % 2 === 0 ? -20 : 20;
+            springPath += `Q ${prevX} ${150 + yOff} ${x} 150 `;
+          }
+
+          svg.innerHTML = `
+            <line x1="45" y1="175" x2="520" y2="175" stroke="#475569" stroke-width="3" />
+            <rect x="45" y="95" width="20" height="80" rx="4" fill="#334155" stroke="#0F172A" stroke-width="2" />
+            <path d="${springPath}" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+            <rect x="${65 + springLen - 4}" y="128" width="8" height="44" rx="2" fill="#0F172A" />
+            <circle cx="${ballX + 18}" cy="150" r="18" fill="#EF4444" stroke="#0F172A" stroke-width="2.5" />
+            <text x="280" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#0F172A">
+              ${energyState.springLaunched ? '🚀 Elastic PE → Kinetic Energy!' : 'Click "Pause / Launch" to release compressed spring!'}
+            </text>
+          `;
+        }
+
+        document.getElementById('energy-total-lbl').textContent = `Total E = ${totalE} J`;
+        document.getElementById('pe-val').textContent = `${pe.toFixed(0)} J`;
+        document.getElementById('ke-val').textContent = `${ke.toFixed(0)} J`;
+        document.getElementById('th-val').textContent = `${th.toFixed(0)} J`;
+        document.getElementById('pe-bar').style.width = `${(pe / totalE) * 100}%`;
+        document.getElementById('ke-bar').style.width = `${(ke / totalE) * 100}%`;
+        document.getElementById('th-bar').style.width = `${(th / totalE) * 100}%`;
+      }
+
+      /* ============================================================
+         6. POWER ARENA (STAIR CLIMB RACE)
+      ============================================================ */
+      const powerState = {
+        timeA: 10,
+        timeB: 4,
+        progA: 0.35,
+        progB: 0.75,
+        racing: false
+      };
+
+      function updatePowerArena() {
+        const { timeA, timeB, progA, progB } = powerState;
+        const work = 3000;
+        const powA = work / timeA;
+        const powB = work / timeB;
+
+        document.getElementById('power-a-time-lbl').textContent = `${timeA} s`;
+        document.getElementById('power-b-time-lbl').textContent = `${timeB} s`;
+        document.getElementById('power-a-stats').textContent = `Work: 3,000 J • Power: ${powA.toFixed(0)} W (${(powA / 746).toFixed(2)} hp)`;
+        document.getElementById('power-b-stats').textContent = `Work: 3,000 J • Power: ${powB.toFixed(0)} W (${(powB / 746).toFixed(2)} hp)`;
+
+        const svg = document.getElementById('power-svg');
+        if (!svg) return;
+
+        let steps = '';
+        for (let i = 0; i < 6; i++) {
+          const sx = 90 + i * 58;
+          const sy = 195 - i * 24;
+          steps += `<polyline points="${sx},${sy} ${sx},${sy - 24} ${sx + 58},${sy - 24}" fill="none" stroke="#0F172A" stroke-width="3" />`;
+        }
+
+        const ax = 95 + progA * 345;
+        const ay = 185 - progA * 144;
+        const bx = 95 + progB * 345;
+        const by = 185 - progB * 144;
+
+        svg.innerHTML = `
+          ${steps}
+          <line x1="50" y1="195" x2="495" y2="195" stroke="#475569" stroke-width="3" />
+          <g transform="translate(${ax}, ${ay})">
+            <circle cx="0" cy="-14" r="11" fill="#06B6D4" stroke="#0F172A" stroke-width="2" />
+            <text x="0" y="-10" text-anchor="middle" font-weight="800" font-size="10" fill="#0F172A">A</text>
+          </g>
+          <g transform="translate(${bx}, ${by})">
+            <circle cx="0" cy="-14" r="11" fill="#F59E0B" stroke="#0F172A" stroke-width="2" />
+            <text x="0" y="-10" text-anchor="middle" font-weight="800" font-size="10" fill="#0F172A">B</text>
+          </g>
+          <text x="455" y="42" text-anchor="end" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0F172A">Height = 6 m (3,000 J)</text>
+        `;
+      }
+
+      function runStairRace() {
+        if (powerState.racing) return;
+        powerState.racing = true;
+        powerState.progA = 0;
+        powerState.progB = 0;
+        const maxT = Math.max(powerState.timeA, powerState.timeB);
+        let elapsed = 0;
+
+        const timer = setInterval(() => {
+          elapsed += 0.15;
+          powerState.progA = Math.min(1, elapsed / powerState.timeA);
+          powerState.progB = Math.min(1, elapsed / powerState.timeB);
+          updatePowerArena();
+          if (elapsed >= maxT) {
+            clearInterval(timer);
+            powerState.racing = false;
+          }
+        }, 30);
+      }
+
+      /* ============================================================
+         6B. DETAILED INTERACTIVE STUDIO FOR ALL 6 SIMPLE MACHINES
+      ============================================================ */
+      const SIX_MACHINES_INFO = {
+        lever: {
+          title: '1. Lever',
+          summary: 'A rigid bar that pivots around a fixed point called a fulcrum. Moving the fulcrum closer to the load multiplies your input force.',
+          s1Label: 'Effort Arm Length (d_E)',
+          s2Label: 'Load Arm Length (d_L)',
+          s1Min: 0.5, s1Max: 3.0, s1Step: 0.1, s1Init: 1.8, s1Unit: 'm',
+          s2Min: 0.3, s2Max: 2.0, s2Step: 0.1, s2Init: 0.6, s2Unit: 'm',
+          loadN: 300,
+          calcMA: (a, b) => a / b,
+          formulaLatex: '\\text{MA} = \\frac{d_E}{d_L} \\quad \\text{and} \\quad E \\cdot d_E = L \\cdot d_L',
+          eqExplain: 'd_E is distance from fulcrum to your hand; d_L is distance from fulcrum to the load. If d_E is 3× longer than d_L, your force is multiplied 3×, but your hand travels 3× farther than the load rises.',
+          examples: 'Everyday examples: Crowbar, seesaw, scissors, pliers, wheelbarrow, human forearm.',
+          steps: [
+            ['1. Pivot (Fulcrum)', 'The bar turns around one fixed pivot point without sliding away.'],
+            ['2. Torque Balance', 'A smaller force far from the pivot creates the same turning moment as a big force close to it.'],
+            ['3. Distance Trade-Off', 'Longer effort arm = easier push, over a wider arc.']
+          ]
+        },
+        wheel: {
+          title: '2. Wheel & Axle',
+          summary: 'A large wheel rigidly attached to a smaller central shaft (axle). Both rotate together in one full turn, trading circular hand path for high torque at the axle.',
+          s1Label: 'Wheel Radius (R)',
+          s2Label: 'Axle Radius (r)',
+          s1Min: 10, s1Max: 50, s1Step: 2, s1Init: 30, s1Unit: 'cm',
+          s2Min: 3, s2Max: 20, s2Step: 1, s2Init: 6, s2Unit: 'cm',
+          loadN: 450,
+          calcMA: (a, b) => a / b,
+          formulaLatex: '\\text{MA} = \\frac{R}{r} \\quad \\text{and} \\quad F_{\\text{effort}} \\cdot R = F_{\\text{load}} \\cdot r',
+          eqExplain: 'R is the outer wheel radius and r is the inner axle radius. One rotation moves the rim by 2πR while the axle or rope moves by 2πr—so a 5× larger wheel multiplies force by 5×.',
+          examples: 'Everyday examples: Car steering wheel, well windlass, doorknob, screwdriver handle, bike pedals.',
+          steps: [
+            ['1. Shared Rotation', 'Wheel and axle share the exact same center and spin through the same angle together.'],
+            ['2. Circular Lever', 'Think of it as a continuous lever with radius R on the effort side and r on the load side.'],
+            ['3. Force or Speed', 'Push the big wheel for heavy lifting, or drive the axle for fast outer rim speed.']
+          ]
+        },
+        pulley: {
+          title: '3. Pulley',
+          summary: 'A grooved wheel guiding a rope or cable. Multiple supporting rope strands share the weight of the load so each strand carries only a fraction of the weight.',
+          s1Label: 'Supporting Rope Strands (n)',
+          s2Label: 'Cargo Weight (W)',
+          s1Min: 1, s1Max: 4, s1Step: 1, s1Init: 2, s1Unit: 'strands',
+          s2Min: 100, s2Max: 600, s2Step: 50, s2Init: 400, s2Unit: 'N',
+          loadN: null,
+          calcMA: (a) => a,
+          formulaLatex: '\\text{MA} = n \\quad \\Longrightarrow \\quad F_{\\text{effort}} = \\frac{L}{n}',
+          eqExplain: 'n is the number of rope segments pulling upward on the movable load block. With 2 supporting strands, each strand holds half the weight—but you must pull 2 m of rope to lift the load 1 m.',
+          examples: 'Everyday examples: Crane hoists, flagpole halyards, window blinds, gym cable machines, block & tackle.',
+          steps: [
+            ['1. Redirect or Share', 'A single fixed pulley changes pull direction; movable strands split the weight.'],
+            ['2. Tension Sharing', 'In an ideal light rope, tension is uniform, so n upward strands lift n × tension.'],
+            ['3. Extra Rope Pull', 'To lift a load by height h with n strands, you pull n × h of rope.']
+          ]
+        },
+        plane: {
+          title: '4. Inclined Plane',
+          summary: 'A flat sloped ramp connecting a lower level to a higher level. Spreading a vertical climb over a long slope reduces the push force required.',
+          s1Label: 'Ramp Slope Length (L)',
+          s2Label: 'Vertical Height (h)',
+          s1Min: 2.0, s1Max: 8.0, s1Step: 0.5, s1Init: 5.0, s1Unit: 'm',
+          s2Min: 0.5, s2Max: 3.0, s2Step: 0.25, s2Init: 1.0, s2Unit: 'm',
+          loadN: 500,
+          calcMA: (a, b) => a / Math.min(b, a * 0.9),
+          formulaLatex: '\\text{MA} = \\frac{L}{h} \\quad \\text{and} \\quad F_{\\text{ramp}} = W \\frac{h}{L} = W\\sin\\theta',
+          eqExplain: 'L is the distance along the ramp and h is the vertical height gained. A gentle 5 m ramp reaching 1 m high has MA = 5, cutting push force to 1/5 of the weight (plus any friction).',
+          examples: 'Everyday examples: Wheelchair ramps, truck loading ramps, mountain switchbacks, playground slides.',
+          steps: [
+            ['1. Same Height, Longer Path', 'You still reach height h, so potential energy gained (mgh) stays the same.'],
+            ['2. Smaller Slope Force', 'Only the component of gravity along the slope (W sin θ) must be overcome.'],
+            ['3. Gentler = Easier', 'Making L longer or h lower reduces the slope angle θ and lowers push force.']
+          ]
+        },
+        wedge: {
+          title: '5. Wedge',
+          summary: 'A portable inclined plane (often two slopes back-to-back) driven forward to split, cut, or lift objects sideways or upward.',
+          s1Label: 'Wedge Slope Length (L)',
+          s2Label: 'Thick Back Edge (t)',
+          s1Min: 4, s1Max: 16, s1Step: 1, s1Init: 12, s1Unit: 'cm',
+          s2Min: 1, s2Max: 6, s2Step: 0.5, s2Init: 2, s2Unit: 'cm',
+          loadN: 600,
+          calcMA: (a, b) => a / b,
+          formulaLatex: '\\text{MA} = \\frac{L}{t} \\quad \\text{and} \\quad F_{\\text{split}} \\approx F_{\\text{push}} \\cdot \\frac{L}{t}',
+          eqExplain: 'L is the length of the sloped face and t is the thickness at the blunt back end. A long, thin wedge (large L/t) concentrates a forward strike into strong outward splitting forces.',
+          examples: 'Everyday examples: Axe head, kitchen knife, chisel, doorstop, plowshare, zipper teeth.',
+          steps: [
+            ['1. Forward Push In', 'Force is driven straight into the blunt or flat end of the wedge.'],
+            ['2. Sideways Force Out', 'The sloped faces push the surrounding material apart perpendicular to the wedge faces.'],
+            ['3. Sharpness Matters', 'A thinner angle (smaller t/L) slices or splits more easily but requires deeper travel.']
+          ]
+        },
+        screw: {
+          title: '6. Screw',
+          summary: 'An inclined plane wrapped helically around a cylinder or post. Rotating the head or lever arm advances the screw along its axis with huge mechanical advantage.',
+          s1Label: 'Lever / Wrench Arm (R)',
+          s2Label: 'Thread Pitch (p)',
+          s1Min: 5, s1Max: 25, s1Step: 1, s1Init: 15, s1Unit: 'cm',
+          s2Min: 1, s2Max: 5, s2Step: 0.5, s2Init: 1.5, s2Unit: 'mm',
+          loadN: 1200,
+          calcMA: (a, b) => (2 * Math.PI * (a * 10)) / b,
+          formulaLatex: '\\text{MA} = \\frac{2\\pi R}{p} \\quad \\text{and} \\quad E \\cdot (2\\pi R) = L \\cdot p',
+          eqExplain: '2πR is the circle your hand traces in one full turn, and p (pitch) is how far the screw moves forward in one turn. Fine threads (small p) and long handles (large R) give very high force multiplication.',
+          examples: 'Everyday examples: Car screw jack, wood & machine screws, jar lids, corkscrews, Archimedes water screw.',
+          steps: [
+            ['1. Wrapped Ramp', 'Unwrap one thread turn and you see a long inclined plane of height = pitch p.'],
+            ['2. Many Turns, Small Advance', 'Each full 360° turn moves the load forward by just one thread pitch p.'],
+            ['3. Strong Clamping / Lifting', 'Because work is spread over a full circle (2πR), small turning forces lift heavy loads.']
+          ]
+        }
+      };
+
+      const sixState = {
+        key: 'lever',
+        s1: 1.8,
+        s2: 0.6,
+        running: true,
+        phase: 0
+      };
+
+      function selectSixMachine(key) {
+        sixState.key = key;
+        const info = SIX_MACHINES_INFO[key];
+        sixState.s1 = info.s1Init;
+        sixState.s2 = info.s2Init;
+
+        document.querySelectorAll('.six-tab-btn').forEach((btn) => {
+          const active = btn.dataset.sixKey === key;
+          btn.className = `six-tab-btn neo-btn px-3 py-2.5 rounded-xl font-bold text-xs text-center ${
+            active ? 'bg-slate-900 text-amber-300' : 'bg-white hover:bg-slate-100 text-slate-900'
+          }`;
+        });
+
+        const s1Slider = document.getElementById('six-s1-slider');
+        const s2Slider = document.getElementById('six-s2-slider');
+        s1Slider.min = info.s1Min;
+        s1Slider.max = info.s1Max;
+        s1Slider.step = info.s1Step;
+        s1Slider.value = info.s1Init;
+
+        s2Slider.min = info.s2Min;
+        s2Slider.max = info.s2Max;
+        s2Slider.step = info.s2Step;
+        s2Slider.value = info.s2Init;
+
+        document.getElementById('six-title').textContent = info.title;
+        document.getElementById('six-summary').textContent = info.summary;
+        document.getElementById('six-s1-label').textContent = info.s1Label;
+        document.getElementById('six-s2-label').textContent = info.s2Label;
+        renderMath(document.getElementById('six-formula-box'), info.formulaLatex, true);
+        document.getElementById('six-equation-explain').textContent = info.eqExplain;
+        document.getElementById('six-examples').textContent = info.examples;
+
+        document.getElementById('six-working-steps').innerHTML = info.steps
+          .map(
+            ([stTitle, stBody]) => `
+            <div class="p-3 rounded-xl bg-white border-2 border-slate-900 space-y-1">
+              <div class="font-bold text-slate-900">${stTitle}</div>
+              <p class="text-slate-600 leading-snug">${stBody}</p>
+            </div>
+          `
+          )
+          .join('');
+
+        updateSixStudioFrame();
+      }
+
+      function updateSixStudioFrame() {
+        const { key, s1, s2, running, phase } = sixState;
+        if (running) {
+          sixState.phase = (phase + 0.035) % (Math.PI * 2);
+        }
+        const p = sixState.phase;
+        const osc = (Math.sin(p) + 1) * 0.5;
+        const info = SIX_MACHINES_INFO[key];
+
+        const ma = Math.max(0.25, info.calcMA(s1, s2));
+        const loadN = key === 'pulley' ? s2 : info.loadN;
+        const effortN = loadN / ma;
+
+        document.getElementById('six-s1-val').textContent = `${s1} ${info.s1Unit}`;
+        document.getElementById('six-s2-val').textContent = `${s2} ${info.s2Unit}`;
+        document.getElementById('six-ma-badge').textContent = `MA = ${ma >= 100 ? ma.toFixed(0) : ma.toFixed(2)}×`;
+        document.getElementById('six-load-out').textContent = `${loadN.toFixed(0)} N`;
+        document.getElementById('six-effort-out').textContent = `${effortN < 1 ? effortN.toFixed(2) : effortN.toFixed(0)} N`;
+
+        const svg = document.getElementById('six-svg');
+        if (!svg) return;
+
+        let art = '';
+        const T = (x, y, s, c = '#0F172A', z = 11, a = 'middle') =>
+          `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="800" fill="${c}">${s}</text>`;
+        const ARR = (x1, y1, x2, y2, c = '#EF4444') => {
+          const a = Math.atan2(y2 - y1, x2 - x1);
+          const hx = (da) => x2 - 11 * Math.cos(a + da);
+          const hy = (da) => y2 - 11 * Math.sin(a + da);
+          return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round" /><polygon points="${x2},${y2} ${hx(0.45)},${hy(0.45)} ${hx(-0.45)},${hy(-0.45)}" fill="${c}" />`;
+        };
+        const STK = 'stroke="#0F172A" stroke-width="2.5"';
+
+        if (key === 'lever') {
+          /* exact scale: arm px = metres x 85, so drawn ratio equals MA */
+          const k = 85, fx = 250, fy = 190;
+          const ea = s1 * k, la = s2 * k;
+          const A = (osc - 0.5) * 2 * Math.min(0.26, Math.asin(Math.min(0.9, 34 / Math.max(ea, la))));
+          const c = Math.cos(A), sn = Math.sin(A);
+          const ex = fx + ea * c, ey = fy + ea * sn, lx = fx - la * c, ly = fy - la * sn;
+          art = `
+            <line x1="30" y1="226" x2="550" y2="226" stroke="#64748B" stroke-width="3" />
+            <polygon points="${fx - 24},226 ${fx + 24},226 ${fx},${fy + 4}" fill="#64748B" ${STK} />
+            <line x1="${lx}" y1="${ly}" x2="${ex}" y2="${ey}" stroke="#334155" stroke-width="12" stroke-linecap="round" />
+            <circle cx="${fx}" cy="${fy}" r="5" fill="#F59E0B" ${STK} />
+            <rect x="${lx - 20}" y="${ly - 36}" width="40" height="30" rx="5" fill="#10B981" ${STK} />
+            ${T(lx, ly - 15, `${loadN}N`, '#FFFFFF', 10)}
+            ${ARR(ex, ey - 46, ex, ey - 9)}
+            ${T(ex, ey - 54, `E = ${effortN.toFixed(0)} N`, '#DC2626', 11)}
+            ${T(fx, 248, `Effort arm ${s1} m  •  Load arm ${s2} m`)}`;
+        } else if (key === 'wheel') {
+          /* rope winds on the axle: load rise = r x angle, effort travel = R x angle */
+          const k = 1.4, cx = 210, cy = 100;
+          const R = s1 * k, r = s2 * k;
+          const th = osc * Math.min(4 * Math.PI, 85 / R);
+          const loadTop = 190 - r * th, effY = cy + 30 + R * th;
+          let spokes = '';
+          for (let i = 0; i < 3; i++) spokes += `<line x1="${-R}" y1="0" x2="${R}" y2="0" stroke="#475569" stroke-width="3" transform="rotate(${i * 60})" />`;
+          art = `
+            <rect x="80" y="8" width="260" height="9" rx="4" fill="#334155" />
+            <line x1="110" y1="17" x2="110" y2="${cy}" stroke="#0F172A" stroke-width="4" />
+            <line x1="310" y1="17" x2="310" y2="${cy}" stroke="#0F172A" stroke-width="4" />
+            <line x1="110" y1="${cy}" x2="310" y2="${cy}" stroke="#94A3B8" stroke-width="5" />
+            <line x1="${cx + r}" y1="${cy}" x2="${cx + r}" y2="${loadTop}" stroke="#0284C7" stroke-width="3.5" />
+            <rect x="${cx + r - 22}" y="${loadTop}" width="44" height="34" rx="6" fill="#F59E0B" ${STK} />
+            ${T(cx + r, loadTop + 21, `${loadN}N`, '#0F172A', 10)}
+            <line x1="${cx - R}" y1="${cy}" x2="${cx - R}" y2="${effY}" stroke="#EF4444" stroke-width="3.5" />
+            <circle cx="${cx - R}" cy="${effY + 12}" r="12" fill="#EF4444" ${STK} />
+            ${T(cx - R, effY + 16, 'E', '#FFFFFF', 11)}
+            <g transform="translate(${cx}, ${cy}) rotate(${-(th * 180) / Math.PI})">
+              <circle r="${R}" fill="rgba(226,232,240,.55)" stroke="#0F172A" stroke-width="6" />
+              ${spokes}
+              <circle cx="${R - 7}" cy="0" r="3.5" fill="#F59E0B" />
+            </g>
+            <circle cx="${cx}" cy="${cy}" r="${Math.max(r, 4)}" fill="#94A3B8" ${STK} />
+            ${T(440, 90, `Wheel R = ${s1} cm`)}${T(440, 112, `Axle r = ${s2} cm`, '#0284C7')}
+            ${T(440, 140, `Rim effort = ${effortN.toFixed(0)} N`, '#DC2626')}
+            ${T(440, 162, 'Rim moves R/r × further', '#475569', 10)}`;
+        } else if (key === 'pulley') {
+          /* n strands support the moving block; hand pulls n x the load's rise */
+          const n = Math.round(s1), d = 30, x0 = 150, r = d / 2, topC = 62;
+          const hmax = Math.min(80 / n, 70), rise = osc * hmax, pull = rise * n, movC = 172 - rise;
+          const xs = Array.from({ length: n }, (_, i) => x0 + i * d);
+          const up = (i) => (n - 1 - i) % 2 === 0;
+          let rope = '', tops = [], bots = [];
+          for (let i = 0; i < n; i++) {
+            const a = up(i) ? movC : topC, b = up(i) ? topC : movC;
+            if (i === 0) rope += `M ${xs[0]} ${a} `;
+            else {
+              const atTop = up(i - 1);
+              rope += `A ${r} ${r} 0 0 ${atTop ? 1 : 0} ${xs[i]} ${a} `;
+              (atTop ? tops : bots).push(xs[i - 1] + r);
+            }
+            rope += `L ${xs[i]} ${b} `;
+          }
+          const hx = xs[n - 1] + d, handY = 118 + pull;
+          tops.push(xs[n - 1] + r);
+          rope += `A ${r} ${r} 0 0 1 ${hx} ${topC} L ${hx} ${handY}`;
+          const sheave = (x, y, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${STK} /><circle cx="${x}" cy="${y}" r="3" fill="#0F172A" />`;
+          const cxm = x0 + ((n - 1) * d) / 2;
+          art = `
+            <rect x="${x0 - 30}" y="10" width="${(n + 1) * d + 40}" height="10" rx="4" fill="#334155" />
+            ${up(0) ? '' : `<line x1="${xs[0]}" y1="20" x2="${xs[0]}" y2="${topC}" stroke="#0284C7" stroke-width="3.5" /><circle cx="${xs[0]}" cy="20" r="4" fill="#0F172A" />`}
+            ${tops.map((x) => `<line x1="${x}" y1="20" x2="${x}" y2="${topC}" stroke="#0F172A" stroke-width="3" />${sheave(x, topC, '#CBD5E1')}`).join('')}
+            <rect x="${x0 - 10}" y="${movC - 9}" width="${(n - 1) * d + 20}" height="18" rx="6" fill="#94A3B8" ${STK} />
+            ${bots.map((x) => sheave(x, movC, '#E2E8F0')).join('')}
+            <path d="${rope}" fill="none" stroke="#0284C7" stroke-width="3.5" stroke-linejoin="round" />
+            <line x1="${cxm}" y1="${movC + 9}" x2="${cxm}" y2="${movC + 30}" stroke="#0F172A" stroke-width="3.5" />
+            <rect x="${cxm - 40}" y="${movC + 30}" width="80" height="36" rx="6" fill="#F59E0B" ${STK} />
+            ${T(cxm, movC + 53, `${loadN} N`)}
+            <circle cx="${hx}" cy="${handY + 10}" r="10" fill="#EF4444" ${STK} />
+            ${ARR(hx, handY + 24, hx, handY + 52)}
+            ${T(hx + 14, handY + 70, `Pull ${effortN.toFixed(0)} N`, '#DC2626', 11, 'start')}
+            ${T(x0 - 14, (topC + movC) / 2, `${(loadN / n).toFixed(0)} N/strand`, '#0E7490', 9, 'end')}
+            ${T(470, 100, `${n} supporting strand${n > 1 ? 's' : ''}`, '#0284C7')}
+            ${T(470, 122, `Hand moves ${n}× the load`, '#475569', 10)}`;
+        } else if (key === 'plane') {
+          const kp = 40, g = 222, topX = 430;
+          const eh = Math.min(s2, s1 * 0.9), Lpx = s1 * kp, hpx = eh * kp;
+          const botX = topX - Math.sqrt(Lpx * Lpx - hpx * hpx), topY = g - hpx;
+          const deg = (Math.atan2(topY - g, topX - botX) * 180) / Math.PI;
+          const bx = botX + (topX - botX) * osc, by = g + (topY - g) * osc;
+          art = `
+            <line x1="30" y1="${g}" x2="540" y2="${g}" stroke="#475569" stroke-width="3" />
+            <rect x="${topX}" y="${topY}" width="85" height="${g - topY}" fill="#E2E8F0" ${STK} />
+            <polygon points="${botX},${g} ${topX},${topY} ${topX},${g}" fill="#D97706" ${STK} />
+            <g transform="translate(${bx}, ${by}) rotate(${deg})">
+              <rect x="-18" y="-30" width="36" height="30" rx="5" fill="#10B981" ${STK} />
+              ${T(0, -11, `${loadN}N`, '#FFFFFF', 9)}
+              ${ARR(-52, -15, -22, -15)}
+            </g>
+            ${T(120, 50, `Ramp push = ${effortN.toFixed(0)} N`, '#DC2626')}
+            ${T(120, 70, `L = ${s1} m, h = ${eh} m`, '#0F172A', 10)}`;
+        } else if (key === 'wedge') {
+          /* wedge sides pass exactly through the crack edges: halves touch until driven */
+          const k = 6.5, logTop = 135, logBot = 235, cx = 290;
+          const lenH = s1 * k, halfW = (s2 * k) / 2;
+          const dep = osc * Math.min(lenH * 0.8, 90), gap = halfW * (dep / lenH);
+          const tipY = logTop + dep, wTop = tipY - lenH;
+          art = `
+            <line x1="120" y1="${logBot}" x2="460" y2="${logBot}" stroke="#475569" stroke-width="3" />
+            <polygon points="${190 - gap},${logTop} ${cx - gap},${logTop} ${cx},${tipY} ${cx},${logBot} ${190 - gap},${logBot}" fill="#B45309" ${STK} stroke-linejoin="round" />
+            <polygon points="${cx + gap},${logTop} ${390 + gap},${logTop} ${390 + gap},${logBot} ${cx},${logBot} ${cx},${tipY}" fill="#92400E" ${STK} stroke-linejoin="round" />
+            <polygon points="${cx - halfW},${wTop} ${cx + halfW},${wTop} ${cx},${tipY}" fill="#CBD5E1" ${STK} stroke-linejoin="round" />
+            ${ARR(cx, Math.max(20, wTop - 26), cx, wTop + 1)}
+            ${T(cx, 13, `Drive effort ${effortN.toFixed(0)} N`, '#DC2626', 10)}
+            ${gap > 2 ? ARR(178 - gap, 185, 150 - gap, 185, '#0284C7') + ARR(402 + gap, 185, 430 + gap, 185, '#0284C7') : ''}
+            ${T(480, 150, 'Wood resists', '#0F172A', 10)}${T(480, 168, `${loadN} N`, '#B45309')}`;
+        } else {
+          /* screw: turning the head advances it by one pitch per turn; threads are fixed to the wood */
+          const pitchPx = s2 * 5, turns = osc * 3, th = turns * 2 * Math.PI;
+          const woodTop = 160, len = 105, sx = 290, sw = 17, ob = 0.22;
+          const hb = woodTop - len + turns * pitchPx, tipY = hb + len, hTop = hb - 12;
+          const arm = s1 * 4.5, cs = Math.cos(th), sn = Math.sin(th);
+          let thr = '';
+          for (let j = -14; j < 10; j++) {
+            const y = woodTop + j * pitchPx;
+            thr += `<line x1="${sx - sw}" y1="${y + pitchPx * 0.3}" x2="${sx + sw}" y2="${y - pitchPx * 0.3}" stroke="#475569" stroke-width="2.5" />`;
+          }
+          const bx1 = sx - arm * cs, by1 = hTop - arm * ob * sn, bx2 = sx + arm * cs, by2 = hTop + arm * ob * sn;
+          const vx = -sn, vy = ob * cs, vl = Math.hypot(vx, vy);
+          art = `
+            <rect x="170" y="${woodTop}" width="240" height="85" rx="4" fill="#B45309" ${STK} />
+            <clipPath id="six-sc"><polygon points="${sx - sw},${hb} ${sx + sw},${hb} ${sx + sw},${tipY - 16} ${sx},${tipY} ${sx - sw},${tipY - 16}" /></clipPath>
+            <polygon points="${sx - sw},${hb} ${sx + sw},${hb} ${sx + sw},${tipY - 16} ${sx},${tipY} ${sx - sw},${tipY - 16}" fill="#E2E8F0" />
+            <g clip-path="url(#six-sc)">${thr}</g>
+            <polygon points="${sx - sw},${hb} ${sx + sw},${hb} ${sx + sw},${tipY - 16} ${sx},${tipY} ${sx - sw},${tipY - 16}" fill="none" ${STK} stroke-linejoin="round" />
+            <rect x="170" y="${woodTop}" width="240" height="85" rx="4" fill="rgba(180,83,9,.5)" />
+            <rect x="${sx - 30}" y="${hTop}" width="60" height="12" fill="#94A3B8" ${STK} />
+            <ellipse cx="${sx}" cy="${hTop}" rx="30" ry="9" fill="#CBD5E1" ${STK} />
+            <line x1="${sx - 24 * cs}" y1="${hTop - 7 * sn}" x2="${sx + 24 * cs}" y2="${hTop + 7 * sn}" stroke="#0F172A" stroke-width="4" stroke-linecap="round" />
+            <ellipse cx="${sx}" cy="${hTop}" rx="${arm}" ry="${arm * ob}" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4" />
+            <line x1="${bx1}" y1="${by1}" x2="${bx2}" y2="${by2}" stroke="#EF4444" stroke-width="5" stroke-linecap="round" />
+            <circle cx="${bx1}" cy="${by1}" r="6" fill="#F59E0B" ${STK} /><circle cx="${bx2}" cy="${by2}" r="${sn > 0 ? 8 : 6}" fill="#F59E0B" ${STK} />
+            ${ARR(bx2, by2, bx2 + (vx / vl) * 26, by2 + (vy / vl) * 26)}
+            ${T(470, 85, `Effort ≈ ${effortN.toFixed(1)} N`, '#DC2626', 10)}
+            ${T(470, 106, `Pitch p = ${s2} mm`, '#0284C7', 10)}
+            ${T(470, 127, `${turns.toFixed(1)} turns → ${(turns * s2).toFixed(1)} mm in`, '#475569', 10)}`;
+        }
+
+        svg.innerHTML = art;
+      }
+
+      /* ============================================================
+         7. PAUSE & PONDER + INTERACTIVE QUIZ
+      ============================================================ */
+      const PONDER_ITEMS = [
+        {
+          q: 'Why are mountain roads built to wind gently around hills instead of going straight up?',
+          a: 'Winding roads act as long inclined planes! Increasing distance (L) lowers the upward force needed from the engine while doing the same mgh work.'
+        },
+        {
+          q: 'Why do you place a tough piece of cardboard close to the pivot (fulcrum) of scissors?',
+          a: 'Moving the load closer to the fulcrum shortens the Load Arm, increasing Mechanical Advantage (Effort Arm / Load Arm) so your hand exerts much higher cutting force!'
+        },
+        {
+          q: 'If a weightlifter holds a 100 kg barbell steady overhead for 10 seconds, how much scientific work is done on the barbell?',
+          a: 'Zero Joules (0 J)! Even though her muscles burn chemical energy, displacement s = 0 m, so W = F × 0 = 0.'
+        },
+        {
+          q: 'Why can’t a real perpetual motion machine keep running forever without fuel or electricity?',
+          a: 'Friction and air resistance always convert a portion of mechanical energy into thermal (heat) energy, gradually bringing every real machine to rest.'
+        },
+        {
+          q: 'Two children of different masses slide down the same frictionless slide. Who reaches the bottom faster?',
+          a: 'Both reach the bottom at the exact same speed! Since mgh = ½mv², mass m cancels out, giving v = √(2gh).'
+        },
+        {
+          q: 'How does a single fixed pulley help lift a bucket from a well if its Mechanical Advantage is 1?',
+          a: 'It changes the direction of effort—allowing you to pull downward using your own body weight rather than lifting awkwardly upward.'
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          q: '1. Which simple machine always has the Load positioned between the Fulcrum and the Effort?',
+          opts: ['Class I Lever (e.g., Crowbar)', 'Class II Lever (e.g., Wheelbarrow & Nutcracker)', 'Class III Lever (e.g., Fishing Rod)', 'Single Fixed Pulley'],
+          ans: 1,
+          exp: 'In a Class II lever, the Load sits between the Fulcrum and Effort, giving a Mechanical Advantage always greater than 1.'
+        },
+        {
+          q: '2. A ramp is 5 m long and rises to a platform 1 m high. Ignoring friction, what is its Mechanical Advantage?',
+          opts: ['0.2', '4.0', '5.0', '6.0'],
+          ans: 2,
+          exp: 'Mechanical Advantage of an inclined plane = Length / Height = 5 m / 1 m = 5.0.'
+        },
+        {
+          q: '3. How much work is done when a force of 25 N pushes a box 4 m in the direction of the force?',
+          opts: ['6.25 J', '29 J', '100 J', '0 J'],
+          ans: 2,
+          exp: 'Work W = F × s = 25 N × 4 m = 100 Joules.'
+        },
+        {
+          q: '4. A girl carries a 10 kg schoolbag horizontally across a flat courtyard at constant height. How much work does her upward lifting force do on the bag?',
+          opts: ['0 J (force is perpendicular to displacement)', '100 J', '980 J', '−100 J'],
+          ans: 0,
+          exp: 'Upward force is at 90° to horizontal displacement, so no displacement occurs in the direction of the force (W = 0 J).'
+        },
+        {
+          q: '5. If a car’s velocity doubles from v to 2v, its kinetic energy becomes:',
+          opts: ['2 times larger', '4 times larger', 'Half as large', 'Unchanged'],
+          ans: 1,
+          exp: 'Because K = ½mv², doubling velocity v increases v² by 2² = 4 times!'
+        },
+        {
+          q: '6. A crane lifts a 200 kg load by 5 m (g = 10 m/s²) in 10 seconds. What is its average power output?',
+          opts: ['100 W', '1,000 W', '10,000 W', '50,000 W'],
+          ans: 1,
+          exp: 'Work = mgh = 200 × 10 × 5 = 10,000 J. Power = Work / Time = 10,000 J / 10 s = 1,000 W.'
+        },
+        {
+          q: '7. A 4-strand pulley block-and-tackle lifts a 400 N piano. How much effort force is required (ignoring friction)?',
+          opts: ['400 N', '200 N', '100 N', '1,600 N'],
+          ans: 2,
+          exp: 'With 4 supporting rope strands (MA = 4), Effort = Load / 4 = 400 N / 4 = 100 N.'
+        },
+        {
+          q: '8. Why is the human forearm (bicep curl) classified as a Class III lever?',
+          opts: [
+            'The elbow (Fulcrum) is between the bicep and the hand',
+            'The hand (Load) is between the elbow and the bicep',
+            'The bicep tendon (Effort) attaches between the elbow (Fulcrum) and the hand (Load)',
+            'It uses a grooved pulley at the wrist'
+          ],
+          ans: 2,
+          exp: 'The bicep tendon pulls on the radius bone just in front of the elbow joint—putting Effort between Fulcrum and Load for fast, wide hand movement!'
+        }
+      ];
+
+      function initPonderAndQuiz() {
+        const pGrid = document.getElementById('ponder-grid');
+        if (pGrid) {
+          pGrid.innerHTML = PONDER_ITEMS.map(
+            (item, i) => `
+            <details class="neo-card p-4 bg-white group cursor-pointer">
+              <summary class="font-bold text-sm text-slate-900 list-none flex items-start justify-between gap-2">
+                <span><span class="text-amber-600 font-mono mr-1">Q${i + 1}.</span> ${item.q}</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 border border-slate-300 shrink-0">Reveal</span>
+              </summary>
+              <p class="mt-3 pt-2.5 border-t border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">${item.a}</p>
+            </details>
+          `
+          ).join('');
+        }
+
+        const qCont = document.getElementById('quiz-container');
+        if (qCont) {
+          const answered = new Map();
+          qCont.innerHTML = QUIZ_QUESTIONS.map(
+            (q, qIdx) => `
+            <div class="p-4 rounded-2xl bg-white border-2 border-slate-900 space-y-3" data-qidx="${qIdx}">
+              <div class="font-bold text-sm sm:text-base text-slate-900">${q.q}</div>
+              <div class="grid sm:grid-cols-2 gap-2">
+                ${q.opts
+                  .map(
+                    (opt, oIdx) => `
+                  <button type="button" data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt-btn text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-300 hover:border-slate-900 text-xs sm:text-sm font-medium transition-colors">
+                    ${opt}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+              <div id="quiz-fb-${qIdx}" class="hidden text-xs sm:text-sm p-2.5 rounded-xl font-medium"></div>
+            </div>
+          `
+          ).join('');
+
+          qCont.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const qIdx = Number(btn.dataset.q);
+              const oIdx = Number(btn.dataset.o);
+              const item = QUIZ_QUESTIONS[qIdx];
+              const isCorrect = oIdx === item.ans;
+              answered.set(qIdx, isCorrect);
+
+              const parent = btn.closest('[data-qidx]');
+              parent.querySelectorAll('.quiz-opt-btn').forEach((b, idx) => {
+                b.classList.remove('bg-emerald-200', 'bg-rose-200', 'border-slate-900');
+                if (idx === item.ans) {
+                  b.classList.add('bg-emerald-200', 'border-slate-900');
+                } else if (idx === oIdx && !isCorrect) {
+                  b.classList.add('bg-rose-200', 'border-slate-900');
+                }
+              });
+
+              const fb = document.getElementById(`quiz-fb-${qIdx}`);
+              fb.classList.remove('hidden', 'bg-emerald-50', 'bg-rose-50', 'text-emerald-900', 'text-rose-900');
+              fb.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-rose-50', isCorrect ? 'text-emerald-900' : 'text-rose-900');
+              fb.textContent = `${isCorrect ? '✅ Correct! ' : '❌ Not quite — '}${item.exp}`;
+
+              let score = 0;
+              answered.forEach((v) => {
+                if (v) score++;
+              });
+              document.getElementById('quiz-score-badge').textContent = `Score: ${score} / ${QUIZ_QUESTIONS.length}`;
+            });
+          });
+        }
+      }
+
+      /* ============================================================
+         8. SCROLL-SPY NAVIGATION & EVENT WIRING
+      ============================================================ */
+      function initScrollSpy() {
+        const sections = ['machines', 'work', 'energy', 'power', 'ponder'];
+        const pills = document.querySelectorAll('.nav-pill');
+        window.addEventListener(
+          'scroll',
+          () => {
+            const scrollPos = window.scrollY + 140;
+            let current = 'machines';
+            sections.forEach((id) => {
+              const el = document.getElementById(id);
+              if (el && el.offsetTop <= scrollPos) current = id;
+            });
+            pills.forEach((p) => p.classList.toggle('active', p.dataset.sec === current));
+          },
+          { passive: true }
+        );
+      }
+
+      function bootstrap() {
+        document.querySelectorAll('.lever-class-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setLeverClass(Number(btn.dataset.leverClass)));
+        });
+        document.getElementById('btn-lever-actuate').addEventListener('click', pulseLeverAction);
+        document.getElementById('btn-lever-balance').addEventListener('click', autoBalanceLever);
+        document.getElementById('lever-ea-slider').addEventListener('input', (e) => {
+          leverState.ea = parseFloat(e.target.value);
+          updateLeverLab();
+        });
+        document.getElementById('lever-la-slider').addEventListener('input', (e) => {
+          leverState.la = parseFloat(e.target.value);
+          updateLeverLab();
+        });
+        document.getElementById('lever-load-slider').addEventListener('input', (e) => {
+          leverState.L = parseFloat(e.target.value);
+          updateLeverLab();
+        });
+        document.getElementById('lever-eff-slider').addEventListener('input', (e) => {
+          leverState.E = parseFloat(e.target.value);
+          updateLeverLab();
+        });
+
+        document.querySelectorAll('.pulley-ma-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setPulleyMA(Number(btn.dataset.pulleyMa)));
+        });
+        document.querySelectorAll('.cargo-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setPulleyCargo(Number(btn.dataset.cargo)));
+        });
+        document.getElementById('btn-pulley-hoist').addEventListener('click', () => {
+          pulleyState.liftPct = pulleyState.liftPct > 0.5 ? 0.15 : 0.85;
+          updatePulleyLab();
+        });
+        initPulleyDrag();
+
+        document.getElementById('btn-ramp-push').addEventListener('click', animateRampPush);
+        document.getElementById('ramp-len-slider').addEventListener('input', (e) => {
+          rampState.length = parseFloat(e.target.value);
+          updateRampLab();
+        });
+        document.getElementById('ramp-h-slider').addEventListener('input', (e) => {
+          rampState.height = parseFloat(e.target.value);
+          updateRampLab();
+        });
+
+        document.querySelectorAll('.work-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setWorkMode(btn.dataset.workMode));
+        });
+        document.getElementById('btn-work-play').addEventListener('click', playWorkAnim);
+        document.getElementById('work-f-slider').addEventListener('input', (e) => {
+          workState.force = parseFloat(e.target.value);
+          updateWorkLab();
+        });
+        document.getElementById('work-s-slider').addEventListener('input', (e) => {
+          workState.disp = parseFloat(e.target.value);
+          updateWorkLab();
+        });
+        document.getElementById('btn-graph-toggle').addEventListener('click', (e) => {
+          workState.trapezoid = !workState.trapezoid;
+          e.target.textContent = workState.trapezoid ? 'Switch: Constant Force' : 'Switch: Trapezoid Force';
+          renderFSGraph();
+        });
+
+        document.querySelectorAll('.energy-sys-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setEnergySystem(btn.dataset.energySys));
+        });
+        document.getElementById('btn-energy-action').addEventListener('click', () => {
+          if (energyState.sys === 'spring' && !energyState.springLaunched) {
+            energyState.springLaunched = true;
+            energyState.running = true;
+          } else {
+            energyState.running = !energyState.running;
+          }
+        });
+        document.getElementById('btn-energy-reset').addEventListener('click', () => {
+          setEnergySystem(energyState.sys);
+        });
+        document.getElementById('energy-param1-slider').addEventListener('input', (e) => {
+          energyState.param = parseFloat(e.target.value);
+          document.getElementById('energy-param1-lbl').textContent = `${energyState.param.toFixed(1)} m`;
+        });
+        document.getElementById('energy-fric-slider').addEventListener('input', (e) => {
+          energyState.friction = parseFloat(e.target.value);
+          document.getElementById('energy-fric-lbl').textContent =
+            energyState.friction === 0 ? '0% (Ideal)' : `${energyState.friction}% Loss`;
+        });
+
+        document.getElementById('btn-stair-race').addEventListener('click', runStairRace);
+        document.getElementById('power-a-slider').addEventListener('input', (e) => {
+          powerState.timeA = parseFloat(e.target.value);
+          updatePowerArena();
+        });
+        document.getElementById('power-b-slider').addEventListener('input', (e) => {
+          powerState.timeB = parseFloat(e.target.value);
+          updatePowerArena();
+        });
+
+        document.querySelectorAll('.six-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => selectSixMachine(btn.dataset.sixKey));
+        });
+        document.getElementById('btn-six-toggle').addEventListener('click', (e) => {
+          sixState.running = !sixState.running;
+          e.target.textContent = sixState.running ? '⏸ Pause Motion' : '▶ Resume Motion';
+        });
+        document.getElementById('btn-six-pulse').addEventListener('click', () => {
+          sixState.running = true;
+          sixState.phase = (sixState.phase + 1.1) % (Math.PI * 2);
+          document.getElementById('btn-six-toggle').textContent = '⏸ Pause Motion';
+          updateSixStudioFrame();
+        });
+        document.getElementById('six-s1-slider').addEventListener('input', (e) => {
+          sixState.s1 = parseFloat(e.target.value);
+          updateSixStudioFrame();
+        });
+        document.getElementById('six-s2-slider').addEventListener('input', (e) => {
+          sixState.s2 = parseFloat(e.target.value);
+          updateSixStudioFrame();
+        });
+
+        setLeverClass(1);
+        setPulleyMA(2);
+        updateRampLab();
+        selectSixMachine('lever');
+        updateWorkLab();
+        updatePowerArena();
+        initPonderAndQuiz();
+        initScrollSpy();
+
+        const live = { energy: true, six: true };
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((en) => { live[en.target.dataset.live] = en.isIntersecting; });
+          }, { rootMargin: '120px' });
+          [['energy-svg', 'energy'], ['six-svg', 'six']].forEach(([id, k]) => {
+            const el = document.getElementById(id);
+            if (el) { el.dataset.live = k; io.observe(el); }
+          });
+        }
+        setInterval(() => {
+          if (live.energy) updateEnergyFrame();
+          if (live.six) updateSixStudioFrame();
+        }, 33);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          renderStaticMathElements();
+          bootstrap();
+        });
+      } else {
+        renderStaticMathElements();
+        bootstrap();
+      }
+      window.addEventListener('load', renderStaticMathElements);
+    })();
+  </script>
+</body>
+</html>
