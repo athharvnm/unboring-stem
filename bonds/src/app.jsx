@@ -37,7 +37,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           high:
             'A large electronegativity difference (rule of thumb: Δχ ≥ 1.7; exceptions exist, e.g. HF at 1.78 is covalent) drives electron transfer from a low-χ metal to a high-χ nonmetal, forming cations and anions arranged in a 3D crystal lattice.',
           ug:
-            'A big pull gap (Δχ ≥ 1.7) pushes an electron over so opposite ions attract strongly in a 3D crystal grid, releasing lattice energy (U_L).',
+            'A big pull gap (Δχ ≳ 1.7, a rule of thumb) pushes an electron over so opposite ions attract strongly in a 3D crystal grid, releasing lattice energy.',
         },
         analogy: {
           elementary:
@@ -47,7 +47,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           high:
             'Lattice energy is released as ions pack into a repeating lattice; breaking it requires substantial energy. Forming gaseous Na⁺ + Cl⁻ from atoms actually costs energy (IE 496 vs EA 349 kJ/mol); the lattice energy is what makes NaCl stable, and real ionic solids are lattices, not single NaCl pairs.',
           ug:
-            'Higher ion charges and closer packing make the crystal grid much harder to pull apart (|U_L| grows with charge and shrinks with distance r₀). Born–Haber: Na + Cl → Na⁺ + Cl⁻ in the gas phase costs energy (IE 496 vs EA 349 kJ/mol) and the lattice energy pays it back; the two-atom picture is a schematic of one pair inside a lattice.',
+            'Higher ion charges and closer packing make the crystal grid much harder to pull apart (lattice energy grows with ion charge and falls as the ions sit farther apart). Born–Haber: Na + Cl → Na⁺ + Cl⁻ in the gas phase costs energy (IE 496 vs EA 349 kJ/mol) and the lattice energy pays it back; the two-atom picture is a schematic of one pair inside a lattice.',
         },
         properties: {
           state: {
@@ -82,7 +82,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           middle:
             'Atoms share one or more pairs of valence electrons to reach stable outer shells, forming distinct molecules like \\ce{O2} or \\ce{N2}.',
           high:
-            'Atoms with similar electronegativities (Δχ < 0.5) share bonding electron pairs nearly equally through overlapping valence orbitals.',
+            'Atoms with similar electronegativities (Δχ < 0.5, a common rule of thumb) share bonding electron pairs nearly equally through overlapping valence orbitals.',
           ug:
             'When two atoms have almost the same pull (Δχ < 0.5), their electron clouds overlap evenly, keeping shared electrons balanced between both centers.',
         },
@@ -129,7 +129,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           middle:
             'Shared electrons spend more time near the more electronegative atom, creating partial charges (δ+ and δ−) without a full electron jump.',
           high:
-            'An intermediate electronegativity difference (0.5 ≤ Δχ < 1.7) skews shared electron density toward the more electronegative atom, creating a bond dipole (δ− / δ+).',
+            'An intermediate electronegativity difference (0.5 ≤ Δχ < 1.7; common rule-of-thumb cutoffs) skews shared electron density toward the more electronegative atom, creating a bond dipole (δ− / δ+).',
           ug:
             'A medium pull gap (0.5 ≤ Δχ < 1.7) pulls the shared electron cloud closer to the stronger atom, creating slight δ− and δ+ ends and a dipole (μ).',
         },
@@ -232,7 +232,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           elementary: 'Checkerboard grid',
           middle: '3D salt cube',
           high: 'Cubic lattice (6:6)',
-          ug: '3D salt grid (Fm\\overline{3}m)',
+          ug: '3D salt grid (Fm-3m)',
         },
         bondOrder: {
           elementary: '\\ce{1 e-} transferred',
@@ -397,7 +397,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           elementary: 'Tight crystal grid',
           middle: '3D crystal grid',
           high: 'Cubic lattice (2+/2−)',
-          ug: '3D salt grid (Fm\\overline{3}m)',
+          ug: '3D salt grid (Fm-3m)',
         },
         bondOrder: {
           elementary: '\\ce{2 e-} transferred',
@@ -1211,6 +1211,50 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     // 3. BOND CLASSIFICATION & PHYSICS HELPER FUNCTIONS
     // -------------------------------------------------------------------------
 
+    // Electrons an atom still needs for a stable shell (duet for H/He, octet otherwise)
+    function electronsNeeded(v) {
+      return v <= 2 ? 2 - v : 8 - v;
+    }
+
+    // Who donates in an ionic bond and how many electrons move.
+    // The donor is the atom with fewer valence electrons (the metal). The number moved is what
+    // the nonmetal needs for a stable shell, capped by what the metal has to give.
+    // Gives Na→Cl = 1 e⁻ and Mg→O = 2 e⁻, and never moves more electrons than exist.
+    function ionicRoles(s) {
+      const a = s.atomA;
+      const b = s.atomB;
+      const donorIsA = a.valence !== b.valence ? a.valence < b.valence : s.enA <= s.enB;
+      const donor = donorIsA ? a : b;
+      const recv = donorIsA ? b : a;
+      const n = Math.max(1, Math.min(donor.valence, electronsNeeded(recv.valence), 3));
+      return { donorIsA, n };
+    }
+
+    // Relative atom sizes from covalent radii (H 31, O 66, N 71, Cl 102, Cu 132, Mg 141, Na 166 pm),
+    // compressed so labels stay readable.
+    const ATOM_SIZE = { H: 0.8, O: 0.88, N: 0.9, Cl: 1.0, Cu: 1.1, Mg: 1.14, Na: 1.2 };
+    function atomSizeScale(symbol) {
+      return ATOM_SIZE[symbol] || 1;
+    }
+
+    // Positive charges are blue, negative charges are rose (same convention as the glow around atoms)
+    function chargeColor(label) {
+      return label.indexOf('+') !== -1 ? '#1D4ED8' : '#BE123C';
+    }
+
+    // Shrinks the font until the text fits, so captions never clip on narrow phones
+    function fillFittedText(ctx, text, x, y, maxWidth, minPx = 8.5) {
+      const m = /(\d+(?:\.\d+)?)px/.exec(ctx.font);
+      if (m) {
+        const w = ctx.measureText(text).width;
+        if (w > maxWidth) {
+          const px = Math.max(minPx, parseFloat(m[1]) * (maxWidth / w));
+          ctx.font = ctx.font.replace(m[0], px.toFixed(1) + 'px');
+        }
+      }
+      ctx.fillText(text, x, y);
+    }
+
     function computeBondMetrics(bondType, enA, enB) {
       const deltaEn = Math.abs(enA - enB);
       const rawDiff = enB - enA;
@@ -1233,10 +1277,8 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           partialB = '−';
         }
       } else if (bondType === 'polar') {
-        if (Math.abs(asymmetry) < 0.08) {
-          partialA = 'δ+';
-          partialB = 'δ−';
-        } else if (asymmetry > 0) {
+        if (rawDiff >= 0) {
+          // B pulls harder, so B is δ− and A is δ+
           partialA = 'δ+';
           partialB = 'δ−';
         } else {
@@ -1418,6 +1460,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         };
 
         const handlePointerDown = (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
           const pos = getLocalPos(e);
           const s = simStateRef.current;
 
@@ -1544,19 +1587,27 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           }
         };
 
+        // A cancelled gesture (for example the browser took over a scroll) must not count as a tap
+        const handlePointerCancel = (e) => {
+          const s = simStateRef.current;
+          s.draggingAtom = null;
+          canvas.style.cursor = 'grab';
+          canvas.releasePointerCapture?.(e.pointerId);
+        };
+
         const blockScrollWhileDragging = (e) => { if (simStateRef.current.draggingAtom) e.preventDefault(); };
         canvas.addEventListener('touchmove', blockScrollWhileDragging, { passive: false });
         canvas.addEventListener('pointerdown', handlePointerDown);
         canvas.addEventListener('pointermove', handlePointerMove);
         canvas.addEventListener('pointerup', handlePointerUp);
-        canvas.addEventListener('pointercancel', handlePointerUp);
+        canvas.addEventListener('pointercancel', handlePointerCancel);
 
         return () => {
           canvas.removeEventListener('touchmove', blockScrollWhileDragging);
           canvas.removeEventListener('pointerdown', handlePointerDown);
           canvas.removeEventListener('pointermove', handlePointerMove);
           canvas.removeEventListener('pointerup', handlePointerUp);
-          canvas.removeEventListener('pointercancel', handlePointerUp);
+          canvas.removeEventListener('pointercancel', handlePointerCancel);
         };
       }, [onSetBondFormed, triggerFeedback]);
 
@@ -1586,7 +1637,20 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         let lastTime = performance.now();
         let rafId;
 
+        // Don't animate while the canvas is scrolled out of view (saves battery on phones)
+        let onScreen = true;
+        const visibilityObserver =
+          typeof IntersectionObserver !== 'undefined'
+            ? new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; }, { threshold: 0 })
+            : null;
+        if (visibilityObserver) visibilityObserver.observe(wrap);
+
         const render = (now) => {
+          if (!onScreen) {
+            lastTime = now;
+            rafId = requestAnimationFrame(render);
+            return;
+          }
           const rawDt = (now - lastTime) / 1000;
           lastTime = now;
           const dt = Math.min(rawDt, 0.05);
@@ -1613,7 +1677,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
               s.transferProgress = Math.min(1, s.transferProgress + dt * 1.25);
             }
             if (prevTransfer < 0.98 && s.transferProgress >= 0.98) {
-              const targetB = s.enB >= s.enA;
+              const targetB = ionicRoles(s).donorIsA;
               const recvPos = targetB ? s.atomPosB : s.atomPosA;
               const midX = (s.atomPosA.x + s.atomPosB.x) * 0.5 || recvPos.x;
               const ionicMsg =
@@ -1660,6 +1724,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         return () => {
           cancelAnimationFrame(rafId);
           observer.disconnect();
+          if (visibilityObserver) visibilityObserver.disconnect();
         };
       }, [triggerFeedback]);
 
@@ -1919,7 +1984,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           : s.isWaterMolecule && s.bondType === 'polar'
           ? 'Drag any H or O atom together or apart • Tap to toggle bond'
           : 'Drag either atom closer to bond or pull apart • Tap to toggle';
-      ctx.fillText(hintText, w * 0.5, h - 12);
+      fillFittedText(ctx, hintText, w * 0.5, h - 12, w - 24);
       ctx.restore();
     }
 
@@ -2031,7 +2096,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           ctx.restore();
         });
 
-        const midBottomY = (h1y + h2y) * 0.5 + 16;
+        const midBottomY = (h1y + h2y) * 0.5 + rH + 40; // below the δ+ pills so the label never overlaps them
         const dipoleLabel =
           s.level === 'elementary'
             ? 'Oxygen pulls electrons closer (δ−)'
@@ -2105,9 +2170,11 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       drawAtomCircle(ctx, h2x, h2y, rH, 'H', subH, s.atomA.color, s.hoverAtom === 'C' || s.draggingAtom === 'C');
 
       if (s.bondFormed) {
-        drawChargePill(ctx, ox, oy - rO - 20, oNeg ? 'δ−' : 'δ+', '#1D4ED8');
-        drawChargePill(ctx, h1x, h1y + rH + 18, oNeg ? 'δ+' : 'δ−', '#4F46E5');
-        drawChargePill(ctx, h2x, h2y + rH + 18, oNeg ? 'δ+' : 'δ−', '#4F46E5');
+        const oLabel = oNeg ? 'δ−' : 'δ+';
+        const hLabel = oNeg ? 'δ+' : 'δ−';
+        drawChargePill(ctx, ox, oy - rO - 20, oLabel, chargeColor(oLabel));
+        drawChargePill(ctx, h1x, h1y + rH + 18, hLabel, chargeColor(hLabel));
+        drawChargePill(ctx, h2x, h2y + rH + 18, hLabel, chargeColor(hLabel));
       }
     }
 
@@ -2126,8 +2193,19 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       const by = cy;
 
       const baseR = Math.min(34, Math.max(24, w * 0.068));
-      const rA = baseR + s.popA * 5;
-      const rB = baseR + s.popB * 5;
+      let kA = atomSizeScale(s.atomA.symbol);
+      let kB = atomSizeScale(s.atomB.symbol);
+      const ionicNow = s.bondType === 'ionic' && s.bondFormed;
+      const roles = s.bondType === 'ionic' ? ionicRoles(s) : null;
+      const pIon = ionicNow ? s.transferProgress : 0;
+      if (roles) {
+        // The cation shrinks and the anion swells as the electron(s) move across
+        const kDonor = 1 - 0.36 * pIon;
+        const kRecv = 1 + 0.45 * pIon;
+        if (roles.donorIsA) { kA *= kDonor; kB *= kRecv; } else { kA *= kRecv; kB *= kDonor; }
+      }
+      const rA = baseR * kA + s.popA * 5;
+      const rB = baseR * kB + s.popB * 5;
       s.atomPosA = { x: ax, y: ay, r: rA };
       s.atomPosB = { x: bx, y: by, r: rB };
 
@@ -2149,20 +2227,19 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       }
 
       if (s.bondFormed) {
+        ctx.save();
+        // Ionic glow fades in only once the electron(s) have actually moved
+        if (ionicNow) ctx.globalAlpha = Math.max(0, Math.min(1, (pIon - 0.6) / 0.4));
         drawChargeAura(ctx, ax, ay, rA, metrics.partialA);
         drawChargeAura(ctx, bx, by, rB, metrics.partialB);
+        ctx.restore();
       }
 
       if (s.electronView === 'cloud') {
         const skew = metrics.asymmetry;
-        const radiusA =
-          s.bondType === 'ionic' && s.bondFormed
-            ? rA * (1.55 - 0.35 * s.transferProgress)
-            : rA * (1.9 - skew * 0.42);
-        const radiusB =
-          s.bondType === 'ionic' && s.bondFormed
-            ? rB * (1.65 + 0.55 * s.transferProgress)
-            : rB * (1.9 + skew * 0.42);
+        // For ionic bonds rA and rB already shrink (cation) or swell (anion)
+        const radiusA = ionicNow ? rA * 1.55 : rA * (1.9 - skew * 0.42);
+        const radiusB = ionicNow ? rB * 1.55 : rB * (1.9 + skew * 0.42);
 
         const fillCol =
           s.bondType === 'ionic'
@@ -2224,7 +2301,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       }
 
       if (s.bondType === 'ionic' && s.bondFormed) {
-        const targetIsB = s.enB >= s.enA;
+        const targetIsB = roles.donorIsA;
         const startX = targetIsB ? ax + rA + 18 : bx - rB - 18;
         const endX = targetIsB ? bx - rB - 18 : ax + rA + 18;
 
@@ -2248,14 +2325,18 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
             : s.level === 'ug'
             ? 'Opposite charges attract!'
             : 'Electrostatic attraction';
-        ctx.fillText(ionicCaption, cx, cy + rA + 44);
+        const capY = cy + Math.max(rA, rB) + 44;
+        fillFittedText(ctx, ionicCaption, cx, capY, w - 24);
+        ctx.font = '500 10.5px Inter, sans-serif';
+        ctx.fillStyle = '#6B7280';
+        fillFittedText(ctx, 'Schematic: one pair from a crystal lattice', cx, capY + 16, w - 24);
         ctx.restore();
       }
 
       if (s.bondType === 'polar' && s.bondFormed) {
         const arrowLeft = ax + 8;
         const arrowRight = bx - 8;
-        const arrowY = cy + rA + 36;
+        const arrowY = cy + Math.max(rA, rB) + 36;
         const pointsRight = metrics.asymmetry >= 0;
         const dipoleCaption =
           s.level === 'elementary'
@@ -2289,8 +2370,20 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       drawAtomCircle(ctx, bx, by, rB, s.atomB.symbol, subB, s.atomB.color, s.hoverAtom === 'B' || s.draggingAtom === 'B');
 
       if (s.bondFormed && metrics.partialA) {
-        drawChargePill(ctx, ax, ay - rA - 22, metrics.partialA, '#BE123C');
-        drawChargePill(ctx, bx, by - rB - 22, metrics.partialB, '#1D4ED8');
+        let labelA = metrics.partialA;
+        let labelB = metrics.partialB;
+        let showPills = true;
+        if (roles) {
+          // Real ion charges (for example 2+ and 2−), shown once the electron(s) have arrived
+          const q = roles.n > 1 ? String(roles.n) : '';
+          labelA = roles.donorIsA ? q + '+' : q + '−';
+          labelB = roles.donorIsA ? q + '−' : q + '+';
+          showPills = pIon >= 0.98;
+        }
+        if (showPills) {
+          drawChargePill(ctx, ax, ay - rA - 22, labelA, chargeColor(labelA));
+          drawChargePill(ctx, bx, by - rB - 22, labelB, chargeColor(labelB));
+        }
       }
     }
 
@@ -2305,7 +2398,8 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       const orbitB = rB + 18;
 
       if (s.bondType === 'ionic') {
-        const targetIsB = s.enB >= s.enA;
+        const { donorIsA, n } = ionicRoles(s);
+        const targetIsB = donorIsA; // B receives when A donates
         const p = s.transferProgress;
 
         const donorX = targetIsB ? ax : bx;
@@ -2315,26 +2409,26 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         const donorOrbit = targetIsB ? orbitA : orbitB;
         const recvOrbit = targetIsB ? orbitB : orbitA;
 
-        const startEx = donorX + Math.cos(t * 2.2) * donorOrbit;
-        const startEy = donorY + Math.sin(t * 2.2) * donorOrbit;
-        const endAngle = t * 2.5;
-        const endEx = recvX + Math.cos(endAngle) * recvOrbit;
-        const endEy = recvY + Math.sin(endAngle) * recvOrbit;
+        const donorAtom = targetIsB ? s.atomA : s.atomB;
+        const recvAtom = targetIsB ? s.atomB : s.atomA;
 
-        const curEx = startEx + (endEx - startEx) * p;
-        const arcLift = Math.sin(p * Math.PI) * -42;
-        const curEy = startEy + (endEy - startEy) * p + arcLift;
-
-        if (s.isPlaying) {
-          pushTrailPoint(s.trails.shared[0], curEx, curEy, 12);
+        // Each of the n transferring electrons travels along its own arc
+        for (let k = 0; k < n; k++) {
+          const startAng = t * 2.2 + (k * Math.PI * 2) / Math.max(1, donorAtom.valence);
+          const endAng = t * 2.5 + (k * Math.PI * 2) / Math.max(1, recvAtom.valence + n);
+          const sx = donorX + Math.cos(startAng) * donorOrbit;
+          const sy = donorY + Math.sin(startAng) * donorOrbit;
+          const tx = recvX + Math.cos(endAng) * recvOrbit;
+          const ty = recvY + Math.sin(endAng) * recvOrbit;
+          const curEx = sx + (tx - sx) * p;
+          const curEy = sy + (ty - sy) * p + Math.sin(p * Math.PI) * (-42 - k * 12);
+          if (s.isPlaying) pushTrailPoint(s.trails.shared[k], curEx, curEy, 12);
+          drawElectronWithTrail(ctx, curEx, curEy, s.trails.shared[k], '#BE123C', 5.4);
         }
-        drawElectronWithTrail(ctx, curEx, curEy, s.trails.shared[0], '#BE123C', 5.4);
-        const nTr = Math.min((targetIsB ? s.atomA : s.atomB).valence, 8 - (targetIsB ? s.atomB : s.atomA).valence);
-        if (nTr >= 2) drawElectronDot(ctx, curEx + 10, curEy + 8, '#BE123C', 5.4);
 
-        const nT = Math.min((targetIsB ? s.atomA : s.atomB).valence, 8 - (targetIsB ? s.atomB : s.atomA).valence);
-        const countA = targetIsB ? Math.max(0, s.atomA.valence - nT) : Math.min(7, s.atomA.valence);
-        const countB = targetIsB ? Math.min(7, s.atomB.valence) : Math.max(0, s.atomB.valence - nT);
+        // Electrons that stay put: donor keeps (valence − n), receiver keeps its own valence shell
+        const countA = targetIsB ? Math.max(0, s.atomA.valence - n) : Math.min(7, s.atomA.valence);
+        const countB = targetIsB ? Math.min(7, s.atomB.valence) : Math.max(0, s.atomB.valence - n);
 
         for (let i = 0; i < countA; i++) {
           const ang = t * 1.9 + (i * Math.PI * 2) / Math.max(1, countA);
@@ -2445,12 +2539,14 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         }
       }
 
+      // Charge balance: each core contributes its valence electrons (1 per Cu⁺), so 6 or 8 electrons, not a crowd
+      const seaCount = cols * rows * Math.max(1, s.atomA.valence || 1);
       const boxX = startX - seaPad + 12;
       const boxY = startY - seaPad + 12;
       const boxW = gridW + seaPad * 2 - 24;
       const boxH = gridH + seaPad * 2 - 24;
 
-      s.seaElectrons.forEach((el, idx) => {
+      s.seaElectrons.slice(0, seaCount).forEach((el, idx) => {
         if (s.isPlaying && s.bondFormed) {
           el.u = (el.u + el.speedX * 0.014) % 1;
         }
@@ -2474,12 +2570,8 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           ? 'Outer electrons roam freely around positive metal cores'
           : s.level === 'ug'
           ? 'Outer electrons roam freely around metal cores'
-          : 'Delocalized "sea" of valence electrons across metal cations';
-      ctx.fillText(
-        metalCaption,
-        w * 0.5,
-        startY + gridH + seaPad + 20
-      );
+          : 'Delocalized "sea": one valence electron per Cu⁺ cation';
+      fillFittedText(ctx, metalCaption, w * 0.5, startY + gridH + seaPad + 20, w - 24);
       ctx.restore();
     }
 
@@ -2717,8 +2809,14 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
 
         if (bondType !== 'metallic') {
           const diff = Math.abs(nextEnA - nextEnB);
-          if (diff >= 1.7) setBondType('ionic');
-          else if (diff >= 0.5) setBondType('polar');
+          if (diff >= 1.7) {
+            // Ionic transfer only makes sense from the electron-poor atom to the electron-hungry one.
+            // If the sliders reverse that pull, show a (reversed) polar bond instead of an impossible ion pair.
+            const donorIsA = atomA.valence !== atomB.valence ? atomA.valence < atomB.valence : nextEnA <= nextEnB;
+            const donorEn = donorIsA ? nextEnA : nextEnB;
+            const recvEn = donorIsA ? nextEnB : nextEnA;
+            setBondType(donorEn < recvEn ? 'ionic' : 'polar');
+          } else if (diff >= 0.5) setBondType('polar');
           else setBondType('covalent');
         }
       };
@@ -3113,7 +3211,9 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
                         </div>
                         <div className="bg-paper rounded-lg p-2 border border-line">
                           <div className="text-muted">
-                            {level === 'elementary' ? 'Electron Pair' : level === 'ug' ? 'Electrons' : 'Bond Order'}
+                            {activePreset.bondType === 'ionic' || activePreset.bondType === 'metallic'
+                              ? (level === 'elementary' || level === 'ug' ? 'Electrons' : 'Bonding Model')
+                              : (level === 'elementary' ? 'Electron Pair' : level === 'ug' ? 'Electrons' : 'Bond Order')}
                           </div>
                           <ChemElectronPairSketch presetId={activePreset.id} />
                           <div className="font-semibold text-ink mt-0.5 leading-tight">
@@ -3122,7 +3222,15 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
                         </div>
                         <div className="bg-paper rounded-lg p-2 border border-line">
                           <div className="text-muted">
-                            {level === 'elementary' ? 'Hold Strength' : level === 'ug' ? 'Bond Strength' : 'Bond Energy'}
+                            {level === 'elementary'
+                              ? 'Hold Strength'
+                              : (level === 'high' || level === 'ug') && activePreset.bondType === 'ionic'
+                              ? 'Lattice Energy'
+                              : (level === 'high' || level === 'ug') && activePreset.bondType === 'metallic'
+                              ? 'Cohesive Energy'
+                              : level === 'ug'
+                              ? 'Bond Strength'
+                              : 'Bond Energy'}
                           </div>
                           <ChemHoldStrengthSketch presetId={activePreset.id} />
                           <div className="font-semibold text-ink mt-0.5 leading-tight">
@@ -3555,7 +3663,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           <line x1="42" y1={py(1.7)} x2="338" y2={py(1.7)} stroke="#BE123C" strokeDasharray="4 3" opacity="0.5" />
           <line x1="42" y1={py(0.5)} x2="338" y2={py(0.5)} stroke="#1D4ED8" strokeDasharray="4 3" opacity="0.5" />
           <text x="46" y={py(2.9)} fontSize="10" fill="#BE123C" fontFamily="Inter, sans-serif">IONIC</text>
-          <text x="46" y={py(1.1)} fontSize="10" fill="#1D4ED8" fontFamily="Inter, sans-serif">POLAR COVALENT</text>
+          <text x="334" y={py(1.1)} textAnchor="end" fontSize="10" fill="#1D4ED8" fontFamily="Inter, sans-serif">POLAR COVALENT</text>
           <text x="46" y={py(0.2)} fontSize="10" fill="#B45309" fontFamily="Inter, sans-serif">METALLIC</text>
           <text x="334" y={py(0.2)} textAnchor="end" fontSize="10" fill="#0F766E" fontFamily="Inter, sans-serif">COVALENT</text>
           {pts.map((p) => (
