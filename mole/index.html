@@ -4,15 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UnboringSTEM | Mole: Counting Atoms by Weighing</title>
+
+  <!-- Canonical & Search Meta -->
+  <link rel="canonical" href="https://unboringstem.pages.dev/mole" />
+  <meta name="description" content="Explore the mole as a practical counting-by-weighing bridge connecting lab balances to atoms and molecules, complete with interactive scales, Avogadro's gas law, scale comparisons, and reaction stoichiometry." />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="UnboringSTEM" />
+  <meta property="og:url" content="https://unboringstem.pages.dev/mole" />
+  <meta property="og:title" content="UnboringSTEM | Mole: Counting Atoms by Weighing" />
+  <meta property="og:description" content="Why is 6.022 × 10²³ a counting bundle rather than a magic exam number? Interactive visual simulations on molar mass, Avogadro's constant, and chemical recipes." />
+  <meta property="og:image" content="https://unboringstem.pages.dev/mole/social.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="UnboringSTEM Mole interactive module preview showing weighing scales and atomic particle counts" />
+
+  <!-- Twitter Card Meta -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://unboringstem.pages.dev/mole" />
+  <meta name="twitter:title" content="UnboringSTEM | Mole: Counting Atoms by Weighing" />
+  <meta name="twitter:description" content="Interactive visual module explaining the mole as a bridge between weighing scales and atomic counts." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/mole/social.png" />
+  <meta name="twitter:image:alt" content="UnboringSTEM Mole interactive module preview showing weighing scales and atomic particle counts" />
+
+  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181B'/%3E%3Cpath d='M16 45h32M32 17v28' stroke='%23FAF9F6' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='25' r='5.5' fill='%23D97706'/%3E%3Ccircle cx='44' cy='25' r='5.5' fill='%230284C7'/%3E%3Ccircle cx='32' cy='15' r='3.5' fill='%23059669'/%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+  <!-- Google Fonts: Fraunces, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- KaTeX for crisp mathematical & chemical notation -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -24,7 +49,7 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
@@ -173,10 +198,10 @@
         <nav aria-label="Breadcrumb" class="flex items-center gap-1.5">
           <a href="https://unboringstem.pages.dev" class="hover:text-amberAccent transition-colors font-semibold">UnboringSTEM</a>
           <span aria-hidden="true">/</span>
-          <span class="text-ink font-semibold">Mole</span>
+          <a href="https://unboringstem.pages.dev/mole" class="text-ink font-semibold hover:text-amberAccent transition-colors">Mole</a>
         </nav>
         <a href="https://unboringstem.pages.dev" class="inline-flex items-center gap-1 hover:text-ink transition-colors">
-          <span>&larr; All Modules</span>
+          <span>← All Modules</span>
         </a>
       </div>
 
@@ -192,7 +217,7 @@
 
         <!-- Quick Section Jump Pills -->
         <nav aria-label="Module Sections" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
-          <a href="#section-bridge" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-borderWarm text-ink hover:border-ink transition-colors whitespace-nowrap">1. Scale &amp; Avogadro</a>
+          <a href="#section-bridge" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-borderWarm text-ink hover:border-ink transition-colors whitespace-nowrap">1. Scale & Avogadro</a>
           <a href="#section-explorer" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-borderWarm text-ink hover:border-ink transition-colors whitespace-nowrap">2. Particle Lab</a>
           <a href="#section-magnitude" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-borderWarm text-ink hover:border-ink transition-colors whitespace-nowrap">3. Scale of $N_A$</a>
           <a href="#section-reactor" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-borderWarm text-ink hover:border-ink transition-colors whitespace-nowrap">4. Recipe Reactor</a>
@@ -235,7 +260,7 @@
           <div class="text-xs font-mono uppercase tracking-wider text-sciBlue font-semibold">2. Molar Mass Translator</div>
           <div class="font-mono text-lg sm:text-xl font-bold text-ink tabular-nums">$\text{Molar Mass} = \text{g per } 1\text{ mol}$</div>
           <p class="text-xs sm:text-sm text-muted leading-relaxed">
-            The mass in grams of one full mole bundle. Heavier atoms (like Gold at $196.97\text{ g/mol}$) weigh more per mole than light molecules (like $\text{H}_2$ at $2.02\text{ g/mol}$).
+            The mass in grams of one full mole bundle. Heavier atoms (like Gold at $196.97\text{ g/mol}$) weigh more per mole than light molecules (like $\text{H}_2$ at $2.016\text{ g/mol}$).
           </p>
         </div>
 
@@ -252,8 +277,8 @@
     <!-- SECTION 1: THE COUNTING-BY-WEIGHING BRIDGE & AVOGADRO'S STORY -->
     <section id="section-bridge" class="space-y-8 scroll-mt-28">
       <div class="max-w-3xl space-y-2">
-        <div class="text-xs font-mono uppercase tracking-wider text-amberAccent font-semibold">Part 01 · The Scale Bridge &amp; History</div>
-        <h2 class="font-serif text-3xl sm:text-4xl text-ink">The Hardware Store Secret &amp; Amedeo Avogadro</h2>
+        <div class="text-xs font-mono uppercase tracking-wider text-amberAccent font-semibold">Part 01: The Scale Bridge & History</div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink">The Hardware Store Secret & Amedeo Avogadro</h2>
         <p class="text-muted text-base sm:text-lg leading-relaxed">
           Suppose you need 50,000 tiny identical brass screws. Counting them by hand takes hours. Instead, you weigh one standard bundle (such as a dozen), weigh the bulk pile on a scale, and divide. Chemists do the exact same thing with atoms using a standardized bundle called a <strong>mole</strong>.
         </p>
@@ -265,7 +290,7 @@
         <div class="lg:col-span-7 editorial-card p-5 sm:p-7 space-y-4 bg-white">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sciBlue/10 text-sciBlue text-xs font-mono font-semibold">
-              Historical &amp; Conceptual Spotlight
+              Historical & Conceptual Spotlight
             </span>
             <span class="font-mono text-xs text-muted">Turin, Italy (1776 to 1856)</span>
           </div>
@@ -299,7 +324,7 @@
                 <strong>1 single $\text{H}_2$ molecule:</strong> Weighs only about $3.35 \times 10^{-24}\text{ g}$ (far too light for any lab balance).
               </li>
               <li class="p-2.5 rounded-xl bg-white border border-borderWarm">
-                <strong>1 mole of $\text{H}_2$ molecules:</strong> A giant bundle of $6.022 \times 10^{23}$ molecules with a total mass of <strong>2.02 grams</strong>.
+                <strong>1 mole of $\text{H}_2$ molecules:</strong> A giant bundle of $6.022 \times 10^{23}$ molecules with a total mass of about <strong>2.02 grams</strong> ($2.016\text{ g/mol}$).
               </li>
               <li class="p-2.5 rounded-xl bg-white border border-borderWarm">
                 <strong>Molecules vs. atoms:</strong> 1 mole of $\text{H}_2$ molecules contains <strong>2 moles</strong> of individual hydrogen atoms because each molecule has 2 bonded H atoms.
@@ -337,7 +362,7 @@
         <!-- Dynamic Controls Bar for Screws Mode -->
         <div id="screw-controls-bar" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-paper p-4 rounded-xl border border-borderWarm">
           <div class="md:col-span-5 text-xs sm:text-sm text-muted">
-            1 Brass Screw = <span class="font-mono font-semibold text-ink">2.50 g</span> &nbsp;|&nbsp; 1 Dozen Bundle = <span class="font-mono font-semibold text-ink">30.0 g</span>
+            1 Brass Screw = <span class="font-mono font-semibold text-ink">2.50 g</span>  |  1 Dozen Bundle = <span class="font-mono font-semibold text-ink">30.0 g</span>
           </div>
 
           <div class="md:col-span-7 flex items-center gap-4">
@@ -368,7 +393,7 @@
     <!-- SECTION 2: SCALE-TO-PARTICLE EXPLORER -->
     <section id="section-explorer" class="space-y-6 scroll-mt-28">
       <div class="max-w-3xl space-y-2">
-        <div class="text-xs font-mono uppercase tracking-wider text-emeraldAccent font-semibold">Part 02 · Macroscopic Scale to Microscopic Chamber</div>
+        <div class="text-xs font-mono uppercase tracking-wider text-emeraldAccent font-semibold">Part 02: Macroscopic Scale to Microscopic Chamber</div>
         <h2 class="font-serif text-3xl sm:text-4xl text-ink">Scale-to-Particle Explorer</h2>
         <p class="text-muted text-base sm:text-lg leading-relaxed">
           Choose any substance below and adjust the laboratory scale mass from $0.00\text{ g}$ to $250.00\text{ g}$. Watch how the same gram reading yields vastly different particle counts depending on the molar mass of each entity.
@@ -391,13 +416,13 @@
               <label for="explorer-mass-slider" class="text-xs font-mono uppercase tracking-wider text-muted">2. Laboratory Balance Mass</label>
               <span class="font-mono text-lg sm:text-xl font-bold text-emeraldAccent tabular-nums" id="explorer-mass-display">18.02 g</span>
             </div>
-            <input id="explorer-mass-slider" class="emerald-slider" type="range" min="0" max="250" step="0.05" value="18.015" oninput="updateExplorerMass(this.value)" />
+            <input id="explorer-mass-slider" class="emerald-slider" type="range" min="0" max="250" step="0.05" value="18.02" oninput="updateExplorerMass(this.value)" />
             <div class="flex justify-between text-[11px] font-mono text-muted tabular-nums">
               <span>0.00 g</span>
-              <span>62.5 g</span>
-              <span>125.0 g</span>
-              <span>187.5 g</span>
-              <span>250.0 g</span>
+              <span>62.50 g</span>
+              <span>125.00 g</span>
+              <span>187.50 g</span>
+              <span>250.00 g</span>
             </div>
           </div>
 
@@ -451,7 +476,7 @@
 
               <div class="p-4 rounded-xl bg-paper border border-borderWarm">
                 <div class="text-[11px] font-mono uppercase text-muted">3. Exact Entities</div>
-                <div id="stat-molecules" class="font-mono text-base sm:text-lg font-bold text-ink mt-1 tabular-nums">6.02 × 10²³</div>
+                <div id="stat-molecules" class="font-mono text-base sm:text-lg font-bold text-ink mt-1 tabular-nums">6.02 × 10<sup>23</sup></div>
                 <div class="text-xs font-mono text-muted mt-1">Moles × $N_A$</div>
               </div>
             </div>
@@ -467,8 +492,8 @@
             <!-- Dedicated Moles of Entities vs. Moles of Individual Atoms Breakdown Bar -->
             <div class="p-4 sm:p-5 rounded-xl bg-amberAccent/5 border border-amberAccent/30 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-mono uppercase tracking-wider text-amberAccent font-semibold">Moles of Entities vs. Moles of Individual Atoms</span>
-                <span id="stat-total-atoms" class="font-mono text-xs sm:text-sm font-bold text-amberAccent tabular-nums">3.00 mol atoms (1.81 × 10²⁴)</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-amberAccent font-semibold">Moles of Entities vs. Moles of Atoms/Ions</span>
+                <span id="stat-total-atoms" class="font-mono text-xs sm:text-sm font-bold text-amberAccent tabular-nums">3.00 mol atoms (1.81 × 10<sup>24</sup>)</span>
               </div>
 
               <p id="explorer-atom-trap-text" class="text-xs sm:text-sm text-ink/90 leading-relaxed">
@@ -488,10 +513,10 @@
     <!-- SECTION 3: HOW BIG IS AVOGADRO'S NUMBER? (LOGARITHMIC SCALE VISUALIZER) -->
     <section id="section-magnitude" class="space-y-6 scroll-mt-28">
       <div class="max-w-3xl space-y-2">
-        <div class="text-xs font-mono uppercase tracking-wider text-sciBlue font-semibold">Part 03 · Cosmic vs. Everyday Perspective</div>
+        <div class="text-xs font-mono uppercase tracking-wider text-sciBlue font-semibold">Part 03: Cosmic vs. Everyday Perspective</div>
         <h2 class="font-serif text-3xl sm:text-4xl text-ink">How Big Is Avogadro's Number?</h2>
         <p class="text-muted text-base sm:text-lg leading-relaxed">
-          Because $6.022 \times 10^{23}$ has 24 digits, human intuition struggles to picture it. Compare familiar planetary and cosmic counts against the number of molecules in just $18\text{ mL}$ of water (a bit more than a tablespoon) on the logarithmic scale ruler below.
+          Because $6.022 \times 10^{23}$ has 24 digits, human intuition struggles to picture it. Compare familiar planetary and cosmic counts against the number of molecules in just $18.02\text{ g}$ of water (about one tablespoon) on the logarithmic scale ruler below.
         </p>
       </div>
 
@@ -505,39 +530,40 @@
         <div class="space-y-3 bg-paper p-5 rounded-2xl border border-borderWarm">
           <div class="flex items-center justify-between text-xs font-mono text-muted">
             <span>Logarithmic Power-of-10 Ruler</span>
-            <span class="text-amberAccent font-semibold">Avogadro's Number = $10^{23.78}$</span>
+            <span class="text-amberAccent font-semibold">Avogadro's Number ≈ 10<sup>23.78</sup></span>
           </div>
 
           <div class="relative pt-8 pb-6">
             <!-- Base Track -->
             <div class="w-full h-3 rounded-full bg-borderWarm relative">
               <!-- Highlight Bar up to Selected Benchmark -->
-              <div id="mag-progress-bar" class="h-full rounded-full bg-sciBlue transition-all duration-300" style="width: 72%;"></div>
+              <div id="mag-progress-bar" class="h-full rounded-full bg-sciBlue transition-all duration-300" style="width: 72.6%;"></div>
 
               <!-- Fixed Avogadro Marker Pin at 23.78 / 26 = 91.46% -->
               <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style="left: 91.46%;">
                 <div class="px-2 py-0.5 rounded bg-amberAccent text-white font-mono text-[10px] font-bold whitespace-nowrap -mt-9 shadow-xs">
-                  1 Mole ($6.02 \times 10^{23}$)
+                  1 Mole (6.02 × 10<sup>23</sup>)
                 </div>
                 <div class="w-3.5 h-3.5 rounded-full bg-amberAccent border-2 border-white shadow-sm mt-1"></div>
               </div>
 
               <!-- Active Benchmark Marker Pin -->
-              <div id="mag-active-pin" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center transition-all duration-300" style="left: 72%;">
+              <div id="mag-active-pin" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center transition-all duration-300" style="left: 72.6%;">
                 <div class="w-4 h-4 rounded-full bg-sciBlue border-2 border-white shadow-md"></div>
                 <div id="mag-active-label" class="px-2 py-0.5 rounded bg-ink text-paper font-mono text-[10px] font-semibold whitespace-nowrap mt-2">
-                  $7.5 \times 10^{18}$
+                  7.5 × 10<sup>18</sup>
                 </div>
               </div>
             </div>
 
             <!-- Tick Marks -->
             <div class="relative h-5 text-[11px] font-mono text-muted mt-6 tabular-nums">
-              <span class="absolute left-0">$10^0$ (1)</span>
-              <span class="absolute -translate-x-1/2" style="left: 23.08%;">$10^6$ (Million)</span>
-              <span class="absolute -translate-x-1/2" style="left: 46.15%;">$10^{12}$ (Trillion)</span>
-              <span class="absolute -translate-x-1/2" style="left: 69.23%;">$10^{18}$</span>
-              <span class="absolute -translate-x-1/2" style="left: 92.31%;">$10^{24}$</span>
+              <span class="absolute left-0">10<sup>0</sup> (1)</span>
+              <span class="hidden sm:inline absolute -translate-x-1/2" style="left: 23.08%;">10<sup>6</sup></span>
+              <span class="absolute -translate-x-1/2" style="left: 46.15%;">10<sup>12</sup></span>
+              <span class="absolute -translate-x-1/2" style="left: 69.23%;">10<sup>18</sup></span>
+              <span class="absolute -translate-x-1/2" style="left: 92.31%;">10<sup>24</sup></span>
+              <span class="absolute right-0">10<sup>26</sup></span>
             </div>
           </div>
         </div>
@@ -546,11 +572,11 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center p-5 rounded-2xl bg-white border border-borderWarm">
           <div class="md:col-span-4 space-y-1">
             <div id="mag-card-category" class="text-xs font-mono uppercase tracking-wider text-sciBlue font-semibold">Planetary Benchmark</div>
-            <div id="mag-card-title" class="font-serif text-2xl text-ink">Grains of Sand on Earth</div>
-            <div id="mag-card-value" class="font-mono text-base font-bold text-sciBlue tabular-nums">$\approx 7.5 \times 10^{18}$ grains</div>
+            <div id="mag-card-title" class="font-serif text-2xl text-ink">Grains of Sand on All Earth Beaches</div>
+            <div id="mag-card-value" class="font-mono text-base font-bold text-sciBlue tabular-nums">≈ 7.5 × 10<sup>18</sup> grains</div>
           </div>
           <div class="md:col-span-8 text-sm sm:text-base text-ink/90 leading-relaxed border-t md:border-t-0 md:border-l border-borderWarm pt-3 md:pt-0 md:pl-5" id="mag-card-comparison">
-            There are roughly <strong>80,000 times more water molecules</strong> in just $18\text{ mL}$ of water ($1.00\text{ mole}$, a bit more than a tablespoon) than there are grains of sand on every beach and desert on Earth combined.
+            There are roughly <strong>80,000 times more water molecules</strong> in just $18.02\text{ g}$ of water ($1.00\text{ mole}$, about one tablespoon) than grains of sand on every beach and desert on Earth combined.
           </div>
         </div>
       </div>
@@ -559,7 +585,7 @@
     <!-- SECTION 4: CHEMICAL RECIPE REACTOR (2 H2 + O2 -> 2 H2O) -->
     <section id="section-reactor" class="space-y-6 scroll-mt-28">
       <div class="max-w-3xl space-y-2">
-        <div class="text-xs font-mono uppercase tracking-wider text-roseAccent font-semibold">Part 04 · Stoichiometry in Action</div>
+        <div class="text-xs font-mono uppercase tracking-wider text-roseAccent font-semibold">Part 04: Stoichiometry in Action</div>
         <h2 class="font-serif text-3xl sm:text-4xl text-ink">Chemical Recipe Reactor: Why Equal Grams Fail</h2>
         <p class="text-muted text-base sm:text-lg leading-relaxed">
           The equation $2\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O}$ is a <strong>particle-counting recipe</strong>: 2 hydrogen molecules pair with 1 oxygen molecule. Because an $\text{O}_2$ molecule ($32.00\text{ g/mol}$) is nearly 16 times heavier than an $\text{H}_2$ molecule ($2.016\text{ g/mol}$), mixing equal grams leaves huge unreacted leftovers.
@@ -574,13 +600,13 @@
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="setReactorPreset(10.0, 10.0)" class="min-h-[44px] px-4 py-2 rounded-xl bg-roseAccent/10 border border-roseAccent/30 text-roseAccent text-xs sm:text-sm font-semibold hover:bg-roseAccent/15 transition-all">
-              Equal Grams Trap (10.0 g each)
+              Equal Grams Trap (10.00 g each)
             </button>
             <button onclick="setReactorPreset(4.03, 32.00)" class="min-h-[44px] px-4 py-2 rounded-xl bg-emeraldAccent/10 border border-emeraldAccent/30 text-emeraldAccent text-xs sm:text-sm font-semibold hover:bg-emeraldAccent/15 transition-all">
-              Exact Recipe (4.03 g H₂ + 32.00 g O₂)
+              Near-Exact Recipe (4.03 g H₂ + 32.00 g O₂)
             </button>
             <button onclick="setReactorPreset(12.0, 32.00)" class="min-h-[44px] px-4 py-2 rounded-xl bg-sciBlue/10 border border-sciBlue/30 text-sciBlue text-xs sm:text-sm font-semibold hover:bg-sciBlue/15 transition-all">
-              Hydrogen Excess (12.0 g H₂ + 32.00 g O₂)
+              Hydrogen Excess (12.00 g H₂ + 32.00 g O₂)
             </button>
           </div>
         </div>
@@ -595,11 +621,11 @@
                 <label for="h2-mass-slider" class="text-sm font-semibold text-ink">Hydrogen Gas ($\text{H}_2$)</label>
               </div>
               <div class="font-mono text-sm tabular-nums">
-                <span id="h2-mass-label" class="font-bold text-sciBlue">10.0 g</span>
+                <span id="h2-mass-label" class="font-bold text-sciBlue">10.00 g</span>
                 <span class="text-muted"> (<span id="h2-mol-label">4.96</span> mol)</span>
               </div>
             </div>
-            <input id="h2-mass-slider" class="blue-slider" type="range" min="0" max="40" step="0.01" value="10" oninput="updateReactorInputs()" />
+            <input id="h2-mass-slider" class="blue-slider" type="range" min="0" max="40" step="0.01" value="10.00" oninput="updateReactorInputs()" />
             <div class="text-[11px] font-mono text-muted">Molar Mass: 2.016 g/mol (Lightweight molecules)</div>
           </div>
 
@@ -611,11 +637,11 @@
                 <label for="o2-mass-slider" class="text-sm font-semibold text-ink">Oxygen Gas ($\text{O}_2$)</label>
               </div>
               <div class="font-mono text-sm tabular-nums">
-                <span id="o2-mass-label" class="font-bold text-roseAccent">10.0 g</span>
+                <span id="o2-mass-label" class="font-bold text-roseAccent">10.00 g</span>
                 <span class="text-muted"> (<span id="o2-mol-label">0.31</span> mol)</span>
               </div>
             </div>
-            <input id="o2-mass-slider" class="rose-slider" type="range" min="0" max="80" step="0.5" value="10" oninput="updateReactorInputs()" />
+            <input id="o2-mass-slider" class="rose-slider" type="range" min="0" max="80" step="0.5" value="10.00" oninput="updateReactorInputs()" />
             <div class="text-[11px] font-mono text-muted">Molar Mass: 32.00 g/mol (Nearly 16× heavier per molecule)</div>
           </div>
         </div>
@@ -652,7 +678,7 @@
                     <span class="text-muted">Needs 2× O₂ moles</span>
                   </div>
                   <div class="w-full h-3 rounded-full bg-borderWarm overflow-hidden">
-                    <div id="bar-h2-fill" class="h-full bg-sciBlue rounded-full transition-all duration-300" style="width: 25%;"></div>
+                    <div id="bar-h2-fill" class="h-full bg-sciBlue rounded-full transition-all duration-300" style="width: 24.8%;"></div>
                   </div>
                 </div>
 
@@ -662,7 +688,7 @@
                     <span class="text-muted">Needs 0.5× H₂ moles</span>
                   </div>
                   <div class="w-full h-3 rounded-full bg-borderWarm overflow-hidden">
-                    <div id="bar-o2-fill" class="h-full bg-roseAccent rounded-full transition-all duration-300" style="width: 6%;"></div>
+                    <div id="bar-o2-fill" class="h-full bg-roseAccent rounded-full transition-all duration-300" style="width: 1.56%;"></div>
                   </div>
                 </div>
               </div>
@@ -673,7 +699,7 @@
                   <div class="text-[11px] font-mono uppercase text-emeraldAccent font-semibold">Water Produced</div>
                   <div id="reactor-water-mol" class="font-mono text-base sm:text-lg font-bold text-emeraldAccent mt-0.5 tabular-nums">0.63 mol</div>
                   <div id="reactor-water-grams" class="font-mono text-xs text-emeraldAccent/90 tabular-nums">11.26 g H₂O</div>
-                  <div id="reactor-water-count" class="font-mono text-[11px] text-emeraldAccent/80 tabular-nums">3.76 × 10²³ molecules</div>
+                  <div id="reactor-water-count" class="font-mono text-[11px] text-emeraldAccent/80 tabular-nums">3.76 × 10<sup>23</sup> molecules</div>
                 </div>
 
                 <div class="p-3 rounded-xl bg-white border border-borderWarm">
@@ -686,7 +712,7 @@
 
             <!-- Conceptual Diagnosis -->
             <div id="reactor-diagnosis" class="p-4 rounded-2xl bg-sciBlue/5 border border-sciBlue/20 text-xs sm:text-sm text-ink leading-relaxed">
-              Even though you added 10.0 g of both gases, 10.0 g of $\text{H}_2$ contains <strong>15.9 times more molecules</strong> than 10.0 g of $\text{O}_2$. Oxygen runs out first, leaving 8.74 g of hydrogen bouncing around with no oxygen partner.
+              Even though you added 10.00 g of both gases, 10.00 g of $\text{H}_2$ contains <strong>15.9 times more molecules</strong> than 10.00 g of $\text{O}_2$. Oxygen runs out first, leaving 8.74 g of hydrogen bouncing around with no oxygen partner.
             </div>
           </div>
         </div>
@@ -697,7 +723,7 @@
     <section id="section-quiz" class="space-y-6 scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div class="max-w-2xl space-y-2">
-          <div class="text-xs font-mono uppercase tracking-wider text-amberAccent font-semibold">Part 05 · Intuition Check</div>
+          <div class="text-xs font-mono uppercase tracking-wider text-amberAccent font-semibold">Part 05: Intuition Check</div>
           <h2 class="font-serif text-3xl sm:text-4xl text-ink">Test Your Physical Intuition</h2>
           <p class="text-muted text-base sm:text-lg">
             Four conceptual scenarios to lock in the difference between weighing mass and counting mole bundles.
@@ -728,7 +754,7 @@
           <span class="font-bold text-ink">UnboringSTEM</span>
         </a>
         <span>/</span>
-        <span class="font-semibold text-ink">Mole</span>
+        <a href="https://unboringstem.pages.dev/mole" class="font-semibold text-ink hover:text-amberAccent transition-colors">Mole</a>
       </div>
       <div class="font-mono text-xs tabular-nums">
         Avogadro's Constant: $N_A = 6.02214076 \times 10^{23}\text{ mol}^{-1}$
@@ -840,23 +866,26 @@
         id: 'stars',
         category: 'Astronomical Count',
         title: 'Stars in the Observable Universe',
-        valueText: '≈ 2.0 × 10²² stars',
+        valueText: '≈ 2.0 × 10<sup>22</sup> stars',
+        shortLabel: '2.0 × 10<sup>22</sup>',
         logVal: 22.30,
-        comparison: 'Even the estimated 20 billion trillion stars across all galaxies in the observable universe is roughly <strong>30 times smaller</strong> than the number of water molecules in just $18\\text{ mL}$ of water ($6.02 \\times 10^{23}$, a bit more than a tablespoon).'
+        comparison: 'Even the estimated 20 billion trillion stars across all galaxies in the observable universe is roughly <strong>30 times smaller</strong> than the number of water molecules in just $18.02\\text{ g}$ of water ($6.02 \\times 10^{23}$, about one tablespoon).'
       },
       {
         id: 'sand',
         category: 'Planetary Benchmark',
         title: 'Grains of Sand on All Earth Beaches',
-        valueText: '≈ 7.5 × 10¹⁸ grains',
+        valueText: '≈ 7.5 × 10<sup>18</sup> grains',
+        shortLabel: '7.5 × 10<sup>18</sup>',
         logVal: 18.88,
-        comparison: 'There are roughly <strong>80,000 times more water molecules</strong> in just $18\\text{ mL}$ of water ($1.00\\text{ mole}$, a bit more than a tablespoon) than grains of sand on every beach and desert on Earth combined.'
+        comparison: 'There are roughly <strong>80,000 times more water molecules</strong> in just $18.02\\text{ g}$ of water ($1.00\\text{ mole}$, about one tablespoon) than grains of sand on every beach and desert on Earth combined.'
       },
       {
         id: 'seconds',
         category: 'Cosmic Time',
         title: 'Seconds Since the Big Bang',
-        valueText: '≈ 4.35 × 10¹⁷ seconds',
+        valueText: '≈ 4.35 × 10<sup>17</sup> seconds',
+        shortLabel: '4.35 × 10<sup>17</sup>',
         logVal: 17.64,
         comparison: 'If you counted one atom every single second since the universe began 13.8 billion years ago, you would have counted less than <strong>one millionth of one mole</strong>.'
       },
@@ -864,7 +893,8 @@
         id: 'oceans',
         category: 'Hydrological Giant',
         title: 'Water Drops in All Earth Oceans',
-        valueText: '≈ 2.7 × 10²⁵ drops',
+        valueText: '≈ 2.7 × 10<sup>25</sup> drops',
+        shortLabel: '2.7 × 10<sup>25</sup>',
         logVal: 25.43,
         comparison: 'All the oceans on Earth hold roughly <strong>44 moles of water drops</strong> ($2.7 \\times 10^{25}$ drops of 0.05 mL each). Meanwhile, just one single drop of water already contains about $1.7 \\times 10^{21}$ individual $\\text{H}_2\\text{O}$ molecules.'
       }
@@ -873,32 +903,32 @@
     const QUIZ_QUESTIONS = [
       {
         id: 'q1',
-        number: 'Question 01 · Unit Literacy',
-        question: 'Hydrogen gas has a molar mass of 2.02 g/mol. What does "mol" stand for in this unit?',
+        number: 'Question 01: Unit Literacy',
+        question: 'Hydrogen gas has a molar mass of 2.016 g/mol (about 2.02 g/mol). What does "mol" stand for in this unit?',
         options: [
           { text: 'Molecule (one single H₂ particle weighs 2.02 g)', correct: false },
-          { text: 'Mole (a bundle of 6.022 × 10²³ H₂ molecules weighs 2.02 g)', correct: true },
+          { text: 'Mole (a bundle of 6.022 × 10²³ H₂ molecules weighs 2.016 g)', correct: true },
           { text: 'Molarity (concentration per liter of solution)', correct: false }
         ],
-        explanation: 'In g/mol, "mol" always means mole (6.022 × 10²³ entities). A single H₂ molecule weighs only 3.35 × 10⁻²⁴ g, while one full mole bundle weighs 2.02 g.'
+        explanation: 'In g/mol, "mol" always means mole (6.022 × 10²³ entities). A single H₂ molecule weighs only about 3.35 × 10⁻²⁴ g, while one full mole bundle weighs 2.016 g.'
       },
       {
         id: 'q2',
-        number: 'Question 02 · Avogadro’s Constant',
+        number: "Question 02: Avogadro's Constant",
         question: 'You have 55.85 g of Iron (1.00 mol) on one scale and 4.00 g of Helium gas (1.00 mol) in a balloon. Which sample contains more atoms?',
         options: [
-          { text: 'The Iron sample (because it is 14× heavier)', correct: false },
+          { text: 'The Iron sample (because it is nearly 14× heavier)', correct: false },
           { text: 'The Helium balloon (because gas atoms move faster)', correct: false },
           { text: 'Both contain the exact same number of atoms (6.022 × 10²³)', correct: true }
         ],
-        explanation: 'Avogadro’s constant (6.022 × 10²³ mol⁻¹) is a pure count, just like a dozen. 1.00 mole of Iron and 1.00 mole of Helium hold the exact same particle count; Iron atoms simply have more mass per atom.'
+        explanation: "Avogadro's constant (6.022 × 10²³ mol⁻¹) is a pure count, just like a dozen. 1.00 mole of Iron and 1.00 mole of Helium hold the exact same particle count; Iron atoms simply have more mass per atom."
       },
       {
         id: 'q3',
-        number: 'Question 03 · Equal Grams vs. Equal Moles',
-        question: 'In 2H₂ + O₂ → 2H₂O, why does mixing 10 g of H₂ with 10 g of O₂ leave most of the H₂ unreacted?',
+        number: 'Question 03: Equal Grams vs. Equal Moles',
+        question: 'In 2H₂ + O₂ → 2H₂O, why does mixing 10.00 g of H₂ with 10.00 g of O₂ leave most of the H₂ unreacted?',
         options: [
-          { text: '10 g of H₂ has nearly 16× more molecules than 10 g of O₂, so O₂ runs out first', correct: true },
+          { text: '10.00 g of H₂ has nearly 16× more molecules than 10.00 g of O₂, so O₂ runs out first', correct: true },
           { text: 'Hydrogen gas evaporates before it can collide with oxygen', correct: false },
           { text: 'Chemical reactions require twice as many grams of oxygen as hydrogen', correct: false }
         ],
@@ -906,7 +936,7 @@
       },
       {
         id: 'q4',
-        number: 'Question 04 · Molecules vs. Constituent Atoms',
+        number: 'Question 04: Molecules vs. Constituent Atoms',
         question: 'A chemist weighs out 180.16 g of Glucose (C₆H₁₂O₆), which equals 1.00 mole of glucose molecules. How many moles of individual carbon (C) atoms are in that sample?',
         options: [
           { text: '1.00 mole of C atoms', correct: false },
@@ -922,7 +952,7 @@
       if (num === 0) return '0';
       const exp = Math.floor(Math.log10(Math.abs(num)));
       const mantissa = num / Math.pow(10, exp);
-      return `${mantissa.toFixed(2)} × 10^${exp}`;
+      return `${mantissa.toFixed(2)} \\times 10^{${exp}}`;
     }
 
     function formatSciHTML(num) {
@@ -965,7 +995,7 @@
       ctx.fill();
     }
 
-    // Track canvas visibility so offscreen animations pause cleanly
+    // Track canvas visibility so offscreen animations skip draw work cleanly
     const canvasVisibility = {
       bridge: true,
       explorer: true,
@@ -992,14 +1022,14 @@
         bridgeState.gasParticlesLeft.push({
           x: 0.12 + Math.random() * 0.76,
           y: 0.15 + Math.random() * 0.72,
-          vx: (Math.random() - 0.5) * 0.022, // Faster light H2
+          vx: (Math.random() - 0.5) * 0.022,
           vy: (Math.random() - 0.5) * 0.022,
           angle: Math.random() * Math.PI * 2
         });
         bridgeState.gasParticlesRight.push({
           x: 0.12 + Math.random() * 0.76,
           y: 0.15 + Math.random() * 0.72,
-          vx: (Math.random() - 0.5) * 0.008, // Slower heavy CO2 at same T
+          vx: (Math.random() - 0.5) * 0.008,
           vy: (Math.random() - 0.5) * 0.008,
           angle: Math.random() * Math.PI * 2
         });
@@ -1071,7 +1101,7 @@
         textEl.textContent = `All three lab balances hold 1.00 mole (6.022 × 10²³ particles). Gold atoms are 16.4× heavier than Carbon atoms, so the same count registers 196.97 g instead of 12.01 g.`;
         badgeEl.textContent = `1.00 mol = 6.022 × 10²³ entities on every pan`;
       } else {
-        textEl.textContent = `Avogadro’s 1811 Law: At equal temperature (25 °C) and pressure (1 atm), 1.00 mol of light H₂ (2.02 g) and 1.00 mol of heavy CO₂ (44.01 g) occupy the exact same 24.5 L volume.`;
+        textEl.textContent = `Avogadro's 1811 Law: At equal temperature (25 °C) and pressure (1 atm), 1.00 mol of light H₂ (2.02 g) and 1.00 mol of heavy CO₂ (44.01 g) occupy the exact same 24.5 L volume.`;
         badgeEl.textContent = `Equal V, T, P = Equal Molecule Count (1.00 mol)`;
       }
     }
@@ -1138,7 +1168,7 @@
 
         // Bundles on Pan
         const cols = 5;
-        const itemW = Math.min(34, (width * 0.78) / cols);
+        const itemW = Math.min(40, (width * 0.78) / cols);
         const itemH = 22;
 
         for (let i = 0; i < bundleCount; i++) {
@@ -1160,25 +1190,25 @@
             ctx.fillText('12×', ix, iy + 0.5);
           } else if (styleType === 'carbon') {
             ctx.fillStyle = '#18181B';
-            roundRect(ctx, ix - itemW / 2, iy - itemH / 2, itemW, itemH, 6);
+            roundRect(ctx, cx - 26, panY - 34, 52, 22, 6);
             ctx.fill();
             ctx.fillStyle = '#FAF9F6';
-            ctx.font = '700 9px "JetBrains Mono", monospace';
-            ctx.fillText('1mol', ix, iy + 0.5);
+            ctx.font = '700 9.5px "JetBrains Mono", monospace';
+            ctx.fillText('1.0 mol', cx, panY - 22.5);
           } else if (styleType === 'water') {
             ctx.fillStyle = '#059669';
-            roundRect(ctx, ix - itemW / 2, iy - itemH / 2, itemW, itemH, 6);
+            roundRect(ctx, cx - 26, panY - 34, 52, 22, 6);
             ctx.fill();
             ctx.fillStyle = '#FAF9F6';
-            ctx.font = '700 9px "JetBrains Mono", monospace';
-            ctx.fillText('1mol', ix, iy + 0.5);
+            ctx.font = '700 9.5px "JetBrains Mono", monospace';
+            ctx.fillText('1.0 mol', cx, panY - 22.5);
           } else if (styleType === 'gold') {
             ctx.fillStyle = '#D97706';
-            roundRect(ctx, ix - itemW / 2, iy - itemH / 2, itemW, itemH, 6);
+            roundRect(ctx, cx - 26, panY - 34, 52, 22, 6);
             ctx.fill();
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = '700 9px "JetBrains Mono", monospace';
-            ctx.fillText('1mol', ix, iy + 0.5);
+            ctx.font = '700 9.5px "JetBrains Mono", monospace';
+            ctx.fillText('1.0 mol', cx, panY - 22.5);
           }
         }
       }
@@ -1252,7 +1282,6 @@
               drawAtomCircle(ctx, -3.5, 0, 4, '#0284C7');
               drawAtomCircle(ctx, 3.5, 0, 4, '#7DD3FC');
             } else {
-              // Linear O=C=O molecule
               drawAtomCircle(ctx, 0, 0, 5.5, '#18181B');
               drawAtomCircle(ctx, -8, 0, 5, '#E11D48');
               drawAtomCircle(ctx, 8, 0, 5, '#E11D48');
@@ -1275,7 +1304,6 @@
 
           ctx.clearRect(0, 0, W, H);
 
-          // Spring physics
           const force = -0.18 * bridgeState.springY;
           bridgeState.springV = (bridgeState.springV + force) * 0.78;
           bridgeState.springY += bridgeState.springV;
@@ -1323,7 +1351,7 @@
     // =========================================================================
     const explorerState = {
       substance: SUBSTANCES[2], // Default: Water (H2O)
-      mass: 18.015,
+      mass: 18.02,
       particles: []
     };
 
@@ -1384,43 +1412,38 @@
 
       const sub = explorerState.substance;
       const moles = mass / sub.molarMass;
-      const molecules = moles * AVOGADRO;
-      const totalAtoms = molecules * sub.atomsPerMolecule;
-      const atomMoles = moles * sub.atomsPerMolecule;
-      const particleWord = sub.ionic ? 'ions' : 'atoms';
+      const entities = moles * AVOGADRO;
+      const totalConstituents = entities * sub.atomsPerMolecule;
+      const constituentMoles = moles * sub.atomsPerMolecule;
+      const constituentWord = sub.ionic ? 'ions' : 'atoms';
 
-      // Update chamber label
       const labelEl = document.getElementById('chamber-substance-label');
       labelEl.innerHTML = `${sub.name} ($${sub.latex}$)`;
       renderMathIn(labelEl);
 
-      // Update metric cards
       document.getElementById('stat-mass').textContent = `${mass.toFixed(2)} g`;
       document.getElementById('stat-molar-mass').textContent = `@ ${sub.molarMass} g/mol`;
       document.getElementById('stat-moles').textContent = `${moles.toFixed(2)} mol`;
-      document.getElementById('stat-molecules').innerHTML = formatSciHTML(molecules);
-      document.getElementById('stat-total-atoms').innerHTML = `${atomMoles.toFixed(2)} mol ${particleWord} (${formatSciHTML(totalAtoms)})`;
+      document.getElementById('stat-molecules').innerHTML = formatSciHTML(entities);
+      document.getElementById('stat-total-atoms').innerHTML = `${constituentMoles.toFixed(2)} mol ${constituentWord} (${formatSciHTML(totalConstituents)})`;
 
-      // Update KaTeX breakdown
       const katexBox = document.getElementById('explorer-katex-box');
       katexBox.innerHTML = `
         $$n = \\frac{${mass.toFixed(2)}\\text{ g}}{${sub.molarMass}\\text{ g/mol}} = \\mathbf{${moles.toFixed(2)}\\text{ mol}}$$
-        $$N = ${moles.toFixed(2)}\\text{ mol} \\times (6.022 \\times 10^{23}\\text{ mol}^{-1}) = \\mathbf{${formatSci(molecules)}}$$
+        $$N = ${moles.toFixed(2)}\\text{ mol} \\times (6.022 \\times 10^{23}\\text{ mol}^{-1}) = \\mathbf{${formatSci(entities)}}$$
       `;
       renderMathIn(katexBox);
 
-      // Update Atom Trap Explanation
       const trapEl = document.getElementById('explorer-atom-trap-text');
       if (sub.ionic) {
-        trapEl.innerHTML = `NaCl is an ionic solid, so it has no separate molecules. The unit we count is one <strong>formula unit</strong> ($${sub.latex}$ = 1 Na⁺ + 1 Cl⁻). So <strong>${moles.toFixed(2)} mol</strong> of formula units holds <strong>${atomMoles.toFixed(2)} mol of individual ions</strong>.`;
+        trapEl.innerHTML = `NaCl is an ionic solid, so it has no separate molecules. The unit we count is one <strong>formula unit</strong> ($${sub.latex}$ = 1 Na⁺ + 1 Cl⁻). So <strong>${moles.toFixed(2)} mol</strong> of formula units holds <strong>${constituentMoles.toFixed(2)} mol of individual ions</strong>.`;
       } else if (sub.atomsPerMolecule === 1) {
-        trapEl.innerHTML = `${sub.name} ($${sub.latex}$) is counted one atom at a time (it forms a bonded solid, not separate molecules), so <strong>${moles.toFixed(2)} mol</strong> of entities equals <strong>${atomMoles.toFixed(2)} mol</strong> of individual atoms.`;
+        trapEl.innerHTML = `${sub.name} ($${sub.latex}$) is counted one atom at a time (it forms a bonded solid, not separate molecules), so <strong>${moles.toFixed(2)} mol</strong> of entities equals <strong>${constituentMoles.toFixed(2)} mol</strong> of individual atoms.`;
       } else {
-        trapEl.innerHTML = `Each $${sub.latex}$ molecule contains <strong>${sub.atomsPerMolecule} atoms</strong> (${sub.atomBreakdown}). So <strong>${moles.toFixed(2)} mol</strong> of molecules holds <strong>${atomMoles.toFixed(2)} mol of individual atoms</strong>.`;
+        trapEl.innerHTML = `Each $${sub.latex}$ molecule contains <strong>${sub.atomsPerMolecule} atoms</strong> (${sub.atomBreakdown}). So <strong>${moles.toFixed(2)} mol</strong> of molecules holds <strong>${constituentMoles.toFixed(2)} mol of individual atoms</strong>.`;
       }
       renderMathIn(trapEl);
 
-      // Populate per-element breakdown cards
       const elemGrid = document.getElementById('element-breakdown-grid');
       elemGrid.innerHTML = sub.elements.map(el => {
         const elMoles = moles * el.count;
@@ -1428,8 +1451,8 @@
         return `
           <div class="p-2.5 rounded-xl bg-white border border-borderWarm">
             <div class="flex items-center justify-between text-xs font-mono">
-              <span class="font-bold text-ink">${el.symbol} ${particleWord}</span>
-              <span class="text-muted">×${el.count}/${sub.ionic ? 'formula unit' : 'unit'}</span>
+              <span class="font-bold text-ink">${el.symbol} ${constituentWord}</span>
+              <span class="text-muted">×${el.count}/${sub.ionic ? 'unit' : 'mol'}</span>
             </div>
             <div class="font-mono text-sm font-bold text-emeraldAccent mt-0.5 tabular-nums">${elMoles.toFixed(2)} mol</div>
             <div class="font-mono text-[11px] text-muted tabular-nums">${formatSciHTML(elCount)}</div>
@@ -1441,7 +1464,6 @@
     }
 
     function syncExplorerParticles(moles) {
-      // 1 cluster = 0.05 mol (capped at 220 clusters for crisp performance)
       const targetCount = Math.min(220, Math.round(moles / 0.05));
       const arr = explorerState.particles;
 
@@ -1488,7 +1510,6 @@
           const beakerW = W - padX * 2;
           const beakerH = botY - topY;
 
-          // Beaker Background & Border
           ctx.fillStyle = '#FFFFFF';
           roundRect(ctx, padX, topY, beakerW, beakerH, 16);
           ctx.fill();
@@ -1498,7 +1519,6 @@
           roundRect(ctx, padX, topY, beakerW, beakerH, 16);
           ctx.stroke();
 
-          // Measurement ticks
           ctx.strokeStyle = '#E6E3DC';
           ctx.lineWidth = 1.5;
           for (let t = 1; t <= 4; t++) {
@@ -1540,7 +1560,6 @@
               drawAtomCircle(ctx, -r * 0.45, 0, r * 0.62, '#64748B');
               drawAtomCircle(ctx, r * 0.45, 0, r * 0.82, '#059669');
             } else if (sub.id === 'glucose') {
-              // Hexagonal ring cluster
               for (let k = 0; k < 6; k++) {
                 const ang = (k * Math.PI) / 3;
                 drawAtomCircle(ctx, Math.cos(ang) * r * 0.55, Math.sin(ang) * r * 0.55, r * 0.35, k === 0 ? '#E11D48' : '#18181B');
@@ -1603,17 +1622,16 @@
         }
       });
 
-      // Map logVal (0 to 26) to percentage
       const pct = Math.min(100, Math.max(2, (bench.logVal / 26) * 100));
       document.getElementById('mag-progress-bar').style.width = `${pct}%`;
       document.getElementById('mag-active-pin').style.left = `${pct}%`;
 
       const labelEl = document.getElementById('mag-active-label');
-      labelEl.innerHTML = bench.valueText.replace('≈ ', '');
+      labelEl.innerHTML = bench.shortLabel;
 
       document.getElementById('mag-card-category').textContent = bench.category;
       document.getElementById('mag-card-title').textContent = bench.title;
-      document.getElementById('mag-card-value').textContent = bench.valueText;
+      document.getElementById('mag-card-value').innerHTML = bench.valueText;
 
       const compEl = document.getElementById('mag-card-comparison');
       compEl.innerHTML = bench.comparison;
@@ -1654,7 +1672,6 @@
       document.getElementById('o2-mass-label').textContent = `${o2Grams.toFixed(2)} g`;
       document.getElementById('o2-mol-label').textContent = molO2.toFixed(2);
 
-      // Stoichiometry: 2 H2 + 1 O2 -> 2 H2O
       const reactionExtent = Math.min(molH2 / 2, molO2);
       const waterMol = reactionExtent * 2;
       const waterGrams = waterMol * M_H2O;
@@ -1663,7 +1680,6 @@
       const leftoverH2Mol = Math.max(0, molH2 - reactionExtent * 2);
       const leftoverO2Mol = Math.max(0, molO2 - reactionExtent);
 
-      // Update bars (scaled relative to 20 mol max visual scale)
       const h2Pct = Math.min(100, (molH2 / 20) * 100);
       const o2Pct = Math.min(100, (molO2 / 20) * 100);
       document.getElementById('bar-h2-mol').textContent = `${molH2.toFixed(2)} mol`;
@@ -1687,11 +1703,11 @@
         leftoverGrams.textContent = 'Add reactants above';
         diag.innerHTML = 'Move either slider to add Hydrogen ($\\text{H}_2$) and Oxygen ($\\text{O}_2$) molecules into the chamber.';
       } else if (Math.abs(leftoverH2Mol) < 0.02 && Math.abs(leftoverO2Mol) < 0.02) {
-        badge.textContent = 'Exact Recipe Match';
+        badge.textContent = 'Stoichiometric Match';
         badge.className = 'px-2.5 py-0.5 rounded-md bg-emeraldAccent text-white font-semibold';
-        leftoverMain.textContent = '0.00 mol';
-        leftoverGrams.textContent = 'Zero leftovers!';
-        diag.innerHTML = `<strong>Exact stoichiometric match:</strong> Every single $\\text{H}_2$ and $\\text{O}_2$ molecule found its 2:1 partner to form ${waterGrams.toFixed(2)} g of water with zero waste.`;
+        leftoverMain.textContent = `${leftoverH2Mol > leftoverO2Mol ? leftoverH2Mol.toFixed(2) + ' mol H₂' : leftoverO2Mol > 0 ? leftoverO2Mol.toFixed(2) + ' mol O₂' : '0.00 mol'}`;
+        leftoverGrams.textContent = `${leftoverH2Mol > leftoverO2Mol ? (leftoverH2Mol * M_H2).toFixed(2) + ' g left' : leftoverO2Mol > 0 ? (leftoverO2Mol * M_O2).toFixed(2) + ' g left' : 'Zero leftovers'}`;
+        diag.innerHTML = `<strong>Balanced 2:1 recipe match:</strong> Reactants combine in the 2:1 mole ratio to form ${waterGrams.toFixed(2)} g of water with virtually no waste.`;
       } else if (leftoverH2Mol > leftoverO2Mol) {
         const remG = leftoverH2Mol * M_H2;
         badge.textContent = 'Limiting Reactant: O₂';
@@ -1768,7 +1784,6 @@
 
           ctx.clearRect(0, 0, W, H);
 
-          // Subtle grid lines
           ctx.strokeStyle = 'rgba(255,255,255,0.04)';
           ctx.lineWidth = 1;
           for (let gx = 40; gx < W; gx += 40) {
@@ -1784,7 +1799,6 @@
             ctx.stroke();
           }
 
-          // Sparks
           for (let i = reactorState.sparks.length - 1; i >= 0; i--) {
             const sp = reactorState.sparks[i];
             sp.life -= 0.035;
@@ -1799,7 +1813,6 @@
             ctx.stroke();
           }
 
-          // Molecules
           reactorState.entities.forEach(ent => {
             ent.x += ent.vx;
             ent.y += ent.vy;
