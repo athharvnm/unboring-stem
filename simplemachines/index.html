@@ -2,8 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simple Machines — Unboring STEM</title>
   <meta name="description" content="An interactive, animated physics playground exploring Simple Machines, Forces, Work, Energy, and Power for Grades 5 to 9 and curious minds beyond." />
   <link rel="canonical" href="https://unboringstem.pages.dev/simplemachines" />
@@ -26,7 +25,7 @@
   <!-- Google Fonts & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -64,64 +63,24 @@
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0px #0F172A;
     }
-    input[type="range"] {
-      accent-color: #0F172A;
-      height: 8px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .nav-pill.active {
-      background-color: #0F172A;
-      color: #F8FAFC;
-      border-color: #0F172A;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* ---- Typography consistency ---- */
-    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    h1, h2, h3, .font-display { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; }
-    .font-mono, code, kbd { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    svg text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0; }
-    /* ---- Responsive / touch / a11y polish ---- */
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
-    body { min-height: 100dvh; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); padding-bottom: env(safe-area-inset-bottom); -webkit-tap-highlight-color: transparent; }
-    header.sticky { padding-top: env(safe-area-inset-top); }
-    button, a, input, select { touch-action: manipulation; }
-    svg { max-width: 100%; height: auto; -webkit-user-select: none; user-select: none; }
-    #pulley-svg, #pulley-svg * { touch-action: none; }
-    img, video, canvas { max-width: 100%; }
-    .neo-card { max-width: 100%; }
-    h1, h2, h3, p, li { overflow-wrap: anywhere; }
-    #top-nav { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
-    #top-nav > * { scroll-snap-align: center; flex-shrink: 0; }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
-    .neo-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #0F172A; }
-    .neo-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #0F172A; }
-    .neo-btn:disabled { opacity: .5; cursor: not-allowed; }
-    input[type="range"] { -webkit-appearance: none; appearance: none; background: #CBD5E1; border: 2px solid #0F172A; min-height: 12px; }
-    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #F59E0B; border: 2.5px solid #0F172A; }
-    input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #F59E0B; border: 2.5px solid #0F172A; }
-    @media (pointer: coarse) {
-      button, .neo-btn, .nav-pill { min-height: 44px; }
-      input[type="range"] { height: 14px; margin: 10px 0; }
-      input[type="range"]::-webkit-slider-thumb { width: 30px; height: 30px; }
-      input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; }
-    }
-    @media (max-width: 480px) {
-      .neo-card { box-shadow: 3px 3px 0 #0F172A; border-width: 2px; border-radius: 1rem; }
-      main, section { min-width: 0; }
-    }
     @media (min-width: 1536px) { html { font-size: 17px; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
+    /* ---- KaTeX MathML / Font Fix (prevents duplicate stacked plain-text output) ---- */
+    .katex { font-size: 1.05em; font-weight: 600; line-height: 1.3; }
+    .katex .katex-mathml {
+      position: absolute !important;
+      clip: rect(1px, 1px, 1px, 1px) !important;
+      padding: 0 !important;
+      border: 0 !important;
+      height: 1px !important;
+      width: 1px !important;
+      overflow: hidden !important;
+    }
+    .katex .katex-html { display: inline-block; }
+    .katex-display { margin: 0.25em 0 !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-200 selection:text-slate-900">
@@ -597,6 +556,17 @@
     <!-- ========================================================= -->
     <!-- SECTION 2: FORCE & SCIENTIFIC WORK LAB                    -->
     <!-- ========================================================= -->
+    <section id="work" class="scroll-mt-20 space-y-6">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-600">When Does Force Do Work?</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+          2. Force, Displacement &amp; Work (<span class="tex-render" data-tex="W = F \cdot s"></span>)
+        </h2>
+      </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ========================================================= -->
     <!-- SECTION 2: FORCE & SCIENTIFIC WORK LAB                    -->
@@ -676,7 +646,7 @@
 
           <div class="p-3 rounded-xl bg-slate-900 text-white font-mono text-xs space-y-1">
             <div class="text-amber-400 font-bold">SHADED AREA = WORK DONE</div>
-            <div id="fs-area-formula" class="text-cyan-200 overflow-x-auto"></div>
+            <div id="fs-area-formula" class="text-cyan-200 text-sm overflow-x-auto"></div>
           </div>
         </div>
       </div>
@@ -876,29 +846,6 @@
     (function () {
       'use strict';
 
-      /* rAF-driven interval: display-synced, pauses in hidden tabs, catches up after jank */
-      const _timers = new Map();
-      let _tid = 0;
-      function setInterval(fn, ms) {
-        const id = ++_tid;
-        const t = { fn, ms: Math.max(8, ms), last: performance.now(), raf: 0 };
-        const tick = (now) => {
-          if (!_timers.has(id)) return;
-          let n = 0;
-          while (now - t.last >= t.ms && n < 4) { t.last += t.ms; n++; try { t.fn(); } catch (e) { console.error(e); } if (!_timers.has(id)) return; }
-          if (now - t.last > t.ms * 4) t.last = now;
-          t.raf = requestAnimationFrame(tick);
-        };
-        _timers.set(id, t);
-        t.raf = requestAnimationFrame(tick);
-        return id;
-      }
-      function clearInterval(id) {
-        const t = _timers.get(id);
-        if (t) { cancelAnimationFrame(t.raf); _timers.delete(id); }
-      }
-      const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
       /* ============================================================
          0. KATEX HELPER FOR CLEAN MATHEMATICAL NOTATION
       ============================================================ */
@@ -908,14 +855,20 @@
           try {
             window.katex.render(latex, el, {
               throwOnError: false,
-              displayMode
+              displayMode,
+              output: 'html'
             });
             return;
           } catch (_) {
             // Fall back to plain text if KaTeX throws
           }
         }
-        el.textContent = latex;
+        el.textContent = latex
+          .replace(/\\text\{([^}]*)\}/g, '$1')
+          .replace(/\\tfrac\{1\}\{2\}/g, '½')
+          .replace(/\\times/g, '×')
+          .replace(/\\cdot/g, '·')
+          .replace(/\\quad/g, '  ');
       }
 
       function renderStaticMathElements() {
@@ -1591,7 +1544,7 @@
         const svg = document.getElementById('pulley-svg');
         if (!svg) return;
 
-        const cargoY = 215 - (liftPct * 125) / ma;
+        const cargoY = 215 - liftPct * 85;
         const handleY = 105 + liftPct * 125;
         const cargoLabel =
           cargoLoad === 100 ? '🎒 100N' : cargoLoad === 250 ? '🛵 250N' : cargoLoad === 400 ? '🎹 400N' : '🐘 600N';
@@ -1671,11 +1624,9 @@
         svg.addEventListener('pointermove', (e) => {
           if (pulleyState.dragging) updateFromClientY(e.clientY);
         });
-        const endDrag = () => { pulleyState.dragging = false; };
-        svg.addEventListener('pointerup', endDrag);
-        svg.addEventListener('pointercancel', endDrag);
-        svg.addEventListener('lostpointercapture', endDrag);
-        svg.style.touchAction = 'none';
+        svg.addEventListener('pointerup', () => {
+          pulleyState.dragging = false;
+        });
       }
 
       /* ============================================================
@@ -1689,11 +1640,6 @@
       };
 
       function updateRampLab() {
-        if (rampState.height > rampState.length * 0.9) {
-          rampState.height = Math.floor(rampState.length * 0.9 * 4) / 4;
-          const hs = document.getElementById('ramp-h-slider');
-          if (hs) hs.value = rampState.height;
-        }
         const { length, height, progress } = rampState;
         const weight = 500;
         const ma = length / height;
@@ -1711,8 +1657,8 @@
 
         const groundY = 235;
         const topX = 350;
-        const topY = groundY - height * 50;
-        const runPx = Math.sqrt(Math.max(400, (length * 50) ** 2 - (height * 50) ** 2));
+        const topY = groundY - height * 65;
+        const runPx = Math.sqrt(Math.max(100, (length * 60) ** 2 - (height * 65) ** 2));
         const botX = Math.max(40, topX - runPx);
         const angleRad = Math.atan2(topY - groundY, topX - botX);
         const angleDeg = (angleRad * 180) / Math.PI;
@@ -1724,7 +1670,7 @@
           <line x1="20" y1="${groundY}" x2="440" y2="${groundY}" stroke="#475569" stroke-width="3" />
           <rect x="${topX}" y="${topY}" width="85" height="${groundY - topY}" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.5" />
           <text x="${topX + 42}" y="${topY + 25}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="11" fill="#0F172A">h=${height}m</text>
-          <polygon points="${botX},${groundY} ${topX},${topY} ${topX},${groundY}" fill="#D97706" stroke="#0F172A" stroke-width="2.5" />
+          <polygon points="${botX},${groundY} ${topX},${topY} ${topX},${topY + 12} ${botX + 12},${groundY}" fill="#D97706" stroke="#0F172A" stroke-width="2.5" />
           <g transform="translate(${crateX}, ${crateY}) rotate(${angleDeg})">
             <rect x="-20" y="-36" width="40" height="36" rx="5" fill="#10B981" stroke="#0F172A" stroke-width="2.5" />
             <text x="0" y="-14" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="#FFFFFF">500N</text>
@@ -1740,7 +1686,7 @@
         rampState.animating = true;
         rampState.progress = 0.05;
         const timer = setInterval(() => {
-          rampState.progress += 0.035 * (0.6 + 0.4 * (1 - rampState.progress));
+          rampState.progress += 0.04;
           if (rampState.progress >= 0.95) {
             rampState.progress = 0.95;
             updateRampLab();
@@ -1957,8 +1903,7 @@
         if (sys === 'pendulum') {
           const maxAng = 0.25 + (param / 5) * 0.55;
           const ang = maxAng * damp * Math.cos(energyState.t * 2.2);
-          const curMax = Math.max(1e-4, maxAng * damp);
-          const normH = Math.min(1, (1 - Math.cos(ang)) / (1 - Math.cos(curMax)));
+          const normH = (1 - Math.cos(ang)) / (1 - Math.cos(maxAng) || 1);
           const activeMech = totalE * (damp * damp);
           pe = Math.max(0, activeMech * normH);
           ke = Math.max(0, activeMech - pe);
@@ -1979,21 +1924,19 @@
             <text x="415" y="130" text-anchor="end" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0284C7">P (Max PE)</text>
           `;
         } else if (sys === 'slide') {
-          const raw = (energyState.t * 0.32) % 1.25;
-          const cycle = Math.min(1, raw);
-          const u = Math.pow(cycle, 1.6); // starts from rest, accelerates down the curve
-          const inv = 1 - u;
-          const sx = inv * inv * 90 + 2 * inv * u * 190 + u * u * 450;
-          const sy = inv * inv * 55 + 2 * inv * u * 195 + u * u * 210;
-          // energy bars follow the ball's actual height on the track
-          const hFrac = Math.min(1, Math.max(0, (210 - sy) / 155));
-          const lost = (friction / 100) * (1 - hFrac) * totalE;
+          const cycle = (energyState.t * 0.45) % 1;
+          const hFrac = 1 - cycle;
+          const lost = (friction / 100) * cycle * totalE;
           pe = totalE * hFrac;
           ke = Math.max(0, totalE - pe - lost);
           th = lost;
 
-          const dx = 2 * inv * (190 - 90) + 2 * u * (450 - 190);
-          const dy = 2 * inv * (195 - 55) + 2 * u * (210 - 195);
+          const inv = 1 - cycle;
+          const sx = inv * inv * 90 + 2 * inv * cycle * 190 + cycle * cycle * 450;
+          const sy = inv * inv * 55 + 2 * inv * cycle * 195 + cycle * cycle * 210;
+
+          const dx = 2 * inv * (190 - 90) + 2 * cycle * (450 - 190);
+          const dy = 2 * inv * (195 - 55) + 2 * cycle * (210 - 195);
           const slopeDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
 
           svg.innerHTML = `
@@ -2011,14 +1954,12 @@
             <text x="440" y="190" text-anchor="end" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#059669">Bottom: v = √(2gh)</text>
           `;
         } else {
-          const launched = energyState.springLaunched;
-          const rel = launched ? 1 - Math.min(1, energyState.springPhase / 0.3) : 1;
-          const fly = launched ? Math.max(0, energyState.springPhase - 0.3) / 0.7 : 0;
-          const springLen = 175 - (param / 5) * rel * 95;
-          const ballX = 65 + springLen + fly * 240;
-          const lost = launched ? (friction / 100) * fly * totalE : 0;
-          pe = totalE * rel * rel;
-          ke = Math.max(0, totalE - pe - lost);
+          const comp = energyState.springLaunched ? 1 - energyState.springPhase : param / 5;
+          const springLen = 175 - comp * 95;
+          const ballX = 65 + springLen + (energyState.springLaunched ? energyState.springPhase * 240 : 0);
+          const lost = energyState.springLaunched ? (friction / 100) * energyState.springPhase * totalE : 0;
+          pe = energyState.springLaunched ? 0 : totalE;
+          ke = energyState.springLaunched ? Math.max(0, totalE - lost) : 0;
           th = lost;
 
           const coils = 10;
@@ -2189,7 +2130,7 @@
           s1Min: 2.0, s1Max: 8.0, s1Step: 0.5, s1Init: 5.0, s1Unit: 'm',
           s2Min: 0.5, s2Max: 3.0, s2Step: 0.25, s2Init: 1.0, s2Unit: 'm',
           loadN: 500,
-          calcMA: (a, b) => a / Math.min(b, a * 0.9),
+          calcMA: (a, b) => Math.max(1, a / b),
           formulaLatex: '\\text{MA} = \\frac{L}{h} \\quad \\text{and} \\quad F_{\\text{ramp}} = W \\frac{h}{L} = W\\sin\\theta',
           eqExplain: 'L is the distance along the ramp and h is the vertical height gained. A gentle 5 m ramp reaching 1 m high has MA = 5, cutting push force to 1/5 of the weight (plus any friction).',
           examples: 'Everyday examples: Wheelchair ramps, truck loading ramps, mountain switchbacks, playground slides.',
@@ -2315,161 +2256,135 @@
         if (!svg) return;
 
         let art = '';
-        const T = (x, y, s, c = '#0F172A', z = 11, a = 'middle') =>
-          `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="800" fill="${c}">${s}</text>`;
-        const ARR = (x1, y1, x2, y2, c = '#EF4444') => {
-          const a = Math.atan2(y2 - y1, x2 - x1);
-          const hx = (da) => x2 - 11 * Math.cos(a + da);
-          const hy = (da) => y2 - 11 * Math.sin(a + da);
-          return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round" /><polygon points="${x2},${y2} ${hx(0.45)},${hy(0.45)} ${hx(-0.45)},${hy(-0.45)}" fill="${c}" />`;
-        };
-        const STK = 'stroke="#0F172A" stroke-width="2.5"';
-
         if (key === 'lever') {
-          /* exact scale: arm px = metres x 85, so drawn ratio equals MA */
-          const k = 85, fx = 250, fy = 190;
-          const ea = s1 * k, la = s2 * k;
-          const A = (osc - 0.5) * 2 * Math.min(0.26, Math.asin(Math.min(0.9, 34 / Math.max(ea, la))));
-          const c = Math.cos(A), sn = Math.sin(A);
-          const ex = fx + ea * c, ey = fy + ea * sn, lx = fx - la * c, ly = fy - la * sn;
+          const fx = 250;
+          const fy = 185;
+          const eaPx = Math.min(260, Math.max(70, (s1 / 3) * 250));
+          const laPx = Math.min(190, Math.max(55, (s2 / 2) * 180));
+          const tiltDeg = (osc - 0.5) * 24;
+          const loadLift = (0.5 - osc) * 26;
+
           art = `
-            <line x1="30" y1="226" x2="550" y2="226" stroke="#64748B" stroke-width="3" />
-            <polygon points="${fx - 24},226 ${fx + 24},226 ${fx},${fy + 4}" fill="#64748B" ${STK} />
-            <line x1="${lx}" y1="${ly}" x2="${ex}" y2="${ey}" stroke="#334155" stroke-width="12" stroke-linecap="round" />
-            <circle cx="${fx}" cy="${fy}" r="5" fill="#F59E0B" ${STK} />
-            <rect x="${lx - 20}" y="${ly - 36}" width="40" height="30" rx="5" fill="#10B981" ${STK} />
-            ${T(lx, ly - 15, `${loadN}N`, '#FFFFFF', 10)}
-            ${ARR(ex, ey - 46, ex, ey - 9)}
-            ${T(ex, ey - 54, `E = ${effortN.toFixed(0)} N`, '#DC2626', 11)}
-            ${T(fx, 248, `Effort arm ${s1} m  •  Load arm ${s2} m`)}`;
+            <line x1="30" y1="220" x2="550" y2="220" stroke="#64748B" stroke-width="3" />
+            <polygon points="${fx - 22},220 ${fx + 22},220 ${fx},${fy + 6}" fill="#64748B" stroke="#0F172A" stroke-width="2.5" />
+            <g transform="translate(${fx}, ${fy}) rotate(${tiltDeg})">
+              <rect x="${-laPx}" y="-6" width="${laPx + eaPx}" height="12" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2" />
+              <circle cx="${-laPx + 14}" cy="-18" r="14" fill="#10B981" stroke="#0F172A" stroke-width="2" />
+              <text x="${-laPx + 14}" y="-14" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="800" fill="#FFFFFF">L</text>
+              <line x1="${eaPx - 14}" y1="-34" x2="${eaPx - 14}" y2="-10" stroke="#EF4444" stroke-width="4" />
+              <polygon points="${eaPx - 14},-6 ${eaPx - 20},-16 ${eaPx - 8},-16" fill="#EF4444" />
+              <text x="${eaPx - 14}" y="-40" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="800" fill="#DC2626">E (${effortN.toFixed(0)}N)</text>
+            </g>
+            <text x="${fx}" y="242" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0F172A">Fulcrum F • d_E=${s1}m, d_L=${s2}m • Lift Δy≈${Math.abs(loadLift).toFixed(0)}px</text>
+          `;
         } else if (key === 'wheel') {
-          /* rope winds on the axle: load rise = r x angle, effort travel = R x angle */
-          const k = 1.4, cx = 210, cy = 100;
-          const R = s1 * k, r = s2 * k;
-          const th = osc * Math.min(4 * Math.PI, 85 / R);
-          const loadTop = 190 - r * th, effY = cy + 30 + R * th;
-          let spokes = '';
-          for (let i = 0; i < 3; i++) spokes += `<line x1="${-R}" y1="0" x2="${R}" y2="0" stroke="#475569" stroke-width="3" transform="rotate(${i * 60})" />`;
+          const cx = 210;
+          const cy = 135;
+          const rWheel = Math.min(82, Math.max(36, s1 * 1.55));
+          const rAxle = Math.min(28, Math.max(10, s2 * 1.25));
+          const deg = (p * 180) / Math.PI;
+          const ropeLen = 50 + osc * 55;
+
           art = `
-            <rect x="80" y="8" width="260" height="9" rx="4" fill="#334155" />
-            <line x1="110" y1="17" x2="110" y2="${cy}" stroke="#0F172A" stroke-width="4" />
-            <line x1="310" y1="17" x2="310" y2="${cy}" stroke="#0F172A" stroke-width="4" />
-            <line x1="110" y1="${cy}" x2="310" y2="${cy}" stroke="#94A3B8" stroke-width="5" />
-            <line x1="${cx + r}" y1="${cy}" x2="${cx + r}" y2="${loadTop}" stroke="#0284C7" stroke-width="3.5" />
-            <rect x="${cx + r - 22}" y="${loadTop}" width="44" height="34" rx="6" fill="#F59E0B" ${STK} />
-            ${T(cx + r, loadTop + 21, `${loadN}N`, '#0F172A', 10)}
-            <line x1="${cx - R}" y1="${cy}" x2="${cx - R}" y2="${effY}" stroke="#EF4444" stroke-width="3.5" />
-            <circle cx="${cx - R}" cy="${effY + 12}" r="12" fill="#EF4444" ${STK} />
-            ${T(cx - R, effY + 16, 'E', '#FFFFFF', 11)}
-            <g transform="translate(${cx}, ${cy}) rotate(${-(th * 180) / Math.PI})">
-              <circle r="${R}" fill="rgba(226,232,240,.55)" stroke="#0F172A" stroke-width="6" />
-              ${spokes}
-              <circle cx="${R - 7}" cy="0" r="3.5" fill="#F59E0B" />
+            <rect x="75" y="24" width="270" height="10" rx="4" fill="#334155" />
+            <line x1="120" y1="34" x2="120" y2="${cy}" stroke="#0F172A" stroke-width="4" />
+            <line x1="300" y1="34" x2="300" y2="${cy}" stroke="#0F172A" stroke-width="4" />
+            <line x1="${cx + rAxle}" y1="${cy}" x2="${cx + rAxle}" y2="${cy + ropeLen}" stroke="#0284C7" stroke-width="4" />
+            <rect x="${cx + rAxle - 18}" y="${cy + ropeLen}" width="36" height="32" rx="6" fill="#F59E0B" stroke="#0F172A" stroke-width="2" />
+            <text x="${cx + rAxle}" y="${cy + ropeLen + 20}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="800" fill="#0F172A">${loadN}N</text>
+            <g transform="translate(${cx}, ${cy}) rotate(${deg})">
+              <circle cx="0" cy="0" r="${rWheel}" fill="none" stroke="#0F172A" stroke-width="7" />
+              <line x1="${-rWheel}" y1="0" x2="${rWheel}" y2="0" stroke="#475569" stroke-width="3" />
+              <line x1="0" y1="${-rWheel}" x2="0" y2="${rWheel}" stroke="#475569" stroke-width="3" />
+              <circle cx="0" cy="0" r="${rAxle}" fill="#94A3B8" stroke="#0F172A" stroke-width="2.5" />
             </g>
-            <circle cx="${cx}" cy="${cy}" r="${Math.max(r, 4)}" fill="#94A3B8" ${STK} />
-            ${T(440, 90, `Wheel R = ${s1} cm`)}${T(440, 112, `Axle r = ${s2} cm`, '#0284C7')}
-            ${T(440, 140, `Rim effort = ${effortN.toFixed(0)} N`, '#DC2626')}
-            ${T(440, 162, 'Rim moves R/r × further', '#475569', 10)}`;
+            <text x="430" y="95" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0F172A">Wheel R = ${s1} cm</text>
+            <text x="430" y="116" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0284C7">Axle r = ${s2} cm</text>
+            <text x="430" y="145" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="800" fill="#DC2626">Rim Effort = ${effortN.toFixed(0)} N</text>
+          `;
         } else if (key === 'pulley') {
-          /* n strands support the moving block; hand pulls n x the load's rise */
-          const n = Math.round(s1), d = 30, x0 = 150, r = d / 2, topC = 62;
-          const hmax = Math.min(80 / n, 70), rise = osc * hmax, pull = rise * n, movC = 172 - rise;
-          const xs = Array.from({ length: n }, (_, i) => x0 + i * d);
-          const up = (i) => (n - 1 - i) % 2 === 0;
-          let rope = '', tops = [], bots = [];
-          for (let i = 0; i < n; i++) {
-            const a = up(i) ? movC : topC, b = up(i) ? topC : movC;
-            if (i === 0) rope += `M ${xs[0]} ${a} `;
-            else {
-              const atTop = up(i - 1);
-              rope += `A ${r} ${r} 0 0 ${atTop ? 1 : 0} ${xs[i]} ${a} `;
-              (atTop ? tops : bots).push(xs[i - 1] + r);
-            }
-            rope += `L ${xs[i]} ${b} `;
+          const strands = Math.round(s1);
+          const loadY = 185 - osc * 65;
+          const movY = loadY - 26;
+          let lines = '';
+          for (let i = 0; i < strands; i++) {
+            const lx = 175 + i * 24;
+            lines += `<line x1="${lx}" y1="45" x2="${lx}" y2="${movY}" stroke="#0284C7" stroke-width="3.5" />`;
           }
-          const hx = xs[n - 1] + d, handY = 118 + pull;
-          tops.push(xs[n - 1] + r);
-          rope += `A ${r} ${r} 0 0 1 ${hx} ${topC} L ${hx} ${handY}`;
-          const sheave = (x, y, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${STK} /><circle cx="${x}" cy="${y}" r="3" fill="#0F172A" />`;
-          const cxm = x0 + ((n - 1) * d) / 2;
           art = `
-            <rect x="${x0 - 30}" y="10" width="${(n + 1) * d + 40}" height="10" rx="4" fill="#334155" />
-            ${up(0) ? '' : `<line x1="${xs[0]}" y1="20" x2="${xs[0]}" y2="${topC}" stroke="#0284C7" stroke-width="3.5" /><circle cx="${xs[0]}" cy="20" r="4" fill="#0F172A" />`}
-            ${tops.map((x) => `<line x1="${x}" y1="20" x2="${x}" y2="${topC}" stroke="#0F172A" stroke-width="3" />${sheave(x, topC, '#CBD5E1')}`).join('')}
-            <rect x="${x0 - 10}" y="${movC - 9}" width="${(n - 1) * d + 20}" height="18" rx="6" fill="#94A3B8" ${STK} />
-            ${bots.map((x) => sheave(x, movC, '#E2E8F0')).join('')}
-            <path d="${rope}" fill="none" stroke="#0284C7" stroke-width="3.5" stroke-linejoin="round" />
-            <line x1="${cxm}" y1="${movC + 9}" x2="${cxm}" y2="${movC + 30}" stroke="#0F172A" stroke-width="3.5" />
-            <rect x="${cxm - 40}" y="${movC + 30}" width="80" height="36" rx="6" fill="#F59E0B" ${STK} />
-            ${T(cxm, movC + 53, `${loadN} N`)}
-            <circle cx="${hx}" cy="${handY + 10}" r="10" fill="#EF4444" ${STK} />
-            ${ARR(hx, handY + 24, hx, handY + 52)}
-            ${T(hx + 14, handY + 70, `Pull ${effortN.toFixed(0)} N`, '#DC2626', 11, 'start')}
-            ${T(x0 - 14, (topC + movC) / 2, `${(loadN / n).toFixed(0)} N/strand`, '#0E7490', 9, 'end')}
-            ${T(470, 100, `${n} supporting strand${n > 1 ? 's' : ''}`, '#0284C7')}
-            ${T(470, 122, `Hand moves ${n}× the load`, '#475569', 10)}`;
+            <rect x="130" y="20" width="220" height="10" rx="4" fill="#334155" />
+            <circle cx="290" cy="45" r="16" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.5" />
+            ${lines}
+            <rect x="165" y="${movY - 10}" width="${Math.max(44, strands * 24)}" height="20" rx="8" fill="#94A3B8" stroke="#0F172A" stroke-width="2" />
+            <rect x="172" y="${loadY}" width="76" height="36" rx="6" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5" />
+            <text x="210" y="${loadY + 22}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="800" fill="#0F172A">${loadN}N</text>
+            <line x1="306" y1="45" x2="385" y2="${95 + osc * 65}" stroke="#EF4444" stroke-width="4" />
+            <text x="415" y="120" font-family="JetBrains Mono" font-size="11" font-weight="800" fill="#DC2626">Pull: ${effortN.toFixed(0)}N</text>
+            <text x="415" y="142" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0284C7">${strands} Strands</text>
+          `;
         } else if (key === 'plane') {
-          const kp = 40, g = 222, topX = 430;
-          const eh = Math.min(s2, s1 * 0.9), Lpx = s1 * kp, hpx = eh * kp;
-          const botX = topX - Math.sqrt(Lpx * Lpx - hpx * hpx), topY = g - hpx;
-          const deg = (Math.atan2(topY - g, topX - botX) * 180) / Math.PI;
-          const bx = botX + (topX - botX) * osc, by = g + (topY - g) * osc;
+          const groundY = 220;
+          const topX = 430;
+          const topY = groundY - Math.min(145, s2 * 45);
+          const runPx = Math.min(340, Math.max(120, s1 * 42));
+          const botX = topX - runPx;
+          const deg = (Math.atan2(topY - groundY, topX - botX) * 180) / Math.PI;
+          const bx = botX + (topX - botX) * osc;
+          const by = groundY + (topY - groundY) * osc;
+
           art = `
-            <line x1="30" y1="${g}" x2="540" y2="${g}" stroke="#475569" stroke-width="3" />
-            <rect x="${topX}" y="${topY}" width="85" height="${g - topY}" fill="#E2E8F0" ${STK} />
-            <polygon points="${botX},${g} ${topX},${topY} ${topX},${g}" fill="#D97706" ${STK} />
+            <line x1="30" y1="${groundY}" x2="540" y2="${groundY}" stroke="#475569" stroke-width="3" />
+            <rect x="${topX}" y="${topY}" width="85" height="${groundY - topY}" fill="#E2E8F0" stroke="#0F172A" stroke-width="2" />
+            <polygon points="${botX},${groundY} ${topX},${topY} ${topX},${topY + 10} ${botX + 10},${groundY}" fill="#D97706" stroke="#0F172A" stroke-width="2" />
             <g transform="translate(${bx}, ${by}) rotate(${deg})">
-              <rect x="-18" y="-30" width="36" height="30" rx="5" fill="#10B981" ${STK} />
-              ${T(0, -11, `${loadN}N`, '#FFFFFF', 9)}
-              ${ARR(-52, -15, -22, -15)}
+              <rect x="-18" y="-30" width="36" height="30" rx="5" fill="#10B981" stroke="#0F172A" stroke-width="2" />
+              <text x="0" y="-11" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="800" fill="#FFFFFF">${loadN}N</text>
             </g>
-            ${T(120, 50, `Ramp push = ${effortN.toFixed(0)} N`, '#DC2626')}
-            ${T(120, 70, `L = ${s1} m, h = ${eh} m`, '#0F172A', 10)}`;
+            <text x="120" y="65" font-family="JetBrains Mono" font-size="11" font-weight="800" fill="#DC2626">Ramp Push = ${effortN.toFixed(0)} N</text>
+            <text x="120" y="86" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0F172A">L = ${s1}m, h = ${s2}m</text>
+          `;
         } else if (key === 'wedge') {
-          /* wedge sides pass exactly through the crack edges: halves touch until driven */
-          const k = 6.5, logTop = 135, logBot = 235, cx = 290;
-          const lenH = s1 * k, halfW = (s2 * k) / 2;
-          const dep = osc * Math.min(lenH * 0.8, 90), gap = halfW * (dep / lenH);
-          const tipY = logTop + dep, wTop = tipY - lenH;
+          const splitGap = osc * Math.min(48, s2 * 11);
+          const wedgeY = 55 + osc * 55;
+          const halfW = Math.min(46, Math.max(14, s2 * 8.5));
+          const lenH = Math.min(125, Math.max(60, s1 * 9));
+
           art = `
-            <line x1="120" y1="${logBot}" x2="460" y2="${logBot}" stroke="#475569" stroke-width="3" />
-            <polygon points="${190 - gap},${logTop} ${cx - gap},${logTop} ${cx},${tipY} ${cx},${logBot} ${190 - gap},${logBot}" fill="#B45309" ${STK} stroke-linejoin="round" />
-            <polygon points="${cx + gap},${logTop} ${390 + gap},${logTop} ${390 + gap},${logBot} ${cx},${logBot} ${cx},${tipY}" fill="#92400E" ${STK} stroke-linejoin="round" />
-            <polygon points="${cx - halfW},${wTop} ${cx + halfW},${wTop} ${cx},${tipY}" fill="#CBD5E1" ${STK} stroke-linejoin="round" />
-            ${ARR(cx, Math.max(20, wTop - 26), cx, wTop + 1)}
-            ${T(cx, 13, `Drive effort ${effortN.toFixed(0)} N`, '#DC2626', 10)}
-            ${gap > 2 ? ARR(178 - gap, 185, 150 - gap, 185, '#0284C7') + ARR(402 + gap, 185, 430 + gap, 185, '#0284C7') : ''}
-            ${T(480, 150, 'Wood resists', '#0F172A', 10)}${T(480, 168, `${loadN} N`, '#B45309')}`;
+            <rect x="${245 - splitGap}" y="95" width="42" height="130" rx="6" fill="#B45309" stroke="#0F172A" stroke-width="2.5" />
+            <rect x="${305 + splitGap}" y="95" width="42" height="130" rx="6" fill="#92400E" stroke="#0F172A" stroke-width="2.5" />
+            <polygon points="${290 - halfW},${wedgeY} ${290 + halfW},${wedgeY} 290,${wedgeY + lenH}" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.5" />
+            <line x1="290" y1="22" x2="290" y2="${wedgeY - 4}" stroke="#EF4444" stroke-width="4" />
+            <polygon points="290,${wedgeY} 284,${wedgeY - 10} 296,${wedgeY - 10}" fill="#EF4444" />
+            <text x="290" y="16" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="800" fill="#DC2626">↓ Drive Effort ${effortN.toFixed(0)} N</text>
+            <text x="455" y="140" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0F172A">Split Resistance</text>
+            <text x="455" y="158" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="800" fill="#B45309">${loadN} N</text>
+          `;
         } else {
-          /* screw: turning the head advances it by one pitch per turn; threads are fixed to the wood */
-          const pitchPx = s2 * 5, turns = osc * 3, th = turns * 2 * Math.PI;
-          const woodTop = 160, len = 105, sx = 290, sw = 17, ob = 0.22;
-          const hb = woodTop - len + turns * pitchPx, tipY = hb + len, hTop = hb - 12;
-          const arm = s1 * 4.5, cs = Math.cos(th), sn = Math.sin(th);
-          let thr = '';
-          for (let j = -14; j < 10; j++) {
-            const y = woodTop + j * pitchPx;
-            thr += `<line x1="${sx - sw}" y1="${y + pitchPx * 0.3}" x2="${sx + sw}" y2="${y - pitchPx * 0.3}" stroke="#475569" stroke-width="2.5" />`;
+          const turns = p / (Math.PI * 2);
+          const riseY = turns * Math.min(45, s2 * 10);
+          const deg = (p * 180) / Math.PI;
+          const armPx = Math.min(95, Math.max(35, s1 * 4));
+
+          let threads = '';
+          for (let i = 0; i < 6; i++) {
+            const ty = 120 - riseY + i * 16;
+            threads += `<line x1="255" y1="${ty}" x2="325" y2="${ty + 6}" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" />`;
           }
-          const bx1 = sx - arm * cs, by1 = hTop - arm * ob * sn, bx2 = sx + arm * cs, by2 = hTop + arm * ob * sn;
-          const vx = -sn, vy = ob * cs, vl = Math.hypot(vx, vy);
+
           art = `
-            <rect x="170" y="${woodTop}" width="240" height="85" rx="4" fill="#B45309" ${STK} />
-            <clipPath id="six-sc"><polygon points="${sx - sw},${hb} ${sx + sw},${hb} ${sx + sw},${tipY - 16} ${sx},${tipY} ${sx - sw},${tipY - 16}" /></clipPath>
-            <polygon points="${sx - sw},${hb} ${sx + sw},${hb} ${sx + sw},${tipY - 16} ${sx},${tipY} ${sx - sw},${tipY - 16}" fill="#E2E8F0" />
-            <g clip-path="url(#six-sc)">${thr}</g>
-            <polygon points="${sx - sw},${hb} ${sx + sw},${hb} ${sx + sw},${tipY - 16} ${sx},${tipY} ${sx - sw},${tipY - 16}" fill="none" ${STK} stroke-linejoin="round" />
-            <rect x="170" y="${woodTop}" width="240" height="85" rx="4" fill="rgba(180,83,9,.5)" />
-            <rect x="${sx - 30}" y="${hTop}" width="60" height="12" fill="#94A3B8" ${STK} />
-            <ellipse cx="${sx}" cy="${hTop}" rx="30" ry="9" fill="#CBD5E1" ${STK} />
-            <line x1="${sx - 24 * cs}" y1="${hTop - 7 * sn}" x2="${sx + 24 * cs}" y2="${hTop + 7 * sn}" stroke="#0F172A" stroke-width="4" stroke-linecap="round" />
-            <ellipse cx="${sx}" cy="${hTop}" rx="${arm}" ry="${arm * ob}" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4" />
-            <line x1="${bx1}" y1="${by1}" x2="${bx2}" y2="${by2}" stroke="#EF4444" stroke-width="5" stroke-linecap="round" />
-            <circle cx="${bx1}" cy="${by1}" r="6" fill="#F59E0B" ${STK} /><circle cx="${bx2}" cy="${by2}" r="${sn > 0 ? 8 : 6}" fill="#F59E0B" ${STK} />
-            ${ARR(bx2, by2, bx2 + (vx / vl) * 26, by2 + (vy / vl) * 26)}
-            ${T(470, 85, `Effort ≈ ${effortN.toFixed(1)} N`, '#DC2626', 10)}
-            ${T(470, 106, `Pitch p = ${s2} mm`, '#0284C7', 10)}
-            ${T(470, 127, `${turns.toFixed(1)} turns → ${(turns * s2).toFixed(1)} mm in`, '#475569', 10)}`;
+            <line x1="120" y1="220" x2="460" y2="220" stroke="#475569" stroke-width="3" />
+            <rect x="240" y="185" width="100" height="35" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2" />
+            <rect x="262" y="${110 - riseY}" width="56" height="80" fill="#CBD5E1" stroke="#0F172A" stroke-width="2" />
+            ${threads}
+            <rect x="220" y="${88 - riseY}" width="140" height="22" rx="5" fill="#10B981" stroke="#0F172A" stroke-width="2.5" />
+            <text x="290" y="${103 - riseY}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="800" fill="#FFFFFF">Load ${loadN}N</text>
+            <g transform="translate(290, ${115 - riseY}) rotate(${deg})">
+              <line x1="${-armPx}" y1="0" x2="${armPx}" y2="0" stroke="#EF4444" stroke-width="5" stroke-linecap="round" />
+              <circle cx="${armPx}" cy="0" r="7" fill="#F59E0B" stroke="#0F172A" stroke-width="2" />
+            </g>
+            <text x="455" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="800" fill="#DC2626">Effort ≈ ${effortN.toFixed(1)} N</text>
+            <text x="455" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0284C7">Pitch p = ${s2} mm</text>
+          `;
         }
 
         svg.innerHTML = art;
@@ -2782,20 +2697,10 @@
         initPonderAndQuiz();
         initScrollSpy();
 
-        const live = { energy: true, six: true };
-        if ('IntersectionObserver' in window) {
-          const io = new IntersectionObserver((entries) => {
-            entries.forEach((en) => { live[en.target.dataset.live] = en.isIntersecting; });
-          }, { rootMargin: '120px' });
-          [['energy-svg', 'energy'], ['six-svg', 'six']].forEach(([id, k]) => {
-            const el = document.getElementById(id);
-            if (el) { el.dataset.live = k; io.observe(el); }
-          });
-        }
         setInterval(() => {
-          if (live.energy) updateEnergyFrame();
-          if (live.six) updateSixStudioFrame();
-        }, 33);
+          updateEnergyFrame();
+          updateSixStudioFrame();
+        }, 32);
       }
 
       if (document.readyState === 'loading') {
