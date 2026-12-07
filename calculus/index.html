@@ -244,12 +244,9 @@
         </p>
 
         <div class="flex flex-wrap gap-2.5 pt-1">
-          <a href="#decoder-zoom" class="px-4 py-2.5 rounded-xl bg-ink text-paper text-sm font-semibold hover:bg-zinc-800 transition shadow-sm">
+          <a href="#zoom-lab" class="px-4 py-2.5 rounded-xl bg-ink text-paper text-sm font-semibold hover:bg-zinc-800 transition shadow-sm">
             Start Zooming In →
           </a>
-          <button id="btn-zeno-play" type="button" class="px-4 py-2.5 rounded-xl bg-card border border-line text-ink text-sm font-semibold hover:bg-line/50 transition">
-            ▶ Play Zeno’s Arrow
-          </button>
           <button type="button" data-eli5="zeno" class="px-3.5 py-2.5 rounded-xl bg-amber/15 hover:bg-amber/25 border border-amber/30 text-amber text-xs font-bold transition">
             🧸 ELI5: Instant Speed
           </button>
@@ -291,7 +288,8 @@
 
         <canvas id="zeno-canvas" class="h-24 sm:h-28 rounded-xl bg-white border border-line scrub-cursor"></canvas>
 
-        <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <button id="btn-zeno-play" type="button" class="px-3 py-1.5 rounded-lg bg-ink text-paper text-xs font-semibold hover:bg-zinc-800 transition shrink-0 sm:w-32 shadow-sm">▶ Play Arrow</button>
           <span class="font-mono text-[11px] text-muted shrink-0">Scrub Flight:</span>
           <input id="zeno-slider" type="range" min="0" max="1" step="0.01" value="0.45" class="w-full" />
         </div>
@@ -306,6 +304,46 @@
             <p class="text-muted leading-relaxed">Shrink <span class="math-inline">dt</span> smaller and smaller: the ratio <span class="math-inline">\frac{ds}{dt}</span> locks onto true speed.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         READ THIS FIRST: NOTATION GUIDE
+    ========================================================== -->
+    <section id="symbols" class="rounded-2xl sm:rounded-3xl bg-card border border-line p-4 sm:p-6 lg:p-8 shadow-sm space-y-5">
+      <div class="space-y-1.5 max-w-3xl">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald">Read This First · The Little Symbols</span>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Six symbols, and the rest reads like plain English</h2>
+        <p class="text-sm text-muted">The labels on this page use a few tiny symbols again and again. Here is what each one means.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="rounded-xl bg-paper border border-line p-3.5 space-y-1.5 min-w-0">
+          <div class="flex items-baseline justify-between gap-2"><p class="font-bold text-sm">Δ  “a measurable change”</p><span class="math-inline text-ink shrink-0">\Delta t</span></div>
+          <p class="text-xs text-muted leading-relaxed">A big, finite change you could measure with a ruler or a clock. If a trip runs from 2 s to 5 s, then <b>Δt = 3 s</b>.</p>
+        </div>
+        <div class="rounded-xl bg-paper border border-line p-3.5 space-y-1.5 min-w-0">
+          <div class="flex items-baseline justify-between gap-2"><p class="font-bold text-sm">d  “a tiny slice of”</p><span class="math-inline text-ink shrink-0">dt,\ dx</span></div>
+          <p class="text-xs text-muted leading-relaxed">The same idea shrunk until it is almost nothing, but never exactly zero. <b>dt</b> is a tiny step in time, <b>dx</b> a tiny step along x.</p>
+        </div>
+        <div class="rounded-xl bg-paper border border-line p-3.5 space-y-1.5 min-w-0">
+          <div class="flex items-baseline justify-between gap-2"><p class="font-bold text-sm">ds, dv, dA  “the matching change”</p><span class="math-inline text-ink shrink-0">ds</span></div>
+          <p class="text-xs text-muted leading-relaxed"><b>d</b> plus a letter means “a tiny change in that thing”: <b>ds</b> = tiny change in distance, <b>dA</b> = tiny change in area.</p>
+        </div>
+        <div class="rounded-xl bg-paper border border-line p-3.5 space-y-1.5 min-w-0">
+          <div class="flex items-baseline justify-between gap-2"><p class="font-bold text-sm">ds/dt  “tiny change ÷ tiny change”</p><span class="math-inline text-ink shrink-0">\frac{ds}{dt}</span></div>
+          <p class="text-xs text-muted leading-relaxed">Divide the tiny distance by the tiny time it took and you get speed <em>right now</em>. On a graph, it is the slope at a single point.</p>
+        </div>
+        <div class="rounded-xl bg-paper border border-line p-3.5 space-y-1.5 min-w-0">
+          <div class="flex items-baseline justify-between gap-2"><p class="font-bold text-sm">f′(x)  “f prime of x”</p><span class="math-inline text-ink shrink-0">f'(x)=\frac{dy}{dx}</span></div>
+          <p class="text-xs text-muted leading-relaxed">Just another name for the same slope: how steeply the curve <em>f</em> climbs at <em>x</em>.</p>
+        </div>
+        <div class="rounded-xl bg-paper border border-line p-3.5 space-y-1.5 min-w-0">
+          <div class="flex items-baseline justify-between gap-2"><p class="font-bold text-sm">∫  “add up the slivers”</p><span class="math-inline text-ink shrink-0">\int v\,dt</span></div>
+          <p class="text-xs text-muted leading-relaxed">A stretched-out <b>S</b> for “sum”. It adds up lots of thin slices <b>v·dt</b> (speed × tiny time = tiny distance) to give a total.</p>
+        </div>
+      </div>
+      <div class="rounded-xl bg-emerald/10 border border-emerald/30 p-3.5 text-xs sm:text-sm leading-relaxed">
+        <b>Worked example.</b> An arrow flies 40 m in 1 s, so <span class="math-inline">\Delta s / \Delta t = 40\ \text{m/s}</span>. Now squeeze the time window to <span class="math-inline">dt = 0.001\ \text{s}</span>: the arrow moves <span class="math-inline">ds = 0.04\ \text{m}</span>, and <span class="math-inline">ds/dt</span> is still <b>40 m/s</b>. Calculus is what you get when you let that window shrink toward zero.
       </div>
     </section>
 
@@ -468,7 +506,7 @@
       <!-- Top Visual Labs: Local Straightness Curve + Thompson's Growing Square -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
         <!-- Left 6 Cols: Local Straightness Zoom Microscope -->
-        <div class="lg:col-span-6 rounded-2xl bg-paper border border-line p-4 sm:p-5 flex flex-col justify-between space-y-4 min-w-0">
+        <div id="zoom-lab" class="lg:col-span-6 rounded-2xl bg-paper border border-line p-4 sm:p-5 flex flex-col justify-between space-y-4 min-w-0">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <h3 class="font-bold text-base">1A. Local Straightness Microscope</h3>
@@ -526,11 +564,17 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="min-w-0">
             <h3 class="font-bold text-sm sm:text-base">Order-of-Magnitude Zoom Chart: Elephant (<span class="math-inline">1</span>) vs. Mouse (<span class="math-inline">h</span>) vs. Flea (<span class="math-inline">h^2</span>)</h3>
-            <p class="text-xs text-muted">Adjust <span class="math-inline">h</span> or zoom in above—the scale window magnifies so you see <span class="math-inline">h^2</span> collapse much faster than <span class="math-inline">h</span>.</p>
+            <p class="text-xs text-muted">At <b>Magnify 1×</b> the elephant fills the whole bar. Raise Magnify to zoom the bars in: the elephant (and soon the mouse) run off the chart, while the flea <span class="math-inline">h^2</span> only becomes visible late, because it shrinks much faster than <span class="math-inline">h</span>.</p>
           </div>
-          <div class="flex items-center gap-3 w-full md:w-72 shrink-0">
-            <span class="font-mono text-xs font-bold shrink-0" id="scale-h-label">h = 0.25</span>
-            <input id="scale-h-slider" type="range" min="0.02" max="0.50" step="0.01" value="0.25" class="w-full" />
+          <div class="flex flex-col gap-1.5 w-full md:w-72 shrink-0">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs font-bold shrink-0 w-24" id="scale-h-label">h = 0.25</span>
+              <input id="scale-h-slider" type="range" min="0.02" max="0.50" step="0.01" value="0.25" class="w-full" />
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs font-bold shrink-0 w-24" id="scale-m-label">Magnify 1×</span>
+              <input id="scale-m-slider" type="range" min="1" max="25" step="0.5" value="1" class="w-full" />
+            </div>
           </div>
         </div>
         <canvas id="scale-meter-canvas" class="h-28 sm:h-32 rounded-xl bg-white border border-line"></canvas>
@@ -606,7 +650,7 @@
           <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald">Section 3 · Integration &amp; The Reverse Trick</span>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Sliceman’s Rectangles &amp; the Fundamental Theorem</h2>
           <p class="text-sm sm:text-base text-muted">
-            Slice the area under <span class="math-inline">v(t) = 2t</span> from <span class="math-inline">0</span> to <span class="math-inline">3</span> into <span class="math-inline">N</span> rectangles. As <span class="math-inline">N</span> grows, the sawtooth gap disappears and equals <span class="math-inline">s(3) - s(0) = 9</span>.
+            Slice the area under <span class="math-inline">v(t) = 2t</span> from <span class="math-inline">0</span> to <span class="math-inline">3</span> into <span class="math-inline">N</span> rectangles. Each rectangle is <span class="math-inline">v(t)\times dt</span> (speed × a small time slice, which is distance). As <span class="math-inline">N</span> grows, <span class="math-inline">dt = 3/N</span> shrinks, the gaps vanish, and the total closes in on <span class="math-inline">s(3) - s(0) = 9</span>.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -621,6 +665,16 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-4 rounded-2xl bg-paper border border-line p-4 sm:p-5 space-y-4 min-w-0">
+          <div class="space-y-1.5">
+            <span class="text-xs font-mono text-muted">Rectangle height read from the slice’s:</span>
+            <div id="slice-rule" class="grid grid-cols-3 gap-1.5" role="group" aria-label="Rectangle height rule">
+              <button type="button" data-rule="left" class="px-2 py-1.5 rounded-lg border border-line bg-card text-xs font-semibold transition">Left edge</button>
+              <button type="button" data-rule="mid" class="px-2 py-1.5 rounded-lg border border-line bg-card text-xs font-semibold transition">Middle</button>
+              <button type="button" data-rule="right" class="px-2 py-1.5 rounded-lg border border-line bg-card text-xs font-semibold transition">Right edge</button>
+            </div>
+            <p id="slice-rule-note" class="text-[11px] text-muted leading-relaxed"></p>
+          </div>
+
           <div class="space-y-1">
             <div class="flex items-center justify-between text-xs font-mono">
               <span class="text-muted">Rectangles (<span class="math-inline">N</span>):</span>
@@ -629,14 +683,18 @@
             <input id="slice-slider" type="range" min="1" max="60" step="1" value="6" class="w-full" />
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
-            <div class="rounded-xl bg-card border border-line p-3">
+          <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+            <div class="rounded-xl bg-card border border-line p-2.5">
               <p class="text-[11px] text-muted">Slice Sum</p>
-              <p id="slice-approx" class="text-base font-bold text-cobalt mt-0.5">7.50</p>
+              <p id="slice-approx" class="text-base font-bold text-cobalt mt-0.5">10.50</p>
             </div>
-            <div class="rounded-xl bg-card border border-line p-3">
+            <div class="rounded-xl bg-card border border-line p-2.5">
               <p class="text-[11px] text-muted">Exact Area</p>
               <p id="slice-exact" class="text-base font-bold text-emerald mt-0.5">9.00</p>
+            </div>
+            <div class="rounded-xl bg-card border border-line p-2.5">
+              <p class="text-[11px] text-muted">Gap</p>
+              <p id="slice-gap" class="text-base font-bold text-terracotta mt-0.5">+1.50</p>
             </div>
           </div>
 
@@ -649,7 +707,7 @@
 
         <div class="lg:col-span-8 rounded-2xl bg-paper border border-line p-4 space-y-2 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-semibold">Left-Endpoint Rectangles vs. True Area</span>
+            <span id="slice-title" class="font-semibold">Right-Edge Rectangles vs. True Area</span>
             <span id="slice-detail" class="font-mono text-emerald font-semibold">Hover or tap a slice to inspect height × width</span>
           </div>
           <canvas id="sum-canvas" class="h-64 sm:h-72 rounded-xl bg-white border border-line cursor-crosshair"></canvas>
@@ -1164,7 +1222,7 @@
     function setZenoPlaying(play) {
       zenoPlaying = play;
       if (btnZenoPlay) {
-        btnZenoPlay.textContent = zenoPlaying ? '⏸ Pause Arrow' : '▶ Play Zeno’s Arrow';
+        btnZenoPlay.textContent = zenoPlaying ? '⏸ Pause Arrow' : '▶ Play Arrow';
       }
       cancelAnimationFrame(zenoRaf);
       if (zenoPlaying) {
@@ -1251,6 +1309,8 @@
     const scaleMeterCanvas = document.getElementById('scale-meter-canvas');
     const scaleHSlider = document.getElementById('scale-h-slider');
     const scaleHLabel = document.getElementById('scale-h-label');
+    const scaleMSlider = document.getElementById('scale-m-slider');
+    const scaleMLabel = document.getElementById('scale-m-label');
 
     let zoomPlaying = false;
     let zoomRaf = null;
@@ -1448,14 +1508,15 @@
     }
 
     function renderScaleMeter() {
-      if (!scaleMeterCanvas || !scaleHSlider || !zoomSlider) return;
+      if (!scaleMeterCanvas || !scaleHSlider) return;
       const hVal = Number(scaleHSlider.value);
       const h2Val = hVal * hVal;
-      const zoomFactor = Number(zoomSlider.value);
+      const zoomFactor = scaleMSlider ? Number(scaleMSlider.value) : 1;
       const viewSpan = 1.0 / zoomFactor; // window shows 0 → 1/zoom
 
       if (scaleHLabel) {
-        scaleHLabel.textContent = `h = ${hVal.toFixed(2)} · ${zoomFactor.toFixed(1)}×`;
+        scaleHLabel.textContent = `h = ${hVal.toFixed(2)}`;
+        if (scaleMLabel) scaleMLabel.textContent = `Magnify ${zoomFactor.toFixed(1)}×`;
       }
 
       const { ctx, w, h: ch } = prepCanvas(scaleMeterCanvas);
@@ -1466,7 +1527,7 @@
       const rowStep = Math.max(26, Math.floor((ch - 20) / 3));
 
       const rows = [
-        { kind: 'elephant', label: isCompact ? 'Elephant (1)' : 'Elephant (1.0)', val: 1, color: '#18181B', note: viewSpan < 1 ? 'Off-scale' : '1.000' },
+        { kind: 'elephant', label: isCompact ? 'Elephant (1)' : 'Elephant (1.0)', val: 1, color: '#18181B', note: viewSpan < 1 ? 'off chart' : '1.000' },
         { kind: 'mouse', label: isCompact ? 'Mouse (h)' : 'Mouse (h)', val: hVal, color: '#1D4ED8', note: hVal.toFixed(3) },
         { kind: 'flea', label: isCompact ? 'Flea (h²)' : 'Flea (h²)', val: h2Val, color: '#C2410C', note: h2Val.toFixed(4) }
       ];
@@ -1570,6 +1631,7 @@
     safeOn(scaleHSlider, 'input', () => {
       renderScaleMeter();
     });
+    safeOn(scaleMSlider, 'input', renderScaleMeter);
 
     // =========================================================================
     // 7. SECTION 2: VELOCIMETER & MOTION LAB
@@ -1772,6 +1834,9 @@
     const sliceNLabel = document.getElementById('slice-n-label');
     const sliceApprox = document.getElementById('slice-approx');
     const sliceExact = document.getElementById('slice-exact');
+    const sliceGap = document.getElementById('slice-gap');
+    const sliceTitle = document.getElementById('slice-title');
+    const sliceRuleNote = document.getElementById('slice-rule-note');
     const sliceDetail = document.getElementById('slice-detail');
     const sumCanvas = document.getElementById('sum-canvas');
     const btnSlicePlay = document.getElementById('btn-slice-play');
@@ -1779,6 +1844,13 @@
     let slicePlaying = false;
     let sliceRaf = null;
     let hoveredSliceIdx = -1;
+    let sliceRule = 'right';
+    const RULE_INFO = {
+      left: { title: 'Left-Edge', note: 'Reads v at the left side of each slice. Underestimates here because v keeps rising. At N = 1 the height is v(0) = 0, so nothing is drawn.' },
+      mid: { title: 'Middle', note: 'Reads v at the centre of each slice. For a straight line like 2t this is exact for every N, but for curves it is only close.' },
+      right: { title: 'Right-Edge', note: 'Reads v at the right side of each slice. Overestimates here because v keeps rising.' }
+    };
+    const sliceT = (i, dt) => (sliceRule === 'left' ? i * dt : sliceRule === 'right' ? (i + 1) * dt : (i + 0.5) * dt);
 
     function renderSliceman() {
       if (!sliceSlider || !sumCanvas) return;
@@ -1791,7 +1863,7 @@
       const slices = [];
       for (let i = 0; i < n; i++) {
         const tLeft = a + i * dt;
-        const height = 2 * tLeft; // v(t) = 2t
+        const height = 2 * sliceT(i, dt); // v(t) = 2t
         const area = height * dt;
         approxSum += area;
         slices.push({ i, tLeft, tRight: tLeft + dt, height, area });
@@ -1801,6 +1873,18 @@
       if (sliceNLabel) sliceNLabel.textContent = `N = ${n} ${n === 1 ? 'slice' : 'slices'}`;
       if (sliceApprox) sliceApprox.textContent = approxSum.toFixed(2);
       if (sliceExact) sliceExact.textContent = exactArea.toFixed(2);
+      if (sliceGap) {
+        const g = approxSum - exactArea;
+        sliceGap.textContent = Math.abs(g) < 0.005 ? '0.00' : `${g > 0 ? '+' : ''}${g.toFixed(2)}`;
+      }
+      if (sliceTitle) sliceTitle.textContent = `${RULE_INFO[sliceRule].title} Rectangles vs. True Area`;
+      if (sliceRuleNote) sliceRuleNote.textContent = RULE_INFO[sliceRule].note;
+      document.querySelectorAll('#slice-rule [data-rule]').forEach((b) => {
+        const on = b.dataset.rule === sliceRule;
+        b.style.background = on ? '#18181B' : '';
+        b.style.color = on ? '#FAF7F2' : '';
+        b.setAttribute('aria-pressed', String(on));
+      });
 
       const { ctx, w, h } = prepCanvas(sumCanvas);
       const padL = 34;
@@ -1830,6 +1914,14 @@
         ctx.strokeRect(x1, yTop, rectW, rectH);
       });
 
+      if (slices.every((sl) => sl.height === 0)) {
+        ctx.fillStyle = '#52525B';
+        ctx.font = '12px "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Left edge, N = 1: the height is v(0) = 0,', padL + pw / 2, padT + ph * 0.5);
+        ctx.fillText('so the rectangle has no height. Try Middle or Right.', padL + pw / 2, padT + ph * 0.5 + 16);
+      }
+
       // Exact curve v(t) = 2t
       ctx.strokeStyle = '#0F766E';
       ctx.lineWidth = 2.5;
@@ -1855,11 +1947,10 @@
       if (idx >= 0 && idx < n) {
         hoveredSliceIdx = idx;
         const dt = 3 / n;
-        const tLeft = idx * dt;
-        const hVal = 2 * tLeft;
+        const hVal = 2 * sliceT(idx, dt);
         const area = hVal * dt;
         if (sliceDetail) {
-          sliceDetail.textContent = `Slice #${idx + 1}: height ${hVal.toFixed(2)} × dt ${dt.toFixed(2)} = ${area.toFixed(2)}`;
+          sliceDetail.textContent = `Slice #${idx + 1}: v = ${hVal.toFixed(2)} × dt = ${dt.toFixed(2)} → ${area.toFixed(2)}`;
         }
         renderSliceman();
       }
@@ -1889,6 +1980,7 @@
     }
 
     safeOn(btnSlicePlay, 'click', () => setSlicePlaying(!slicePlaying));
+    document.querySelectorAll('#slice-rule [data-rule]').forEach((b) => safeOn(b, 'click', () => { sliceRule = b.dataset.rule; renderSliceman(); }));
     safeOn(sliceSlider, 'input', () => {
       setSlicePlaying(false);
       renderSliceman();
