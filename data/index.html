@@ -2029,6 +2029,17 @@ button,[role=button]{min-height:36px}
             </div>
 
             <!-- Challenge Card -->
+            <div id="c4Verdict" class="card p-5 border-l-4 border-l-amberBrand">
+  <div class="text-xs font-mono uppercase font-bold text-amberBrand mb-1">⚖️ The Verdict (the actual question!)</div>
+  <p class="text-[15px] font-medium mb-3">One scholarship, two students. Raw marks say Maya (84) beats Alex (78). Who really did better <em>compared with their own class</em>?</p>
+  <div class="flex flex-wrap gap-2">
+    <button onclick="c4Verdict(0)" class="px-3 py-2 rounded-xl border-2 border-border bg-white text-sm font-semibold hover:border-indigoBrand">Alex</button>
+    <button onclick="c4Verdict(1)" class="px-3 py-2 rounded-xl border-2 border-border bg-white text-sm font-semibold hover:border-indigoBrand">Maya</button>
+    <button onclick="c4Verdict(2)" class="px-3 py-2 rounded-xl border-2 border-border bg-white text-sm font-semibold hover:border-indigoBrand">Can't tell</button>
+  </div>
+  <div id="c4VerdictOut" class="mt-3 text-sm leading-relaxed" aria-live="polite"></div>
+  <p class="mt-2 text-xs text-muted">Level: Class 9-12 (needs mean and standard deviation). Try "Load Alex" and "Load Maya" on the right to see both dots.</p>
+</div>
             <div id="c4GoalCard" class="card p-5 border-l-4 border-l-indigoBrand">
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-mono uppercase font-bold text-indigoBrand">Outlier Detection Task</span>
@@ -2081,12 +2092,13 @@ button,[role=button]{min-height:36px}
               <!-- Bell Curve Canvas -->
               <div class="bg-cream rounded-xl border border-border p-3 mb-5">
                 <div class="text-[11px] font-mono text-muted px-1 mb-1">
-                  Standard Normal Ruler (−4 SD to +4 SD) • Red Zones Indicate |z| &gt; 3 Outliers
+                  The z-ruler: 0 is the class average, each tick is one SD. Your dot shows where the score lands. Red zones (beyond ±3) are extremely rare.
                 </div>
                 <canvas id="c4Canvas" class="w-full h-72 block"></canvas>
               </div>
 
               <!-- 3 Sliders -->
+              <p class="text-xs text-muted mb-3">These 3 dials are independent. Mean and SD describe the <strong>whole class</strong>, so changing one student's score only moves the dot, not the class mean or SD.</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <div class="flex justify-between text-xs font-semibold mb-1">
@@ -2667,6 +2679,12 @@ d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===c.a
 m.insertBefore(d,m.firstChild)}
 const _g=goToChapter;goToChapter=function(i){_g(i);coachMount(i);};
 const _r=renderNav;renderNav=function(){_r();const n=AppState.solved.filter(Boolean).length,b=document.getElementById('progressBadge');if(b)b.textContent=n+' / 5 · '+RANKS[n];};
+</script>
+<script>
+function c4Verdict(k){const o=document.getElementById('c4VerdictOut');
+if(k===0){o.innerHTML='<strong style="color:#059669">✓ Alex!</strong> Alex: (78−70)/4 = <b>+2.0</b> (about the top 2%). Maya: (84−74)/10 = <b>+1.0</b> (about the top 16%). Alex stood out far more in a tightly-packed class, even though Maya\'s raw mark is higher. (Percentiles assume marks are roughly bell-shaped.)';markChapterSolved(3);if(typeof spawnParticles==='function')try{spawnParticles()}catch(e){}}
+else if(k===1)o.innerHTML='<strong style="color:#E11D48">Not quite.</strong> Maya\'s 84 is higher, but her class spread is wide (SD 10), so +10 points is only 1 SD. Compute both z-scores.';
+else o.innerHTML='<strong style="color:#E11D48">We can tell!</strong> That is exactly what z-scores are for: they put different classes on one ruler.';}
 </script>
 </body>
 </html>
