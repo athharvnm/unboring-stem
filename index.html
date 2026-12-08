@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -54,6 +54,10 @@ html_content = """<!DOCTYPE html>
   </script>
 
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
     .lab-grid {
       background-size: 32px 32px;
       background-image:
@@ -72,6 +76,10 @@ html_content = """<!DOCTYPE html>
     }
 
     .module-card[data-hidden="true"] {
+      display: none;
+    }
+
+    summary::-webkit-details-marker {
       display: none;
     }
   </style>
@@ -328,11 +336,9 @@ html_content = """<!DOCTYPE html>
 
           <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-amber-50/75 to-yellow-50/45 border border-amber-100/80 flex items-center justify-center overflow-hidden">
             <svg class="w-44 h-20 text-amber-700" viewBox="0 0 180 80" fill="none" aria-hidden="true">
-              <!-- Inclined plane -->
               <polygon points="24,60 92,60 92,26" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08" />
               <circle cx="58" cy="43" r="4.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.2" />
 
-              <!-- Lever & fulcrum -->
               <polygon points="126,60 120,48 132,48" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5" />
               <line x1="102" y1="38" x2="154" y2="48" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="group-hover:stroke-[2.4] transition-all" />
               <circle cx="102" cy="38" r="3" fill="currentColor" />
@@ -1010,147 +1016,163 @@ html_content = """<!DOCTYPE html>
       </ul>
     </section>
 
-    <!-- About Section -->
-    <section aria-labelledby="about-heading" class="mt-8 rounded-2xl border border-slate-200/90 bg-white/90 p-6 sm:p-8 shadow-2xs">
-      <div class="max-w-3xl space-y-4">
-        <div class="flex items-center gap-2.5">
-          <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70">
-            About the Workbench
-          </span>
-        </div>
+    <!-- Collapsible About & FAQ Sections (Collapsed by Default) -->
+    <div class="mt-8 space-y-6">
 
-        <h2 id="about-heading" class="text-2xl sm:text-3xl font-normal tracking-tight text-slate-950">
-          Built to make <span class="font-serif italic text-indigo-600">intuition</span> come first
-        </h2>
+      <!-- About Section -->
+      <section id="about" aria-labelledby="about-heading" class="rounded-2xl border border-slate-200/90 bg-white/90 shadow-2xs overflow-hidden">
+        <details id="about-details" class="group">
+          <summary class="cursor-pointer list-none px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-inset">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                About
+              </span>
+              <h2 id="about-heading" class="text-xl sm:text-2xl font-normal tracking-tight text-slate-950">
+                Built to make <span class="font-serif italic text-indigo-600">intuition</span> come first
+              </h2>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-500 group-open:hidden">Expand +</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-500 hidden group-open:inline">Collapse -</span>
+          </summary>
 
-        <div class="space-y-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-          <p>
-            Textbooks often hand over a finished formula and ask you to plug in numbers before you have ever seen how the pieces behave. Unboring STEM flips that order. Every module gives you a small visual lab where you can drag a slider, move a point, change a scale, and watch the math or science respond right away.
-          </p>
-          <p>
-            The workbench started with simple visual questions across physics, chemistry, and mathematics, from bending light rays and tracking orbits to unpacking exponential growth, prime patterns, calculus, and statistical spread. Each page stays focused on one idea at a time so you can experiment freely without clutter.
-          </p>
-          <p>
-            Created by Nikhil Narayanan as an open, interactive space for curious learners, teachers, and anyone who enjoys seeing how ideas fit together from the inside out.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section aria-labelledby="faq-heading" class="mt-8 rounded-2xl border border-slate-200/90 bg-white/90 p-6 sm:p-8 shadow-2xs">
-      <div class="max-w-3xl space-y-6">
-        <div class="space-y-2">
-          <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80">
-            FAQ
-          </span>
-          <h2 id="faq-heading" class="text-2xl sm:text-3xl font-normal tracking-tight text-slate-950">
-            Common questions
-          </h2>
-        </div>
-
-        <div class="divide-y divide-slate-100 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              Who is Unboring STEM built for?
-            </h3>
-            <p>
-              Students, teachers, self-learners, and anyone who wants a clear visual picture behind a formula before diving into problem sets.
-            </p>
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-slate-100">
+            <div class="max-w-3xl space-y-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              <p>
+                Textbooks often hand over a finished formula and ask you to plug in numbers before you have ever seen how the pieces behave. Unboring STEM flips that order. Every module gives you a small visual lab where you can drag a slider, move a point, change a scale, and watch the math or science respond right away.
+              </p>
+              <p>
+                The workbench started with simple visual questions across physics, chemistry, and mathematics, from bending light rays and tracking orbits to unpacking exponential growth, prime patterns, calculus, and statistical spread. Each page stays focused on one idea at a time so you can experiment freely without clutter.
+              </p>
+              <p>
+                Created by Nikhil Narayanan as an open, interactive space for curious learners, teachers, and anyone who enjoys seeing how ideas fit together from the inside out.
+              </p>
+            </div>
           </div>
+        </details>
+      </section>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              Do I need a sign-up or paywall to use the labs?
-            </h3>
-            <p>
-              No. Every module opens straight in the browser so you can adjust controls and test ideas right away.
-            </p>
-          </div>
+      <!-- FAQ Section -->
+      <section id="faq" aria-labelledby="faq-heading" class="rounded-2xl border border-slate-200/90 bg-white/90 shadow-2xs overflow-hidden">
+        <details id="faq-details" class="group">
+          <summary class="cursor-pointer list-none px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-inset">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80">
+                FAQ
+              </span>
+              <h2 id="faq-heading" class="text-xl sm:text-2xl font-normal tracking-tight text-slate-950">
+                Common questions
+              </h2>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-500 group-open:hidden">Expand +</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-500 hidden group-open:inline">Collapse -</span>
+          </summary>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              Is it free?
-            </h3>
-            <p>
-              Yes. Every lab is free to open and use.
-            </p>
-          </div>
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-slate-100">
+            <div class="max-w-3xl divide-y divide-slate-100 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  Who is Unboring STEM built for?
+                </h3>
+                <p>
+                  Students, teachers, self-learners, and anyone who wants a clear visual picture behind a formula before diving into problem sets.
+                </p>
+              </div>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              Will it stay free?
-            </h3>
-            <p>
-              That is the plan. Lightweight static hosting keeps running costs minimal, making it practical to keep the workbench open without charging users.
-            </p>
-          </div>
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  Do I need a sign-up or paywall to use the labs?
+                </h3>
+                <p>
+                  No. Every module opens straight in the browser so you can adjust controls and test ideas right away.
+                </p>
+              </div>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              Why is it free?
-            </h3>
-            <p>
-              It began as a hands-on space to test visual ideas and build intuition around math and science without friction. Keeping it free removes every barrier between curiosity and a working simulation.
-            </p>
-          </div>
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  Is it free?
+                </h3>
+                <p>
+                  Yes. Every lab is free to open and use.
+                </p>
+              </div>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              Why are you not adding everything in the syllabus?
-            </h3>
-            <p>
-              It is not built to mirror a school or exam syllabus. Topics get added based on curiosity and comfort with the subject matter, and honestly, not every topic clicks the same way or sparks the same enthusiasm. Focusing on concepts that feel natural to build keeps the simulations sharper and more genuine.
-            </p>
-          </div>
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  Will it stay free?
+                </h3>
+                <p>
+                  That is the plan. Lightweight static hosting keeps running costs minimal, making it practical to keep the workbench open without charging users.
+                </p>
+              </div>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              Which level are these modules for?
-            </h3>
-            <p>
-              They are organized around concepts rather than grade levels. Looking at ideas through a concept lens makes it easier to jump in, zoom out, or revisit an idea at your own pace instead of stopping at a fixed class or curriculum bracket.
-            </p>
-          </div>
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  Why is it free?
+                </h3>
+                <p>
+                  It began as a hands-on space to test visual ideas and build intuition around math and science without friction. Keeping it free removes every barrier between curiosity and a working simulation.
+                </p>
+              </div>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              What is the end goal?
-            </h3>
-            <p>
-              The goal is a growing library of clear, memorable visual simulations where tricky math and science concepts feel concrete rather than abstract. Rather than chasing a complete syllabus or turning into a bloated platform, it aims to stay practical, curious, and genuinely useful whenever someone wants to see how an idea works.
-            </p>
-          </div>
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  Why are you not adding everything in the syllabus?
+                </h3>
+                <p>
+                  It is not built to mirror a school or exam syllabus. Topics get added based on curiosity and comfort with the subject matter, and honestly, not every topic clicks the same way or sparks the same enthusiasm. Focusing on concepts that feel natural to build keeps the simulations sharper and more genuine.
+                </p>
+              </div>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              Why is the UI and UX inconsistent across pages?
-            </h3>
-            <p>
-              Each module was built around the specific mechanics of its topic rather than forced into a single cookie-cutter layout from day one. Different concepts call for different canvases, controls, and visual cues, and the workbench has grown piece by piece across build sessions as new labs were added.
-            </p>
-          </div>
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  Which level are these modules for?
+                </h3>
+                <p>
+                  They are organized around concepts rather than grade levels. Looking at ideas through a concept lens makes it easier to jump in, zoom out, or revisit an idea at your own pace instead of stopping at a fixed class or curriculum bracket.
+                </p>
+              </div>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              How are the modules organized?
-            </h3>
-            <p>
-              Each simulation focuses on one core concept across physics, chemistry, or math, such as ray optics, chemical bonds, calculus, or statistical spread, so you can explore one mechanism at a time.
-            </p>
-          </div>
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  What is the end goal?
+                </h3>
+                <p>
+                  The goal is a growing library of clear, memorable visual simulations where tricky math and science concepts feel concrete rather than abstract. Rather than chasing a complete syllabus or turning into a bloated platform, it aims to stay practical, curious, and genuinely useful whenever someone wants to see how an idea works.
+                </p>
+              </div>
 
-          <div class="py-4 space-y-1.5">
-            <h3 class="font-semibold text-slate-900">
-              Will more topics be added?
-            </h3>
-            <p>
-              Yes. New interactive labs are added over time whenever a concept calls for direct visual experimentation and feels right to build.
-            </p>
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  Why is the UI and UX inconsistent across pages?
+                </h3>
+                <p>
+                  Each module was built around the specific mechanics of its topic rather than forced into a single cookie-cutter layout from day one. Different concepts call for different canvases, controls, and visual cues, and the workbench has grown piece by piece across build sessions as new labs were added.
+                </p>
+              </div>
+
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  How are the modules organized?
+                </h3>
+                <p>
+                  Each simulation focuses on one core concept across physics, chemistry, or math, such as ray optics, chemical bonds, calculus, or statistical spread, so you can explore one mechanism at a time.
+                </p>
+              </div>
+
+              <div class="py-4 space-y-1.5">
+                <h3 class="font-semibold text-slate-900">
+                  Will more topics be added?
+                </h3>
+                <p>
+                  Yes. New interactive labs are added over time whenever a concept calls for direct visual experimentation and feels right to build.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </details>
+      </section>
+
+    </div>
 
     <!-- Future Lab Strip -->
     <div class="mt-6 rounded-2xl border border-dashed border-slate-300/90 bg-white/60 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1166,12 +1188,30 @@ html_content = """<!DOCTYPE html>
 
   <!-- Footer -->
   <footer class="w-full border-t border-slate-200/80 bg-white/80 backdrop-blur-xs">
-    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
       <div class="flex items-center gap-2 font-mono text-xs text-slate-500">
         <span class="text-slate-900 font-semibold">UNBORING STEM</span>
         <span>·</span>
         <span>Visual Intuition Workbench</span>
       </div>
+
+      <nav aria-label="Footer navigation" class="flex items-center gap-5 font-mono text-xs">
+        <a
+          href="#about"
+          data-open-details="about-details"
+          class="text-slate-600 hover:text-slate-950 underline decoration-slate-300 underline-offset-4 hover:decoration-indigo-600 transition-colors"
+        >
+          About
+        </a>
+        <a
+          href="#faq"
+          data-open-details="faq-details"
+          class="text-slate-600 hover:text-slate-950 underline decoration-slate-300 underline-offset-4 hover:decoration-indigo-600 transition-colors"
+        >
+          FAQ
+        </a>
+      </nav>
+
       <p class="text-xs sm:text-sm">
         Crafted by
         <a
@@ -1210,13 +1250,17 @@ html_content = """<!DOCTYPE html>
           });
         });
       });
+
+      document.querySelectorAll('[data-open-details]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetId = link.getAttribute('data-open-details');
+          const detailsEl = document.getElementById(targetId);
+          if (detailsEl && !detailsEl.open) {
+            detailsEl.open = true;
+          }
+        });
+      });
     })();
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Saved index.html successfully, size:", len(html_content))
