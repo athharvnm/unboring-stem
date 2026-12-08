@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Detective: Interactive Statistics Lab — UnboringSTEM</title>
+  <meta name="description" content="Interactive high school statistics lab: explore mean, median, mode, IQR, variance, standard deviation, skewness, kurtosis, and z-scores through hands-on data detective cases." />
+  <link rel="canonical" href="https://unboringstem.pages.dev/data" />
+
+  <!-- Open Graph / Social Meta Data -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="UnboringSTEM" />
+  <meta property="og:title" content="Data Detective: Interactive Statistics Lab — UnboringSTEM" />
+  <meta property="og:description" content="Interactive high school statistics lab: drag points, test outliers, and master mean, median, IQR, variance, standard deviation, skewness, kurtosis, and z-scores." />
+  <meta property="og:url" content="https://unboringstem.pages.dev/data" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/data/social.png" />
+  <meta property="og:image:secure_url" content="https://unboringstem.pages.dev/data/social.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Data Detective — Interactive High School Statistics Lab on UnboringSTEM" />
+
+  <!-- Twitter / X Card Meta Data -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Data Detective: Interactive Statistics Lab — UnboringSTEM" />
+  <meta name="twitter:description" content="Interactive high school statistics lab: drag points, test outliers, and master mean, median, IQR, variance, standard deviation, skewness, kurtosis, and z-scores." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/data/social.png" />
+  <meta name="twitter:image:alt" content="Data Detective — Interactive High School Statistics Lab on UnboringSTEM" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233730A3'/%3E%3Cpath d='M10 46 C18 46 21 20 32 20 C43 20 46 46 54 46' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='16' x2='32' y2='48' stroke='%23FBBF24' stroke-width='2.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='32' cy='20' r='4.5' fill='%23D97706'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            surface: '#FFFFFF',
+            subtle: '#F3EFEA',
+            ink: '#0F172A',
+            muted: '#334155',
+            border: '#E5E0D8',
+            indigoBrand: '#3730A3',
+            indigoSoft: '#EEF2FF',
+            amberBrand: '#D97706',
+            amberSoft: '#FFFBEB',
+            emeraldBrand: '#059669',
+            emeraldSoft: '#ECFDF5',
+            roseBrand: '#E11D48',
+            roseSoft: '#FFF1F2',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX (Async safe with fallback) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onload="window.katexLoaded = true; if(window.renderAllMath) window.renderAllMath();"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #FAF8F5;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: -0.005em;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+    p {
+      line-height: 1.65;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 7px;
+      background: #E5E0D8;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3730A3;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.25);
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].amber-slider::-webkit-slider-thumb {
+      background: #D97706;
+    }
+    input[type="range"].emerald-slider::-webkit-slider-thumb {
+      background: #059669;
+    }
+    input[type="range"].rose-slider::-webkit-slider-thumb {
+      background: #E11D48;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E5E0D8;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px -4px rgba(30, 41, 59, 0.05);
+    }
+    .pill-hover {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pill-hover:hover {
+      transform: translateY(-2px);
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .chapter-enter {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+<style>
+canvas{touch-action:none;max-width:100%}
+button,[role=button]{min-height:36px}
+.coach{background:linear-gradient(135deg,#EEF2FF,#FFFBEB);border:2px dashed #3730A3;border-radius:18px;padding:16px;margin-bottom:20px}
+.coach .opt{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border-radius:12px;border:2px solid #E5E0D8;background:#fff;font-weight:600;font-size:14px;transition:transform .15s}
+.coach .opt:hover{transform:translateX(4px);border-color:#3730A3}
+.coach .opt.ok{background:#ECFDF5;border-color:#059669;color:#065F46}
+.coach .opt.no{background:#FFF1F2;border-color:#E11D48;color:#9F1239;animation:wob .35s}
+@keyframes wob{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:640px){main{padding-left:12px;padding-right:12px}.card{padding:14px!important}}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Editorial Header -->
+  <header class="bg-surface border-b border-border sticky top-0 z-30">
+    <!-- UnboringSTEM Breadcrumb Bar -->
+    <div class="bg-subtle/90 border-b border-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between text-xs sm:text-sm font-medium">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-muted">
+          <a href="https://unboringstem.pages.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-indigoBrand hover:underline">
+            <span class="w-2 h-2 rounded-full bg-amberBrand inline-block"></span>
+            UnboringSTEM
+          </a>
+          <span class="text-slate-400">/</span>
+          <span class="text-ink font-semibold">Data Detective</span>
+        </nav>
+        <a href="https://unboringstem.pages.dev" target="_blank" rel="noopener noreferrer" class="hidden sm:inline text-xs font-mono text-indigoBrand hover:underline">
+          unboringstem.pages.dev ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <!-- Custom Bell Curve & Data Detective Emblem -->
+        <div class="w-12 h-12 rounded-2xl bg-indigoBrand text-white flex items-center justify-center shadow-sm shrink-0 border border-indigo-900/20" aria-hidden="true">
+          <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft shaded area under bell curve -->
+            <path d="M6 36 C13 36 16 14 24 14 C32 14 35 36 42 36 L42 38 L6 38 Z" fill="rgba(255,255,255,0.16)" />
+            <!-- Baseline -->
+            <line x1="6" y1="36" x2="42" y2="36" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" />
+            <!-- Mean dashed axis -->
+            <line x1="24" y1="11" x2="24" y2="36" stroke="#FBBF24" stroke-width="2" stroke-dasharray="2.5 2.5" stroke-linecap="round" />
+            <!-- Gaussian Bell Curve -->
+            <path d="M6 36 C13 36 16 14 24 14 C32 14 35 36 42 36" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" />
+            <!-- Peak data point & detective lens accent -->
+            <circle cx="24" cy="14" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle cx="35.5" cy="25.5" r="5" stroke="#FBBF24" stroke-width="2" fill="rgba(55,48,163,0.65)" />
+            <line x1="39" y1="29" x2="43" y2="33" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif text-2xl sm:text-3xl text-ink leading-tight tracking-tight">Data Detective</h1>
+          </div>
+          <p class="text-sm text-muted mt-0.5">Interactive Statistics Lab: Center, Spread, Shape &amp; Z-Scores</p>
+        </div>
+      </div>
+
+      <!-- Progress Pill -->
+      <div class="flex items-center gap-3 self-start md:self-auto bg-subtle px-4 py-2 rounded-xl border border-border">
+        <div class="text-xs sm:text-sm font-semibold text-muted">Cases Solved:</div>
+        <div id="progressBadge" class="font-mono text-sm font-bold text-indigoBrand">0 / 5</div>
+        <div class="w-24 h-2.5 bg-border rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-emeraldBrand transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 overflow-x-auto">
+      <div id="navTabs" class="flex items-center gap-2 min-w-max"></div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <div id="chapterMount"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-border bg-surface mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-muted">
+      <span>Part of <a href="https://unboringstem.pages.dev" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigoBrand hover:underline">UnboringSTEM</a> — interactive statistical intuition: drag points, test outliers, and verify every theorem visually.</span>
+      <span class="font-mono text-xs">Stats Engine v2.1</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE KATEX HELPER (NEVER CRASHES IF CDN IS STILL LOADING)
+    // =========================================================================
+    window.katexLoaded = false;
+    window.renderAllMath = function () {
+      if (!window.katex || typeof window.katex.render !== 'function') return;
+      document.querySelectorAll('[data-math]').forEach((el) => {
+        const tex = el.getAttribute('data-math');
+        if (!tex) return;
+        try {
+          window.katex.render(tex, el, { throwOnError: false, displayMode: false });
+        } catch (err) {
+          el.textContent = tex;
+        }
+      });
+    };
+
+    function mathSpan(tex, fallbackText) {
+      const safeFallback = fallbackText || tex;
+      return `<span data-math="${tex.replace(/"/g, '&quot;')}" class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded border border-border text-ink">${safeFallback}</span>`;
+    }
+
+    // =========================================================================
+    // 2. STATISTICAL ENGINE (PURE, NUMERICALLY SAFE FUNCTIONS)
+    // =========================================================================
+    const Stats = {
+      mean(arr) {
+        if (!arr || arr.length === 0) return 0;
+        return arr.reduce((sum, v) => sum + v, 0) / arr.length;
+      },
+      median(arr) {
+        if (!arr || arr.length === 0) return 0;
+        const s = [...arr].sort((a, b) => a - b);
+        const mid = Math.floor(s.length / 2);
+        return s.length % 2 === 0 ? (s[mid - 1] + s[mid]) / 2 : s[mid];
+      },
+      mode(arr) {
+        if (!arr || arr.length === 0) return [];
+        const freq = new Map();
+        let maxF = 0;
+        arr.forEach((v) => {
+          const count = (freq.get(v) || 0) + 1;
+          freq.set(v, count);
+          if (count > maxF) maxF = count;
+        });
+        if (maxF <= 1) return [];
+        const modes = [];
+        freq.forEach((count, val) => {
+          if (count === maxF) modes.push(val);
+        });
+        return modes.sort((a, b) => a - b);
+      },
+      range(arr) {
+        if (!arr || arr.length === 0) return 0;
+        return Math.max(...arr) - Math.min(...arr);
+      },
+      quartiles(arr) {
+        if (!arr || arr.length === 0) return { min: 0, q1: 0, median: 0, q3: 0, max: 0, iqr: 0 };
+        const s = [...arr].sort((a, b) => a - b);
+        const n = s.length;
+        const med = this.median(s);
+        const lower = s.slice(0, Math.floor(n / 2));
+        const upper = s.slice(Math.ceil(n / 2));
+        const q1 = lower.length ? this.median(lower) : s[0];
+        const q3 = upper.length ? this.median(upper) : s[n - 1];
+        return {
+          min: s[0],
+          q1,
+          median: med,
+          q3,
+          max: s[n - 1],
+          iqr: q3 - q1
+        };
+      },
+      variance(arr, isSample = true) {
+        if (!arr || arr.length < 2) return 0;
+        const m = this.mean(arr);
+        const sumSq = arr.reduce((acc, v) => acc + Math.pow(v - m, 2), 0);
+        const denom = isSample ? arr.length - 1 : arr.length;
+        return sumSq / denom;
+      },
+      sd(arr, isSample = true) {
+        return Math.sqrt(Math.max(0, this.variance(arr, isSample)));
+      },
+      skewness(arr) {
+        if (!arr || arr.length < 3) return 0;
+        const n = arr.length;
+        const m = this.mean(arr);
+        const s = this.sd(arr, true);
+        if (s < 1e-9) return 0;
+        const sumCubed = arr.reduce((acc, v) => acc + Math.pow((v - m) / s, 3), 0);
+        return (n / ((n - 1) * (n - 2))) * sumCubed;
+      },
+      excessKurtosis(arr) {
+        if (!arr || arr.length < 4) return 0;
+        const n = arr.length;
+        const m = this.mean(arr);
+        const s = this.sd(arr, true);
+        if (s < 1e-9) return 0;
+        const sumFourth = arr.reduce((acc, v) => acc + Math.pow((v - m) / s, 4), 0);
+        const term1 = (n * (n + 1)) / ((n - 1) * (n - 2) * (n - 3)) * sumFourth;
+        const term2 = (3 * Math.pow(n - 1, 2)) / ((n - 2) * (n - 3));
+        return term1 - term2;
+      },
+      zScore(x, mean, sd) {
+        if (sd <= 1e-9) return 0;
+        return (x - mean) / sd;
+      }
+    };
+
+    // =========================================================================
+    // 3. BULLETPROOF CANVAS SIZING & 60FPS DAMPED SPRING ENGINE
+    // =========================================================================
+    function prepCanvas(canvasId, fallbackW = 720, fallbackH = 340) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      const parentRect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+
+      let cssW = rect.width > 10 ? rect.width : (parentRect && parentRect.width > 20 ? parentRect.width - 24 : fallbackW);
+      let cssH = rect.height > 10 ? rect.height : fallbackH;
+
+      cssW = Math.max(260, Math.round(cssW));
+      cssH = Math.max(180, Math.round(cssH));
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const targetW = Math.round(cssW * dpr);
+      const targetH = Math.round(cssH * dpr);
+
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      return { ctx, W: cssW, H: cssH, canvas };
+    }
+
+    const Spring = {
+      values: {},
+      lastTime: performance.now(),
+      dt: 0.016,
+      elapsed: 0,
+      rafId: null,
+
+      updateClock(now) {
+        const rawDt = (now - this.lastTime) / 1000;
+        this.lastTime = now;
+        this.dt = Math.min(Math.max(rawDt, 0.001), 0.05);
+        this.elapsed += this.dt;
+      },
+
+      get(key, target, speed = 12) {
+        if (!Number.isFinite(target)) target = 0;
+        if (this.values[key] === undefined || !Number.isFinite(this.values[key])) {
+          this.values[key] = target;
+          return target;
+        }
+        const alpha = 1 - Math.exp(-speed * this.dt);
+        this.values[key] += (target - this.values[key]) * alpha;
+        if (Math.abs(target - this.values[key]) < 0.0005) {
+          this.values[key] = target;
+        }
+        return this.values[key];
+      },
+
+      getArray(prefix, targets, speed = 13) {
+        return targets.map((t, i) => this.get(`${prefix}_${i}`, t, speed));
+      },
+
+      start() {
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        const loop = (now) => {
+          this.updateClock(now);
+          try {
+            if (AppState.chapter === 0) drawCase1();
+            else if (AppState.chapter === 1) drawCase2();
+            else if (AppState.chapter === 2) drawCase3();
+            else if (AppState.chapter === 3) drawCase4();
+            else if (AppState.chapter === 4) drawCase5();
+          } catch (e) {
+            // Keep loop alive even if DOM switches mid-frame
+          }
+          this.rafId = requestAnimationFrame(loop);
+        };
+        this.rafId = requestAnimationFrame(loop);
+      }
+    };
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    const AppState = {
+      chapter: 0,
+      solved: [false, false, false, false, false],
+
+      // Case 1: Cafeteria Stipend Mystery
+      c1: {
+        baseStipends: [2000, 2200, 2500, 2500, 2500, 2800, 3000, 3200, 3500],
+        presidentStipend: 4000,
+        highlightMode: true
+      },
+
+      // Case 2: Spread & Consistency Lab
+      c2: {
+        courier: 'somato', // 'somato' or 'zwiggy'
+        somatoTimes: [23, 24, 25, 25, 26, 27],
+        zwiggyTimes: [10, 14, 22, 28, 36, 40],
+        outlierAdded: false,
+        showSquares: true,
+        isSample: true,
+        stepIndex: -1,
+        isPlaying: false,
+        stepTimer: null,
+        draggingIdx: -1
+      },
+
+      // Case 3: Skewness & Kurtosis
+      c3: {
+        preset: 'symmetric',
+        tailScore: 50
+      },
+
+      // Case 4: Fairness Courtroom (Z-Scores)
+      c4: {
+        studentScore: 78,
+        classMean: 70,
+        classSD: 4
+      },
+
+      // Case 5: Final Sandbox
+      c5: {
+        points: [45, 50, 52, 55, 58, 60, 64, 68],
+        tasksDone: [false, false, false, false],
+        particles: [],
+        draggingIdx: -1
+      }
+    };
+
+    const CHAPTERS = [
+      { code: 'CASE 01', title: 'Center & Outliers', sub: 'Mean, Median, Mode' },
+      { code: 'CASE 02', title: 'Spread & Consistency', sub: 'IQR, s² & s' },
+      { code: 'CASE 03', title: 'Distribution Shape', sub: 'Skewness & Kurtosis' },
+      { code: 'CASE 04', title: 'Fairness Courtroom', sub: 'Z-Scores & |z| > 3' },
+      { code: 'CASE 05', title: 'Final Case File', sub: '4-Challenge Sandbox' }
+    ];
+
+    function markChapterSolved(idx) {
+      if (!AppState.solved[idx]) {
+        AppState.solved[idx] = true;
+        renderNav();
+      }
+    }
+
+    function renderNav() {
+      const solvedCount = AppState.solved.filter(Boolean).length;
+      document.getElementById('progressBadge').textContent = `${solvedCount} / 5`;
+      document.getElementById('progressBar').style.width = `${(solvedCount / 5) * 100}%`;
+
+      const navEl = document.getElementById('navTabs');
+      navEl.innerHTML = CHAPTERS.map((ch, idx) => {
+        const active = AppState.chapter === idx;
+        const done = AppState.solved[idx];
+        return `
+          <button onclick="goToChapter(${idx})"
+            class="px-3.5 py-2 rounded-xl border text-left transition flex items-center gap-2.5 ${
+              active
+                ? 'bg-indigoBrand text-white border-indigoBrand shadow-xs'
+                : 'bg-cream hover:bg-subtle text-ink border-border'
+            }">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-xs font-bold uppercase ${active ? 'text-indigo-200' : 'text-indigoBrand'}">${ch.code}</span>
+                ${done ? `<span class="text-xs ${active ? 'text-emerald-300' : 'text-emeraldBrand'} font-bold">✓</span>` : ''}
+              </div>
+              <div class="text-sm font-semibold leading-snug">${ch.title}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function goToChapter(idx) {
+      stopC2Playback(true);
+      AppState.chapter = idx;
+      renderNav();
+
+      const mount = document.getElementById('chapterMount');
+      mount.classList.remove('chapter-enter');
+      void mount.offsetWidth;
+      mount.classList.add('chapter-enter');
+
+      if (idx === 0) mountCase1();
+      else if (idx === 1) mountCase2();
+      else if (idx === 2) mountCase3();
+      else if (idx === 3) mountCase4();
+      else if (idx === 4) mountCase5();
+
+      if (window.renderAllMath) window.renderAllMath();
+    }
+
+    // =========================================================================
+    // CASE 01: THE CAFETERIA STIPEND MYSTERY (Mean, Median, Mode)
+    // =========================================================================
+    function mountCase1() {
+      const mount = document.getElementById('chapterMount');
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Story & Theory -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="card p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-indigoSoft text-indigoBrand font-mono text-xs font-semibold">CASE FILE #01</span>
+                <span class="text-xs font-mono text-muted">Center &amp; Resistance</span>
+              </div>
+              <h2 class="font-serif text-3xl text-ink leading-tight mb-3">The Cafeteria Stipend Mystery</h2>
+              <p class="text-[15px] text-muted leading-relaxed mb-3">
+                The Student Council claims their 10 student interns earn a "typical stipend of over ₹12,000 per month." Yet 9 out of 10 interns say they barely afford lunch and bus fare.
+              </p>
+              <p class="text-[15px] text-muted leading-relaxed mb-4">
+                Drag the <strong>10th intern's stipend (the Club President)</strong> up toward ₹1,00,000 and watch how the three measures of center react differently:
+              </p>
+
+              <div class="space-y-3 pt-3 border-t border-border text-sm">
+                <div class="p-3.5 rounded-xl bg-indigoSoft/70 border border-indigo-200">
+                  <div class="font-bold text-indigoBrand mb-1">Mean (${mathSpan('\\bar{x}', 'x̄')}) = Balance Fulcrum</div>
+                  <p class="text-muted">Adds every rupee and divides by 10. One huge number yanks the mean far away from the crowd.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emeraldSoft/70 border border-emerald-200">
+                  <div class="font-bold text-emeraldBrand mb-1">Median = Middle Position (50th Percentile)</div>
+                  <p class="text-muted">Sorts everyone in order and picks the middle spot. Resistant to extreme outliers.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amberSoft/70 border border-amber-200">
+                  <div class="font-bold text-amberBrand mb-1">Mode = Most Frequent Value</div>
+                  <p class="text-muted">The stipend earned by the largest cluster of students (₹2,500).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detective Challenge -->
+            <div id="c1GoalCard" class="card p-5 border-l-4 border-l-indigoBrand">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-mono uppercase font-bold text-indigoBrand">Detective Objective</span>
+                <span id="c1GoalStatus" class="text-xs font-mono px-2.5 py-0.5 rounded bg-subtle text-muted">In Progress</span>
+              </div>
+              <p class="text-[15px] text-ink font-medium mb-2">
+                Increase the Club President's stipend until the <strong>Mean exceeds the Median by at least ₹8,000</strong>, proving how a single one-huge-number outlier distorts an average.
+              </p>
+              <div class="flex justify-between text-xs font-mono text-muted">
+                <span>Mean − Median Gap:</span>
+                <span id="c1GapText" class="font-bold text-ink">₹170</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Canvas & Controls -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="card p-6">
+              <!-- Live Readout Cards -->
+              <div class="grid grid-cols-3 gap-3 mb-5">
+                <div class="p-3.5 rounded-xl bg-indigoSoft/80 border border-indigo-200 pill-hover">
+                  <div class="text-[11px] font-mono uppercase text-indigoBrand font-semibold">Mean (Average)</div>
+                  <div id="c1MeanOut" class="font-mono text-lg sm:text-xl font-bold text-indigoBrand mt-0.5">₹2,820</div>
+                  <div class="text-[11px] text-indigoBrand/80">Pulled by outliers</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emeraldSoft/80 border border-emerald-200 pill-hover">
+                  <div class="text-[11px] font-mono uppercase text-emeraldBrand font-semibold">Median (Middle)</div>
+                  <div id="c1MedianOut" class="font-mono text-lg sm:text-xl font-bold text-emeraldBrand mt-0.5">₹2,650</div>
+                  <div class="text-[11px] text-emeraldBrand/80">Stays anchored</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amberSoft/80 border border-amber-200 pill-hover">
+                  <div class="text-[11px] font-mono uppercase text-amberBrand font-semibold">Mode (Cluster)</div>
+                  <div id="c1ModeOut" class="font-mono text-lg sm:text-xl font-bold text-amberBrand mt-0.5">₹2,500</div>
+                  <div class="text-[11px] text-amberBrand/80">3 interns tied</div>
+                </div>
+              </div>
+
+              <!-- Canvas -->
+              <div class="bg-cream rounded-xl border border-border p-3 mb-5">
+                <div class="flex items-center justify-between text-[11px] font-mono text-muted px-1 mb-1">
+                  <span>Interactive Stipend Dot Plot (₹1,500 to ₹1,00,000)</span>
+                  <label class="flex items-center gap-1.5 text-ink font-sans font-medium cursor-pointer">
+                    <input id="c1ModeCheck" type="checkbox" checked class="rounded text-amberBrand" />
+                    Pulse Mode Cluster
+                  </label>
+                </div>
+                <canvas id="c1Canvas" class="w-full h-72 block"></canvas>
+              </div>
+
+              <!-- Slider & Presets -->
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between items-center mb-1.5">
+                    <label for="c1Slider" class="text-sm font-semibold text-ink">10th Intern (President) Monthly Stipend</label>
+                    <span id="c1SliderBadge" class="font-mono text-sm font-bold px-2.5 py-0.5 rounded bg-amberSoft text-amberBrand border border-amber-200">₹4,000</span>
+                  </div>
+                  <input id="c1Slider" type="range" min="1500" max="100000" step="500" value="4000" class="w-full amber-slider" />
+                  <div class="flex justify-between text-[11px] font-mono text-muted mt-1">
+                    <span>₹1,500</span>
+                    <span>₹50,000</span>
+                    <span>₹1,00,000 (Outlier)</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-border">
+                  <button onclick="setC1Preset(3000)" class="px-3 py-1.5 rounded-lg bg-subtle hover:bg-border text-xs font-medium text-ink transition">Fair Stipend (₹3,000)</button>
+                  <button onclick="setC1Preset(25000)" class="px-3 py-1.5 rounded-lg bg-subtle hover:bg-border text-xs font-medium text-ink transition">Executive Bonus (₹25,000)</button>
+                  <button onclick="setC1Preset(100000)" class="px-3 py-1.5 rounded-lg bg-amberSoft hover:bg-amber-100 text-xs font-semibold text-amberBrand border border-amber-200 transition">Superstar CEO in the Room (₹1,00,000)</button>
+                </div>
+
+                <div id="c1VerdictBox" class="p-4 rounded-xl bg-subtle border border-border text-sm text-ink leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const slider = document.getElementById('c1Slider');
+      slider.value = AppState.c1.presidentStipend;
+      slider.addEventListener('input', (e) => {
+        AppState.c1.presidentStipend = Number(e.target.value);
+        syncCase1();
+      });
+
+      document.getElementById('c1ModeCheck').addEventListener('change', (e) => {
+        AppState.c1.highlightMode = e.target.checked;
+      });
+
+      syncCase1();
+    }
+
+    function setC1Preset(val) {
+      AppState.c1.presidentStipend = val;
+      const slider = document.getElementById('c1Slider');
+      if (slider) slider.value = val;
+      syncCase1();
+    }
+
+    function syncCase1() {
+      const data = [...AppState.c1.baseStipends, AppState.c1.presidentStipend];
+      const mean = Stats.mean(data);
+      const median = Stats.median(data);
+      const modes = Stats.mode(data);
+      const gap = mean - median;
+
+      document.getElementById('c1MeanOut').textContent = `₹${Math.round(mean).toLocaleString('en-IN')}`;
+      document.getElementById('c1MedianOut').textContent = `₹${Math.round(median).toLocaleString('en-IN')}`;
+      document.getElementById('c1ModeOut').textContent = modes.length ? `₹${modes[0].toLocaleString('en-IN')}` : 'None';
+      document.getElementById('c1SliderBadge').textContent = `₹${AppState.c1.presidentStipend.toLocaleString('en-IN')}`;
+      document.getElementById('c1GapText').textContent = `₹${Math.round(gap).toLocaleString('en-IN')}`;
+
+      const verdict = document.getElementById('c1VerdictBox');
+      if (gap >= 8000) {
+        verdict.innerHTML = `<strong class="text-amberBrand">Distortion Detected:</strong> The Mean jumped to <strong>₹${Math.round(mean).toLocaleString('en-IN')}</strong>, which is higher than 9 out of 10 interns actually earn! Meanwhile, the Median stayed steady at <strong>₹${Math.round(median).toLocaleString('en-IN')}</strong>.`;
+        document.getElementById('c1GoalStatus').textContent = 'Case Solved ✓';
+        document.getElementById('c1GoalStatus').className = 'text-xs font-mono px-2.5 py-0.5 rounded bg-emeraldSoft text-emeraldBrand font-bold';
+        document.getElementById('c1GoalCard').classList.remove('border-l-indigoBrand');
+        document.getElementById('c1GoalCard').classList.add('border-l-emeraldBrand');
+        markChapterSolved(0);
+      } else {
+        verdict.innerHTML = `<strong>Balanced Distribution:</strong> Right now, Mean (₹${Math.round(mean).toLocaleString('en-IN')}) and Median (₹${Math.round(median).toLocaleString('en-IN')}) are close together because there is no extreme outlier pulling the balance beam.`;
+      }
+    }
+
+    function drawCase1() {
+      const prep = prepCanvas('c1Canvas', 720, 288);
+      if (!prep) return;
+      const { ctx, W, H } = prep;
+
+      const raw = [...AppState.c1.baseStipends, AppState.c1.presidentStipend];
+      const animPts = Spring.getArray('c1_pts', raw, 14);
+      const animMean = Spring.get('c1_mean', Stats.mean(raw), 12);
+      const animMed = Spring.get('c1_med', Stats.median(raw), 12);
+      const pulse = 0.5 + 0.5 * Math.sin(Spring.elapsed * 5);
+
+      const padL = 42, padR = 32, axisY = H - 54;
+      const minX = 0, maxX = 100000;
+      const toX = (v) => padL + ((v - minX) / (maxX - minX)) * (W - padL - padR);
+
+      // Grid lines
+      ctx.strokeStyle = '#E5E0D8';
+      ctx.lineWidth = 1;
+      for (let v = 0; v <= 100000; v += 20000) {
+        const x = toX(v);
+        ctx.beginPath();
+        ctx.moveTo(x, 28);
+        ctx.lineTo(x, axisY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(v === 0 ? '₹0' : `₹${v / 1000}k`, x, axisY + 18);
+      }
+
+      // Main Number Line
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padL, axisY);
+      ctx.lineTo(W - padR, axisY);
+      ctx.stroke();
+
+      // Tension band between Median and Mean
+      const medX = toX(animMed);
+      const meanX = toX(animMean);
+      if (Math.abs(meanX - medX) > 3) {
+        ctx.fillStyle = 'rgba(55, 48, 163, 0.12)';
+        ctx.fillRect(Math.min(medX, meanX), axisY - 7, Math.abs(meanX - medX), 7);
+      }
+
+      // Stack Dots cleanly
+      const placed = [];
+      animPts.forEach((val, idx) => {
+        const isPres = idx === animPts.length - 1;
+        const x = toX(val);
+        let stack = 0;
+        placed.forEach((p) => {
+          if (Math.abs(p.x - x) < 13) stack++;
+        });
+        const y = axisY - 14 - stack * 18;
+        placed.push({ x, y });
+
+        const isMode = AppState.c1.highlightMode && raw[idx] === 2500;
+        if (isMode) {
+          ctx.beginPath();
+          ctx.arc(x, y, 10 + pulse * 4, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(217, 119, 6, ${0.16 + pulse * 0.14})`;
+          ctx.fill();
+        }
+
+        if (isPres && raw[idx] > 20000) {
+          ctx.beginPath();
+          ctx.arc(x, y, 11 + pulse * 6, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(217, 119, 6, ${0.55 - pulse * 0.4})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y, isPres ? 8.5 : 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = isPres ? '#D97706' : isMode ? '#B45309' : '#1E293B';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+
+        if (isPres) {
+          ctx.fillStyle = '#B45309';
+          ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          const lblX = Math.min(Math.max(x, padL + 55), W - padR - 55);
+          ctx.fillText(`President (₹${Math.round(val).toLocaleString('en-IN')})`, lblX, y - 15);
+        }
+      });
+
+      // Median Marker (Emerald Triangle)
+      ctx.fillStyle = '#059669';
+      ctx.beginPath();
+      ctx.moveTo(medX, axisY + 24);
+      ctx.lineTo(medX - 7, axisY + 36);
+      ctx.lineTo(medX + 7, axisY + 36);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Median ₹${Math.round(animMed).toLocaleString('en-IN')}`, Math.max(medX, padL + 48), axisY + 49);
+
+      // Mean Fulcrum Line & Pill
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#3730A3';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(meanX, 28);
+      ctx.lineTo(meanX, axisY);
+      ctx.stroke();
+      ctx.restore();
+
+      const pillW = 114;
+      const pillX = Math.min(Math.max(meanX - pillW / 2, 6), W - pillW - 6);
+      ctx.fillStyle = '#3730A3';
+      ctx.beginPath();
+      ctx.roundRect(pillX, 5, pillW, 20, 6);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Mean ₹${Math.round(animMean).toLocaleString('en-IN')}`, pillX + pillW / 2, 18);
+    }
+
+    // =========================================================================
+    // CASE 02: SPREAD & CONSISTENCY LAB (IQR, s², and s)
+    // =========================================================================
+    function getSortedHalves(arr) {
+      const sorted = [...arr].map((val, origIdx) => ({ val, origIdx })).sort((a, b) => a.val - b.val);
+      const n = sorted.length;
+      const med = Stats.median(arr);
+      const lower = sorted.slice(0, Math.floor(n / 2));
+      const upper = sorted.slice(Math.ceil(n / 2));
+      const q1 = lower.length ? Stats.median(lower.map((d) => d.val)) : sorted[0].val;
+      const q3 = upper.length ? Stats.median(upper.map((d) => d.val)) : sorted[n - 1].val;
+      return {
+        sorted,
+        lower,
+        upper,
+        q1,
+        med,
+        q3,
+        iqr: q3 - q1
+      };
+    }
+
+    function stopC2Playback(resetIndex = false) {
+      if (AppState.c2.stepTimer) {
+        clearInterval(AppState.c2.stepTimer);
+        AppState.c2.stepTimer = null;
+      }
+      AppState.c2.isPlaying = false;
+      if (resetIndex) {
+        AppState.c2.stepIndex = -1;
+      }
+      const playIcon = document.getElementById('c2PlayIcon');
+      const playLabel = document.getElementById('c2PlayLabel');
+      if (playIcon) playIcon.textContent = '▶';
+      if (playLabel) playLabel.textContent = 'Play Calculation';
+    }
+
+    function stepC2Calculation() {
+      stopC2Playback(false);
+      const arr = AppState.c2.courier === 'somato' ? AppState.c2.somatoTimes : AppState.c2.zwiggyTimes;
+      const maxStep = arr.length + 1; // 0..n-1 observations, n = variance step, n+1 = sqrt step
+      AppState.c2.showSquares = true;
+      const sqCheck = document.getElementById('c2SqCheck');
+      if (sqCheck) sqCheck.checked = true;
+
+      if (AppState.c2.stepIndex < maxStep) {
+        AppState.c2.stepIndex += 1;
+      } else {
+        AppState.c2.stepIndex = 0;
+      }
+      syncCase2();
+    }
+
+    function toggleC2PlayCalculation() {
+      if (AppState.c2.isPlaying) {
+        stopC2Playback(false);
+        syncCase2();
+        return;
+      }
+
+      const arr = AppState.c2.courier === 'somato' ? AppState.c2.somatoTimes : AppState.c2.zwiggyTimes;
+      const maxStep = arr.length + 1;
+      AppState.c2.showSquares = true;
+      const sqCheck = document.getElementById('c2SqCheck');
+      if (sqCheck) sqCheck.checked = true;
+
+      AppState.c2.isPlaying = true;
+      if (AppState.c2.stepIndex < 0 || AppState.c2.stepIndex >= maxStep) {
+        AppState.c2.stepIndex = 0;
+      }
+
+      const playIcon = document.getElementById('c2PlayIcon');
+      const playLabel = document.getElementById('c2PlayLabel');
+      if (playIcon) playIcon.textContent = '❚❚';
+      if (playLabel) playLabel.textContent = 'Pause';
+      syncCase2();
+
+      AppState.c2.stepTimer = setInterval(() => {
+        if (AppState.c2.stepIndex < maxStep) {
+          AppState.c2.stepIndex += 1;
+          syncCase2();
+        } else {
+          stopC2Playback(false);
+          syncCase2();
+        }
+      }, 900);
+    }
+
+    function resetC2Calculation() {
+      stopC2Playback(true);
+      syncCase2();
+    }
+
+    function mountCase2() {
+      const mount = document.getElementById('chapterMount');
+      mount.innerHTML = `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left Concept Breakdown & Challenge -->
+            <div class="lg:col-span-5 space-y-5">
+              <div class="card p-6">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-1 rounded-md bg-indigoSoft text-indigoBrand font-mono text-xs font-semibold">CASE FILE #02</span>
+                  <span class="text-xs font-mono text-muted">IQR, s² &amp; s</span>
+                </div>
+                <h2 class="font-serif text-3xl text-ink leading-tight mb-3">Spread &amp; Consistency Lab</h2>
+                <p class="text-[15px] text-muted leading-relaxed mb-4">
+                  Both <strong>Somato</strong> and <strong>Zwiggy</strong> average around <strong>25 minutes</strong> per delivery. Averages hide reliability, so detectives inspect spread with three complementary tools:
+                </p>
+
+                <div class="space-y-3 pt-2 border-t border-border text-sm">
+                  <div class="p-3.5 rounded-xl bg-emeraldSoft/70 border border-emerald-200">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-bold text-emeraldBrand text-base">1. IQR (Interquartile Range)</span>
+                      ${mathSpan('\\text{IQR} = Q_3 - Q_1', 'IQR = Q3 − Q1')}
+                    </div>
+                    <p class="text-muted leading-relaxed mb-2">
+                      Width of the <strong>middle 50%</strong> of sorted deliveries. Because it ignores the bottom 25% and top 25%, IQR acts like an <strong>outlier shield</strong>.
+                    </p>
+                    <div class="p-3 rounded-lg bg-surface/95 border border-emerald-200/90 text-xs sm:text-[13px] text-ink space-y-1.5 leading-relaxed">
+                      <div class="font-bold text-emeraldBrand">How the "Middle 50%" is Calculated:</div>
+                      <div>1. <strong>Sort</strong> all values from lowest to highest.</div>
+                      <div>2. Split into a <strong>lower half</strong> and an <strong>upper half</strong> around the median.</div>
+                      <div>3. Find <strong>Q1</strong> = median of the lower half (25th percentile) and <strong>Q3</strong> = median of the upper half (75th percentile).</div>
+                      <div>4. Subtract <strong>Q3 − Q1</strong>—that span holds the central half of the data.</div>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-amberSoft/70 border border-amber-200">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-bold text-amberBrand text-base">2. Sample Variance (s²)</span>
+                      ${mathSpan('s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n - 1}', 's² = Σ(xᵢ−x̄)² / (n−1)')}
+                    </div>
+                    <p class="text-muted leading-relaxed">
+                      Squares every miss from the mean so early (−) and late (+) runs never cancel out. Big delays explode in area (measured in <strong>min²</strong>).
+                    </p>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-indigoSoft/70 border border-indigo-200">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-bold text-indigoBrand text-base">3. Sample Std Dev (s)</span>
+                      ${mathSpan('s = \\sqrt{s^2}', 's = √s²')}
+                    </div>
+                    <p class="text-muted leading-relaxed">
+                      Takes the square root of s² to return spread back into <strong>plain minutes</strong>, showing typical distance from the mean.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detective Challenge -->
+              <div id="c2GoalCard" class="card p-5 border-l-4 border-l-indigoBrand">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-mono uppercase font-bold text-indigoBrand">Field Verification Task</span>
+                  <span id="c2GoalStatus" class="text-xs font-mono px-2.5 py-0.5 rounded bg-subtle text-muted">In Progress</span>
+                </div>
+                <p class="text-[15px] text-ink font-medium mb-2">
+                  Switch to <strong>Zwiggy</strong>, then drag Order #6 down to <strong>26 minutes or less</strong> so Sample Standard Deviation (s) drops below <strong>9.0 min</strong>.
+                </p>
+                <div class="flex justify-between text-xs font-mono text-muted">
+                  <span>Current Std Dev (s):</span>
+                  <span id="c2SdGoalText" class="font-bold text-ink">11.78 min</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Canvas & Controls -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="card p-6">
+                <!-- Courier Switcher & +65m Outlier Button -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <div class="inline-flex p-1 rounded-xl bg-subtle border border-border">
+                    <button id="btnSomato" onclick="selectCourier('somato')" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition">
+                      Somato (Steady)
+                    </button>
+                    <button id="btnZwiggy" onclick="selectCourier('zwiggy')" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition">
+                      Zwiggy (Wild)
+                    </button>
+                  </div>
+
+                  <button id="c2OutlierBtn" onclick="toggleC2Outlier()" class="px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 bg-cream border-border text-ink hover:bg-roseSoft hover:border-rose-200 hover:text-roseBrand">
+                    <span>⚡</span>
+                    <span id="c2OutlierLabel">Test +65m Flat-Tire Outlier</span>
+                  </button>
+                </div>
+
+                <!-- 5 Live Metric Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5">
+                  <div class="p-3 rounded-xl bg-cream border border-border pill-hover">
+                    <div class="text-[10px] font-mono uppercase text-muted">Range</div>
+                    <div id="c2RangeOut" class="font-mono text-base font-bold text-ink mt-0.5">4 min</div>
+                    <div class="text-[10px] text-muted">Max − Min</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-emeraldSoft/80 border border-emerald-200 pill-hover">
+                    <div class="text-[10px] font-mono uppercase text-emeraldBrand font-semibold">IQR (Q3−Q1)</div>
+                    <div id="c2IqrOut" class="font-mono text-base font-bold text-emeraldBrand mt-0.5">2.0 min</div>
+                    <div class="text-[10px] text-emeraldBrand/80">Middle 50%</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-amberSoft/80 border border-amber-200 pill-hover">
+                    <div class="text-[10px] font-mono uppercase text-amberBrand font-semibold">Variance (s²)</div>
+                    <div id="c2VarOut" class="font-mono text-base font-bold text-amberBrand mt-0.5">2.0 min²</div>
+                    <div class="text-[10px] text-amberBrand/80">Avg square</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-indigoSoft/80 border border-indigo-200 pill-hover">
+                    <div class="text-[10px] font-mono uppercase text-indigoBrand font-semibold">Std Dev (s)</div>
+                    <div id="c2SdOut" class="font-mono text-base font-bold text-indigoBrand mt-0.5">1.41 min</div>
+                    <div class="text-[10px] text-indigoBrand/80">√s² in mins</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-cream border border-border pill-hover col-span-2 sm:col-span-1">
+                    <div class="text-[10px] font-mono uppercase text-muted">Mean (x̄)</div>
+                    <div id="c2MeanOut" class="font-mono text-base font-bold text-ink mt-0.5">25.0 m</div>
+                    <div id="c2QMiniOut" class="text-[10px] text-muted">Q1:24 Q3:26</div>
+                  </div>
+                </div>
+
+                <!-- Dual-Lens Interactive Canvas -->
+                <div class="bg-cream rounded-xl border border-border p-3 mb-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted px-1 mb-1">
+                    <span>Top: Box Plot (IQR Shield) • Bottom: 2D Squared Deviations (s² → s)</span>
+                    <label class="flex items-center gap-1.5 text-ink font-sans font-medium cursor-pointer">
+                      <input id="c2SqCheck" type="checkbox" checked class="rounded text-indigoBrand" />
+                      Show 2D Squares
+                    </label>
+                  </div>
+                  <canvas id="c2Canvas" class="w-full h-96 block cursor-ew-resize touch-none"></canvas>
+                </div>
+
+                <!-- Slider & Order Chips -->
+                <div class="space-y-4">
+                  <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                      <label for="c2Slider" class="text-sm font-semibold text-ink">
+                        Order #6 Delivery Time (<span id="c2CourierName">Somato</span>) or drag any dot directly
+                      </label>
+                      <span id="c2Order6Badge" class="font-mono text-sm font-bold px-2.5 py-0.5 rounded bg-indigoSoft text-indigoBrand">27 min</span>
+                    </div>
+                    <input id="c2Slider" type="range" min="8" max="65" step="1" value="27" class="w-full" />
+                    <div class="flex justify-between text-[11px] font-mono text-muted mt-1">
+                      <span>8 min (Early)</span>
+                      <span>25 min (Mean target)</span>
+                      <span>65 min (Flat tire)</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-t border-border">
+                    <div class="text-[11px] font-mono text-muted mb-2">All 6 Recorded Deliveries (minutes):</div>
+                    <div id="c2Chips" class="grid grid-cols-6 gap-2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Width Dedicated Live Calculation Inspector (IQR + Variance s² & Std Dev s) -->
+          <div class="card p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border">
+              <div>
+                <span class="text-[11px] font-mono uppercase font-bold text-indigoBrand block">Live Calculation Inspector</span>
+                <h3 class="font-serif text-2xl text-ink leading-tight">Dynamic Step-by-Step Breakdown: IQR, s² &amp; s</h3>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="stepC2Calculation()" class="px-3 py-1.5 rounded-xl bg-subtle hover:bg-border text-ink text-xs font-semibold transition">
+                  Step (+1)
+                </button>
+                <button id="c2PlayBtn" onclick="toggleC2PlayCalculation()" class="px-3.5 py-1.5 rounded-xl bg-indigoBrand hover:bg-indigo-900 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-xs">
+                  <span id="c2PlayIcon">▶</span>
+                  <span id="c2PlayLabel">Play Calculation</span>
+                </button>
+                <button onclick="resetC2Calculation()" class="px-3 py-1.5 rounded-xl bg-cream hover:bg-subtle border border-border text-muted hover:text-ink text-xs font-semibold transition">
+                  Reset
+                </button>
+                <button id="c2BesselBtn" onclick="toggleC2Bessel()" class="font-mono text-xs font-semibold px-3 py-1.5 rounded-xl bg-amberSoft hover:bg-amber-100 text-amberBrand border border-amber-200 transition">
+                  Sample: ÷ (n − 1)
+                </button>
+              </div>
+            </div>
+
+            <!-- 1. Dynamic IQR Step-by-Step Card -->
+            <div class="p-4 rounded-xl bg-emeraldSoft/45 border border-emerald-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-emeraldBrand text-white font-mono text-[11px] font-bold">STEP A • IQR</span>
+                  <span class="text-xs font-bold text-emeraldBrand">Sorted Data &amp; Quartile Brackets</span>
+                </div>
+                <div id="c2IqrFormulaLive" class="font-mono text-xs font-bold text-emeraldBrand bg-surface px-2.5 py-1 rounded-lg border border-emerald-200"></div>
+              </div>
+
+              <div id="c2SortedBrackets" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs font-mono"></div>
+
+              <div id="c2IqrSummaryLine" class="text-xs text-ink bg-surface/90 px-3 py-2 rounded-lg border border-emerald-200/80 font-mono"></div>
+            </div>
+
+            <!-- 2. Dynamic Variance (s²) & Standard Deviation (s) Step-by-Step Card -->
+            <div class="p-4 rounded-xl bg-cream border border-border space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-indigoBrand text-white font-mono text-[11px] font-bold">STEP B • s² &amp; s</span>
+                  <span class="text-xs font-bold text-ink">Observation Deviations &amp; Squared Area Table</span>
+                </div>
+                <div id="c2MeanBadgeLive" class="font-mono text-xs font-semibold text-indigoBrand bg-indigoSoft px-2.5 py-1 rounded-lg border border-indigo-200"></div>
+              </div>
+
+              <div class="overflow-x-auto rounded-lg border border-border bg-surface">
+                <table class="w-full text-left border-collapse font-mono text-xs">
+                  <thead>
+                    <tr class="bg-subtle border-b border-border text-[11px] text-muted">
+                      <th class="py-2 px-2.5">Order</th>
+                      <th class="py-2 px-2.5">xᵢ (min)</th>
+                      <th class="py-2 px-2.5">Deviation (xᵢ − x̄)</th>
+                      <th class="py-2 px-2.5">Squared (xᵢ − x̄)²</th>
+                      <th class="py-2 px-2.5 text-right">Sum Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="c2ObsTableBody" class="divide-y divide-border"></tbody>
+                </table>
+              </div>
+
+              <div id="c2VarSdFooter" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 font-mono text-xs"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('c2Slider').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        AppState.c2.outlierAdded = false;
+        updateC2OutlierUI();
+        const arr = AppState.c2.courier === 'somato' ? AppState.c2.somatoTimes : AppState.c2.zwiggyTimes;
+        arr[5] = val;
+        syncCase2();
+      });
+
+      document.getElementById('c2SqCheck').addEventListener('change', (e) => {
+        AppState.c2.showSquares = e.target.checked;
+      });
+
+      bindCase2PointerEvents();
+      selectCourier(AppState.c2.courier);
+    }
+
+    function bindCase2PointerEvents() {
+      const canvas = document.getElementById('c2Canvas');
+      if (!canvas) return;
+      const minX = 5, maxX = 70;
+
+      const xToMinutes = (clientX) => {
+        const rect = canvas.getBoundingClientRect();
+        const padL = 38, padR = 26;
+        const w = Math.max(rect.width, 260);
+        const ratio = (clientX - rect.left - padL) / (w - padL - padR);
+        return Math.round(Math.max(8, Math.min(65, minX + ratio * (maxX - minX))));
+      };
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const padL = 38, padR = 26;
+        const w = Math.max(rect.width, 260);
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const arr = AppState.c2.courier === 'somato' ? AppState.c2.somatoTimes : AppState.c2.zwiggyTimes;
+
+        let best = -1, bestDist = 28;
+        arr.forEach((val, idx) => {
+          const px = padL + ((val - minX) / (maxX - minX)) * (w - padL - padR);
+          const py = 136 + idx * 32;
+          const d = Math.hypot(mx - px, my - py);
+          if (d < bestDist) {
+            bestDist = d;
+            best = idx;
+          }
+        });
+
+        if (best !== -1) {
+          AppState.c2.draggingIdx = best;
+          canvas.setPointerCapture(e.pointerId);
+          arr[best] = xToMinutes(e.clientX);
+          if (best === 5) document.getElementById('c2Slider').value = arr[5];
+          syncCase2();
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (AppState.c2.draggingIdx === -1) return;
+        const arr = AppState.c2.courier === 'somato' ? AppState.c2.somatoTimes : AppState.c2.zwiggyTimes;
+        arr[AppState.c2.draggingIdx] = xToMinutes(e.clientX);
+        if (AppState.c2.draggingIdx === 5) document.getElementById('c2Slider').value = arr[5];
+        syncCase2();
+      });
+
+      canvas.addEventListener('pointerup', () => {
+        AppState.c2.draggingIdx = -1;
+      });
+    }
+
+    function selectCourier(name) {
+      stopC2Playback(true);
+      AppState.c2.courier = name;
+      AppState.c2.outlierAdded = false;
+      updateC2OutlierUI();
+
+      const btnSomato = document.getElementById('btnSomato');
+      const btnZwiggy = document.getElementById('btnZwiggy');
+      if (name === 'somato') {
+        btnSomato.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-surface text-ink shadow-xs';
+        btnZwiggy.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink';
+        document.getElementById('c2Slider').value = AppState.c2.somatoTimes[5];
+      } else {
+        btnZwiggy.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-surface text-amberBrand shadow-xs';
+        btnSomato.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink';
+        document.getElementById('c2Slider').value = AppState.c2.zwiggyTimes[5];
+      }
+      syncCase2();
+    }
+
+    function toggleC2Outlier() {
+      stopC2Playback(true);
+      AppState.c2.outlierAdded = !AppState.c2.outlierAdded;
+      const arr = AppState.c2.courier === 'somato' ? AppState.c2.somatoTimes : AppState.c2.zwiggyTimes;
+      if (AppState.c2.outlierAdded) {
+        arr[5] = 65;
+      } else {
+        arr[5] = AppState.c2.courier === 'somato' ? 27 : 40;
+      }
+      document.getElementById('c2Slider').value = arr[5];
+      updateC2OutlierUI();
+      syncCase2();
+    }
+
+    function updateC2OutlierUI() {
+      const btn = document.getElementById('c2OutlierBtn');
+      const lbl = document.getElementById('c2OutlierLabel');
+      if (!btn || !lbl) return;
+      if (AppState.c2.outlierAdded) {
+        btn.className = 'px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 bg-roseSoft border-rose-300 text-roseBrand';
+        lbl.textContent = 'Remove +65m Outlier';
+      } else {
+        btn.className = 'px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 bg-cream border-border text-ink hover:bg-roseSoft hover:border-rose-200 hover:text-roseBrand';
+        lbl.textContent = 'Test +65m Flat-Tire Outlier';
+      }
+    }
+
+    function toggleC2Bessel() {
+      AppState.c2.isSample = !AppState.c2.isSample;
+      const btn = document.getElementById('c2BesselBtn');
+      if (btn) btn.textContent = AppState.c2.isSample ? 'Sample: ÷ (n − 1)' : 'Population: ÷ n';
+      syncCase2();
+    }
+
+    function syncCase2() {
+      const arr = AppState.c2.courier === 'somato' ? AppState.c2.somatoTimes : AppState.c2.zwiggyTimes;
+      const mean = Stats.mean(arr);
+      const q = Stats.quartiles(arr);
+      const q1 = Number.isFinite(q.q1) ? q.q1 : (Number.isFinite(q.Q1) ? q.Q1 : 0);
+      const q3 = Number.isFinite(q.q3) ? q.q3 : (Number.isFinite(q.Q3) ? q.Q3 : 0);
+      const med = Number.isFinite(q.median) ? q.median : Stats.median(arr);
+      const iqr = Number.isFinite(q.iqr) ? q.iqr : (q3 - q1);
+      const halves = getSortedHalves(arr);
+      const range = Stats.range(arr);
+      const variance = Stats.variance(arr, AppState.c2.isSample);
+      const sd = Stats.sd(arr, AppState.c2.isSample);
+      const sumSq = arr.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0);
+      const denom = AppState.c2.isSample ? arr.length - 1 : arr.length;
+      const activeStep = AppState.c2.stepIndex;
+
+      document.getElementById('c2RangeOut').textContent = `${range} min`;
+      document.getElementById('c2IqrOut').textContent = `${iqr.toFixed(1)} min`;
+      document.getElementById('c2VarOut').textContent = `${variance.toFixed(1)} min²`;
+      document.getElementById('c2SdOut').textContent = `${sd.toFixed(2)} min`;
+      document.getElementById('c2MeanOut').textContent = `${mean.toFixed(1)} m`;
+      document.getElementById('c2QMiniOut').textContent = `Q1:${q1.toFixed(0)} Q3:${q3.toFixed(0)}`;
+      document.getElementById('c2Order6Badge').textContent = `${arr[5]} min`;
+      document.getElementById('c2CourierName').textContent = AppState.c2.courier === 'somato' ? 'Somato' : 'Zwiggy';
+      document.getElementById('c2SdGoalText').textContent = `${sd.toFixed(2)} min`;
+
+      // 1. Dynamic IQR Step-by-Step Inspector
+      const iqrFormulaEl = document.getElementById('c2IqrFormulaLive');
+      if (iqrFormulaEl) {
+        iqrFormulaEl.textContent = `IQR = Q3 (${q3.toFixed(1)}) − Q1 (${q1.toFixed(1)}) = ${iqr.toFixed(1)} min`;
+      }
+
+      const bracketsEl = document.getElementById('c2SortedBrackets');
+      if (bracketsEl) {
+        const lowerHtml = halves.lower.map((item) => `
+          <span class="px-2 py-0.5 rounded bg-emeraldSoft text-emeraldBrand border border-emerald-200 font-bold">
+            #${item.origIdx + 1}:${item.val}m
+          </span>
+        `).join('');
+
+        const upperHtml = halves.upper.map((item) => `
+          <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 font-bold">
+            #${item.origIdx + 1}:${item.val}m
+          </span>
+        `).join('');
+
+        bracketsEl.innerHTML = `
+          <div class="p-2.5 rounded-lg bg-surface border border-emerald-200/80">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="text-muted font-sans font-semibold">Lower Half → Q1</span>
+              <span class="text-emeraldBrand font-bold">Q1 = ${q1.toFixed(1)}m</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${lowerHtml}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-surface border border-emerald-200/80">
+            <div class="flex items-center justify-between text-[11px] mb-1.5">
+              <span class="text-muted font-sans font-semibold">Upper Half → Q3</span>
+              <span class="text-teal-800 font-bold">Q3 = ${q3.toFixed(1)}m</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${upperHtml}</div>
+          </div>
+        `;
+      }
+
+      const iqrSummaryEl = document.getElementById('c2IqrSummaryLine');
+      if (iqrSummaryEl) {
+        const sortedList = halves.sorted.map((item) => `${item.val}m`).join(', ');
+        iqrSummaryEl.innerHTML = `
+          <span class="text-muted">Sorted (n=${arr.length}):</span> [${sortedList}] •
+          <span class="text-emeraldBrand font-bold">Median = ${med.toFixed(1)}m</span> •
+          <span class="text-ink font-bold">Middle 50% Span = ${iqr.toFixed(1)}m</span>
+        `;
+      }
+
+      // 2. Dynamic Variance (s²) & Standard Deviation (s) Inspector
+      const meanBadgeEl = document.getElementById('c2MeanBadgeLive');
+      if (meanBadgeEl) {
+        const stepLabel = activeStep >= 0 && activeStep < arr.length
+          ? ` • Highlighting Order #${activeStep + 1}`
+          : activeStep === arr.length
+            ? ` • Computing s² (÷ ${denom})`
+            : activeStep > arr.length
+              ? ` • Computing s = √s²`
+              : '';
+        meanBadgeEl.textContent = `Mean x̄ = ${mean.toFixed(2)} min${stepLabel}`;
+      }
+
+      const tbodyEl = document.getElementById('c2ObsTableBody');
+      if (tbodyEl) {
+        let runningSum = 0;
+        tbodyEl.innerHTML = arr.map((val, idx) => {
+          const dev = val - mean;
+          const sq = dev * dev;
+          const includedInStep = activeStep === -1 || idx <= activeStep;
+          if (includedInStep) runningSum += sq;
+          const isCurrent = activeStep === idx;
+          const devSign = dev >= 0 ? `+${dev.toFixed(2)}` : dev.toFixed(2);
+
+          return `
+            <tr class="transition ${isCurrent ? 'bg-amberSoft font-bold' : includedInStep ? '' : 'opacity-45'}">
+              <td class="py-1.5 px-2.5 text-muted">Order #${idx + 1}</td>
+              <td class="py-1.5 px-2.5 text-ink font-semibold">${val.toFixed(1)}m</td>
+              <td class="py-1.5 px-2.5 ${dev >= 0 ? 'text-amberBrand' : 'text-indigoBrand'}">${val.toFixed(1)} − ${mean.toFixed(1)} = ${devSign}</td>
+              <td class="py-1.5 px-2.5 text-ink font-semibold">(${devSign})² = ${sq.toFixed(2)}</td>
+              <td class="py-1.5 px-2.5 text-right ${includedInStep ? 'text-emeraldBrand font-semibold' : 'text-muted'}">
+                ${includedInStep ? `Σ = ${runningSum.toFixed(1)}` : 'Queued'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const footerEl = document.getElementById('c2VarSdFooter');
+      if (footerEl) {
+        const denomLabel = AppState.c2.isSample ? `n − 1 = ${denom}` : `N = ${denom}`;
+        const varHighlight = activeStep === arr.length ? 'ring-2 ring-amberBrand bg-amberSoft' : 'bg-amberSoft/60';
+        const sdHighlight = activeStep > arr.length ? 'ring-2 ring-indigoBrand bg-indigoSoft' : 'bg-indigoSoft/60';
+
+        footerEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-surface border border-border">
+            <div class="text-[10px] uppercase text-muted">Sum of Squares Σ(xᵢ − x̄)²</div>
+            <div class="text-sm font-bold text-ink mt-0.5">${sumSq.toFixed(2)} min²</div>
+            <div class="text-[10px] text-muted mt-0.5">Denominator (${denomLabel})</div>
+          </div>
+          <div class="p-3 rounded-xl border border-amber-200 transition ${varHighlight}">
+            <div class="text-[10px] uppercase text-amberBrand font-bold">Variance s² = Σ / (${denomLabel})</div>
+            <div class="text-sm font-bold text-amberBrand mt-0.5">${sumSq.toFixed(1)} ÷ ${denom} = ${variance.toFixed(2)} min²</div>
+            <div class="text-[10px] text-amberBrand/80 mt-0.5">Squared minute units</div>
+          </div>
+          <div class="p-3 rounded-xl border border-indigo-200 transition ${sdHighlight}">
+            <div class="text-[10px] uppercase text-indigoBrand font-bold">Std Dev s = √s²</div>
+            <div class="text-sm font-bold text-indigoBrand mt-0.5">√${variance.toFixed(2)} = ${sd.toFixed(2)} min</div>
+            <div class="text-[10px] text-indigoBrand/80 mt-0.5">Back in plain minutes</div>
+          </div>
+        `;
+      }
+
+      // Chips
+      const chipsEl = document.getElementById('c2Chips');
+      if (chipsEl) {
+        chipsEl.innerHTML = arr.map((val, idx) => {
+          const active = activeStep === idx;
+          return `
+            <div class="p-2 rounded-lg border text-center transition ${
+              active ? 'bg-amberSoft border-amberBrand scale-105' : 'bg-cream border-border'
+            }">
+              <div class="text-[10px] font-mono text-muted">#${idx + 1}</div>
+              <div class="font-mono text-xs font-bold text-ink">${val}m</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Challenge Verification
+      if (AppState.c2.courier === 'zwiggy' && sd < 9.0) {
+        document.getElementById('c2GoalStatus').textContent = 'Case Solved ✓';
+        document.getElementById('c2GoalStatus').className = 'text-xs font-mono px-2.5 py-0.5 rounded bg-emeraldSoft text-emeraldBrand font-bold';
+        document.getElementById('c2GoalCard').classList.remove('border-l-indigoBrand');
+        document.getElementById('c2GoalCard').classList.add('border-l-emeraldBrand');
+        markChapterSolved(1);
+      }
+    }
+
+    function drawCase2() {
+      const prep = prepCanvas('c2Canvas', 720, 384);
+      if (!prep) return;
+      const { ctx, W, H } = prep;
+
+      const raw = AppState.c2.courier === 'somato' ? AppState.c2.somatoTimes : AppState.c2.zwiggyTimes;
+      const animPts = Spring.getArray('c2_pts', raw, 15);
+      const qTarget = Stats.quartiles(raw);
+      const animMin = Spring.get('c2_min', qTarget.min, 14);
+      const animQ1 = Spring.get('c2_q1', qTarget.q1, 14);
+      const animMed = Spring.get('c2_med', qTarget.median, 14);
+      const animQ3 = Spring.get('c2_q3', qTarget.q3, 14);
+      const animMax = Spring.get('c2_max', qTarget.max, 14);
+      const animMean = Spring.get('c2_mean', Stats.mean(raw), 14);
+      const animSd = Spring.get('c2_sd', Stats.sd(raw, AppState.c2.isSample), 14);
+
+      const padL = 38, padR = 26;
+      const minX = 5, maxX = 70;
+      const toX = (v) => padL + ((v - minX) / (maxX - minX)) * (W - padL - padR);
+      const pxPerMin = (W - padL - padR) / (maxX - minX);
+
+      // Vertical Grid
+      ctx.strokeStyle = '#E5E0D8';
+      ctx.lineWidth = 1;
+      for (let v = 10; v <= 65; v += 5) {
+        const x = toX(v);
+        ctx.beginPath();
+        ctx.moveTo(x, 16);
+        ctx.lineTo(x, H - 28);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${v}m`, x, H - 11);
+      }
+
+      // TOP LENS: IQR BOX PLOT
+      const boxY = 32, boxH = 34;
+      const xMin = toX(animMin), xQ1 = toX(animQ1), xMed = toX(animMed), xQ3 = toX(animQ3), xMax = toX(animMax);
+
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(xMin, boxY + boxH / 2);
+      ctx.lineTo(xQ1, boxY + boxH / 2);
+      ctx.moveTo(xQ3, boxY + boxH / 2);
+      ctx.lineTo(xMax, boxY + boxH / 2);
+      ctx.moveTo(xMin, boxY + 7);
+      ctx.lineTo(xMin, boxY + boxH - 7);
+      ctx.moveTo(xMax, boxY + 7);
+      ctx.lineTo(xMax, boxY + boxH - 7);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(5, 150, 105, 0.16)';
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(xQ1, boxY, Math.max(xQ3 - xQ1, 4), boxH, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(xMed, boxY);
+      ctx.lineTo(xMed, boxY + boxH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#059669';
+      ctx.font = 'bold 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`IQR = ${(animQ3 - animQ1).toFixed(1)}m (Middle 50%)`, (xQ1 + xQ3) / 2, boxY - 7);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '9px "JetBrains Mono", monospace';
+      ctx.fillText(`Q1:${animQ1.toFixed(0)}`, xQ1, boxY + boxH + 12);
+      ctx.fillText(`Q3:${animQ3.toFixed(0)}`, xQ3, boxY + boxH + 12);
+
+      // Divider
+      ctx.strokeStyle = '#E5E0D8';
+      ctx.beginPath();
+      ctx.moveTo(padL, 90);
+      ctx.lineTo(W - padR, 90);
+      ctx.stroke();
+
+      // BOTTOM LENS: 2D SQUARED DEVIATIONS & ±1s BAND
+      const meanX = toX(animMean);
+      const sdPx = animSd * pxPerMin;
+      const bandActive = AppState.c2.stepIndex === 7;
+      ctx.fillStyle = bandActive ? 'rgba(55, 48, 163, 0.16)' : 'rgba(55, 48, 163, 0.06)';
+      ctx.fillRect(meanX - sdPx, 94, sdPx * 2, H - 124);
+
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#3730A3';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(meanX, 94);
+      ctx.lineTo(meanX, H - 28);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#3730A3';
+      ctx.font = 'bold 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Mean x̄ = ${animMean.toFixed(1)}m  |  ±1s band (${animSd.toFixed(1)}m)`, meanX, 106);
+
+      const startY = 136, rowStep = 32;
+      const pulse = 0.5 + 0.5 * Math.sin(Spring.elapsed * 6);
+      const activeStep = AppState.c2.stepIndex;
+
+      animPts.forEach((val, i) => {
+        const y = startY + i * rowStep;
+        const px = toX(val);
+        const distPx = Math.abs(px - meanX);
+        const isStep = activeStep === i || activeStep === raw.length;
+        const isSdStep = activeStep > raw.length;
+
+        ctx.strokeStyle = isStep ? '#D97706' : isSdStep ? '#3730A3' : '#3730A3';
+        ctx.lineWidth = isStep ? 3 : 2;
+        ctx.beginPath();
+        ctx.moveTo(meanX, y);
+        ctx.lineTo(px, y);
+        ctx.stroke();
+
+        if (AppState.c2.showSquares && distPx > 1.5) {
+          const side = Math.min(distPx, 46);
+          const sqX = px >= meanX ? meanX : meanX - side;
+          const sqY = y - side / 2;
+
+          ctx.fillStyle = isStep
+            ? `rgba(217, 119, 6, ${0.26 + pulse * 0.14})`
+            : i === 5
+              ? 'rgba(217, 119, 6, 0.15)'
+              : 'rgba(55, 48, 163, 0.10)';
+          ctx.strokeStyle = isStep ? '#D97706' : 'rgba(55, 48, 163, 0.35)';
+          ctx.lineWidth = isStep ? 2 : 1;
+          ctx.beginPath();
+          ctx.roundRect(sqX, sqY, side, side, 3);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(px, y, isStep ? 8.5 : i === 5 ? 7.5 : 6, 0, Math.PI * 2);
+        ctx.fillStyle = isStep || i === 5 ? '#D97706' : '#1E293B';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const diffVal = raw[i] - Stats.mean(raw);
+        const diffStr = diffVal >= 0 ? `+${diffVal.toFixed(1)}` : diffVal.toFixed(1);
+        ctx.fillStyle = isStep ? '#B45309' : '#64748B';
+        ctx.font = isStep ? 'bold 10px "JetBrains Mono", monospace' : '10px "JetBrains Mono", monospace';
+        ctx.textAlign = px >= meanX ? 'left' : 'right';
+        ctx.fillText(`#${i + 1}: ${Math.round(val)}m (${diffStr})`, px + (px >= meanX ? 11 : -11), y + 3.5);
+      });
+
+      // Bottom Ruler Bar showing s = √s²
+      const rulerY = H - 42;
+      ctx.strokeStyle = '#3730A3';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(meanX, rulerY);
+      ctx.lineTo(meanX + sdPx, rulerY);
+      ctx.moveTo(meanX, rulerY - 4);
+      ctx.lineTo(meanX, rulerY + 4);
+      ctx.moveTo(meanX + sdPx, rulerY - 4);
+      ctx.lineTo(meanX + sdPx, rulerY + 4);
+      ctx.stroke();
+
+      ctx.fillStyle = '#3730A3';
+      ctx.font = 'bold 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`s = ${animSd.toFixed(2)}m`, meanX + sdPx + 6, rulerY + 3.5);
+    }
+
+    // =========================================================================
+    // CASE 03: SKEWNESS & KURTOSIS (The Viral Streamer & Easy Quiz)
+    // =========================================================================
+    function ensureCase3State() {
+      if (!AppState.c3) {
+        AppState.c3 = { preset: 'symmetric', tailScore: 50 };
+      }
+      if (!AppState.c3.preset) AppState.c3.preset = 'symmetric';
+      if (typeof AppState.c3.tailScore !== 'number' || Number.isNaN(AppState.c3.tailScore)) {
+        AppState.c3.tailScore = 50;
+      }
+    }
+
+    function generateCase3Data() {
+      ensureCase3State();
+      const { preset, tailScore } = AppState.c3;
+      let base;
+      if (preset === 'symmetric') {
+        base = [34, 40, 44, 46, 48, 49, 50, 50, 51, 52, 54, 56, 60, 66];
+      } else if (preset === 'right') {
+        base = [12, 15, 18, 20, 22, 24, 25, 28, 32, 38, 46, 58, 72, 85];
+      } else if (preset === 'left') {
+        base = [25, 42, 58, 70, 76, 80, 82, 84, 86, 88, 90, 92, 94, 96];
+      } else {
+        // Heavy tails / high kurtosis: tightly clustered core + extreme tails
+        base = [5, 10, 48, 49, 50, 50, 50, 50, 51, 51, 52, 52, 90, 95];
+      }
+      return [...base, tailScore];
+    }
+
+    function mountCase3() {
+      ensureCase3State();
+      const mount = document.getElementById('chapterMount');
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Story & Shape Concepts -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="card p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-indigoSoft text-indigoBrand font-mono text-xs font-semibold">CASE FILE #03</span>
+                <span class="text-xs font-mono text-muted">Shape &amp; Tails</span>
+              </div>
+              <h2 class="font-serif text-3xl text-ink leading-tight mb-3">The Viral Streamer &amp; Easy Quiz</h2>
+              <p class="text-[15px] text-muted leading-relaxed mb-4">
+                Two datasets can share the exact same center and spread yet tell completely opposite stories. Detectives inspect <strong>Skewness</strong> and <strong>Kurtosis</strong> to read a distribution's silhouette:
+              </p>
+
+              <div class="space-y-3 pt-2 border-t border-border text-sm">
+                <div class="p-3.5 rounded-xl bg-indigoSoft/70 border border-indigo-200">
+                  <div class="font-bold text-indigoBrand mb-1">Skewness (Asymmetry)</div>
+                  <p class="text-muted leading-relaxed">
+                    <strong>Right (Positive) Skew:</strong> Long tail on the right pulls Mean &gt; Median (viral donations).<br/>
+                    <strong>Left (Negative) Skew:</strong> Long tail on the left pulls Mean &lt; Median (easy quiz where a few students skipped studying).
+                  </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-roseSoft/70 border border-rose-200">
+                  <div class="font-bold text-roseBrand mb-1">Excess Kurtosis (Tailedness &amp; Extremes)</div>
+                  <p class="text-muted leading-relaxed">
+                    Compares tail heaviness to a normal bell curve (0). Positive excess kurtosis (<strong>Leptokurtic</strong>) means heavier tails: extreme values (very high or very low) show up more often than in a normal bell curve. It is about the tails, not how pointy the peak looks.
+                  </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emeraldSoft/70 border border-emerald-200">
+                  <div class="font-bold text-emeraldBrand mb-1">What is "Center" Here?</div>
+                  <p class="text-muted leading-relaxed">
+                    In a <strong>symmetric</strong> distribution, <strong>Mean</strong> (balance point) and <strong>Median</strong> (middle 8th value of 15 scores) sit together around <strong>50</strong>. When a tail stretches out, the <strong>Mean</strong> gets pulled toward the tail while the <strong>Median</strong> remains the true center of typical observations.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Challenge Box -->
+            <div id="c3GoalCard" class="card p-5 border-l-4 border-l-indigoBrand">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-mono uppercase font-bold text-indigoBrand">Shape Forensic Task</span>
+                <span id="c3GoalStatus" class="text-xs font-mono px-2.5 py-0.5 rounded bg-subtle text-muted">In Progress</span>
+              </div>
+              <p class="text-[15px] text-ink font-medium mb-2">
+                Create a strong <strong>Left (Negative) Skew</strong> with Skewness <strong>≤ −0.80</strong> by selecting the Easy Quiz preset and dragging the 15th score down toward 5.
+              </p>
+              <div class="flex justify-between text-xs font-mono text-muted">
+                <span>Current Skewness:</span>
+                <span id="c3SkewGoalText" class="font-bold text-ink">0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Canvas & Controls -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="card p-6">
+              <!-- Preset Buttons -->
+              <div class="flex flex-wrap gap-2 mb-5">
+                <button id="c3BtnSym" onclick="setC3Preset('symmetric')" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition">Symmetric Bell</button>
+                <button id="c3BtnRight" onclick="setC3Preset('right')" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition">Right Skew (Viral)</button>
+                <button id="c3BtnLeft" onclick="setC3Preset('left')" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition">Left Skew (Easy Quiz)</button>
+                <button id="c3BtnHeavy" onclick="setC3Preset('heavy')" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition">Heavy Tails (High Kurtosis)</button>
+              </div>
+
+              <!-- 4 Readout Cards -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                <div class="p-3 rounded-xl bg-indigoSoft/80 border border-indigo-200 pill-hover">
+                  <div class="text-[10px] font-mono uppercase text-indigoBrand font-semibold">Mean</div>
+                  <div id="c3MeanOut" class="font-mono text-base font-bold text-indigoBrand mt-0.5">50.1</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emeraldSoft/80 border border-emerald-200 pill-hover">
+                  <div class="text-[10px] font-mono uppercase text-emeraldBrand font-semibold">Median</div>
+                  <div id="c3MedOut" class="font-mono text-base font-bold text-emeraldBrand mt-0.5">50.0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-amberSoft/80 border border-amber-200 pill-hover">
+                  <div class="text-[10px] font-mono uppercase text-amberBrand font-semibold">Skewness</div>
+                  <div id="c3SkewOut" class="font-mono text-base font-bold text-amberBrand mt-0.5">0.00</div>
+                  <div id="c3SkewTag" class="text-[10px] text-amberBrand/80">Roughly Symmetric</div>
+                </div>
+                <div class="p-3 rounded-xl bg-roseSoft/80 border border-rose-200 pill-hover">
+                  <div class="text-[10px] font-mono uppercase text-roseBrand font-semibold">Excess Kurtosis</div>
+                  <div id="c3KurtOut" class="font-mono text-base font-bold text-roseBrand mt-0.5">+0.15</div>
+                  <div id="c3KurtTag" class="text-[10px] text-roseBrand/80">Normal Tails</div>
+                </div>
+              </div>
+
+              <!-- Canvas -->
+              <div class="bg-cream rounded-xl border border-border p-3 mb-5">
+                <div class="text-[11px] font-mono text-muted px-1 mb-1">
+                  Animated Histogram &amp; Smooth Density Curve (0 to 100 Scale)
+                </div>
+                <canvas id="c3Canvas" class="w-full h-72 block"></canvas>
+              </div>
+
+              <!-- Adjustable 15th Score Slider -->
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label for="c3Slider" class="text-sm font-semibold text-ink">Drag 15th Observation (Tail Puller)</label>
+                  <span id="c3SliderBadge" class="font-mono text-sm font-bold px-2.5 py-0.5 rounded bg-indigoSoft text-indigoBrand">52</span>
+                </div>
+                <input id="c3Slider" type="range" min="2" max="98" step="1" value="52" class="w-full" />
+                <div class="flex justify-between text-[11px] font-mono text-muted mt-1">
+                  <span>2 (Pulls Left Tail)</span>
+                  <span>50 (Center)</span>
+                  <span>98 (Pulls Right Tail)</span>
+                </div>
+              </div>
+
+              <!-- Live 15 Observations List & Center Readout -->
+              <div class="mt-4 pt-4 border-t border-border space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                  <span class="text-muted font-semibold">All 15 Observations (Sorted):</span>
+                  <span id="c3CenterSummary" class="text-emeraldBrand font-bold">Center: Median (8th value) = 50.0 | Mean = 50.0</span>
+                </div>
+                <div id="c3ObsList" class="flex flex-wrap gap-1.5 font-mono text-xs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('c3Slider').addEventListener('input', (e) => {
+        AppState.c3.tailScore = Number(e.target.value);
+        syncCase3();
+      });
+
+      setC3Preset(AppState.c3.preset);
+    }
+
+    function setC3Preset(preset) {
+      ensureCase3State();
+      AppState.c3.preset = preset;
+      if (preset === 'symmetric') AppState.c3.tailScore = 50;
+      else if (preset === 'right') AppState.c3.tailScore = 96;
+      else if (preset === 'left') AppState.c3.tailScore = 8;
+      else if (preset === 'heavy') AppState.c3.tailScore = 98;
+
+      const slider = document.getElementById('c3Slider');
+      if (slider) slider.value = AppState.c3.tailScore;
+
+      const map = {
+        symmetric: 'c3BtnSym',
+        right: 'c3BtnRight',
+        left: 'c3BtnLeft',
+        heavy: 'c3BtnHeavy'
+      };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = k === preset
+          ? 'px-3 py-1.5 rounded-xl border text-xs font-semibold bg-indigoBrand text-white border-indigoBrand shadow-xs'
+          : 'px-3 py-1.5 rounded-xl border text-xs font-semibold bg-cream text-ink border-border hover:bg-subtle';
+      });
+
+      syncCase3();
+    }
+
+    function syncCase3() {
+      ensureCase3State();
+      const data = generateCase3Data();
+      const mean = Stats.mean(data);
+      const med = Stats.median(data);
+      const skew = Stats.skewness(data);
+      const kurt = Stats.excessKurtosis(data);
+
+      document.getElementById('c3MeanOut').textContent = mean.toFixed(1);
+      document.getElementById('c3MedOut').textContent = med.toFixed(1);
+      document.getElementById('c3SkewOut').textContent = `${skew >= 0 ? '+' : ''}${skew.toFixed(2)}`;
+      document.getElementById('c3KurtOut').textContent = `${kurt >= 0 ? '+' : ''}${kurt.toFixed(2)}`;
+      document.getElementById('c3SliderBadge').textContent = AppState.c3.tailScore;
+      document.getElementById('c3SkewGoalText').textContent = `${skew >= 0 ? '+' : ''}${skew.toFixed(2)}`;
+
+      document.getElementById('c3SkewTag').textContent =
+        skew > 0.35 ? 'Right (Positive) Skew' : skew < -0.35 ? 'Left (Negative) Skew' : 'Roughly Symmetric';
+
+      document.getElementById('c3KurtTag').textContent =
+        kurt > 0.6 ? 'Heavy Tails (Leptokurtic)' : kurt < -0.6 ? 'Light Tails (Platykurtic)' : 'Near-Normal Tails';
+
+      const centerSummaryEl = document.getElementById('c3CenterSummary');
+      if (centerSummaryEl) {
+        centerSummaryEl.textContent = `Center: Median (8th of 15) = ${med.toFixed(1)} | Mean = ${mean.toFixed(1)}`;
+      }
+
+      const obsListEl = document.getElementById('c3ObsList');
+      if (obsListEl) {
+        const tagged = data.map((val, idx) => ({ val, isTail: idx === data.length - 1 }));
+        tagged.sort((a, b) => a.val - b.val);
+        obsListEl.innerHTML = tagged.map((item, sortedIdx) => {
+          const isMedPos = sortedIdx === 7; // 8th item of 15 is exact median
+          if (item.isTail) {
+            return `<span title="15th Adjustable Observation" class="px-2 py-0.5 rounded bg-indigoSoft text-indigoBrand border border-indigo-300 font-bold">#15: ${item.val}</span>`;
+          }
+          if (isMedPos) {
+            return `<span title="Exact Median (8th sorted value)" class="px-2 py-0.5 rounded bg-emeraldSoft text-emeraldBrand border border-emerald-300 font-bold">${item.val} (Med)</span>`;
+          }
+          return `<span class="px-2 py-0.5 rounded bg-cream text-ink border border-border">${item.val}</span>`;
+        }).join('');
+      }
+
+      if (skew <= -0.8) {
+        document.getElementById('c3GoalStatus').textContent = 'Case Solved ✓';
+        document.getElementById('c3GoalStatus').className = 'text-xs font-mono px-2.5 py-0.5 rounded bg-emeraldSoft text-emeraldBrand font-bold';
+        document.getElementById('c3GoalCard').classList.remove('border-l-indigoBrand');
+        document.getElementById('c3GoalCard').classList.add('border-l-emeraldBrand');
+        markChapterSolved(2);
+      }
+    }
+
+    function drawCase3() {
+      ensureCase3State();
+      const prep = prepCanvas('c3Canvas', 720, 288);
+      if (!prep) return;
+      const { ctx, W, H } = prep;
+
+      const data = generateCase3Data();
+      const targetMean = Stats.mean(data);
+      const targetMed = Stats.median(data);
+
+      const padL = 32, padR = 24, padB = 34, padT = 36;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const numBins = 10;
+      const binSize = 100 / numBins;
+      const targetCounts = new Array(numBins).fill(0);
+      data.forEach((v) => {
+        const b = Math.min(numBins - 1, Math.max(0, Math.floor(v / binSize)));
+        targetCounts[b]++;
+      });
+
+      const counts = Spring.getArray('c3_bins', targetCounts, 14);
+      const animMean = Spring.get('c3_mean', targetMean, 13);
+      const animMed = Spring.get('c3_med', targetMed, 13);
+      const maxCount = Math.max(...counts, 7);
+
+      const barW = plotW / numBins;
+      counts.forEach((c, i) => {
+        const barH = Math.max(0, (c / maxCount) * (plotH - 12));
+        const x = padL + i * barW;
+        const y = padT + plotH - barH;
+
+        ctx.fillStyle = 'rgba(55, 48, 163, 0.15)';
+        ctx.strokeStyle = 'rgba(55, 48, 163, 0.45)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(x + 2, y, barW - 4, barH, [4, 4, 0, 0]);
+        ctx.fill();
+        ctx.stroke();
+
+        // Display exact bin count value above bar
+        const exactCount = targetCounts[i];
+        if (exactCount > 0 || c > 0.15) {
+          ctx.fillStyle = exactCount > 0 ? '#1E293B' : '#94A3B8';
+          ctx.font = 'bold 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${exactCount}`, x + barW / 2, Math.max(y - 5, padT + 10));
+        }
+      });
+
+      // Smooth Curve
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      counts.forEach((c, i) => {
+        const cx = padL + (i + 0.5) * barW;
+        const cy = padT + plotH - (c / maxCount) * (plotH - 10);
+        if (i === 0) ctx.moveTo(cx, cy);
+        else {
+          const prevX = padL + (i - 0.5) * barW;
+          const prevY = padT + plotH - (counts[i - 1] / maxCount) * (plotH - 10);
+          const midX = (prevX + cx) / 2;
+          ctx.bezierCurveTo(midX, prevY, midX, cy, cx, cy);
+        }
+      });
+      ctx.stroke();
+
+      // Axis
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + plotH);
+      ctx.lineTo(W - padR, padT + plotH);
+      ctx.stroke();
+
+      for (let v = 0; v <= 100; v += 20) {
+        const x = padL + (v / 100) * plotW;
+        ctx.fillStyle = '#64748B';
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(v, x, padT + plotH + 18);
+      }
+
+      const toX = (v) => padL + (v / 100) * plotW;
+      const medX = toX(animMed);
+      const meanX = toX(animMean);
+
+      // Median Line
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(medX, padT - 4);
+      ctx.lineTo(medX, padT + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#059669';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.textAlign = medX >= meanX ? 'left' : 'right';
+      ctx.fillText(`Med ${animMed.toFixed(1)}`, medX + (medX >= meanX ? 5 : -5), padT + 8);
+
+      // Mean Line
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#3730A3';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(meanX, padT - 4);
+      ctx.lineTo(meanX, padT + plotH);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#3730A3';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.textAlign = meanX > medX ? 'left' : 'right';
+      ctx.fillText(`Mean ${animMean.toFixed(1)}`, meanX + (meanX > medX ? 5 : -5), padT + 22);
+    }
+
+    // =========================================================================
+    // CASE 04: THE FAIRNESS COURTROOM (Z-Scores & Outliers)
+    // =========================================================================
+    function mountCase4() {
+      const mount = document.getElementById('chapterMount');
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Courtroom Case Brief -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="card p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-indigoSoft text-indigoBrand font-mono text-xs font-semibold">CASE FILE #04</span>
+                <span class="text-xs font-mono text-muted">Standardized Z-Scores</span>
+              </div>
+              <h2 class="font-serif text-3xl text-ink leading-tight mb-3">The Fairness Courtroom</h2>
+              <p class="text-[15px] text-muted leading-relaxed mb-3">
+                Only one academic scholarship spot remains. <strong>Alex</strong> scored <strong>78%</strong> in Honors Physics (class mean 70%, SD 4%). <strong>Maya</strong> scored <strong>84%</strong> in Media Studies (class mean 74%, SD 10%).
+              </p>
+              <p class="text-[15px] text-muted leading-relaxed mb-4">
+                Raw percentages lie when classes have different difficulty and spread. The <strong>Z-Score</strong> translates every score onto a universal ruler measured in standard deviations:
+              </p>
+
+              <div class="p-4 rounded-xl bg-amberSoft/70 border border-amber-200 text-sm space-y-1.5 mb-3">
+                <div class="font-bold text-amberBrand">What is "z"? (And why the letter z?)</div>
+                <p class="text-muted leading-relaxed">
+                  <strong>z</strong> stands for the <strong>standard normal variable</strong> (or <em>standard score</em>)—a pure, unit-free number counting <strong>how many standard deviations (σ)</strong> a value sits away from the mean (μ):
+                </p>
+                <div class="text-muted leading-relaxed pl-1">
+                  • <strong>Sign (+ or −):</strong> Tells <em>direction</em> (<strong>+z</strong> is above average; <strong>−z</strong> is below average; <strong>z = 0</strong> is right at the mean).<br/>
+                  • <strong>Size (|z|):</strong> Tells <em>how unusual</em> it is—regardless of whether the original data was measured in marks, rupees, or minutes.
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-indigoSoft/70 border border-indigo-200 text-sm space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-indigoBrand">Z-Score Formula</span>
+                  ${mathSpan('z = \\frac{x - \\mu}{\\sigma}', 'z = (x − mean) / SD')}
+                </div>
+                <p class="text-muted leading-relaxed">
+                  • <strong>Alex:</strong> (78 − 70) / 4 = <strong class="text-indigoBrand">+2.00 SD</strong> above peers.<br/>
+                  • <strong>Maya:</strong> (84 − 74) / 10 = <strong class="text-emeraldBrand">+1.00 SD</strong> above peers.<br/>
+                  • <strong>Outlier Rule:</strong> Any observation with <strong>|z| &gt; 3</strong> sits beyond 99.7% of a normal bell curve and triggers an outlier alert.
+                </p>
+              </div>
+            </div>
+
+            <!-- Challenge Card -->
+            <div id="c4GoalCard" class="card p-5 border-l-4 border-l-indigoBrand">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-mono uppercase font-bold text-indigoBrand">Outlier Detection Task</span>
+                <span id="c4GoalStatus" class="text-xs font-mono px-2.5 py-0.5 rounded bg-subtle text-muted">In Progress</span>
+              </div>
+              <p class="text-[15px] text-ink font-medium mb-2">
+                Adjust the student's score, class mean, or class SD below until <strong>|z| exceeds 3.00</strong> to trigger the Outlier Beacon.
+              </p>
+              <div class="flex justify-between text-xs font-mono text-muted">
+                <span>Current |z|:</span>
+                <span id="c4ZGoalText" class="font-bold text-ink">2.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Bell Curve Explorer -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="card p-6">
+              <!-- Quick Case Presets -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="setC4Case(78, 70, 4)" class="px-3 py-1.5 rounded-xl bg-indigoSoft text-indigoBrand border border-indigo-200 text-xs font-semibold hover:bg-indigo-100 transition">
+                    Load Alex (78, μ=70, σ=4)
+                  </button>
+                  <button onclick="setC4Case(84, 74, 10)" class="px-3 py-1.5 rounded-xl bg-emeraldSoft text-emeraldBrand border border-emerald-200 text-xs font-semibold hover:bg-emerald-100 transition">
+                    Load Maya (84, μ=74, σ=10)
+                  </button>
+                </div>
+                <span id="c4OutlierBadge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-subtle text-muted">
+                  Within Normal Range (|z| ≤ 3)
+                </span>
+              </div>
+
+              <!-- 3 Readout Pills -->
+              <div class="grid grid-cols-3 gap-3 mb-5">
+                <div class="p-3.5 rounded-xl bg-cream border border-border pill-hover">
+                  <div class="text-[10px] font-mono uppercase text-muted">Raw Deviation (x − μ)</div>
+                  <div id="c4DiffOut" class="font-mono text-lg font-bold text-ink mt-0.5">+8.0 pts</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-indigoSoft/80 border border-indigo-200 pill-hover">
+                  <div class="text-[10px] font-mono uppercase text-indigoBrand font-semibold">Z-Score (SD Units)</div>
+                  <div id="c4ZOut" class="font-mono text-lg font-bold text-indigoBrand mt-0.5">+2.00 z</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amberSoft/80 border border-amber-200 pill-hover">
+                  <div class="text-[10px] font-mono uppercase text-amberBrand font-semibold">Approx. Percentile</div>
+                  <div id="c4PctOut" class="font-mono text-lg font-bold text-amberBrand mt-0.5">97.7%</div>
+                </div>
+              </div>
+
+              <!-- Bell Curve Canvas -->
+              <div class="bg-cream rounded-xl border border-border p-3 mb-5">
+                <div class="text-[11px] font-mono text-muted px-1 mb-1">
+                  Standard Normal Ruler (−4 SD to +4 SD) • Red Zones Indicate |z| &gt; 3 Outliers
+                </div>
+                <canvas id="c4Canvas" class="w-full h-72 block"></canvas>
+              </div>
+
+              <!-- 3 Sliders -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span>Student Score (x)</span>
+                    <span id="c4XVal" class="font-mono text-indigoBrand">78</span>
+                  </div>
+                  <input id="c4XSlider" type="range" min="20" max="100" step="1" value="78" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span>Class Mean (μ)</span>
+                    <span id="c4MVal" class="font-mono text-emeraldBrand">70</span>
+                  </div>
+                  <input id="c4MSlider" type="range" min="40" max="90" step="1" value="70" class="w-full emerald-slider" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span>Class SD (σ)</span>
+                    <span id="c4SVal" class="font-mono text-amberBrand">4</span>
+                  </div>
+                  <input id="c4SSlider" type="range" min="2" max="20" step="1" value="4" class="w-full amber-slider" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('c4XSlider').addEventListener('input', (e) => {
+        AppState.c4.studentScore = Number(e.target.value);
+        syncCase4();
+      });
+      document.getElementById('c4MSlider').addEventListener('input', (e) => {
+        AppState.c4.classMean = Number(e.target.value);
+        syncCase4();
+      });
+      document.getElementById('c4SSlider').addEventListener('input', (e) => {
+        AppState.c4.classSD = Number(e.target.value);
+        syncCase4();
+      });
+
+      syncCase4();
+    }
+
+    function setC4Case(x, m, s) {
+      AppState.c4.studentScore = x;
+      AppState.c4.classMean = m;
+      AppState.c4.classSD = s;
+      document.getElementById('c4XSlider').value = x;
+      document.getElementById('c4MSlider').value = m;
+      document.getElementById('c4SSlider').value = s;
+      syncCase4();
+    }
+
+    // Standard normal CDF approximation for percentile readout
+    function normalCDF(z) {
+      const t = 1 / (1 + 0.2316419 * Math.abs(z));
+      const d = 0.3989423 * Math.exp((-z * z) / 2);
+      const prob = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - prob : prob;
+    }
+
+    function syncCase4() {
+      const { studentScore: x, classMean: m, classSD: s } = AppState.c4;
+      const diff = x - m;
+      const z = Stats.zScore(x, m, s);
+      const absZ = Math.abs(z);
+      const pct = normalCDF(z) * 100;
+
+      document.getElementById('c4XVal').textContent = x;
+      document.getElementById('c4MVal').textContent = m;
+      document.getElementById('c4SVal').textContent = s;
+
+      document.getElementById('c4DiffOut').textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(1)} pts`;
+      document.getElementById('c4ZOut').textContent = `${z >= 0 ? '+' : ''}${z.toFixed(2)} z`;
+      document.getElementById('c4PctOut').textContent = `${pct.toFixed(1)}%`;
+      document.getElementById('c4ZGoalText').textContent = absZ.toFixed(2);
+
+      const badge = document.getElementById('c4OutlierBadge');
+      if (absZ > 3) {
+        badge.textContent = `🚨 OUTLIER DETECTED (|z| = ${absZ.toFixed(2)} > 3)`;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-mono font-bold bg-roseSoft text-roseBrand border border-rose-200';
+
+        document.getElementById('c4GoalStatus').textContent = 'Case Solved ✓';
+        document.getElementById('c4GoalStatus').className = 'text-xs font-mono px-2.5 py-0.5 rounded bg-emeraldSoft text-emeraldBrand font-bold';
+        document.getElementById('c4GoalCard').classList.remove('border-l-indigoBrand');
+        document.getElementById('c4GoalCard').classList.add('border-l-emeraldBrand');
+        markChapterSolved(3);
+      } else {
+        badge.textContent = 'Within Normal Range (|z| ≤ 3)';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-mono font-bold bg-subtle text-muted';
+      }
+    }
+
+    function drawCase4() {
+      const prep = prepCanvas('c4Canvas', 720, 288);
+      if (!prep) return;
+      const { ctx, W, H } = prep;
+
+      const { studentScore: x, classMean: m, classSD: s } = AppState.c4;
+      const targetZ = Stats.zScore(x, m, s);
+      const z = Spring.get('c4_z', targetZ, 13);
+      const pulse = 0.5 + 0.5 * Math.sin(Spring.elapsed * 6);
+
+      const padL = 28, padR = 28, baseY = H - 46, topY = 26;
+      const plotW = W - padL - padR;
+      const plotH = baseY - topY;
+      const minZ = -4, maxZ = 4;
+      const toX = (zv) => padL + ((zv - minZ) / (maxZ - minZ)) * plotW;
+
+      // Outlier Red Zones (|z| > 3)
+      ctx.fillStyle = 'rgba(225, 29, 72, 0.09)';
+      ctx.fillRect(padL, topY, toX(-3) - padL, plotH);
+      ctx.fillRect(toX(3), topY, W - padR - toX(3), plotH);
+
+      // Middle 95% Zone (-2 to +2)
+      ctx.fillStyle = 'rgba(55, 48, 163, 0.06)';
+      ctx.fillRect(toX(-2), topY, toX(2) - toX(-2), plotH);
+
+      // Normal Curve
+      ctx.strokeStyle = '#3730A3';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const zv = minZ + (i / 160) * (maxZ - minZ);
+        const pdf = Math.exp(-0.5 * zv * zv);
+        const px = toX(zv);
+        const py = baseY - pdf * (plotH - 12);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Base Line & Ticks
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, baseY);
+      ctx.lineTo(W - padR, baseY);
+      ctx.stroke();
+
+      for (let zv = -4; zv <= 4; zv++) {
+        const px = toX(zv);
+        ctx.strokeStyle = zv === 0 ? '#3730A3' : '#CBD5E1';
+        ctx.lineWidth = zv === 0 ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(px, topY);
+        ctx.lineTo(px, baseY + 5);
+        ctx.stroke();
+
+        ctx.fillStyle = '#1E293B';
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(zv === 0 ? '0 SD' : `${zv > 0 ? '+' : ''}${zv}`, px, baseY + 18);
+
+        const rawEq = Math.round(m + zv * s);
+        ctx.fillStyle = '#64748B';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText(`(${rawEq})`, px, baseY + 32);
+      }
+
+      // Clamped Student Marker
+      const clampedZ = Math.max(-4, Math.min(4, z));
+      const zeroX = toX(0);
+      const markerX = toX(clampedZ);
+      const markerPdf = Math.exp(-0.5 * clampedZ * clampedZ);
+      const markerY = baseY - markerPdf * (plotH - 12);
+      const isOutlier = Math.abs(targetZ) > 3;
+
+      ctx.strokeStyle = isOutlier ? '#E11D48' : '#D97706';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(zeroX, baseY);
+      ctx.lineTo(markerX, baseY);
+      ctx.moveTo(markerX, markerY);
+      ctx.lineTo(markerX, baseY);
+      ctx.stroke();
+
+      if (isOutlier) {
+        ctx.beginPath();
+        ctx.arc(markerX, markerY, 10 + pulse * 6, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(225, 29, 72, ${0.55 - pulse * 0.4})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(markerX, markerY, 7, 0, Math.PI * 2);
+      ctx.fillStyle = isOutlier ? '#E11D48' : '#D97706';
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const pillTxt = `z = ${z >= 0 ? '+' : ''}${z.toFixed(2)}`;
+      ctx.fillStyle = isOutlier ? '#E11D48' : '#D97706';
+      const pillX = Math.min(Math.max(markerX - 38, padL), W - padR - 76);
+      const pillY = Math.max(markerY - 30, 4);
+      ctx.beginPath();
+      ctx.roundRect(pillX, pillY, 76, 20, 6);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(pillTxt, pillX + 38, pillY + 14);
+    }
+
+    // =========================================================================
+    // CASE 05: FINAL CASE FILE (4-Challenge Interactive Sandbox)
+    // =========================================================================
+    function mountCase5() {
+      const mount = document.getElementById('chapterMount');
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- 4-Challenge Checklist -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="card p-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-indigoSoft text-indigoBrand font-mono text-xs font-semibold">CASE FILE #05</span>
+                <span class="text-xs font-mono text-muted">Mastery Sandbox</span>
+              </div>
+              <h2 class="font-serif text-3xl text-ink leading-tight mb-2">Final Detective Certification</h2>
+              <p class="text-[15px] text-muted leading-relaxed mb-4">
+                Drag any of the 8 points directly on the canvas (or adjust their numeric inputs) to satisfy all <strong>4 statistical challenges</strong> below. Each solved condition lights up in green!
+              </p>
+
+              <div id="c5Checklist" class="space-y-2.5"></div>
+
+              <div id="c5MasterBanner" class="hidden mt-4 p-4 rounded-xl bg-emeraldSoft border border-emerald-300 text-emeraldBrand text-sm leading-relaxed">
+                <strong>Certification Earned!</strong> You have mastered center, IQR resistance, sample variance/SD, skewness, and z-score outlier detection.
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 8-Point Canvas & Controls -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="card p-6">
+              <!-- Live Dashboard -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5">
+                <div class="p-3 rounded-xl bg-indigoSoft/80 border border-indigo-200">
+                  <div class="text-[10px] font-mono uppercase text-indigoBrand font-semibold">Mean</div>
+                  <div id="c5MeanOut" class="font-mono text-base font-bold text-indigoBrand mt-0.5">56.5</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emeraldSoft/80 border border-emerald-200">
+                  <div class="text-[10px] font-mono uppercase text-emeraldBrand font-semibold">Median</div>
+                  <div id="c5MedOut" class="font-mono text-base font-bold text-emeraldBrand mt-0.5">56.5</div>
+                </div>
+                <div class="p-3 rounded-xl bg-cream border border-border">
+                  <div class="text-[10px] font-mono uppercase text-muted font-semibold">IQR</div>
+                  <div id="c5IqrOut" class="font-mono text-base font-bold text-ink mt-0.5">11.0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-amberSoft/80 border border-amber-200">
+                  <div class="text-[10px] font-mono uppercase text-amberBrand font-semibold">Sample SD (s)</div>
+                  <div id="c5SdOut" class="font-mono text-base font-bold text-amberBrand mt-0.5">7.58</div>
+                </div>
+                <div class="p-3 rounded-xl bg-roseSoft/80 border border-rose-200 col-span-2 sm:col-span-1">
+                  <div class="text-[10px] font-mono uppercase text-roseBrand font-semibold">Max |z|</div>
+                  <div id="c5MaxZOut" class="font-mono text-base font-bold text-roseBrand mt-0.5">1.52</div>
+                </div>
+              </div>
+
+              <!-- Canvas -->
+              <div class="bg-cream rounded-xl border border-border p-3 mb-5">
+                <div class="flex items-center justify-between text-[11px] font-mono text-muted px-1 mb-1">
+                  <span>Drag Any of the 8 Observations Horizontally (0 to 100)</span>
+                  <button onclick="resetCase5()" class="text-indigoBrand hover:underline font-semibold">Reset Points</button>
+                </div>
+                <canvas id="c5Canvas" class="w-full h-72 block cursor-ew-resize touch-none"></canvas>
+              </div>
+
+              <!-- Numeric Quick-Edit Grid -->
+              <div>
+                <div class="text-[11px] font-mono text-muted mb-2">Fine-Tune Individual Values (0 to 100):</div>
+                <div id="c5Inputs" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      bindCase5PointerEvents();
+      syncCase5();
+    }
+
+    function resetCase5() {
+      AppState.c5.points = [45, 50, 52, 55, 58, 60, 64, 68];
+      syncCase5();
+    }
+
+    function bindCase5PointerEvents() {
+      const canvas = document.getElementById('c5Canvas');
+      if (!canvas) return;
+
+      const xToVal = (clientX) => {
+        const rect = canvas.getBoundingClientRect();
+        const padL = 34, padR = 24;
+        const w = Math.max(rect.width, 260);
+        const ratio = (clientX - rect.left - padL) / (w - padL - padR);
+        return Math.round(Math.max(0, Math.min(100, ratio * 100)));
+      };
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const padL = 34, padR = 24;
+        const w = Math.max(rect.width, 260);
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        let best = -1, bestDist = 26;
+        AppState.c5.points.forEach((val, idx) => {
+          const px = padL + (val / 100) * (w - padL - padR);
+          const py = 40 + idx * 28;
+          const d = Math.hypot(mx - px, my - py);
+          if (d < bestDist) {
+            bestDist = d;
+            best = idx;
+          }
+        });
+
+        if (best !== -1) {
+          AppState.c5.draggingIdx = best;
+          canvas.setPointerCapture(e.pointerId);
+          AppState.c5.points[best] = xToVal(e.clientX);
+          syncCase5();
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (AppState.c5.draggingIdx === -1) return;
+        AppState.c5.points[AppState.c5.draggingIdx] = xToVal(e.clientX);
+        syncCase5();
+      });
+
+      canvas.addEventListener('pointerup', () => {
+        AppState.c5.draggingIdx = -1;
+      });
+    }
+
+    function updateC5Input(idx, val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      AppState.c5.points[idx] = n;
+      syncCase5();
+    }
+
+    function spawnParticles() {
+      const palette = ['#3730A3', '#059669', '#D97706', '#E11D48'];
+      for (let i = 0; i < 40; i++) {
+        AppState.c5.particles.push({
+          x: 100 + Math.random() * 440,
+          y: 120 + Math.random() * 50,
+          vx: (Math.random() - 0.5) * 260,
+          vy: -120 - Math.random() * 180,
+          color: palette[i % palette.length],
+          life: 1.0
+        });
+      }
+    }
+
+    function syncCase5() {
+      const pts = AppState.c5.points;
+      const mean = Stats.mean(pts);
+      const med = Stats.median(pts);
+      const q = Stats.quartiles(pts);
+      const sd = Stats.sd(pts, true);
+      const zScores = pts.map((v) => Stats.zScore(v, mean, sd));
+      const maxAbsZ = Math.max(...zScores.map(Math.abs));
+
+      document.getElementById('c5MeanOut').textContent = mean.toFixed(1);
+      document.getElementById('c5MedOut').textContent = med.toFixed(1);
+      document.getElementById('c5IqrOut').textContent = q.iqr.toFixed(1);
+      document.getElementById('c5SdOut').textContent = sd.toFixed(2);
+      document.getElementById('c5MaxZOut').textContent = maxAbsZ.toFixed(2);
+
+      // Evaluate 4 progressive challenges
+      const conditions = [
+        {
+          label: '1. Create Right Skew: Pull Mean at least 6.0 points above Median',
+          met: mean - med >= 6.0
+        },
+        {
+          label: '2. Keep Middle Tight: Hold IQR ≤ 6.0 while SD (s) > 12.0',
+          met: q.iqr <= 6.0 && sd > 12.0
+        },
+        {
+          label: '3. Extreme Standout: Push at least one point to |z| ≥ 2.0 (more than 2 SDs from the mean)',
+          met: maxAbsZ >= 2.0
+        },
+        {
+          label: '4. High Center: Keep the Median at or above 50.0',
+          met: med >= 50.0
+        }
+      ];
+
+      let newlyCompleted = false;
+      conditions.forEach((c, idx) => {
+        if (c.met && !AppState.c5.tasksDone[idx]) {
+          AppState.c5.tasksDone[idx] = true;
+          newlyCompleted = true;
+        }
+      });
+
+      if (newlyCompleted) spawnParticles();
+
+      const checklistEl = document.getElementById('c5Checklist');
+      if (checklistEl) {
+        checklistEl.innerHTML = conditions.map((c, idx) => {
+          const done = AppState.c5.tasksDone[idx];
+          return `
+            <div class="p-3.5 rounded-xl border flex items-start gap-2.5 transition ${
+              done ? 'bg-emeraldSoft/80 border-emerald-200 text-emeraldBrand' : 'bg-cream border-border text-ink'
+            }">
+              <span class="font-mono text-sm font-bold mt-0.5">${done ? '✓' : '○'}</span>
+              <span class="text-sm font-medium leading-relaxed">${c.label}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const inputsEl = document.getElementById('c5Inputs');
+      if (inputsEl) {
+        inputsEl.innerHTML = pts.map((v, idx) => `
+          <div class="bg-cream border border-border rounded-lg p-1.5 text-center">
+            <label class="block text-[10px] font-mono text-muted mb-0.5">P${idx + 1}</label>
+            <input type="number" min="0" max="100" value="${v}"
+              onchange="updateC5Input(${idx}, this.value)"
+              class="w-full text-center font-mono text-xs font-bold bg-surface border border-border rounded py-1 text-ink" />
+          </div>
+        `).join('');
+      }
+
+      if (AppState.c5.tasksDone.every(Boolean)) {
+        const banner = document.getElementById('c5MasterBanner');
+        if (banner) banner.classList.remove('hidden');
+        markChapterSolved(4);
+      }
+    }
+
+    function drawCase5() {
+      const prep = prepCanvas('c5Canvas', 720, 288);
+      if (!prep) return;
+      const { ctx, W, H } = prep;
+
+      const raw = AppState.c5.points;
+      const pts = Spring.getArray('c5_pts', raw, 16);
+      const targetMean = Stats.mean(raw);
+      const targetMed = Stats.median(raw);
+      const sd = Stats.sd(raw, true);
+      const zScores = raw.map((v) => Stats.zScore(v, targetMean, sd));
+
+      const animMean = Spring.get('c5_mean', targetMean, 14);
+      const animMed = Spring.get('c5_med', targetMed, 14);
+      const pulse = 0.5 + 0.5 * Math.sin(Spring.elapsed * 6);
+
+      const padL = 34, padR = 24;
+      const toX = (v) => padL + (v / 100) * (W - padL - padR);
+
+      // Grid
+      ctx.strokeStyle = '#E5E0D8';
+      ctx.lineWidth = 1;
+      for (let v = 0; v <= 100; v += 20) {
+        const x = toX(v);
+        ctx.beginPath();
+        ctx.moveTo(x, 18);
+        ctx.lineTo(x, H - 24);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(v, x, H - 8);
+      }
+
+      // Median & Mean Lines
+      const medX = toX(animMed);
+      const meanX = toX(animMean);
+
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(medX, 20);
+      ctx.lineTo(medX, H - 24);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#3730A3';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(meanX, 20);
+      ctx.lineTo(meanX, H - 24);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.font = 'bold 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#3730A3';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Mean ${animMean.toFixed(1)}`, meanX, 13);
+      ctx.fillStyle = '#059669';
+      ctx.fillText(`Med ${animMed.toFixed(1)}`, medX, H - 28);
+
+      // 8 Draggable Nodes
+      pts.forEach((val, idx) => {
+        const x = toX(val);
+        const y = 40 + idx * 28;
+        const z = zScores[idx];
+        const isExtreme = Math.abs(z) >= 2.0;
+
+        ctx.strokeStyle = '#E5E0D8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+
+        if (isExtreme) {
+          ctx.beginPath();
+          ctx.arc(x, y, 11 + pulse * 5, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(225, 29, 72, ${0.55 - pulse * 0.4})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y, 8.5, 0, Math.PI * 2);
+        ctx.fillStyle = isExtreme ? '#E11D48' : '#3730A3';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = isExtreme ? '#E11D48' : '#1E293B';
+        ctx.font = 'bold 10px "JetBrains Mono", monospace';
+        ctx.textAlign = val > 80 ? 'right' : 'left';
+        ctx.fillText(`${Math.round(val)} (z=${z >= 0 ? '+' : ''}${z.toFixed(1)})`, x + (val > 80 ? -13 : 13), y + 3.5);
+      });
+
+      // Celebration Particles
+      for (let i = AppState.c5.particles.length - 1; i >= 0; i--) {
+        const p = AppState.c5.particles[i];
+        p.x += p.vx * Spring.dt;
+        p.y += p.vy * Spring.dt;
+        p.vy += 420 * Spring.dt;
+        p.life -= 0.9 * Spring.dt;
+        if (p.life <= 0) {
+          AppState.c5.particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // =========================================================================
+    // 5. BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      goToChapter(0);
+      Spring.start();
+    });
+  </script>
+<script>
+const COACH=[
+{e:'🍕',t:'Pizza-party money',s:'Nine friends bring ₹50 each. One brings ₹5,000! The <b>mean</b> says "everyone has ₹545, party rich!" but the <b>median</b> says the usual kid has ₹50. When one giant number sneaks in, trust the median.',q:'Nine kids have ₹50 and one has ₹5,000. Which number shows a typical kid best?',o:['Mean (₹545)','Median (₹50)','Biggest (₹5,000)'],a:1,w:'Median ignores the giant number, so it stays with the crowd.'},
+{e:'🏹',t:'Two archers, same average',s:'Archer A lands every arrow near the bullseye. Archer B scatters arrows all over, but on average also hits the center! Same mean, very different <b>spread</b>. Standard deviation (s) is the "how scattered?" score.',q:'Archer A has s = 1 cm, Archer B has s = 8 cm. Who is more consistent?',o:['Archer A','Archer B','Same'],a:0,w:'Smaller spread means arrows stay close together.'},
+{e:'🪁',t:'The kite-tail rule',s:'Skew is where the long tail points. The mean is like a kite: it gets dragged along the tail, the median stays put. Tail right means mean &gt; median.',q:'Most kids score 9/10 on a quiz, a few score 2. Which way is the tail?',o:['Right (positive skew)','Left (negative skew)','No tail'],a:1,w:'The few low scores stretch the tail to the left, pulling the mean below the median.'},
+{e:'⚖️',t:'How many "steps" from normal?',s:'A z-score counts how many standard deviations away you are from average. z = 0 is typical, |z| above 2 is unusual, above 3 is super rare. It lets us compare apples to oranges, like a cricket score and a maths mark!',q:'Class average 70, s = 10. You scored 90. What is your z?',o:['+2','+20','+0.2'],a:0,w:'(90 − 70) ÷ 10 = 2 steps above average.'},
+{e:'🕵️',t:'Final boss mission',s:'You now hold all the detective tools: mean, median, spread, shape, z-scores. Drag the points like a puzzle master and complete all four challenges. Hint: one far-away point does most of the work!',q:'One point is dragged far from the others. What changes MOST?',o:['Median','Mean and SD','Nothing'],a:1,w:'Mean and SD use every value, so a far-away point drags them hard.'}];
+const RANKS=['🐣 Rookie','🔎 Junior Sleuth','🕶️ Detective','🎖️ Senior Inspector','🏆 Chief Data Detective','👑 Legend'];
+function coachMount(i){const c=COACH[i],m=document.getElementById('chapterMount');if(!m||!c)return;
+const d=document.createElement('div');d.className='coach';
+d.innerHTML=`<div style="font-weight:800;font-size:16px">${c.e} Coach says: ${c.t}</div><p style="margin:6px 0">${c.s}</p><div style="font-weight:700;margin-top:8px">⚡ Quick check: ${c.q}</div>`+c.o.map((x,k)=>`<button class="opt" data-k="${k}">${x}</button>`).join('')+'<div class="fb" style="margin-top:8px;font-weight:600" aria-live="polite"></div>';
+d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===c.a;b.classList.add(ok?'ok':'no');d.querySelector('.fb').textContent=ok?'🎉 Correct! '+c.w:'🤔 Not quite, try another!';if(ok&&typeof spawnParticles==='function')try{spawnParticles()}catch(e){}});
+m.insertBefore(d,m.firstChild)}
+const _g=goToChapter;goToChapter=function(i){_g(i);coachMount(i);};
+const _r=renderNav;renderNav=function(){_r();const n=AppState.solved.filter(Boolean).length,b=document.getElementById('progressBadge');if(b)b.textContent=n+' / 5 · '+RANKS[n];};
+</script>
+</body>
+</html>
