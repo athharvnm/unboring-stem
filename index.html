@@ -6,6 +6,13 @@
   <title>Unboring STEM — Interactive Math & Science Explorations</title>
   <meta name="description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Calculus, and Data." />
 
+  <!-- Inline SVG Favicon (Temporary Lettermark: US) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23faf9f6' font-family='monospace' font-weight='700' font-size='26' letter-spacing='-1'%3EUS%3C/text%3E%3Ccircle cx='50' cy='15' r='5' fill='%236366f1'/%3E%3C/svg%3E"
+  />
+
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Unboring STEM" />
@@ -97,14 +104,30 @@
   <header class="w-full max-w-6xl mx-auto px-6 sm:px-8 pt-12 sm:pt-16 pb-8">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-slate-200/80">
       <div class="max-w-2xl space-y-4">
-        <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/90 border border-slate-200/90 shadow-2xs">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-600">
-            Interactive Workbench · 18 Modules Live
-          </span>
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Temporary Letter Logo (US) -->
+          <a
+            href="#modules-grid"
+            aria-label="Unboring STEM home"
+            class="inline-flex items-center gap-2 pr-3 pl-1.5 py-1 rounded-full bg-white/95 border border-slate-200/90 shadow-2xs hover:border-indigo-300 transition-colors"
+          >
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-950 text-[#FAF9F6] font-mono text-xs font-bold tracking-tighter">
+              US
+            </span>
+            <span class="font-mono text-[11px] font-semibold tracking-wider text-slate-800">
+              TEMP MARK
+            </span>
+          </a>
+
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/90 border border-slate-200/90 shadow-2xs">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-slate-600">
+              Interactive Workbench, 18 Modules Live
+            </span>
+          </div>
         </div>
 
         <h1 class="text-5xl sm:text-6xl font-normal tracking-tight text-slate-950 leading-[1.03]">
@@ -158,7 +181,7 @@
     </div>
   </header>
 
-  <!-- Main Grid: Physics (01–05), Chemistry (06–07), and Math (08–18) -->
+  <!-- Main Grid: Physics (01-05), Chemistry (06-07), and Math (08-18) -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-6 sm:px-8 pb-20">
     <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -338,7 +361,6 @@
             <svg class="w-44 h-20 text-amber-700" viewBox="0 0 180 80" fill="none" aria-hidden="true">
               <polygon points="24,60 92,60 92,26" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08" />
               <circle cx="58" cy="43" r="4.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.2" />
-
               <polygon points="126,60 120,48 132,48" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5" />
               <line x1="102" y1="38" x2="154" y2="48" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="group-hover:stroke-[2.4] transition-all" />
               <circle cx="102" cy="38" r="3" fill="currentColor" />
@@ -1107,10 +1129,19 @@
 
               <div class="py-4 space-y-1.5">
                 <h3 class="font-semibold text-slate-900">
-                  Why is it free?
+                  Wait... why is this free? Nothing on the internet is free. What are the revenue streams?
                 </h3>
                 <p>
-                  It began as a hands-on space to test visual ideas and build intuition around math and science without friction. Keeping it free removes every barrier between curiosity and a working simulation.
+                  Fair skepticism. There are no revenue streams planned as of now. Let us see where this goes. If you are really keen to send me money to buy a Rava Masala Dosa, ping me on X at
+                  <a
+                    href="https://x.com/nikhilnarayanan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-medium text-indigo-600 hover:text-indigo-700 underline decoration-indigo-300 underline-offset-4"
+                  >
+                    x.com/nikhilnarayanan
+                  </a>
+                  and I will send you a way to send it over.
                 </p>
               </div>
 
@@ -1189,7 +1220,10 @@
   <!-- Footer -->
   <footer class="w-full border-t border-slate-200/80 bg-white/80 backdrop-blur-xs">
     <div class="max-w-6xl mx-auto px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
-      <div class="flex items-center gap-2 font-mono text-xs text-slate-500">
+      <div class="flex items-center gap-2.5 font-mono text-xs text-slate-500">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-950 text-[#FAF9F6] font-bold tracking-tighter text-[11px]">
+          US
+        </span>
         <span class="text-slate-900 font-semibold">UNBORING STEM</span>
         <span>·</span>
         <span>Visual Intuition Workbench</span>
