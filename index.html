@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unboring STEM — Interactive Math & Science Explorations</title>
-  <meta name="description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Calculus, and Data." />
+  <meta name="description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, and Data." />
 
   <!-- Inline SVG Favicon (Temporary Lettermark: US) -->
   <link
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Unboring STEM" />
   <meta property="og:url" content="https://unboringstem.pages.dev/" />
   <meta property="og:title" content="Unboring STEM — Interactive Math & Science Explorations" />
-  <meta property="og:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Calculus, and Data." />
+  <meta property="og:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, and Data." />
   <meta property="og:image" content="https://unboringstem.pages.dev/social.png" />
   <meta property="og:image:alt" content="Unboring STEM — Interactive STEM Modules Preview" />
 
@@ -27,7 +27,7 @@
   <meta name="twitter:creator" content="@nikhilnarayanan" />
   <meta name="twitter:url" content="https://unboringstem.pages.dev/" />
   <meta name="twitter:title" content="Unboring STEM — Interactive Math & Science Explorations" />
-  <meta name="twitter:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Calculus, and Data." />
+  <meta name="twitter:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, and Data." />
   <meta name="twitter:image" content="https://unboringstem.pages.dev/social.png" />
 
   <!-- Fonts: Instrument Serif, Inter & JetBrains Mono -->
@@ -82,7 +82,8 @@
       transform: translateY(-4px);
     }
 
-    .module-card[data-hidden="true"] {
+    .module-card[data-hidden="true"],
+    [data-index-item][data-hidden="true"] {
       display: none;
     }
 
@@ -92,6 +93,13 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900 antialiased selection:bg-slate-900 selection:text-[#FAF9F6] relative lab-grid">
+
+  <!-- Scroll Progress Bar -->
+  <div
+    id="scrollProgress"
+    class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-indigo-600 via-violet-500 to-amber-500 z-50 transition-[width] duration-75 pointer-events-none"
+    aria-hidden="true"
+  ></div>
 
   <!-- Top Ambient Glow -->
   <div
@@ -104,33 +112,33 @@
   <header class="w-full max-w-6xl mx-auto px-6 sm:px-8 pt-12 sm:pt-16 pb-8">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-slate-200/80">
       <div class="max-w-2xl space-y-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <!-- Temporary Letter Logo (US) -->
+        <div class="flex flex-wrap items-center gap-3.5">
+          <!-- Temporary Letter Logo (US) with adjusted spacing -->
           <a
             href="#modules-grid"
             aria-label="Unboring STEM home"
-            class="inline-flex items-center gap-2 pr-3 pl-1.5 py-1 rounded-full bg-white/95 border border-slate-200/90 shadow-2xs hover:border-indigo-300 transition-colors"
+            class="inline-flex items-center gap-2.5 px-2 py-1 rounded-full bg-white/95 border border-slate-200/90 shadow-2xs hover:border-indigo-300 transition-colors"
           >
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-950 text-[#FAF9F6] font-mono text-xs font-bold tracking-tighter">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-950 text-[#FAF9F6] font-mono text-xs font-bold tracking-tight">
               US
             </span>
-            <span class="font-mono text-[11px] font-semibold tracking-wider text-slate-800">
-              
+            <span class="font-mono text-[11px] font-medium tracking-wide text-slate-700 pr-1.5">
+              LAB MARK
             </span>
           </a>
 
-          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/90 border border-slate-200/90 shadow-2xs">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white/90 border border-slate-200/90 shadow-2xs">
             <span class="relative flex h-2 w-2">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <span class="font-mono text-[11px] uppercase tracking-wider text-slate-600">
-              Interactive Workbench, 18 Modules Live
+              Interactive Workbench, 19 Modules Live
             </span>
           </div>
         </div>
 
-        <h1 class="text-5xl sm:text-6xl font-normal tracking-tight text-slate-950 leading-[1.03]">
+        <h1 class="text-5xl sm:text-6xl font-normal tracking-tight text-slate-950 leading-[1.03] pt-0.5">
           Unboring <span class="font-serif italic text-indigo-600 pr-1">STEM</span>
         </h1>
 
@@ -139,49 +147,69 @@
         </p>
       </div>
 
-      <!-- Domain Filter -->
-      <div class="flex flex-wrap items-center gap-1.5 bg-white/80 backdrop-blur-xs p-1.5 rounded-xl border border-slate-200/80 shadow-2xs self-start lg:self-auto" role="tablist" aria-label="Filter modules by topic">
-        <button
-          type="button"
-          data-filter="all"
-          role="tab"
-          aria-selected="true"
-          class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-white transition-colors"
-        >
-          All (18)
-        </button>
-        <button
-          type="button"
-          data-filter="math"
-          role="tab"
-          aria-selected="false"
-          class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors"
-        >
-          Math (11)
-        </button>
-        <button
-          type="button"
-          data-filter="physics"
-          role="tab"
-          aria-selected="false"
-          class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors"
-        >
-          Physics (5)
-        </button>
-        <button
-          type="button"
-          data-filter="chemistry"
-          role="tab"
-          aria-selected="false"
-          class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors"
-        >
-          Chemistry (2)
-        </button>
+      <!-- Search + Domain Filter -->
+      <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 self-start lg:self-auto w-full sm:w-auto">
+        <div class="relative w-full sm:w-64">
+          <label for="moduleSearch" class="sr-only">Search STEM modules</label>
+          <input
+            id="moduleSearch"
+            type="search"
+            placeholder="Search modules (e.g. i, pi, optics)..."
+            class="w-full rounded-xl bg-white/90 border border-slate-200/90 px-3.5 py-2 pr-8 text-xs font-mono text-slate-800 placeholder:text-slate-400 shadow-2xs focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 transition-colors"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 font-mono text-xs"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 bg-white/80 backdrop-blur-xs p-1.5 rounded-xl border border-slate-200/80 shadow-2xs" role="tablist" aria-label="Filter modules by topic">
+          <button
+            type="button"
+            data-filter="all"
+            role="tab"
+            aria-selected="true"
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-white transition-colors"
+          >
+            All (19)
+          </button>
+          <button
+            type="button"
+            data-filter="math"
+            role="tab"
+            aria-selected="false"
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors"
+          >
+            Math (12)
+          </button>
+          <button
+            type="button"
+            data-filter="physics"
+            role="tab"
+            aria-selected="false"
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors"
+          >
+            Physics (5)
+          </button>
+          <button
+            type="button"
+            data-filter="chemistry"
+            role="tab"
+            aria-selected="false"
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors"
+          >
+            Chemistry (2)
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Grid: Physics (01-05), Chemistry (06-07), and Math (08-18) -->
+  <!-- Main Grid: Physics (01-05), Chemistry (06-07), and Math (08-19) -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-6 sm:px-8 pb-20">
     <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -189,6 +217,7 @@
       <a
         href="https://unboringstem.pages.dev/optics"
         data-domain="physics"
+        data-search="01 optics ray light lens mirror reflection refraction focal"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-amber-950/5 hover:border-amber-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -229,6 +258,7 @@
       <a
         href="https://unboringstem.pages.dev/projectiles"
         data-domain="physics"
+        data-search="02 projectiles kinematics trajectory parabola angle velocity range apex"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-rose-950/5 hover:border-rose-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -268,6 +298,7 @@
       <a
         href="https://unboringstem.pages.dev/gravity"
         data-domain="physics"
+        data-search="03 gravity orbits fields planets mass escape velocity kepler"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-purple-950/5 hover:border-purple-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -307,6 +338,7 @@
       <a
         href="https://unboringstem.pages.dev/motion/"
         data-domain="physics"
+        data-search="04 motion position velocity acceleration graphs slope area kinematics"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-red-950/5 hover:border-red-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -347,6 +379,7 @@
       <a
         href="https://unboringstem.pages.dev/simplemachines/"
         data-domain="physics"
+        data-search="05 simple machines levers pulleys ramps inclined plane wedge screw wheel axle mechanical advantage"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-amber-950/5 hover:border-amber-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -388,6 +421,7 @@
       <a
         href="https://unboringstem.pages.dev/bonds/"
         data-domain="chemistry"
+        data-search="06 chemical bonds ionic covalent polarity valence electrons molecule chemistry"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-blue-950/5 hover:border-blue-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -430,6 +464,7 @@
       <a
         href="https://unboringstem.pages.dev/mole"
         data-domain="chemistry"
+        data-search="07 mole avogadro mass stoichiometry molar chemistry particles"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-emerald-950/5 hover:border-emerald-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -479,6 +514,7 @@
       <a
         href="https://unboringstem.pages.dev/mensuration"
         data-domain="math"
+        data-search="08 mensuration 3d solids area volume surface perimeter geometry"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-emerald-950/5 hover:border-emerald-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -517,6 +553,7 @@
       <a
         href="https://unboringstem.pages.dev/trigonometry"
         data-domain="math"
+        data-search="09 trigonometry unit circle sine cosine tangent wave angle triangle"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-indigo-950/5 hover:border-indigo-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -556,6 +593,7 @@
       <a
         href="https://unboringstem.pages.dev/polynomials/"
         data-domain="math"
+        data-search="10 polynomials roots argand complex quadratic cubic algebra graph"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-violet-950/5 hover:border-violet-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -596,6 +634,7 @@
       <a
         href="https://unboringstem.pages.dev/log/"
         data-domain="math"
+        data-search="11 logarithms log scales exponential slide rule base"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-cyan-950/5 hover:border-cyan-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -635,6 +674,7 @@
       <a
         href="https://unboringstem.pages.dev/circle-theorems/"
         data-domain="math"
+        data-search="12 circle theorems angles chords cyclic tangent geometry proof"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-teal-950/5 hover:border-teal-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -675,6 +715,7 @@
       <a
         href="https://unboringstem.pages.dev/e"
         data-domain="math"
+        data-search="13 euler constant e limits compounding natural growth exponential"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-orange-950/5 hover:border-orange-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -716,6 +757,7 @@
       <a
         href="https://unboringstem.pages.dev/pi"
         data-domain="math"
+        data-search="14 pi circles polygons circumference area monte carlo geometry"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-sky-950/5 hover:border-sky-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -761,6 +803,7 @@
       <a
         href="https://unboringstem.pages.dev/primes/"
         data-domain="math"
+        data-search="15 primes ulam spiral sieve goldbach factors number theory"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-lime-950/5 hover:border-lime-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -813,6 +856,7 @@
       <a
         href="https://unboringstem.pages.dev/sets/"
         data-domain="math"
+        data-search="16 sets venn union intersection complement subset logic"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-fuchsia-950/5 hover:border-fuchsia-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -851,6 +895,7 @@
       <a
         href="https://unboringstem.pages.dev/calculus"
         data-domain="math"
+        data-search="17 calculus limits derivatives integrals tangent area under curve rate of change"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-indigo-950/5 hover:border-indigo-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
       >
         <div>
@@ -890,8 +935,9 @@
 
       <!-- 18 · Data (Math) -->
       <a
-        href="http://unboringstem.pages.dev/data"
+        href="https://unboringstem.pages.dev/data"
         data-domain="math"
+        data-search="18 data statistics mean median mode variance standard deviation z-curve normal distribution"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-slate-950/5 hover:border-slate-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-600 focus-visible:ring-offset-2"
       >
         <div>
@@ -930,6 +976,62 @@
         </div>
       </a>
 
+      <!-- 19 · Imaginary Unit (i) (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/i"
+        data-domain="math"
+        data-search="19 imaginary unit i complex numbers argand rotation square root minus one"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-violet-950/5 hover:border-violet-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-violet-600 transition-colors">19</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-violet-50 text-violet-700 border border-violet-200/70">
+              Complex Plane & i
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-violet-50/75 to-indigo-50/45 border border-violet-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-violet-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <line x1="28" y1="54" x2="152" y2="54" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="74" y1="14" x2="74" y2="68" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <path d="M116 54 A42 40 0 0 0 74 16" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.5" fill="none" />
+              <line x1="74" y1="54" x2="116" y2="54" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="74" y1="54" x2="74" y2="18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" class="group-hover:stroke-[2.4] transition-all" />
+              <circle cx="116" cy="54" r="2.8" fill="currentColor" fill-opacity="0.6" />
+              <circle cx="74" cy="18" r="3.4" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-violet-700 transition-colors mb-2">
+            Imaginary Unit (i)
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            See multiplying by <em>i</em> as a quarter-turn rotation on the complex plane, trace i<sup>2</sup> = −1, and connect algebra with 2D geometry.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-violet-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Empty Search / Filter State -->
+    <div id="emptyState" class="hidden mt-8 rounded-2xl border border-dashed border-slate-300 bg-white/80 p-8 text-center space-y-2">
+      <p class="text-sm font-medium text-slate-800">No matching modules found.</p>
+      <p class="text-xs text-slate-500">Try searching for another concept or reset your filter.</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-2 inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-xs hover:bg-slate-800 transition-colors"
+      >
+        Reset Filter & Search
+      </button>
     </div>
 
     <!-- All Module Links Index -->
@@ -940,99 +1042,104 @@
           <p class="text-xs text-slate-500">Direct links to every live module across Physics, Chemistry, and Math.</p>
         </div>
         <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 self-start sm:self-auto">
-          18 Direct URLs
+          19 Direct URLs
         </span>
       </div>
 
       <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5 text-xs font-mono">
-        <li>
+        <li data-index-item data-domain="physics" data-search="01 optics ray light lens">
           <a href="https://unboringstem.pages.dev/optics" class="text-slate-700 hover:text-amber-700 underline decoration-slate-300 underline-offset-4">
             01. Optics → /optics
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="physics" data-search="02 projectiles kinematics">
           <a href="https://unboringstem.pages.dev/projectiles" class="text-slate-700 hover:text-rose-700 underline decoration-slate-300 underline-offset-4">
             02. Projectiles → /projectiles
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="physics" data-search="03 gravity orbits fields">
           <a href="https://unboringstem.pages.dev/gravity" class="text-slate-700 hover:text-purple-700 underline decoration-slate-300 underline-offset-4">
             03. Gravity → /gravity
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="physics" data-search="04 motion position velocity acceleration">
           <a href="https://unboringstem.pages.dev/motion/" class="text-slate-700 hover:text-red-700 underline decoration-slate-300 underline-offset-4">
             04. Motion → /motion/
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="physics" data-search="05 simple machines levers pulleys ramps">
           <a href="https://unboringstem.pages.dev/simplemachines/" class="text-slate-700 hover:text-amber-700 underline decoration-slate-300 underline-offset-4">
             05. Simple Machines → /simplemachines/
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="chemistry" data-search="06 chemical bonds ionic covalent polarity">
           <a href="https://unboringstem.pages.dev/bonds/" class="text-slate-700 hover:text-blue-700 underline decoration-slate-300 underline-offset-4">
             06. Chemical Bonds → /bonds/
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="chemistry" data-search="07 mole avogadro stoichiometry">
           <a href="https://unboringstem.pages.dev/mole" class="text-slate-700 hover:text-emerald-700 underline decoration-slate-300 underline-offset-4">
             07. The Mole → /mole
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="08 mensuration 3d solids area volume">
           <a href="https://unboringstem.pages.dev/mensuration" class="text-slate-700 hover:text-emerald-700 underline decoration-slate-300 underline-offset-4">
             08. Mensuration → /mensuration
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="09 trigonometry unit circle waves">
           <a href="https://unboringstem.pages.dev/trigonometry" class="text-slate-700 hover:text-indigo-700 underline decoration-slate-300 underline-offset-4">
             09. Trigonometry → /trigonometry
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="10 polynomials roots argand">
           <a href="https://unboringstem.pages.dev/polynomials/" class="text-slate-700 hover:text-violet-700 underline decoration-slate-300 underline-offset-4">
             10. Polynomials → /polynomials/
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="11 logarithms log scales slide rule">
           <a href="https://unboringstem.pages.dev/log/" class="text-slate-700 hover:text-cyan-700 underline decoration-slate-300 underline-offset-4">
             11. Logarithms → /log/
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="12 circle theorems angles chords cyclic">
           <a href="https://unboringstem.pages.dev/circle-theorems/" class="text-slate-700 hover:text-teal-700 underline decoration-slate-300 underline-offset-4">
             12. Circle Theorems → /circle-theorems/
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="13 euler constant e limits compounding">
           <a href="https://unboringstem.pages.dev/e" class="text-slate-700 hover:text-orange-700 underline decoration-slate-300 underline-offset-4">
             13. Euler's Constant (e) → /e
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="14 pi circles polygons monte carlo">
           <a href="https://unboringstem.pages.dev/pi" class="text-slate-700 hover:text-sky-700 underline decoration-slate-300 underline-offset-4">
             14. Pi (π) → /pi
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="15 primes ulam spiral sieve goldbach">
           <a href="https://unboringstem.pages.dev/primes/" class="text-slate-700 hover:text-lime-700 underline decoration-slate-300 underline-offset-4">
             15. Primes → /primes/
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="16 sets venn union intersection logic">
           <a href="https://unboringstem.pages.dev/sets/" class="text-slate-700 hover:text-fuchsia-700 underline decoration-slate-300 underline-offset-4">
             16. Sets → /sets/
           </a>
         </li>
-        <li>
+        <li data-index-item data-domain="math" data-search="17 calculus limits derivatives integrals">
           <a href="https://unboringstem.pages.dev/calculus" class="text-slate-700 hover:text-indigo-700 underline decoration-slate-300 underline-offset-4">
             17. Calculus → /calculus
           </a>
         </li>
-        <li>
-          <a href="http://unboringstem.pages.dev/data" class="text-slate-700 hover:text-slate-950 underline decoration-slate-300 underline-offset-4">
+        <li data-index-item data-domain="math" data-search="18 data statistics mean median mode z-curve">
+          <a href="https://unboringstem.pages.dev/data" class="text-slate-700 hover:text-slate-950 underline decoration-slate-300 underline-offset-4">
             18. Data → /data
+          </a>
+        </li>
+        <li data-index-item data-domain="math" data-search="19 imaginary unit i complex numbers plane">
+          <a href="https://unboringstem.pages.dev/i" class="text-slate-700 hover:text-violet-700 underline decoration-slate-300 underline-offset-4">
+            19. Imaginary Unit (i) → /i
           </a>
         </li>
       </ul>
@@ -1063,7 +1170,7 @@
                 Textbooks often hand over a finished formula and ask you to plug in numbers before you have ever seen how the pieces behave. Unboring STEM flips that order. Every module gives you a small visual lab where you can drag a slider, move a point, change a scale, and watch the math or science respond right away.
               </p>
               <p>
-                The workbench started with simple visual questions across physics, chemistry, and mathematics, from bending light rays and tracking orbits to unpacking exponential growth, prime patterns, calculus, and statistical spread. Each page stays focused on one idea at a time so you can experiment freely without clutter.
+                The workbench started with simple visual questions across physics, chemistry, and mathematics, from bending light rays and tracking orbits to unpacking exponential growth, prime patterns, imaginary numbers, calculus, and statistical spread. Each page stays focused on one idea at a time so you can experiment freely without clutter.
               </p>
               <p>
                 Created by Nikhil Narayanan as an open, interactive space for curious learners, teachers, and anyone who enjoys seeing how ideas fit together from the inside out.
@@ -1212,14 +1319,14 @@
         <p class="text-xs text-slate-500">New visual simulations are added steadily across physics, chemistry, calculus, data, and number intuition.</p>
       </div>
       <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto">
-        18 / ∞ Shipped
+        19 / ∞ Shipped
       </span>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="w-full border-t border-slate-200/80 bg-white/80 backdrop-blur-xs">
-    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+  <!-- Footer: bottom & right clearance so floating widget never covers author name -->
+  <footer class="w-full border-t border-slate-200/80 bg-white/80 backdrop-blur-xs pb-24 sm:pb-20">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 sm:pr-44 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
       <div class="flex items-center gap-2.5 font-mono text-xs text-slate-500">
         <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-950 text-[#FAF9F6] font-bold tracking-tighter text-[11px]">
           US
@@ -1244,9 +1351,16 @@
         >
           FAQ
         </a>
+        <a
+          href="#top"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;"
+          class="text-slate-600 hover:text-slate-950 underline decoration-slate-300 underline-offset-4 hover:decoration-indigo-600 transition-colors"
+        >
+          Top ↑
+        </a>
       </nav>
 
-      <p class="text-xs sm:text-sm">
+      <p class="text-xs sm:text-sm shrink-0">
         Crafted by
         <a
           href="https://x.com/nikhilnarayanan"
@@ -1264,10 +1378,49 @@
     (function () {
       const buttons = document.querySelectorAll('.filter-btn');
       const cards = document.querySelectorAll('.module-card');
+      const indexItems = document.querySelectorAll('[data-index-item]');
+      const searchInput = document.getElementById('moduleSearch');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const emptyState = document.getElementById('emptyState');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const scrollProgress = document.getElementById('scrollProgress');
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+
+      function applyFilters() {
+        const q = searchQuery.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const domain = card.getAttribute('data-domain');
+          const hay = (card.getAttribute('data-search') || '') + ' ' + card.textContent.toLowerCase();
+          const matchesDomain = activeFilter === 'all' || domain === activeFilter;
+          const matchesSearch = !q || hay.includes(q);
+          const show = matchesDomain && matchesSearch;
+          card.setAttribute('data-hidden', show ? 'false' : 'true');
+          if (show) visibleCount += 1;
+        });
+
+        indexItems.forEach((item) => {
+          const domain = item.getAttribute('data-domain');
+          const hay = (item.getAttribute('data-search') || '') + ' ' + item.textContent.toLowerCase();
+          const matchesDomain = activeFilter === 'all' || domain === activeFilter;
+          const matchesSearch = !q || hay.includes(q);
+          item.setAttribute('data-hidden', matchesDomain && matchesSearch ? 'false' : 'true');
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+        if (clearSearchBtn) {
+          clearSearchBtn.classList.toggle('hidden', !q);
+        }
+      }
 
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
+          activeFilter = btn.getAttribute('data-filter');
 
           buttons.forEach((b) => {
             const active = b === btn;
@@ -1277,13 +1430,41 @@
               : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors';
           });
 
-          cards.forEach((card) => {
-            const domain = card.getAttribute('data-domain');
-            const show = filter === 'all' || domain === filter;
-            card.setAttribute('data-hidden', show ? 'false' : 'true');
-          });
+          applyFilters();
         });
       });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value || '';
+          applyFilters();
+        });
+      }
+
+      if (clearSearchBtn && searchInput) {
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          searchQuery = '';
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+          activeFilter = 'all';
+          searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          buttons.forEach((b) => {
+            const active = b.getAttribute('data-filter') === 'all';
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.className = active
+              ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-white transition-colors'
+              : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors';
+          });
+          applyFilters();
+        });
+      }
 
       document.querySelectorAll('[data-open-details]').forEach((link) => {
         link.addEventListener('click', () => {
@@ -1294,6 +1475,17 @@
           }
         });
       });
+
+      function updateScrollProgress() {
+        if (!scrollProgress) return;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        scrollProgress.style.width = pct.toFixed(2) + '%';
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      window.addEventListener('resize', updateScrollProgress, { passive: true });
+      updateScrollProgress();
     })();
   </script>
   <script src="https://buymeatea.in/embed.js" data-user="nikhilnarayanan" data-style="tapri" data-size="md" data-float="right"></script>
