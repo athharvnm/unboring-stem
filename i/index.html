@@ -17,6 +17,9 @@
   <meta property="og:description" content="Stop treating i as an imaginary patch. See it as a 90° turn with interactive 60fps visualizations of powers of i, grid shifts, stretch-and-rotate multiplication, conjugates, and waves." />
   <meta property="og:url" content="https://unboringstem.pages.dev/i" />
   <meta property="og:image" content="https://unboringstem.pages.dev/i/social.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="An i for an i — Interactive complex plane rotation and wave visualization" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -24,6 +27,7 @@
   <meta name="twitter:description" content="Explore complex numbers as rotations, grid shifts, stretches, conjugates, and sine/cosine waves on an interactive complex plane." />
   <meta name="twitter:url" content="https://unboringstem.pages.dev/i" />
   <meta name="twitter:image" content="https://unboringstem.pages.dev/i/social.png" />
+  <meta name="twitter:image:alt" content="An i for an i — Interactive complex plane rotation and wave visualization" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -114,6 +118,7 @@
     }
 
     canvas { display: block; }
+    canvas:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; border-radius: 12px; }
     #canvas-m1, #canvas-m2, #canvas-m3, #canvas-m4a { cursor: grab; }
     #canvas-m1:active, #canvas-m2:active, #canvas-m3:active, #canvas-m4a:active { cursor: grabbing; }
 
@@ -230,7 +235,7 @@
         <div class="lg:col-span-7 bg-card rounded-2xl border border-rule p-4 sm:p-5 shadow-xs flex flex-col justify-between">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule">
             <span class="text-xs font-mono text-slateink">UNIT CIRCLE &amp; QUARTER-TURNS</span>
-            <span class="text-xs text-slateink">Tip: Drag the blue point or click an operation</span>
+            <span class="text-xs text-slateink">Tip: Drag the blue point, click an operation, or focus the circle and use ← →</span>
           </div>
 
           <div class="relative w-full aspect-square max-h-[430px] mx-auto my-2">
@@ -457,6 +462,10 @@
         <div class="lg:col-span-7 bg-card rounded-2xl border border-rule p-4 sm:p-5 shadow-xs flex flex-col justify-between">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule">
             <span class="text-xs font-mono text-slateink">INTERACTIVE POLAR &amp; CARTESIAN PLANE</span>
+            <div class="inline-flex rounded-lg bg-paper p-0.5 border border-rule">
+              <button id="m3-op-mul" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-ink text-paper transition">&times; Multiply</button>
+              <button id="m3-op-div" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slateink hover:text-ink transition">&divide; Divide</button>
+            </div>
             <button id="m3-play-btn" class="px-3.5 py-1.5 rounded-xl bg-accentPurple text-white text-xs font-semibold hover:bg-purple-800 active:scale-[0.98] transition shadow-2xs">
               &#9654; Play Stretch &amp; Rotate
             </button>
@@ -546,13 +555,13 @@
           <!-- Product Calculation -->
           <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-semibold text-accentPurple uppercase">Product $z_1 \cdot z_2$</span>
+              <span id="m3-prod-title" class="text-xs font-mono font-semibold text-accentPurple uppercase">Product $z_1 \cdot z_2$</span>
               <span id="m3-prod-polar" class="text-xs font-mono font-semibold text-accentPurple">r = 2.12, θ = 75°</span>
             </div>
             <div id="m3-cartesian-eq" class="text-xs sm:text-sm text-ink font-medium overflow-x-auto">
               $(1.30 + 0.75i)(1.00 + 1.00i) = 0.55 + 2.05i$
             </div>
-            <p class="text-xs text-slateink leading-relaxed">
+            <p id="m3-prod-note" class="text-xs text-slateink leading-relaxed">
               Notice how messy FOIL algebra $(ac - bd) + (ad + bc)i$ simplifies to: <strong>multiply radii</strong> ($r_1 \cdot r_2$) and <strong>add angles</strong> ($\theta_1 + \theta_2$).
             </p>
           </div>
@@ -587,6 +596,10 @@
         <div class="lg:col-span-7 bg-card rounded-2xl border border-rule p-4 sm:p-5 shadow-xs flex flex-col justify-between">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule">
             <span class="text-xs font-mono text-slateink">REAL-AXIS MIRROR SYMMETRY</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="m4-roots-btn" type="button" class="px-3 py-1.5 rounded-xl bg-paper border border-rule text-xs font-semibold text-slateink hover:border-ink transition">Quadratic roots</button>
+              <button id="m4-roots-preset" type="button" class="px-3 py-1.5 rounded-xl bg-paper border border-rule text-xs font-mono font-medium hover:border-ink transition">$x^2+1=0$</button>
+            </div>
             <button id="m4-collapse-btn" class="px-3.5 py-1.5 rounded-xl bg-accentEmerald text-white text-xs font-semibold hover:bg-emerald-800 active:scale-[0.98] transition shadow-2xs">
               Animate $z \cdot \bar{z} = |z|^2$
             </button>
@@ -638,6 +651,11 @@
             </div>
           </div>
 
+          <div id="m4a-roots-card" class="hidden p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+            <div class="text-xs font-mono text-accentEmerald font-semibold uppercase">Roots come in mirror pairs</div>
+            <div id="m4a-roots-eq" class="text-xs sm:text-sm font-medium text-ink overflow-x-auto"></div>
+            <p class="text-xs text-slateink leading-relaxed">A quadratic with real coefficients and $\Delta &lt; 0$ has roots $a \pm bi$: the $\pm bi$ parts cancel in the sum ($x_1 + x_2 = 2a$) and combine in the product ($x_1 x_2 = |z|^2$). Each root is the other&rsquo;s reflection across the Real axis &mdash; the same mirror as $\bar{z}$. Try $x^2+1=0$: roots $\pm i$.</p>
+          </div>
           <div class="space-y-2.5">
             <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-slateink leading-relaxed">
               <strong>School Shortcut Demystified:</strong> “Multiply top and bottom by the conjugate” isn’t an arbitrary trick—it rotates the denominator onto the real axis so you can divide by a plain real number.
@@ -1564,8 +1582,8 @@
             ctx.fillText('z₁ − z₂', pDiff.x + 9, pDiff.y - 8);
           }
 
-          drawHandle(ctx, p1.x, p1.y, '#1D4ED8', 'z₁', this.dragging === 'z1');
-          drawHandle(ctx, p2.x, p2.y, '#C2410C', 'z₂', this.dragging === 'z2');
+          drawHandle(ctx, p1.x, p1.y, '#1D4ED8', 'z₁', this.dragging === 'z1' || (this.kbOn && this.kbSel === 'z1'));
+          drawHandle(ctx, p2.x, p2.y, '#C2410C', 'z₂', this.dragging === 'z2' || (this.kbOn && this.kbSel === 'z2'));
         }
       };
 
@@ -1578,6 +1596,28 @@
         t1Deg: 30,
         r2: Math.SQRT2,
         span: 3.75,
+        op: 'mul',
+        prodR() { return this.op === 'div' ? this.r1 / this.r2 : this.r1 * this.r2; },
+        setOp(op) {
+          this.op = op;
+          const div = op === 'div';
+          [['m3-op-mul', !div], ['m3-op-div', div]].forEach(([id, act]) => {
+            const el = document.getElementById(id);
+            el.classList.toggle('bg-ink', act); el.classList.toggle('text-paper', act); el.classList.toggle('text-slateink', !act);
+          });
+          const set = (id, html) => { const el = document.getElementById(id); el.innerHTML = html; renderMath(el); };
+          set('m3-prod-title', div ? 'Quotient $z_1 / z_2$' : 'Product $z_1 \\cdot z_2$');
+          set('m3-prod-note', div
+            ? 'Division undoes multiplication: <strong>divide radii</strong> ($r_1 / r_2$) and <strong>subtract angles</strong> ($\\theta_1 - \\theta_2$). In Cartesian form you multiply top and bottom by $\\bar{z}_2$ &mdash; exactly the trick from Module 4.'
+            : 'Notice how messy FOIL algebra $(ac - bd) + (ad + bc)i$ simplifies to: <strong>multiply radii</strong> ($r_1 \\cdot r_2$) and <strong>add angles</strong> ($\\theta_1 + \\theta_2$).');
+          set('m3-focus-prod', '<span class="w-2.5 h-2.5 rounded-full bg-accentPurple"></span> ' + (div ? '$z_1 / z_2$' : '$z_1 \\cdot z_2$') + ' (Show All)');
+          const L = div
+            ? ['$\\div i$ ($-90^\\circ$)', '$\\div 2i$ ($\\tfrac12\\times, -90^\\circ$)', '$\\div (1+i)$ ($-45^\\circ$)']
+            : ['$\\times i$ ($90^\\circ$)', '$\\times 2i$ ($2\\times, 90^\\circ$)', '$\\times (1+i)$ ($45^\\circ$)'];
+          document.querySelectorAll('.m3-preset').forEach((b, i) => { b.innerHTML = L[i]; renderMath(b); });
+          this.updateUI();
+          this.animT = 0; this.animating = true;
+        },
         t2Deg: 45,
         focusTarget: 'all', // 'z1' | 'z2' | 'all'
         dragging: null, // 'z1' | 'z2' | null
@@ -1763,18 +1803,20 @@
             renderMath(z2EqEl);
           }
 
-          const prodR = this.r1 * this.r2;
-          let prodDeg = this.t1Deg + this.t2Deg;
+          const div = this.op === 'div';
+          const prodR = this.prodR();
+          let prodDeg = this.t1Deg + (div ? -this.t2Deg : this.t2Deg);
           while (prodDeg > 180) prodDeg -= 360;
           while (prodDeg <= -180) prodDeg += 360;
 
           document.getElementById('m3-prod-polar').textContent = `r = ${prodR.toFixed(2)}, θ = ${prodDeg}°`;
 
-          const prodA = a * c - b * d;
-          const prodB = a * d + b * c;
+          const den = c * c + d * d;
+          const prodA = div ? (a * c + b * d) / den : a * c - b * d;
+          const prodB = div ? (b * c - a * d) / den : a * d + b * c;
 
           const eqEl = document.getElementById('m3-cartesian-eq');
-          eqEl.innerHTML = `$(${fmtComplex(a, b)})(${fmtComplex(c, d)}) = ${fmtComplex(prodA, prodB)}$`;
+          eqEl.innerHTML = div ? `$\\frac{${fmtComplex(a, b)}}{${fmtComplex(c, d)}} = ${fmtComplex(prodA, prodB)}$` : `$(${fmtComplex(a, b)})(${fmtComplex(c, d)}) = ${fmtComplex(prodA, prodB)}$`;
           renderMath(eqEl);
         },
 
@@ -1790,7 +1832,7 @@
           const { ctx, w, h } = setupHiDPICanvas(this.canvas);
           const cx = w / 2;
           const cy = h / 2;
-          this.span += (Math.max(3.75, this.r1 * this.r2 * 1.1) - this.span) * Math.min(1, dt * 8); // auto-zoom so the product never leaves the canvas
+          this.span += (Math.max(3.75, this.prodR() * 1.1) - this.span) * Math.min(1, dt * 8); // auto-zoom so the product never leaves the canvas
           const scale = Math.min(w, h) / (2 * this.span);
 
           drawComplexGrid(ctx, w, h, cx, cy, scale, { showUnitCircle: true });
@@ -1876,8 +1918,9 @@
 
           // Eased animation interpolates from z1 (r=r1, theta=t1) to z1*z2 (r=r1*r2, theta=t1+t2)
           const ease = 1 - Math.pow(1 - this.animT, 3);
-          const curR = this.r1 * Math.pow(this.r2, ease);
-          const curT = t1 + t2 * ease;
+          const div = this.op === 'div';
+          const curR = this.r1 * Math.pow(this.r2, div ? -ease : ease);
+          const curT = t1 + (div ? -t2 : t2) * ease;
 
           // Draw angle arcs when showing all
           if (showAll && Math.abs(t2) > 0.03) {
@@ -1890,7 +1933,7 @@
 
             // Draw swept rotation arc from t1 to curT
             ctx.beginPath();
-            ctx.arc(cx, cy, scale * 0.72, -t1, -curT, t2 > 0);
+            ctx.arc(cx, cy, scale * 0.72, -t1, -curT, (div ? -t2 : t2) > 0);
             ctx.strokeStyle = 'rgba(109, 40, 217, 0.75)';
             ctx.lineWidth = 2.5;
             ctx.stroke();
@@ -1961,7 +2004,7 @@
 
           ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
           ctx.fillStyle = '#6D28D9';
-          ctx.fillText('z₁ · z₂', px + 10, py - 8);
+          ctx.fillText(div ? 'z₁ ÷ z₂' : 'z₁ · z₂', px + 10, py - 8);
           ctx.restore();
         }
       };
@@ -2104,6 +2147,7 @@
           invEl.innerHTML = `$\\frac{1}{z} = \\frac{\\bar{z}}{|z|^2} = ${fmtComplex(invA, invB)}$`;
 
           ['m4a-readout-z','m4a-readout-prod','m4a-readout-inv'].forEach((id) => renderMath(document.getElementById(id)));
+          if (this.updateRoots) this.updateRoots();
         },
 
         render(dt) {
@@ -2184,8 +2228,8 @@
             ctx.fillText(`z·z̄ = ${magSq.toFixed(2)}`, px + 8, py - 10);
           }
 
-          drawHandle(ctx, zx, zy, '#1D4ED8', 'z', this.draggingA);
-          drawHandle(ctx, czx, czy, '#C2410C', 'z̄', false);
+          drawHandle(ctx, zx, zy, '#1D4ED8', this.rootsMode ? 'x₁' : 'z', this.draggingA);
+          drawHandle(ctx, czx, czy, '#C2410C', this.rootsMode ? 'x₂' : 'z̄', false);
         },
 
         renderB(dt) {
@@ -2394,6 +2438,102 @@
       // =========================================================
       // INITIALIZE ALL MODULES & START 60FPS ANIMATION LOOP
       // =========================================================
+      // ---- Quadratic roots (Module 4A)
+      m4.rootsMode = false;
+      m4.updateRoots = function () {
+        if (!this.rootsMode) return;
+        const { a, b } = this.z, B = 2 * a, M = a * a + b * b;
+        const mid = Math.abs(B) < 0.005 ? '' : (B > 0 ? ` - ${B.toFixed(2)}x` : ` + ${(-B).toFixed(2)}x`);
+        const el = document.getElementById('m4a-roots-eq');
+        el.innerHTML = `$x^2${mid} + ${M.toFixed(2)} = 0$<br>$\\Delta = ${(-4 * b * b).toFixed(2)} < 0 \\;\\Rightarrow\\; x = ${a.toFixed(2)} \\pm ${Math.abs(b).toFixed(2)}i$`;
+        renderMath(el);
+      };
+      m4.setRoots = function (on) {
+        this.rootsMode = on;
+        document.getElementById('m4a-roots-card').classList.toggle('hidden', !on);
+        const btn = document.getElementById('m4-roots-btn');
+        btn.classList.toggle('bg-ink', on); btn.classList.toggle('text-paper', on); btn.classList.toggle('text-slateink', !on);
+        this.updateReadoutA();
+      };
+      document.getElementById('m4-roots-btn').addEventListener('click', () => m4.setRoots(!m4.rootsMode));
+      document.getElementById('m4-roots-preset').addEventListener('click', () => { m4.z = { a: 0, b: 1 }; m4.collapseT = 0; m4.setRoots(true); });
+
+      document.getElementById('m3-op-mul').addEventListener('click', () => m3.setOp('mul'));
+      document.getElementById('m3-op-div').addEventListener('click', () => m3.setOp('div'));
+
+      // ---- Reset pills
+      m1.reset = function () { this.autoOrbit = false; document.getElementById('m1-btn-auto').textContent = 'Auto-Orbit: OFF'; this.currentAngle = 0; this.selectPower(0); };
+      m2.reset = function () { this.z1 = { a: 3, b: 1 }; this.z2 = { a: 1, b: 2 }; this.snapGrid = true; document.getElementById('m2-snap-btn').textContent = 'Snap Grid: ON'; this.animating = false; this.highlightLeg = null; this.kbSel = 'z1'; document.getElementById('m2-mode-add').click(); };
+      m3.reset = function () { this.r1 = 1.5; this.t1Deg = 30; this.r2 = Math.SQRT2; this.t2Deg = 45; this.kbSel = 'z1'; this.setOp('mul'); this.animT = 1; this.animating = false; this.setFocus('all'); this.syncSlidersFromState(); this.updateUI(); };
+      m4.reset = function () {
+        this.z = { a: 1.6, b: 1.2 }; this.collapseT = 0; this.collapseAnim = false; this.setRoots(false);
+        this.theta = 0; this.jump = 0; this.speed = 1; this.playingWave = true;
+        document.getElementById('m4b-speed').value = 1; document.getElementById('m4b-speed-val').textContent = '1.0x';
+        document.getElementById('m4b-toggle-play').textContent = 'Pause Spin';
+      };
+      [['module-1', m1], ['module-2', m2], ['module-3', m3], ['module-4', m4]].forEach(([id, m]) => {
+        const head = document.querySelector('#' + id + ' > div.mb-6');
+        head.classList.add('relative');
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = '↺ Reset';
+        b.setAttribute('aria-label', 'Reset ' + id.replace('-', ' '));
+        b.className = 'absolute right-0 top-0 px-3 py-1 rounded-full border border-rule bg-card text-xs font-semibold text-slateink hover:text-ink hover:border-ink transition';
+        b.addEventListener('click', () => m.reset());
+        head.appendChild(b);
+      });
+      document.querySelectorAll('section[id^="module-"] > div.mb-6 > h2').forEach((h) => h.classList.add('pr-24'));
+
+      // ---- Keyboard control
+      const kb = (canvas, label, fn) => {
+        canvas.tabIndex = 0; canvas.setAttribute('role', 'application'); canvas.setAttribute('aria-label', label);
+        canvas.addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey) return; if (fn(e) !== false) e.preventDefault(); });
+      };
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      kb(m1.canvas, 'Unit circle. Left arrow turns counterclockwise, right arrow clockwise. Hold Shift for quarter turns.', (e) => {
+        const dir = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
+        if (!dir) return false;
+        m1.autoOrbit = false; document.getElementById('m1-btn-auto').textContent = 'Auto-Orbit: OFF';
+        m1.targetAngle += dir * (e.shiftKey ? Math.PI / 2 : Math.PI / 12);
+        m1.updateReadoutFromAngle(m1.targetAngle);
+      });
+      m2.kbSel = 'z1';
+      m2.canvas.addEventListener('focus', () => (m2.kbOn = true));
+      m2.canvas.addEventListener('blur', () => (m2.kbOn = false));
+      kb(m2.canvas, 'Complex grid. Press 1 or 2 to choose z1 or z2, arrow keys to move it. Shift moves a full unit.', (e) => {
+        if (e.key === '1' || e.key === '2') { m2.kbSel = 'z' + e.key; return; }
+        const dx = { ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0, dy = { ArrowUp: 1, ArrowDown: -1 }[e.key] || 0;
+        if (!dx && !dy) return false;
+        const st = m2.snapGrid || e.shiftKey ? 1 : 0.1, p = m2[m2.kbSel];
+        m2[m2.kbSel] = { a: clamp(+(p.a + dx * st).toFixed(1), -5, 5), b: clamp(+(p.b + dy * st).toFixed(1), -5, 5) };
+        m2.updateUI();
+      });
+      m3.kbSel = 'z1';
+      kb(m3.canvas, 'Polar plane. Press 1 or 2 to choose z1 or z2. Left and right arrows change the angle, up and down change the length. Shift for bigger steps.', (e) => {
+        if (e.key === '1' || e.key === '2') { m3.kbSel = 'z' + e.key; m3.setFocus(m3.kbSel); return; }
+        const dth = { ArrowLeft: 1, ArrowRight: -1 }[e.key] || 0, dr = { ArrowUp: 1, ArrowDown: -1 }[e.key] || 0;
+        if (!dth && !dr) return false;
+        const one = m3.kbSel === 'z1', rk = one ? 'r1' : 'r2', tk = one ? 't1Deg' : 't2Deg', rmax = one ? 2.5 : 2.2;
+        m3[tk] = ((Math.round(m3[tk] + dth * (e.shiftKey ? 15 : 5)) + 540) % 360) - 180;
+        m3[rk] = +clamp(m3[rk] + dr * (e.shiftKey ? 0.25 : 0.05), 0.4, rmax).toFixed(2);
+        m3.animT = 1; m3.syncSlidersFromState(); m3.updateUI();
+      });
+      kb(m4.canvasA, 'Conjugate plane. Arrow keys move z. Shift for bigger steps.', (e) => {
+        const dx = { ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0, dy = { ArrowUp: 1, ArrowDown: -1 }[e.key] || 0;
+        if (!dx && !dy) return false;
+        const st = e.shiftKey ? 0.5 : 0.1;
+        let a = m4.z.a + dx * st, b = m4.z.b + dy * st;
+        const mag = Math.hypot(a, b), ang = Math.atan2(b, a);
+        if (mag > 2.1) { a = Math.cos(ang) * 2.1; b = Math.sin(ang) * 2.1; }
+        if (mag < 0.45) { a = Math.cos(ang) * 0.45; b = Math.sin(ang) * 0.45; }
+        m4.z = { a: +a.toFixed(2), b: +b.toFixed(2) }; m4.collapseT = 0; m4.updateReadoutA();
+      });
+      kb(m4.canvasB, 'Wave view. Space pauses, right arrow jumps phase forward, left arrow back.', (e) => {
+        if (e.key === ' ') document.getElementById('m4b-toggle-play').click();
+        else if (e.key === 'ArrowRight') m4.jump = (m4.jump || 0) + Math.PI / 12;
+        else if (e.key === 'ArrowLeft') m4.theta -= Math.PI / 12;
+        else return false;
+      });
+
       m1.init();
       m2.init();
       m3.init();
