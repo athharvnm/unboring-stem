@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An i for an i — Geometric Intuition for Complex Numbers</title>
+  <meta name="description" content="Explore complex numbers, powers of i as 90-degree rotations, grid shifts, polar multiplication, conjugates, and circular wave projections through interactive visual simulations." />
+
+  <!-- Favicon (SVG + PNG fallback) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141413'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%233B82F6' stroke-width='2.5' stroke-dasharray='4 4'/%3E%3Cpath d='M32 32 L32 13' stroke='%2360A5FA' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='13' r='4.5' fill='%2360A5FA'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia, serif' font-style='italic' font-weight='bold' font-size='22' fill='%23FAF9F6'%3Ei%3C/text%3E%3C/svg%3E" />
+
+  <!-- Canonical & Social Meta Data -->
+  <link rel="canonical" href="https://unboringstem.pages.dev/i" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="UnboringSTEM" />
+  <meta property="og:title" content="An i for an i — Geometric Intuition for Complex Numbers" />
+  <meta property="og:description" content="Stop treating i as an imaginary patch. See it as a 90° turn with interactive 60fps visualizations of powers of i, grid shifts, stretch-and-rotate multiplication, conjugates, and waves." />
+  <meta property="og:url" content="https://unboringstem.pages.dev/i" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/i/social.png" />
+  <meta property="og:image:alt" content="An i for an i — Interactive complex plane rotation and wave visualization" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="An i for an i — Geometric Intuition for Complex Numbers" />
+  <meta name="twitter:description" content="Explore complex numbers as rotations, grid shifts, stretches, conjugates, and sine/cosine waves on an interactive complex plane." />
+  <meta name="twitter:url" content="https://unboringstem.pages.dev/i" />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/i/social.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp mathematical typesetting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            card: '#FFFFFF',
+            ink: '#141413',
+            slateink: '#57534E',
+            rule: '#E7E5E4',
+            accentBlue: '#1D4ED8',
+            accentAmber: '#C2410C',
+            accentPurple: '#6D28D9',
+            accentEmerald: '#047857'
+          },
+          boxShadow: { '2xs': '0 1px 0 rgba(0,0,0,.04)', xs: '0 1px 2px rgba(20,20,19,.06)' },
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF9F6;
+      color: #141413;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #E7E5E4;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #141413;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #141413;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    canvas { display: block; }
+    #canvas-m1, #canvas-m2, #canvas-m3, #canvas-m4a { cursor: grab; }
+    #canvas-m1:active, #canvas-m2:active, #canvas-m3:active, #canvas-m4a:active { cursor: grabbing; }
+
+    .katex {
+      font-size: 1.05em;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-rule">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-14 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <!-- Brand Logo Mark -->
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0" aria-label="An i for an i Home">
+          <svg class="w-8 h-8 rounded-lg shadow-2xs shrink-0 transition-transform duration-150 group-hover:scale-105" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#141413" />
+            <circle cx="18" cy="18" r="11.5" stroke="#3B82F6" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.85" />
+            <line x1="18" y1="18" x2="27.5" y2="8.5" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="27.5" cy="8.5" r="2.6" fill="#60A5FA" />
+            <text x="15.5" y="24.5" text-anchor="middle" fill="#FAF9F6" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="16">i</text>
+          </svg>
+          <span class="font-serif font-medium text-base sm:text-lg tracking-tight truncate">An <span class="italic font-semibold text-accentBlue">i</span> for an <span class="italic font-semibold text-accentBlue">i</span></span>
+        </a>
+
+        <!-- Breadcrumb back to UnboringSTEM (no raw URL text) -->
+        <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-xs text-slateink border-l border-rule pl-3">
+          <a href="https://unboringstem.pages.dev/" class="hover:text-ink font-medium transition-colors whitespace-nowrap">
+            UnboringSTEM
+          </a>
+          <span aria-hidden="true" class="text-stone-400">/</span>
+          <span class="text-ink font-semibold whitespace-nowrap" aria-current="page">Complex Plane</span>
+        </nav>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slateink shrink-0">
+        <a href="#module-1" class="hover:text-ink transition-colors whitespace-nowrap">1. Quarter-Turn</a>
+        <a href="#module-2" class="hover:text-ink transition-colors whitespace-nowrap">2. Grid Shifting</a>
+        <a href="#module-3" class="hover:text-ink transition-colors whitespace-nowrap">3. Stretch &amp; Rotate</a>
+        <a href="#module-4" class="hover:text-ink transition-colors whitespace-nowrap">4. Conjugates &amp; Waves</a>
+      </nav>
+
+      <a href="#module-1" class="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full border border-rule bg-card hover:border-ink transition-colors shrink-0 whitespace-nowrap">
+        Interactive Lab
+      </a>
+    </div>
+
+    <!-- Compact Mobile Breadcrumb Bar -->
+    <div class="sm:hidden border-t border-rule/70 bg-paper/95 px-4 py-1.5">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-[11px] text-slateink">
+        <a href="https://unboringstem.pages.dev/" class="hover:text-ink font-medium transition-colors">
+          UnboringSTEM
+        </a>
+        <span aria-hidden="true" class="text-stone-400">/</span>
+        <span class="text-ink font-semibold" aria-current="page">Complex Plane</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-16 sm:pb-14 border-b border-rule">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-rule text-xs font-medium text-slateink mb-5 shadow-2xs">
+      <span class="w-2 h-2 rounded-full bg-accentBlue animate-pulse"></span>
+      Interactive Visual Mathematics Module
+    </div>
+
+    <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] text-ink max-w-4xl">
+      An <span class="italic text-accentBlue">i</span> for an <span class="italic text-accentBlue">i</span>: Stop treating $i$ as an “imaginary” patch. See it as a $90^\circ$ turn.
+    </h1>
+
+    <p class="mt-5 text-sm sm:text-lg text-slateink max-w-3xl leading-relaxed">
+      In school, $\sqrt{-1}$ is introduced as a mysterious fix for
+      <span class="relative inline-block group" id="broken-quad-wrapper">
+        <button
+          type="button"
+          id="broken-quad-trigger"
+          aria-describedby="broken-quad-tooltip"
+          class="font-medium text-ink underline decoration-dotted decoration-accentBlue underline-offset-4 cursor-help hover:text-accentBlue focus:outline-none focus:text-accentBlue transition-colors"
+        >
+          broken quadratic equations
+        </button>
+        <span
+          id="broken-quad-tooltip"
+          role="tooltip"
+          class="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 left-0 sm:left-1/2 sm:-translate-x-1/2 bottom-full mb-2.5 w-64 sm:w-80 p-3.5 rounded-xl bg-ink text-paper text-xs leading-relaxed shadow-xl z-50 text-left font-normal fixed sm:absolute"
+        >
+          <span class="block font-semibold text-blue-300 mb-1">Why “Broken” in 1D?</span>
+          Consider $x^2 + 1 = 0$, or $x^2 = -1$. On a 1D real number line, squaring any number gives $0$ or a positive value—so the parabola $y = x^2 + 1$ hovers above the $x$-axis and never crosses it. Stepping into a 2D plane reveals its two solutions: $x = i$ and $x = -i$.
+          <span class="hidden sm:block absolute left-1/2 -translate-x-1/2 top-full w-2.5 h-2.5 bg-ink rotate-45 -mt-1.5"></span>
+        </span>
+      </span>.
+      Geometrically, multiplying by $-1$ is a half-turn ($180^\circ$) on a number line, and multiplying by $i$ is a quarter-turn ($90^\circ$) into a second dimension. Explore how complex arithmetic works through live geometric motion.
+    </p>
+  </section>
+
+  <!-- Main Content Modules -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-16 sm:space-y-24">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: THE QUARTER-TURN RULE (POWERS OF i)             -->
+    <!-- ========================================================= -->
+    <section id="module-1" class="scroll-mt-20">
+      <div class="mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-accentBlue font-semibold">Module 01</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium mt-1">The Quarter-Turn Rule &amp; Powers of $i$</h2>
+        <p class="text-slateink text-sm sm:text-base mt-1.5 max-w-3xl">
+          Start at $1$ on the horizontal Real axis. Each multiplication by $i$ rotates your position counterclockwise by $90^\circ$ around the origin without changing your distance from the center.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Interactive Canvas -->
+        <div class="lg:col-span-7 bg-card rounded-2xl border border-rule p-4 sm:p-5 shadow-xs flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule">
+            <span class="text-xs font-mono text-slateink">UNIT CIRCLE &amp; QUARTER-TURNS</span>
+            <span class="text-xs text-slateink">Tip: Drag the blue point or click an operation</span>
+          </div>
+
+          <div class="relative w-full aspect-square max-h-[430px] mx-auto my-2">
+            <canvas id="canvas-m1" class="w-full h-full rounded-xl"></canvas>
+          </div>
+
+          <div class="pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button id="m1-btn-rot-i" class="px-3.5 py-2 rounded-xl bg-accentBlue text-white text-xs sm:text-sm font-semibold hover:bg-blue-800 active:scale-[0.98] transition shadow-2xs">
+                Multiply by $i$ ($+90^\circ$)
+              </button>
+              <button id="m1-btn-rot-negi" class="px-3.5 py-2 rounded-xl bg-white border border-rule text-ink text-xs sm:text-sm font-medium hover:border-ink active:scale-[0.98] transition">
+                Multiply by $-i$ ($-90^\circ$)
+              </button>
+              <button id="m1-btn-rot-neg1" class="px-3.5 py-2 rounded-xl bg-white border border-rule text-ink text-xs sm:text-sm font-medium hover:border-ink active:scale-[0.98] transition">
+                Multiply by $-1$ ($180^\circ$)
+              </button>
+            </div>
+            <button id="m1-btn-auto" class="px-3 py-2 rounded-xl bg-paper border border-rule text-xs font-mono font-medium text-slateink hover:text-ink hover:border-ink transition">
+              Auto-Orbit: OFF
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls & Live Readout -->
+        <div class="lg:col-span-5 bg-card rounded-2xl border border-rule p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-5">
+          <div>
+            <h3 class="text-xs font-mono uppercase tracking-wider text-slateink mb-3">Cycle of Powers ($i^n$)</h3>
+            <div id="m1-power-pills" class="grid grid-cols-5 gap-2">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="mt-5 p-4 rounded-xl bg-paper border border-rule space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-slateink">CURRENT STATE</span>
+                <span id="m1-angle-badge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-blue-100 text-accentBlue">0°</span>
+              </div>
+              <div id="m1-math-display" class="text-lg sm:text-xl font-medium text-ink py-1">
+                $i^0 = 1 = 1 + 0i$
+              </div>
+              <p id="m1-explanation" class="text-xs sm:text-sm text-slateink leading-relaxed">
+                Zero quarter-turns from $1$. You are standing on the positive Real axis at $(1, 0)$.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-rule">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-slateink">Why $i^2 = -1$ Makes Sense</h4>
+            <ul class="text-xs sm:text-sm text-slateink space-y-2 leading-relaxed">
+              <li class="flex gap-2">
+                <span class="font-mono font-semibold text-accentBlue">1.</span>
+                <span>Multiplying by $-1$ flips direction ($180^\circ$).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-mono font-semibold text-accentBlue">2.</span>
+                <span>To reach $180^\circ$ in two equal steps, each step must be a $90^\circ$ turn.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-mono font-semibold text-accentBlue">3.</span>
+                <span>Four quarter-turns ($i^4$) complete a full $360^\circ$ circle, bringing you back to $1$.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: ADDITION & SUBTRACTION ON THE COMPLEX GRID      -->
+    <!-- ========================================================= -->
+    <section id="module-2" class="scroll-mt-20">
+      <div class="mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-accentBlue font-semibold">Module 02</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium mt-1">Addition &amp; Subtraction: Shifting on the Complex Grid</h2>
+        <p class="text-slateink text-sm sm:text-base mt-1.5 max-w-3xl">
+          While multiplication rotates, <strong>addition and subtraction translate (slide)</strong> points across the 2D grid without turning them. Real parts shift horizontally; imaginary parts shift vertically.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Canvas -->
+        <div class="lg:col-span-7 bg-card rounded-2xl border border-rule p-4 sm:p-5 shadow-xs flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule">
+            <div class="inline-flex rounded-xl bg-paper p-1 border border-rule">
+              <button id="m2-mode-add" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-ink text-paper transition">
+                Addition ($z_1 + z_2$)
+              </button>
+              <button id="m2-mode-sub" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slateink hover:text-ink transition">
+                Subtraction ($z_1 - z_2$)
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="m2-snap-btn" class="px-3 py-1.5 rounded-xl bg-paper border border-rule text-xs font-mono font-medium text-ink hover:border-ink transition">
+                Snap Grid: ON
+              </button>
+              <button id="m2-anim-btn" class="px-3 py-1.5 rounded-xl bg-accentEmerald text-white text-xs font-semibold hover:bg-emerald-800 transition">
+                Play Grid Shift
+              </button>
+            </div>
+          </div>
+
+          <div class="relative w-full aspect-square max-h-[430px] mx-auto my-2">
+            <canvas id="canvas-m2" class="w-full h-full rounded-xl"></canvas>
+          </div>
+
+          <div class="pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-2 text-xs text-slateink">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentBlue"></span> $z_1$ (Start)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentAmber"></span> $z_2$ (Shift)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentEmerald"></span> <span id="m2-legend-res">Sum $z_1 + z_2$</span></span>
+            </div>
+            <span>Drag $z_1$ or $z_2$ directly on grid</span>
+          </div>
+        </div>
+
+        <!-- Live Breakdown & Conceptual Explanations -->
+        <div class="lg:col-span-5 bg-card rounded-2xl border border-rule p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-4">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-mono uppercase tracking-wider text-slateink">Componentwise Calculation</h3>
+              <span id="m2-op-badge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-accentEmerald">Tip-to-Tail Shift</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-paper border border-rule">
+                <span class="text-[11px] font-mono text-accentBlue font-semibold">FIRST ($z_1 = a + bi$)</span>
+                <div id="m2-z1-val" class="text-sm font-medium mt-0.5">$3 + 1i$</div>
+                <div id="m2-z1-abcd" class="text-[11px] font-mono text-slateink mt-0.5">$a = 3, \; b = 1$</div>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-rule">
+                <span class="text-[11px] font-mono text-accentAmber font-semibold">SECOND ($z_2 = c + di$)</span>
+                <div id="m2-z2-val" class="text-sm font-medium mt-0.5">$1 + 2i$</div>
+                <div id="m2-z2-abcd" class="text-[11px] font-mono text-slateink mt-0.5">$c = 1, \; d = 2$</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-paper border border-rule space-y-1.5">
+              <span id="m2-res-label" class="text-[11px] font-mono text-accentEmerald font-semibold">RESULT ($z_1 + z_2$)</span>
+              <div id="m2-res-val" class="text-sm sm:text-base font-semibold text-ink">$(3 + 1) + (1 + 2)i = 4 + 3i$</div>
+              <p id="m2-res-desc" class="text-xs text-slateink leading-relaxed">
+                Slide from $z_1$ by $1$ unit right (Real) and $2$ units up (Imaginary) to land at $4 + 3i$.
+              </p>
+            </div>
+
+            <!-- Live Pythagorean Distance Breakdown for |z1 - z2| -->
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-accentEmerald">Distance via Right Triangle</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white border border-emerald-200 text-slateink">Pythagorean Theorem</span>
+              </div>
+
+              <!-- Interactive hover pills explaining triangle legs -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[11px]">
+                <button
+                  type="button"
+                  data-highlight="re"
+                  class="m2-leg-pill text-left p-2 rounded-lg bg-white border border-emerald-200 hover:border-accentBlue hover:bg-blue-50/60 transition cursor-pointer"
+                >
+                  <span class="block font-mono font-bold text-accentBlue">$\Delta\text{Re}$</span>
+                  <span class="text-slateink leading-tight block mt-0.5">Horizontal leg $(a - c)$</span>
+                </button>
+                <button
+                  type="button"
+                  data-highlight="im"
+                  class="m2-leg-pill text-left p-2 rounded-lg bg-white border border-emerald-200 hover:border-accentAmber hover:bg-amber-50/60 transition cursor-pointer"
+                >
+                  <span class="block font-mono font-bold text-accentAmber">$\Delta\text{Im}$</span>
+                  <span class="text-slateink leading-tight block mt-0.5">Vertical leg $(b - d)$</span>
+                </button>
+                <button
+                  type="button"
+                  data-highlight="hyp"
+                  class="m2-leg-pill text-left p-2 rounded-lg bg-white border border-emerald-200 hover:border-accentEmerald hover:bg-emerald-100/60 transition cursor-pointer"
+                >
+                  <span class="block font-mono font-bold text-accentEmerald">$|z_1 - z_2|$</span>
+                  <span class="text-slateink leading-tight block mt-0.5">Hypotenuse (distance)</span>
+                </button>
+              </div>
+              <p class="text-[11px] text-slateink italic">Hover or tap a box above to highlight that side on the grid.</p>
+
+              <div id="m2-dist-formula" class="text-xs sm:text-sm font-medium text-ink overflow-x-auto pt-1 border-t border-emerald-200/70">
+                $|z_1 - z_2| = \sqrt{(3 - 1)^2 + (1 - 2)^2} = \sqrt{4 + 1} \approx 2.24$
+              </div>
+              <p class="text-xs text-slateink leading-relaxed">
+                Subtracting finds the horizontal gap ($\Delta\text{Re}$) and vertical gap ($\Delta\text{Im}$). Because those legs meet at $90^\circ$, the modulus $|z_1 - z_2|$ is the straight-line hypotenuse—always a real, non-negative length.
+              </p>
+            </div>
+          </div>
+
+          <!-- Why Real and Imaginary Parts Stay Separate -->
+          <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80 space-y-1.5">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-accentAmber font-semibold">Why Real &amp; Imaginary Stay Separate</h4>
+            <ul class="text-xs text-slateink space-y-1.5 leading-relaxed">
+              <li>
+                <strong class="text-ink">1. Perpendicular Axes:</strong> Real runs East–West and Imaginary runs North–South ($90^\circ$ apart). Walking North never changes your East–West position.
+              </li>
+              <li>
+                <strong class="text-ink">2. Linear Independence:</strong> No real number $x$ equals $i$ (since $x^2 \ge 0$ while $i^2 = -1$), so $a$ and $bi$ cannot merge into a single term.
+              </li>
+              <li>
+                <strong class="text-ink">3. Mixing Requires Rotation:</strong> They only interact during multiplication ($bi \cdot di = -bd$), where two $90^\circ$ turns rotate vertical steps onto the horizontal axis.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: MULTIPLICATION AS STRETCH & ROTATE              -->
+    <!-- ========================================================= -->
+    <section id="module-3" class="scroll-mt-20">
+      <div class="mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-accentPurple font-semibold">Module 03</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium mt-1">Multiplication as Stretch &amp; Rotate</h2>
+        <p class="text-slateink text-sm sm:text-base mt-1.5 max-w-3xl">
+          When you multiply two complex numbers $z_1 \cdot z_2$, you <strong>multiply their distances (lengths)</strong> from the origin and <strong>add their angles</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Canvas -->
+        <div class="lg:col-span-7 bg-card rounded-2xl border border-rule p-4 sm:p-5 shadow-xs flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule">
+            <span class="text-xs font-mono text-slateink">INTERACTIVE POLAR &amp; CARTESIAN PLANE</span>
+            <button id="m3-play-btn" class="px-3.5 py-1.5 rounded-xl bg-accentPurple text-white text-xs font-semibold hover:bg-purple-800 active:scale-[0.98] transition shadow-2xs">
+              &#9654; Play Stretch &amp; Rotate
+            </button>
+          </div>
+
+          <div class="relative w-full aspect-square max-h-[430px] mx-auto my-2">
+            <canvas id="canvas-m3" class="w-full h-full rounded-xl"></canvas>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slateink">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="m3-focus-z1" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-rule bg-white hover:bg-blue-50/60 transition font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-accentBlue"></span> $z_1$ (Base)
+              </button>
+              <button id="m3-focus-z2" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-rule bg-white hover:bg-amber-50/60 transition font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-accentAmber"></span> $z_2$ (Operator)
+              </button>
+              <button id="m3-focus-prod" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-ink bg-ink text-paper transition font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-accentPurple"></span> $z_1 \cdot z_2$ (Show All)
+              </button>
+            </div>
+            <span>Click legend to isolate or drag points</span>
+          </div>
+        </div>
+
+        <!-- Polar Sliders & Presets -->
+        <div class="lg:col-span-5 bg-card rounded-2xl border border-rule p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-mono uppercase tracking-wider text-slateink">Quick Operator Presets ($z_2$)</h3>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-preset="i" class="m3-preset px-2.5 py-2 rounded-xl bg-paper border border-rule text-xs font-mono font-medium hover:border-ink transition">
+                $\times i$ ($90^\circ$)
+              </button>
+              <button data-preset="2i" class="m3-preset px-2.5 py-2 rounded-xl bg-paper border border-rule text-xs font-mono font-medium hover:border-ink transition">
+                $\times 2i$ ($2\times, 90^\circ$)
+              </button>
+              <button data-preset="1+i" class="m3-preset px-2.5 py-2 rounded-xl bg-paper border border-rule text-xs font-mono font-medium hover:border-ink transition">
+                $\times (1+i)$ ($45^\circ$)
+              </button>
+            </div>
+
+            <!-- z1 Controls -->
+            <div class="p-3.5 rounded-xl bg-paper border border-rule space-y-2.5">
+              <div class="flex justify-between text-xs font-semibold text-accentBlue">
+                <span>Base Number $z_1$</span>
+                <span id="m3-z1-polar" class="font-mono">r₁ = 1.50, θ₁ = 30°</span>
+              </div>
+              <div id="m3-z1-eq" class="text-xs text-ink bg-white/80 px-2.5 py-1.5 rounded-lg border border-rule overflow-x-auto">
+                $z_1 = 1.50(\cos 30^\circ + i\sin 30^\circ) = 1.30 + 0.75i$
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-mono text-slateink block mb-1">Length $r_1$</label>
+                  <input id="m3-r1" type="range" min="0.4" max="2.5" step="0.05" value="1.5" class="w-full" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-mono text-slateink block mb-1">Angle $\theta_1$</label>
+                  <input id="m3-t1" type="range" min="-180" max="180" step="1" value="30" class="w-full" />
+                </div>
+              </div>
+            </div>
+
+            <!-- z2 Controls -->
+            <div class="p-3.5 rounded-xl bg-paper border border-rule space-y-2.5">
+              <div class="flex justify-between text-xs font-semibold text-accentAmber">
+                <span>Multiplier $z_2$</span>
+                <span id="m3-z2-polar" class="font-mono">r₂ = 1.41, θ₂ = 45°</span>
+              </div>
+              <div id="m3-z2-eq" class="text-xs text-ink bg-white/80 px-2.5 py-1.5 rounded-lg border border-rule overflow-x-auto">
+                $z_2 = 1.41(\cos 45^\circ + i\sin 45^\circ) = 1.00 + 1.00i$
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-mono text-slateink block mb-1">Stretch $r_2$</label>
+                  <input id="m3-r2" type="range" min="0.4" max="2.2" step="0.01" value="1.41" class="w-full" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-mono text-slateink block mb-1">Turn $\theta_2$</label>
+                  <input id="m3-t2" type="range" min="-180" max="180" step="1" value="45" class="w-full" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Calculation -->
+          <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-semibold text-accentPurple uppercase">Product $z_1 \cdot z_2$</span>
+              <span id="m3-prod-polar" class="text-xs font-mono font-semibold text-accentPurple">r = 2.12, θ = 75°</span>
+            </div>
+            <div id="m3-cartesian-eq" class="text-xs sm:text-sm text-ink font-medium overflow-x-auto">
+              $(1.30 + 0.75i)(1.00 + 1.00i) = 0.55 + 2.05i$
+            </div>
+            <p class="text-xs text-slateink leading-relaxed">
+              Notice how messy FOIL algebra $(ac - bd) + (ad + bc)i$ simplifies to: <strong>multiply radii</strong> ($r_1 \cdot r_2$) and <strong>add angles</strong> ($\theta_1 + \theta_2$).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: CONJUGATES, DIVISION & CIRCULAR WAVES           -->
+    <!-- ========================================================= -->
+    <section id="module-4" class="scroll-mt-20">
+      <div class="mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-accentEmerald font-semibold">Module 04</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium mt-1">Conjugate Mirrors, Division &amp; Circular Waves</h2>
+        <p class="text-slateink text-sm sm:text-base mt-1.5 max-w-3xl">
+          Flipping the sign of $i$ reflects a point across the Real axis. That mirror symmetry powers complex division and links steady circular rotation directly to sine and cosine waves.
+        </p>
+      </div>
+
+      <!-- Sub-tab Switcher -->
+      <div class="inline-flex rounded-xl bg-card p-1 border border-rule mb-6 shadow-2xs">
+        <button id="m4-tab-conj" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-ink text-paper transition">
+          A. Conjugate Mirror &amp; Reciprocal ($1/z$)
+        </button>
+        <button id="m4-tab-wave" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slateink hover:text-ink transition">
+          B. Circular Spin to Sine &amp; Cosine Waves
+        </button>
+      </div>
+
+      <!-- TAB A: CONJUGATE & RECIPROCAL -->
+      <div id="m4-panel-conj" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 bg-card rounded-2xl border border-rule p-4 sm:p-5 shadow-xs flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule">
+            <span class="text-xs font-mono text-slateink">REAL-AXIS MIRROR SYMMETRY</span>
+            <button id="m4-collapse-btn" class="px-3.5 py-1.5 rounded-xl bg-accentEmerald text-white text-xs font-semibold hover:bg-emerald-800 active:scale-[0.98] transition shadow-2xs">
+              Animate $z \cdot \bar{z} = |z|^2$
+            </button>
+          </div>
+
+          <div class="relative w-full aspect-square max-h-[420px] mx-auto my-2">
+            <canvas id="canvas-m4a" class="w-full h-full rounded-xl"></canvas>
+          </div>
+
+          <div class="pt-3 border-t border-rule flex flex-wrap items-center gap-4 text-xs text-slateink">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentBlue"></span> $z = a + bi$ (Drag me)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentAmber"></span> $\bar{z} = a - bi$ (Mirror)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentEmerald"></span> $1/z = \bar{z}/|z|^2$</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-card rounded-2xl border border-rule p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-slateink">Live Conjugate &amp; Division Readout</h3>
+
+            <div class="p-3.5 rounded-xl bg-paper border border-rule space-y-1">
+              <div class="text-xs font-mono text-slateink">ORIGINAL &amp; CONJUGATE</div>
+              <div id="m4a-readout-z" class="text-sm sm:text-base font-medium text-ink">
+                $z = 1.60 + 1.20i \quad \longrightarrow \quad \bar{z} = 1.60 - 1.20i$
+              </div>
+              <p class="text-xs text-slateink leading-relaxed pt-1">
+                <strong>What $\bar{z}$ means:</strong> Keep the Real part ($a$) unchanged and flip the sign of the Imaginary part ($b \to -b$). Geometrically, it is a <strong>mirror reflection across the Real axis</strong> and flips the angle from $+\theta$ to $-\theta$ while keeping the exact same length $|z|$.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-paper border border-rule space-y-1">
+              <div class="text-xs font-mono text-slateink">WHY $z \cdot \bar{z}$ IS ALWAYS REAL</div>
+              <div id="m4a-readout-prod" class="text-sm sm:text-base font-medium text-accentEmerald">
+                $z \cdot \bar{z} = (1.60)^2 - (1.20i)^2 = 1.60^2 + 1.20^2 = 4.00$
+              </div>
+              <p class="text-xs text-slateink leading-relaxed pt-1">
+                Expanding $(a + bi)(a - bi) = a^2 - abi + abi - b^2 i^2$: the middle cross-terms cancel out, and $-b^2(-1) = +b^2$. Geometrically, angles add to $\theta + (-\theta) = 0^\circ$ and lengths multiply to $|z| \cdot |z| = |z|^2$ on the positive Real axis.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-paper border border-rule space-y-1">
+              <div class="text-xs font-mono text-slateink">RECIPROCAL (DIVIDING BY $z$)</div>
+              <div id="m4a-readout-inv" class="text-sm sm:text-base font-medium text-ink">
+                $\frac{1}{z} = \frac{\bar{z}}{z \cdot \bar{z}} = \frac{\bar{z}}{|z|^2} = 0.40 - 0.30i$
+              </div>
+              <p class="text-xs text-slateink leading-relaxed pt-1">
+                Dividing by $z$ flips its angle to $-\theta$ (via $\bar{z}$) and shrinks/stretches its length to $1/|z|$ (dividing by $|z|^2$). To compute $\frac{w}{z}$ for any $w$, multiply numerator and denominator by $\bar{z}$ to turn the denominator into the plain real number $|z|^2$.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-slateink leading-relaxed">
+              <strong>School Shortcut Demystified:</strong> “Multiply top and bottom by the conjugate” isn’t an arbitrary trick—it rotates the denominator onto the real axis so you can divide by a plain real number.
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-paper border border-rule text-xs text-slateink flex items-center justify-between gap-2">
+              <span>Need a quick refresher on $\sin$, $\cos$, and angles?</span>
+              <a href="https://unboringstem.pages.dev/trigonometry/" target="_blank" rel="noopener noreferrer" class="font-semibold text-accentBlue hover:underline shrink-0">
+                Trigonometry Guide &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB B: CIRCULAR SPIN TO SINE & COSINE WAVES -->
+      <div id="m4-panel-wave" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 bg-card rounded-2xl border border-rule p-4 sm:p-5 shadow-xs flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule">
+            <span class="text-xs font-mono text-slateink">ROTATING POINT $\cos\theta + i\sin\theta$ PROJECTION</span>
+            <div class="flex items-center gap-2">
+              <button id="m4b-toggle-play" class="px-3.5 py-1.5 rounded-xl bg-ink text-paper text-xs font-semibold hover:bg-slate-800 transition">
+                Pause Spin
+              </button>
+              <button id="m4b-step-90" class="px-3 py-1.5 rounded-xl bg-paper border border-rule text-xs font-mono font-medium hover:border-ink transition">
+                +90° Phase Jump
+              </button>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[320px] sm:h-[360px] my-2">
+            <canvas id="canvas-m4b" class="w-full h-full rounded-xl"></canvas>
+          </div>
+
+          <div class="pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-2 text-xs text-slateink">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentPurple"></span> Rotating Point $\cos\theta + i\sin\theta$</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentBlue"></span> Imaginary Shadow $\sin(\theta)$</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentAmber"></span> Real Shadow $\cos(\theta)$</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accentEmerald"></span> Amplitude $A = 1$</span>
+            </div>
+            <span id="m4b-angle-readout" class="font-mono font-semibold text-ink">θ = 0°</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-card rounded-2xl border border-rule p-5 sm:p-6 shadow-xs flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-slateink">Wave &amp; Phase Controls</h3>
+
+            <div>
+              <div class="flex justify-between text-xs font-mono mb-1">
+                <span>Angular Speed ($\omega$)</span>
+                <span id="m4b-speed-val">1.0x</span>
+              </div>
+              <input id="m4b-speed" type="range" min="0.2" max="2.5" step="0.1" value="1.0" class="w-full" />
+            </div>
+
+            <div class="p-4 rounded-xl bg-paper border border-rule space-y-2">
+              <div class="text-xs font-mono text-slateink uppercase">Live Projections &amp; Amplitude</div>
+              <div class="text-sm sm:text-base font-medium text-ink">
+                $z(\theta) = \cos\theta + i\sin\theta$
+              </div>
+              <div id="m4b-live-values" class="text-xs font-mono text-ink bg-white px-2.5 py-2 rounded-lg border border-rule space-y-1">
+                <div>$\theta = 0^\circ$ &nbsp;|&nbsp; Amplitude $A = 1.00$</div>
+                <div class="text-accentAmber">$\cos\theta = 1.00$</div>
+                <div class="text-accentBlue">$\sin\theta = 0.00$</div>
+              </div>
+              <p class="text-xs text-slateink leading-relaxed">
+                The unit circle’s radius sets the wave <strong>amplitude ($A = 1$)</strong>. As $\theta$ advances, the horizontal projection gives $\cos\theta$ and the vertical projection gives $\sin\theta$.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-slateink leading-relaxed">
+            <strong>Why Engineers Love This:</strong> Instead of wrestling with messy trigonometric wave identities, alternating current (AC) circuits and quantum waves track a single spinning arrow in the complex plane.
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl bg-paper border border-rule text-xs text-slateink flex items-center justify-between gap-2">
+            <span>Rusty on unit-circle trig?</span>
+            <a href="https://unboringstem.pages.dev/trigonometry/" target="_blank" rel="noopener noreferrer" class="font-semibold text-accentBlue hover:underline shrink-0">
+              Brush up Trigonometry &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="border-t border-rule mt-20 py-8 sm:py-10 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateink text-center sm:text-left">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-6 h-6 rounded-md shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#141413" />
+          <circle cx="18" cy="18" r="11.5" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="2.5 2.5" />
+          <text x="18" y="23.5" text-anchor="middle" fill="#FAF9F6" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="16">i</text>
+        </svg>
+        <span class="font-medium text-ink">An <span class="italic">i</span> for an <span class="italic">i</span></span>
+        <span>&mdash; Part of <a href="https://unboringstem.pages.dev/" class="underline hover:text-ink transition-colors">UnboringSTEM</a></span>
+      </div>
+      <div>
+        Built with interactive 60fps HTML5 Canvas &amp; KaTeX typography.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Safe KaTeX rendering helper
+      function renderMath(el) {
+        if (window.renderMathInElement && el) {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      // Render static math across the document once KaTeX loads
+      const initKatexInterval = setInterval(() => {
+        if (window.renderMathInElement) {
+          renderMath(document.body);
+          clearInterval(initKatexInterval);
+        }
+      }, 60);
+
+      // Accessible click/tap toggle for the "broken quadratic equations" tooltip
+      const brokenQuadTrigger = document.getElementById('broken-quad-trigger');
+      const brokenQuadTooltip = document.getElementById('broken-quad-tooltip');
+      if (brokenQuadTrigger && brokenQuadTooltip) {
+        brokenQuadTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          brokenQuadTooltip.classList.toggle('opacity-100');
+          brokenQuadTooltip.classList.toggle('visible');
+        });
+        document.addEventListener('click', () => {
+          brokenQuadTooltip.classList.remove('opacity-100', 'visible');
+        });
+      }
+
+      // =========================================================
+      // SHARED CANVAS DRAWING UTILITIES
+      // =========================================================
+      function setupHiDPICanvas(canvas) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(10, Math.floor(rect.width));
+        const h = Math.max(10, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5, headLen = 10, dashed = false) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 1) return;
+        const angle = Math.atan2(dy, dx);
+
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (dashed) ctx.setLineDash([6, 5]);
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(
+          x2 - headLen * Math.cos(angle - Math.PI / 6),
+          y2 - headLen * Math.sin(angle - Math.PI / 6)
+        );
+        ctx.lineTo(
+          x2 - headLen * Math.cos(angle + Math.PI / 6),
+          y2 - headLen * Math.sin(angle + Math.PI / 6)
+        );
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawComplexGrid(ctx, w, h, cx, cy, scale, opts = {}) {
+        const {
+          showUnitCircle = false,
+          xLabel = 'Real',
+          yLabel = 'Imaginary',
+          stepUnits = 1
+        } = opts;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle background fill
+        ctx.fillStyle = '#FDFCFB';
+        ctx.fillRect(0, 0, w, h);
+
+        // Minor grid lines
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#F0EEEA';
+        const maxCols = Math.ceil(w / (scale * stepUnits)) + 1;
+        const maxRows = Math.ceil(h / (scale * stepUnits)) + 1;
+
+        for (let i = -maxCols; i <= maxCols; i++) {
+          const x = cx + i * scale * stepUnits;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let j = -maxRows; j <= maxRows; j++) {
+          const y = cy + j * scale * stepUnits;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        // Optional Unit Circle
+        if (showUnitCircle) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, scale, 0, Math.PI * 2);
+          ctx.strokeStyle = '#D6D3D1';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Main Axes
+        ctx.strokeStyle = '#A8A29E';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, cy);
+        ctx.lineTo(w, cy);
+        ctx.moveTo(cx, 0);
+        ctx.lineTo(cx, h);
+        ctx.stroke();
+
+        // Axis tick labels
+        ctx.fillStyle = '#78716C';
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let i = -maxCols; i <= maxCols; i++) {
+          if (i === 0) continue;
+          const x = cx + i * scale * stepUnits;
+          if (x > 16 && x < w - 16) {
+            ctx.fillText(String(i * stepUnits), x, cy + 6);
+          }
+        }
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (let j = -maxRows; j <= maxRows; j++) {
+          if (j === 0) continue;
+          const y = cy - j * scale * stepUnits;
+          if (y > 16 && y < h - 16) {
+            const val = j * stepUnits;
+            const label = yLabel === 'Imaginary'
+              ? (val === 1 ? 'i' : val === -1 ? '-i' : `${val}i`)
+              : String(val);
+            ctx.fillText(label, cx - 7, y);
+          }
+        }
+
+        // Axis Titles
+        ctx.fillStyle = '#57534E';
+        ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(xLabel, w - 10, cy - 6);
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(yLabel, cx + 8, 8);
+      }
+
+      function drawHandle(ctx, x, y, color, label, isHovered = false) {
+        ctx.save();
+        if (isHovered) {
+          ctx.beginPath();
+          ctx.arc(x, y, 14, 0, Math.PI * 2);
+          ctx.fillStyle = color + '26';
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(x, y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = color;
+        ctx.stroke();
+
+        if (label) {
+          ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = color;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(label, x + 10, y - 8);
+        }
+        ctx.restore();
+      }
+
+      function getPointerPos(canvas, evt) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      const sg = (v) => (v < 0 ? `(${v})` : `${v}`);
+      function fmtComplex(a, b, decimals = 2) {
+        const r = Number(a.toFixed(decimals));
+        const im = Number(b.toFixed(decimals));
+        const sign = im >= 0 ? '+' : '-';
+        return `${r} ${sign} ${Math.abs(im)}i`;
+      }
+
+      // =========================================================
+      // MODULE 1: THE QUARTER-TURN RULE (POWERS OF i)
+      // =========================================================
+      const m1 = {
+        canvas: document.getElementById('canvas-m1'),
+        currentAngle: 0,
+        targetAngle: 0,
+        powerIndex: 0,
+        autoOrbit: false,
+        dragging: false,
+
+        powerData: [
+          { n: 0, label: 'i⁰', eq: 'i^0 = 1 = 1 + 0i', deg: 0, desc: 'Zero quarter-turns from 1. You stand on the positive Real axis at (1, 0).' },
+          { n: 1, label: 'i¹', eq: 'i^1 = i = 0 + 1i', deg: 90, desc: 'One 90° counterclockwise turn lifts you from the Real axis straight onto the Imaginary axis at (0, 1).' },
+          { n: 2, label: 'i²', eq: 'i^2 = -1 = -1 + 0i', deg: 180, desc: 'Two 90° turns equal a 180° half-turn, landing at -1 on the negative Real axis.' },
+          { n: 3, label: 'i³', eq: 'i^3 = -i = 0 - 1i', deg: 270, desc: 'Three 90° turns bring you down to (0, -1), pointing straight down along -i.' },
+          { n: 4, label: 'i⁴', eq: 'i^4 = 1 = 1 + 0i', deg: 360, desc: 'Four 90° turns complete a full 360° circle—you are right back where you started at 1.' },
+          { n: 5, label: 'i⁵', eq: 'i^5 = i = 0 + 1i', deg: 450, desc: 'One full circle plus one quarter-turn: i⁵ behaves identically to i¹.' },
+          { n: 6, label: 'i⁶', eq: 'i^6 = -1', deg: 540, desc: 'One full circle plus a half-turn: i⁶ lands back on -1.' },
+          { n: 7, label: 'i⁷', eq: 'i^7 = -i', deg: 630, desc: 'One full circle plus three quarter-turns: i⁷ lands on -i.' },
+          { n: 8, label: 'i⁸', eq: 'i^8 = 1', deg: 720, desc: 'Two full 360° rotations return to 1.' }
+        ],
+
+        init() {
+          const pillContainer = document.getElementById('m1-power-pills');
+          this.powerData.forEach((item, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'm1-pill py-1.5 px-2 rounded-lg border border-rule bg-paper font-mono text-xs font-medium hover:border-ink transition';
+            btn.textContent = item.label;
+            btn.addEventListener('click', () => {
+              this.autoOrbit = false;
+              document.getElementById('m1-btn-auto').textContent = 'Auto-Orbit: OFF';
+              this.selectPower(idx);
+            });
+            pillContainer.appendChild(btn);
+          });
+
+          document.getElementById('m1-btn-rot-i').addEventListener('click', () => {
+            this.autoOrbit = false;
+            document.getElementById('m1-btn-auto').textContent = 'Auto-Orbit: OFF';
+            this.targetAngle += Math.PI / 2;
+            this.powerIndex = (this.powerIndex + 1) % this.powerData.length;
+            this.updateReadoutFromAngle(this.targetAngle);
+          });
+
+          document.getElementById('m1-btn-rot-negi').addEventListener('click', () => {
+            this.autoOrbit = false;
+            document.getElementById('m1-btn-auto').textContent = 'Auto-Orbit: OFF';
+            this.targetAngle -= Math.PI / 2;
+            this.powerIndex = (this.powerIndex - 1 + this.powerData.length) % this.powerData.length;
+            this.updateReadoutFromAngle(this.targetAngle);
+          });
+
+          document.getElementById('m1-btn-rot-neg1').addEventListener('click', () => {
+            this.autoOrbit = false;
+            document.getElementById('m1-btn-auto').textContent = 'Auto-Orbit: OFF';
+            this.targetAngle += Math.PI;
+            this.powerIndex = (this.powerIndex + 2) % this.powerData.length;
+            this.updateReadoutFromAngle(this.targetAngle);
+          });
+
+          document.getElementById('m1-btn-auto').addEventListener('click', (e) => {
+            this.autoOrbit = !this.autoOrbit;
+            e.target.textContent = this.autoOrbit ? 'Auto-Orbit: ON' : 'Auto-Orbit: OFF';
+          });
+
+          // Pointer dragging on unit circle
+          const startDrag = (e) => {
+            const pos = getPointerPos(this.canvas, e);
+            const rect = this.canvas.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const scale = Math.min(rect.width, rect.height) * 0.34;
+            const tipX = cx + Math.cos(this.currentAngle) * scale;
+            const tipY = cy - Math.sin(this.currentAngle) * scale;
+            if (Math.hypot(pos.x - tipX, pos.y - tipY) < 28) {
+              this.dragging = true;
+              this.autoOrbit = false;
+              document.getElementById('m1-btn-auto').textContent = 'Auto-Orbit: OFF';
+              e.preventDefault();
+            }
+          };
+
+          const moveDrag = (e) => {
+            if (!this.dragging) return;
+            e.preventDefault();
+            const pos = getPointerPos(this.canvas, e);
+            const rect = this.canvas.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const ang = Math.atan2(cy - pos.y, pos.x - cx);
+            this.currentAngle = ang;
+            this.targetAngle = ang;
+            this.updateReadoutFromAngle(ang);
+          };
+
+          const endDrag = () => {
+            if (!this.dragging) return;
+            this.dragging = false;
+            const q = Math.PI / 2, n = Math.round(this.currentAngle / q);
+            this.targetAngle = Math.abs(this.currentAngle - n * q) < 0.14 ? n * q : this.currentAngle; // magnetic snap to 1, i, -1, -i
+            this.updateReadoutFromAngle(this.targetAngle);
+          };
+
+          this.canvas.addEventListener('mousedown', startDrag);
+          window.addEventListener('mousemove', moveDrag);
+          window.addEventListener('mouseup', endDrag);
+
+          this.canvas.addEventListener('touchstart', startDrag, { passive: false });
+          window.addEventListener('touchmove', moveDrag, { passive: false });
+          window.addEventListener('touchend', endDrag);
+          window.addEventListener('touchcancel', endDrag);
+
+          this.selectPower(0);
+        },
+
+        selectPower(idx) {
+          this.powerIndex = idx;
+          const item = this.powerData[idx];
+          this.targetAngle = (item.deg * Math.PI) / 180;
+          this.highlightPill(idx);
+          this._lastKey = 'p' + idx;
+
+          document.getElementById('m1-angle-badge').textContent = `${item.deg}°`;
+          const mathEl = document.getElementById('m1-math-display');
+          mathEl.innerHTML = `$${item.eq}$`;
+          renderMath(mathEl);
+          document.getElementById('m1-explanation').textContent = item.desc;
+        },
+
+        highlightPill(activeIdx) {
+          document.querySelectorAll('.m1-pill').forEach((el, i) => {
+            if (i === activeIdx) {
+              el.classList.add('bg-ink', 'text-paper', 'border-ink');
+              el.classList.remove('bg-paper', 'border-rule');
+            } else {
+              el.classList.remove('bg-ink', 'text-paper', 'border-ink');
+              el.classList.add('bg-paper', 'border-rule');
+            }
+          });
+        },
+
+        updateReadoutFromAngle(rad) {
+          const q = Math.PI / 2;
+          const n = Math.round(rad / q);
+          const exact = Math.abs(rad - n * q) < 0.052;
+          const normDeg = ((Math.round((rad * 180) / Math.PI) % 360) + 360) % 360;
+          const key = exact ? 'p' + n : 'd' + normDeg;
+          if (key === this._lastKey) return; // avoid re-typesetting KaTeX every frame
+          this._lastKey = key;
+          document.getElementById('m1-angle-badge').textContent = `${exact ? ((n % 4) + 4) % 4 * 90 : normDeg}°`;
+          const mathEl = document.getElementById('m1-math-display');
+          const expEl = document.getElementById('m1-explanation');
+          if (exact) {
+            const k = ((n % 4) + 4) % 4;
+            const names = ['1', 'i', '-1', '-i'];
+            const vals = ['1 + 0i', '0 + 1i', '-1 + 0i', '0 - 1i'];
+            const idx = n >= 0 && n <= 8 ? n : k;
+            this.highlightPill(idx);
+            mathEl.innerHTML = `$i^{${n}} = ${names[k]} = ${vals[k]}$`;
+            expEl.textContent = n >= 0 && n <= 8
+              ? this.powerData[idx].desc
+              : `${Math.abs(n)} quarter-turns ${n < 0 ? 'clockwise' : 'counterclockwise'} land on ${names[k]}.`;
+          } else {
+            const a = Math.cos(rad), b = Math.sin(rad);
+            this.highlightPill(-1);
+            mathEl.innerHTML = `$\\cos(${normDeg}^\\circ) + i\\sin(${normDeg}^\\circ) = ${fmtComplex(a, b)}$`;
+            expEl.textContent = `At ${normDeg}°, your position on the unit circle has Real part ${a.toFixed(2)} and Imaginary part ${b.toFixed(2)}.`;
+          }
+          renderMath(mathEl);
+        },
+
+        render(dt) {
+          if (this.autoOrbit) {
+            this.targetAngle += dt * 1.15;
+            this.currentAngle = this.targetAngle;
+            this.updateReadoutFromAngle(this.currentAngle);
+          } else if (!this.dragging) {
+            this.currentAngle += (this.targetAngle - this.currentAngle) * Math.min(1, dt * 10);
+          }
+
+          const { ctx, w, h } = setupHiDPICanvas(this.canvas);
+          const cx = w / 2;
+          const cy = h / 2;
+          const scale = Math.min(w, h) * 0.34;
+
+          drawComplexGrid(ctx, w, h, cx, cy, scale, { showUnitCircle: true });
+
+          // Highlight the 4 cardinal powers on the unit circle
+          const cardinals = [
+            { x: 1, y: 0, label: '1' },
+            { x: 0, y: 1, label: 'i' },
+            { x: -1, y: 0, label: '-1' },
+            { x: 0, y: -1, label: '-i' }
+          ];
+          cardinals.forEach((pt) => {
+            const px = cx + pt.x * scale;
+            const py = cy - pt.y * scale;
+            ctx.beginPath();
+            ctx.arc(px, py, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#A8A29E';
+            ctx.fill();
+            ctx.fillStyle = '#57534E';
+            ctx.font = 'italic 600 14px "Newsreader", Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(pt.label, px + pt.x * 20, py - pt.y * 20);
+          });
+
+          // Swept angle sector
+          const tipX = cx + Math.cos(this.currentAngle) * scale;
+          const tipY = cy - Math.sin(this.currentAngle) * scale;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          let sw = this.currentAngle % (2 * Math.PI);
+          if (Math.abs(this.currentAngle) > 6.2 && Math.abs(sw) < 0.05) sw = 2 * Math.PI * Math.sign(this.currentAngle);
+          ctx.arc(cx, cy, scale * 0.32, 0, -sw, sw > 0);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(29, 78, 216, 0.12)';
+          ctx.fill();
+          ctx.restore();
+
+          // Dashed projection lines
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = '#93C5FD';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(tipX, tipY);
+          ctx.lineTo(tipX, cy);
+          ctx.moveTo(tipX, tipY);
+          ctx.lineTo(cx, tipY);
+          ctx.stroke();
+          ctx.restore();
+
+          // Main rotating vector arrow
+          drawArrow(ctx, cx, cy, tipX, tipY, '#1D4ED8', 3, 12);
+          drawHandle(ctx, tipX, tipY, '#1D4ED8', '', this.dragging);
+        }
+      };
+
+      // =========================================================
+      // MODULE 2: ADDITION & SUBTRACTION ON THE COMPLEX GRID
+      // =========================================================
+      const m2 = {
+        canvas: document.getElementById('canvas-m2'),
+        mode: 'add', // 'add' | 'sub'
+        snapGrid: true,
+        z1: { a: 3, b: 1 },
+        z2: { a: 1, b: 2 },
+        dragging: null,
+        highlightLeg: null, // 're' | 'im' | 'hyp' | null
+        animating: false,
+        animT: 0,
+
+        init() {
+          this.bindEvents();
+          this.updateUI();
+        },
+
+        bindEvents() {
+          const btnAdd = document.getElementById('m2-mode-add');
+          const btnSub = document.getElementById('m2-mode-sub');
+
+          btnAdd.addEventListener('click', () => {
+            this.mode = 'add';
+            btnAdd.classList.add('bg-ink', 'text-paper');
+            btnAdd.classList.remove('text-slateink');
+            btnSub.classList.remove('bg-ink', 'text-paper');
+            btnSub.classList.add('text-slateink');
+            document.getElementById('m2-op-badge').textContent = 'Tip-to-Tail Shift';
+            document.getElementById('m2-legend-res').textContent = 'Sum z₁ + z₂';
+            this.updateUI();
+          });
+
+          btnSub.addEventListener('click', () => {
+            this.mode = 'sub';
+            btnSub.classList.add('bg-ink', 'text-paper');
+            btnSub.classList.remove('text-slateink');
+            btnAdd.classList.remove('bg-ink', 'text-paper');
+            btnAdd.classList.add('text-slateink');
+            document.getElementById('m2-op-badge').textContent = 'Relative Gap (z₁ − z₂)';
+            document.getElementById('m2-legend-res').textContent = 'Difference z₁ − z₂';
+            this.updateUI();
+          });
+
+          // Interactive rollover / tap highlight for right triangle legs
+          document.querySelectorAll('.m2-leg-pill').forEach((btn) => {
+            const leg = btn.getAttribute('data-highlight');
+            btn.addEventListener('mouseenter', () => {
+              this.highlightLeg = leg;
+            });
+            btn.addEventListener('mouseleave', () => {
+              this.highlightLeg = null;
+            });
+            btn.addEventListener('click', () => {
+              this.highlightLeg = this.highlightLeg === leg ? null : leg;
+            });
+          });
+
+          document.getElementById('m2-snap-btn').addEventListener('click', (e) => {
+            this.snapGrid = !this.snapGrid;
+            e.target.textContent = this.snapGrid ? 'Snap Grid: ON' : 'Snap Grid: OFF';
+            if (this.snapGrid) {
+              this.z1.a = Math.round(this.z1.a);
+              this.z1.b = Math.round(this.z1.b);
+              this.z2.a = Math.round(this.z2.a);
+              this.z2.b = Math.round(this.z2.b);
+              this.updateUI();
+            }
+          });
+
+          document.getElementById('m2-anim-btn').addEventListener('click', () => {
+            this.animT = 0;
+            this.animating = true;
+          });
+
+          const startDrag = (e) => {
+            const pos = getPointerPos(this.canvas, e);
+            const rect = this.canvas.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const scale = Math.min(rect.width, rect.height) / 11;
+
+            const p1 = { x: cx + this.z1.a * scale, y: cy - this.z1.b * scale };
+            const p2 = { x: cx + this.z2.a * scale, y: cy - this.z2.b * scale };
+
+            if (Math.hypot(pos.x - p1.x, pos.y - p1.y) < 26) {
+              this.dragging = 'z1';
+              e.preventDefault();
+            } else if (Math.hypot(pos.x - p2.x, pos.y - p2.y) < 26) {
+              this.dragging = 'z2';
+              e.preventDefault();
+            }
+          };
+
+          const moveDrag = (e) => {
+            if (!this.dragging) return;
+            e.preventDefault();
+            const pos = getPointerPos(this.canvas, e);
+            const rect = this.canvas.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const scale = Math.min(rect.width, rect.height) / 11;
+
+            let a = (pos.x - cx) / scale;
+            let b = (cy - pos.y) / scale;
+            if (this.snapGrid) {
+              a = Math.round(a);
+              b = Math.round(b);
+            } else {
+              a = Math.round(a * 10) / 10;
+              b = Math.round(b * 10) / 10;
+            }
+            a = Math.max(-5, Math.min(5, a));
+            b = Math.max(-5, Math.min(5, b));
+
+            this[this.dragging] = { a, b };
+            this.updateUI();
+          };
+
+          const endDrag = () => {
+            this.dragging = null;
+          };
+
+          this.canvas.addEventListener('mousedown', startDrag);
+          window.addEventListener('mousemove', moveDrag);
+          window.addEventListener('mouseup', endDrag);
+
+          this.canvas.addEventListener('touchstart', startDrag, { passive: false });
+          window.addEventListener('touchmove', moveDrag, { passive: false });
+          window.addEventListener('touchend', endDrag);
+          window.addEventListener('touchcancel', endDrag);
+        },
+
+        updateUI() {
+          const z1El = document.getElementById('m2-z1-val');
+          const z2El = document.getElementById('m2-z2-val');
+          const z1AbcdEl = document.getElementById('m2-z1-abcd');
+          const z2AbcdEl = document.getElementById('m2-z2-abcd');
+          const resLabelEl = document.getElementById('m2-res-label');
+          const resValEl = document.getElementById('m2-res-val');
+          const resDescEl = document.getElementById('m2-res-desc');
+          const distEl = document.getElementById('m2-dist-formula');
+
+          const a = this.z1.a, b = this.z1.b;
+          const c = this.z2.a, d = this.z2.b;
+
+          z1El.innerHTML = `$${fmtComplex(a, b, 1)}$`;
+          z2El.innerHTML = `$${fmtComplex(c, d, 1)}$`;
+          if (z1AbcdEl) z1AbcdEl.innerHTML = `$a = ${a}, \\; b = ${b}$`;
+          if (z2AbcdEl) z2AbcdEl.innerHTML = `$c = ${c}, \\; d = ${d}$`;
+
+          const dRe = Number((a - c).toFixed(1));
+          const dIm = Number((b - d).toFixed(1));
+          const dist = Math.hypot(dRe, dIm).toFixed(2);
+          const sqSum = Number((dRe * dRe + dIm * dIm).toFixed(2));
+
+          distEl.innerHTML = `$|z_1 - z_2| = \\sqrt{(${dRe})^2 + (${dIm})^2} = \\sqrt{${sqSum}} \\approx ${dist}$`;
+
+          if (this.mode === 'add') {
+            const sumA = Number((a + c).toFixed(1));
+            const sumB = Number((b + d).toFixed(1));
+            resLabelEl.textContent = 'SUM (z₁ + z₂)';
+            resValEl.innerHTML = `$(${a} + ${sg(c)}) + (${b} + ${sg(d)})i = ${fmtComplex(sumA, sumB, 1)}$`;
+            resDescEl.textContent = `Start at z₁, then move ${Math.abs(c)} ${c >= 0 ? 'right' : 'left'} and ${Math.abs(d)} ${d >= 0 ? 'up' : 'down'} to reach ${fmtComplex(sumA, sumB, 1)}.`;
+          } else {
+            resLabelEl.textContent = 'DIFFERENCE (z₁ − z₂)';
+            resValEl.innerHTML = `$(${a} - ${sg(c)}) + (${b} - ${sg(d)})i = ${fmtComplex(dRe, dIm, 1)}$`;
+            resDescEl.textContent = `Subtracting reverses z₂ (shifting by ${-c} Real and ${-d} Imaginary), giving the displacement vector from z₂ to z₁.`;
+          }
+
+          ['m2-z1-val','m2-z2-val','m2-z1-abcd','m2-z2-abcd','m2-res-val','m2-dist-formula'].forEach((id) => renderMath(document.getElementById(id)));
+        },
+
+        render(dt) {
+          if (this.animating) {
+            this.animT += dt * 1.3;
+            if (this.animT >= 1) {
+              this.animT = 1;
+              this.animating = false;
+            }
+          }
+
+          const { ctx, w, h } = setupHiDPICanvas(this.canvas);
+          const cx = w / 2;
+          const cy = h / 2;
+          const scale = Math.min(w, h) / 11;
+
+          drawComplexGrid(ctx, w, h, cx, cy, scale, {
+            showUnitCircle: false,
+            xLabel: 'Real',
+            yLabel: 'Imaginary'
+          });
+
+          const p1 = { x: cx + this.z1.a * scale, y: cy - this.z1.b * scale };
+          const p2 = { x: cx + this.z2.a * scale, y: cy - this.z2.b * scale };
+
+          // Always draw subtle right triangle between z2 and z1, and highlight on rollover
+          ctx.save();
+          const cornerX = p1.x;
+          const cornerY = p2.y;
+
+          // Horizontal leg (Delta Re)
+          ctx.beginPath();
+          ctx.moveTo(p2.x, p2.y);
+          ctx.lineTo(cornerX, cornerY);
+          if (this.highlightLeg === 're') {
+            ctx.strokeStyle = '#1D4ED8';
+            ctx.lineWidth = 4;
+            ctx.setLineDash([]);
+          } else {
+            ctx.strokeStyle = 'rgba(29, 78, 216, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 4]);
+          }
+          ctx.stroke();
+
+          // Vertical leg (Delta Im)
+          ctx.beginPath();
+          ctx.moveTo(cornerX, cornerY);
+          ctx.lineTo(p1.x, p1.y);
+          if (this.highlightLeg === 'im') {
+            ctx.strokeStyle = '#C2410C';
+            ctx.lineWidth = 4;
+            ctx.setLineDash([]);
+          } else {
+            ctx.strokeStyle = 'rgba(194, 65, 12, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 4]);
+          }
+          ctx.stroke();
+
+          // Hypotenuse (|z1 - z2|)
+          ctx.beginPath();
+          ctx.moveTo(p2.x, p2.y);
+          ctx.lineTo(p1.x, p1.y);
+          if (this.highlightLeg === 'hyp') {
+            ctx.strokeStyle = '#047857';
+            ctx.lineWidth = 4.5;
+            ctx.setLineDash([]);
+          } else {
+            ctx.strokeStyle = 'rgba(4, 120, 87, 0.3)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([3, 3]);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // Base arrows from origin
+          drawArrow(ctx, cx, cy, p1.x, p1.y, '#1D4ED8', 2.8, 11);
+          drawArrow(ctx, cx, cy, p2.x, p2.y, '#C2410C', 2.8, 11);
+
+          // Mark a, b on z1 and c, d on z2 along the axes and projections
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 1.2;
+
+          ctx.strokeStyle = 'rgba(29, 78, 216, 0.45)';
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p1.x, cy);
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(cx, p1.y);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(194, 65, 12, 0.45)';
+          ctx.beginPath();
+          ctx.moveTo(p2.x, p2.y);
+          ctx.lineTo(p2.x, cy);
+          ctx.moveTo(p2.x, p2.y);
+          ctx.lineTo(cx, p2.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#1D4ED8';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = this.z1.b >= 0 ? 'top' : 'bottom';
+          ctx.fillText(`a=${this.z1.a}`, p1.x, cy + (this.z1.b >= 0 ? 16 : -16));
+          ctx.textAlign = this.z1.a >= 0 ? 'right' : 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`b=${this.z1.b}`, cx + (this.z1.a >= 0 ? -24 : 24), p1.y);
+
+          ctx.fillStyle = '#C2410C';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = this.z2.b >= 0 ? 'top' : 'bottom';
+          ctx.fillText(`c=${this.z2.a}`, p2.x, cy + (this.z2.b >= 0 ? 16 : -16));
+          ctx.textAlign = this.z2.a >= 0 ? 'right' : 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`d=${this.z2.b}`, cx + (this.z2.a >= 0 ? -24 : 24), p2.y);
+          ctx.restore();
+
+          const t = this.animating ? (1 - Math.pow(1 - this.animT, 3)) : 1;
+
+          if (this.mode === 'add') {
+            const sum = { a: this.z1.a + this.z2.a, b: this.z1.b + this.z2.b };
+            const pSum = { x: cx + sum.a * scale, y: cy - sum.b * scale };
+
+            // Animated slide of z2 onto the tip of z1
+            const slideStartX = cx + (p1.x - cx) * t;
+            const slideStartY = cy + (p1.y - cy) * t;
+            const slideEndX = p2.x + (pSum.x - p2.x) * t;
+            const slideEndY = p2.y + (pSum.y - p2.y) * t;
+
+            drawArrow(ctx, slideStartX, slideStartY, slideEndX, slideEndY, 'rgba(194, 65, 12, 0.55)', 2, 9, true);
+
+            // Component step guides from z1 to pSum
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = 'rgba(4, 120, 87, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(pSum.x, p1.y);
+            ctx.lineTo(pSum.x, pSum.y);
+            ctx.stroke();
+            ctx.restore();
+
+            drawArrow(ctx, cx, cy, pSum.x, pSum.y, '#047857', 3.4, 13);
+            ctx.beginPath();
+            ctx.arc(pSum.x, pSum.y, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#047857';
+            ctx.fill();
+            ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+            ctx.fillStyle = '#047857';
+            ctx.fillText('z₁ + z₂', pSum.x + 9, pSum.y - 8);
+          } else {
+            const diff = { a: this.z1.a - this.z2.a, b: this.z1.b - this.z2.b };
+            const pDiff = { x: cx + diff.a * scale, y: cy - diff.b * scale };
+
+            // Vector from z2 to z1 slides back to the origin
+            const gapStartX = p2.x + (cx - p2.x) * t;
+            const gapStartY = p2.y + (cy - p2.y) * t;
+            const gapEndX = p1.x + (pDiff.x - p1.x) * t;
+            const gapEndY = p1.y + (pDiff.y - p1.y) * t;
+
+            drawArrow(ctx, p2.x, p2.y, p1.x, p1.y, 'rgba(4, 120, 87, 0.45)', 2, 9, true);
+            drawArrow(ctx, gapStartX, gapStartY, gapEndX, gapEndY, '#047857', 3.4, 13);
+
+            ctx.beginPath();
+            ctx.arc(pDiff.x, pDiff.y, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#047857';
+            ctx.fill();
+            ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+            ctx.fillStyle = '#047857';
+            ctx.fillText('z₁ − z₂', pDiff.x + 9, pDiff.y - 8);
+          }
+
+          drawHandle(ctx, p1.x, p1.y, '#1D4ED8', 'z₁', this.dragging === 'z1');
+          drawHandle(ctx, p2.x, p2.y, '#C2410C', 'z₂', this.dragging === 'z2');
+        }
+      };
+
+      // =========================================================
+      // MODULE 3: MULTIPLICATION AS STRETCH & ROTATE
+      // =========================================================
+      const m3 = {
+        canvas: document.getElementById('canvas-m3'),
+        r1: 1.5,
+        t1Deg: 30,
+        r2: Math.SQRT2,
+        span: 3.75,
+        t2Deg: 45,
+        focusTarget: 'all', // 'z1' | 'z2' | 'all'
+        dragging: null, // 'z1' | 'z2' | null
+        animating: false,
+        animT: 1,       // 0 -> 1 transformation progress
+
+        init() {
+          this.bindEvents();
+          this.syncSlidersFromState();
+          this.syncFocusButtons();
+          this.updateUI();
+        },
+
+        setFocus(target) {
+          this.focusTarget = target;
+          this.syncFocusButtons();
+        },
+
+        syncFocusButtons() {
+          const btnZ1 = document.getElementById('m3-focus-z1');
+          const btnZ2 = document.getElementById('m3-focus-z2');
+          const btnProd = document.getElementById('m3-focus-prod');
+          if (!btnZ1 || !btnZ2 || !btnProd) return;
+
+          const map = [
+            { el: btnZ1, key: 'z1' },
+            { el: btnZ2, key: 'z2' },
+            { el: btnProd, key: 'all' }
+          ];
+          map.forEach(({ el, key }) => {
+            if (this.focusTarget === key) {
+              el.classList.add('bg-ink', 'text-paper', 'border-ink');
+              el.classList.remove('bg-white', 'border-rule');
+            } else {
+              el.classList.remove('bg-ink', 'text-paper', 'border-ink');
+              el.classList.add('bg-white', 'border-rule');
+            }
+          });
+        },
+
+        bindEvents() {
+          const r1El = document.getElementById('m3-r1');
+          const t1El = document.getElementById('m3-t1');
+          const r2El = document.getElementById('m3-r2');
+          const t2El = document.getElementById('m3-t2');
+
+          const onSlider = () => {
+            this.r1 = parseFloat(r1El.value);
+            this.t1Deg = parseFloat(t1El.value);
+            this.r2 = parseFloat(r2El.value);
+            this.t2Deg = parseFloat(t2El.value);
+            this.animT = 1;
+            this.updateUI();
+          };
+
+          [r1El, t1El, r2El, t2El].forEach((el) => el.addEventListener('input', onSlider));
+
+          document.getElementById('m3-focus-z1').addEventListener('click', () => this.setFocus('z1'));
+          document.getElementById('m3-focus-z2').addEventListener('click', () => this.setFocus('z2'));
+          document.getElementById('m3-focus-prod').addEventListener('click', () => this.setFocus('all'));
+
+          document.getElementById('m3-play-btn').addEventListener('click', () => {
+            this.setFocus('all');
+            this.animT = 0;
+            this.animating = true;
+          });
+
+          document.querySelectorAll('.m3-preset').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const p = btn.getAttribute('data-preset');
+              if (p === 'i') {
+                this.r2 = 1.0;
+                this.t2Deg = 90;
+              } else if (p === '2i') {
+                this.r2 = 2.0;
+                this.t2Deg = 90;
+              } else if (p === '1+i') {
+                this.r2 = Math.SQRT2;
+                this.t2Deg = 45;
+              }
+              this.setFocus('all');
+              this.syncSlidersFromState();
+              this.updateUI();
+              this.animT = 0;
+              this.animating = true;
+            });
+          });
+
+          // Direct point dragging on canvas
+          const startDrag = (e) => {
+            const pos = getPointerPos(this.canvas, e);
+            const rect = this.canvas.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const scale = Math.min(rect.width, rect.height) / (2 * this.span);
+
+            const t1 = (this.t1Deg * Math.PI) / 180;
+            const t2 = (this.t2Deg * Math.PI) / 180;
+            const z1x = cx + this.r1 * Math.cos(t1) * scale;
+            const z1y = cy - this.r1 * Math.sin(t1) * scale;
+            const z2x = cx + this.r2 * Math.cos(t2) * scale;
+            const z2y = cy - this.r2 * Math.sin(t2) * scale;
+
+            if (Math.hypot(pos.x - z1x, pos.y - z1y) < 26) {
+              this.dragging = 'z1';
+              this.setFocus('z1');
+              e.preventDefault();
+            } else if (Math.hypot(pos.x - z2x, pos.y - z2y) < 26) {
+              this.dragging = 'z2';
+              this.setFocus('z2');
+              e.preventDefault();
+            }
+          };
+
+          const moveDrag = (e) => {
+            if (!this.dragging) return;
+            e.preventDefault();
+            const pos = getPointerPos(this.canvas, e);
+            const rect = this.canvas.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const scale = Math.min(rect.width, rect.height) / (2 * this.span);
+
+            const dx = (pos.x - cx) / scale;
+            const dy = (cy - pos.y) / scale;
+            const rad = Math.min(this.dragging === 'z1' ? 2.5 : 2.2, Math.max(0.4, Math.hypot(dx, dy)));
+            const deg = Math.round((Math.atan2(dy, dx) * 180) / Math.PI);
+
+            if (this.dragging === 'z1') {
+              this.r1 = Number(rad.toFixed(2));
+              this.t1Deg = deg;
+            } else {
+              this.r2 = Number(rad.toFixed(2));
+              this.t2Deg = deg;
+            }
+            this.animT = 1;
+            this.syncSlidersFromState();
+            this.updateUI();
+          };
+
+          const endDrag = () => {
+            this.dragging = null;
+          };
+
+          this.canvas.addEventListener('mousedown', startDrag);
+          window.addEventListener('mousemove', moveDrag);
+          window.addEventListener('mouseup', endDrag);
+
+          this.canvas.addEventListener('touchstart', startDrag, { passive: false });
+          window.addEventListener('touchmove', moveDrag, { passive: false });
+          window.addEventListener('touchend', endDrag);
+          window.addEventListener('touchcancel', endDrag);
+        },
+
+        syncSlidersFromState() {
+          document.getElementById('m3-r1').value = this.r1;
+          document.getElementById('m3-t1').value = this.t1Deg;
+          document.getElementById('m3-r2').value = this.r2;
+          document.getElementById('m3-t2').value = this.t2Deg;
+        },
+
+        updateUI() {
+          document.getElementById('m3-z1-polar').textContent = `r₁ = ${this.r1.toFixed(2)}, θ₁ = ${this.t1Deg}°`;
+          document.getElementById('m3-z2-polar').textContent = `r₂ = ${this.r2.toFixed(2)}, θ₂ = ${this.t2Deg}°`;
+
+          const t1 = (this.t1Deg * Math.PI) / 180;
+          const t2 = (this.t2Deg * Math.PI) / 180;
+
+          const a = this.r1 * Math.cos(t1);
+          const b = this.r1 * Math.sin(t1);
+          const c = this.r2 * Math.cos(t2);
+          const d = this.r2 * Math.sin(t2);
+
+          // Update individual z1 and z2 equations (trigonometric polar + Cartesian)
+          const z1EqEl = document.getElementById('m3-z1-eq');
+          const z2EqEl = document.getElementById('m3-z2-eq');
+          if (z1EqEl) {
+            z1EqEl.innerHTML = `$z_1 = ${this.r1.toFixed(2)}(\\cos ${this.t1Deg}^\\circ + i\\sin ${this.t1Deg}^\\circ) = ${fmtComplex(a, b)}$`;
+            renderMath(z1EqEl);
+          }
+          if (z2EqEl) {
+            z2EqEl.innerHTML = `$z_2 = ${this.r2.toFixed(2)}(\\cos ${this.t2Deg}^\\circ + i\\sin ${this.t2Deg}^\\circ) = ${fmtComplex(c, d)}$`;
+            renderMath(z2EqEl);
+          }
+
+          const prodR = this.r1 * this.r2;
+          let prodDeg = this.t1Deg + this.t2Deg;
+          while (prodDeg > 180) prodDeg -= 360;
+          while (prodDeg <= -180) prodDeg += 360;
+
+          document.getElementById('m3-prod-polar').textContent = `r = ${prodR.toFixed(2)}, θ = ${prodDeg}°`;
+
+          const prodA = a * c - b * d;
+          const prodB = a * d + b * c;
+
+          const eqEl = document.getElementById('m3-cartesian-eq');
+          eqEl.innerHTML = `$(${fmtComplex(a, b)})(${fmtComplex(c, d)}) = ${fmtComplex(prodA, prodB)}$`;
+          renderMath(eqEl);
+        },
+
+        render(dt) {
+          if (this.animating) {
+            this.animT += dt * 1.15;
+            if (this.animT >= 1) {
+              this.animT = 1;
+              this.animating = false;
+            }
+          }
+
+          const { ctx, w, h } = setupHiDPICanvas(this.canvas);
+          const cx = w / 2;
+          const cy = h / 2;
+          this.span += (Math.max(3.75, this.r1 * this.r2 * 1.1) - this.span) * Math.min(1, dt * 8); // auto-zoom so the product never leaves the canvas
+          const scale = Math.min(w, h) / (2 * this.span);
+
+          drawComplexGrid(ctx, w, h, cx, cy, scale, { showUnitCircle: true });
+
+          const t1 = (this.t1Deg * Math.PI) / 180;
+          const t2 = (this.t2Deg * Math.PI) / 180;
+
+          const showAll = this.focusTarget === 'all';
+          const focusZ1 = this.focusTarget === 'z1';
+          const focusZ2 = this.focusTarget === 'z2';
+
+          // Helper to draw Cartesian (a, b) coordinate guides & polar badge for an isolated point
+          const drawCoordinateOverlay = (px, py, valA, valB, radVal, degVal, color, label) => {
+            ctx.save();
+            // Dashed projections to Real and Imaginary axes
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = color;
+
+            // Vertical line to Real axis
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(px, cy);
+            ctx.stroke();
+
+            // Horizontal line to Imaginary axis
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(cx, py);
+            ctx.stroke();
+
+            // Axis intercept dots
+            ctx.setLineDash([]);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(px, cy, 3.5, 0, Math.PI * 2);
+            ctx.arc(cx, py, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Angle arc from positive Real axis
+            const angRad = (degVal * Math.PI) / 180;
+            if (Math.abs(angRad) > 0.03) {
+              ctx.beginPath();
+              ctx.arc(cx, cy, scale * 0.48, 0, -angRad, angRad > 0);
+              ctx.strokeStyle = color;
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            }
+
+            // Coordinate readout pill near point
+            const sign = valB >= 0 ? '+' : '-';
+            const line1 = `${label} = ${valA.toFixed(2)} ${sign} ${Math.abs(valB).toFixed(2)}i`;
+            const line2 = `r = ${radVal.toFixed(2)},  θ = ${Math.round(degVal)}°`;
+
+            ctx.font = '600 11px "JetBrains Mono", monospace';
+            const boxW = Math.max(ctx.measureText(line1).width, ctx.measureText(line2).width) + 18;
+            const boxH = 40;
+            let bx = px + 14;
+            let by = py - 52;
+            if (bx + boxW > w - 10) bx = px - boxW - 14;
+            if (by < 10) by = py + 16;
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') {
+              ctx.roundRect(bx, by, boxW, boxH, 8);
+            } else {
+              ctx.rect(bx, by, boxW, boxH);
+            }
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#141413';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(line1, bx + 9, by + 7);
+            ctx.fillStyle = color;
+            ctx.fillText(line2, bx + 9, by + 22);
+            ctx.restore();
+          };
+
+          // Eased animation interpolates from z1 (r=r1, theta=t1) to z1*z2 (r=r1*r2, theta=t1+t2)
+          const ease = 1 - Math.pow(1 - this.animT, 3);
+          const curR = this.r1 * Math.pow(this.r2, ease);
+          const curT = t1 + t2 * ease;
+
+          // Draw angle arcs when showing all
+          if (showAll && Math.abs(t2) > 0.03) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, scale * 0.45, 0, -t2, t2 > 0);
+            ctx.strokeStyle = 'rgba(194, 65, 12, 0.65)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Draw swept rotation arc from t1 to curT
+            ctx.beginPath();
+            ctx.arc(cx, cy, scale * 0.72, -t1, -curT, t2 > 0);
+            ctx.strokeStyle = 'rgba(109, 40, 217, 0.75)';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Vector z1 (Base)
+          const z1x = cx + this.r1 * Math.cos(t1) * scale;
+          const z1y = cy - this.r1 * Math.sin(t1) * scale;
+          ctx.save();
+          if (!showAll && !focusZ1) {
+            ctx.globalAlpha = 0.16;
+          }
+          drawArrow(ctx, cx, cy, z1x, z1y, '#1D4ED8', focusZ1 ? 3.4 : 2.8, 11);
+          drawHandle(ctx, z1x, z1y, '#1D4ED8', 'z₁', this.dragging === 'z1' || focusZ1);
+          ctx.restore();
+
+          if (focusZ1) {
+            drawCoordinateOverlay(
+              z1x,
+              z1y,
+              this.r1 * Math.cos(t1),
+              this.r1 * Math.sin(t1),
+              this.r1,
+              this.t1Deg,
+              '#1D4ED8',
+              'z₁'
+            );
+          }
+
+          // Vector z2 (Operator)
+          const z2x = cx + this.r2 * Math.cos(t2) * scale;
+          const z2y = cy - this.r2 * Math.sin(t2) * scale;
+          ctx.save();
+          if (!showAll && !focusZ2) {
+            ctx.globalAlpha = 0.16;
+          }
+          drawArrow(ctx, cx, cy, z2x, z2y, '#C2410C', focusZ2 ? 3.4 : 2.8, 11);
+          drawHandle(ctx, z2x, z2y, '#C2410C', 'z₂', this.dragging === 'z2' || focusZ2);
+          ctx.restore();
+
+          if (focusZ2) {
+            drawCoordinateOverlay(
+              z2x,
+              z2y,
+              this.r2 * Math.cos(t2),
+              this.r2 * Math.sin(t2),
+              this.r2,
+              this.t2Deg,
+              '#C2410C',
+              'z₂'
+            );
+          }
+
+          // Animated Product Vector z1 * z2
+          const px = cx + curR * Math.cos(curT) * scale;
+          const py = cy - curR * Math.sin(curT) * scale;
+          ctx.save();
+          if (!showAll) {
+            ctx.globalAlpha = 0.14;
+          }
+          drawArrow(ctx, cx, cy, px, py, '#6D28D9', 3.5, 13);
+
+          ctx.beginPath();
+          ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#6D28D9';
+          ctx.fill();
+
+          ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#6D28D9';
+          ctx.fillText('z₁ · z₂', px + 10, py - 8);
+          ctx.restore();
+        }
+      };
+
+      // =========================================================
+      // MODULE 4: CONJUGATES, RECIPROCAL & CIRCULAR WAVES
+      // =========================================================
+      const m4 = {
+        activeTab: 'conj', // 'conj' | 'wave'
+        canvasA: document.getElementById('canvas-m4a'),
+        canvasB: document.getElementById('canvas-m4b'),
+        z: { a: 1.6, b: 1.2 },
+        draggingA: false,
+        collapseAnim: false,
+        collapseT: 0,
+
+        theta: 0,
+        playingWave: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        speed: 1.0,
+
+        init() {
+          const tabConj = document.getElementById('m4-tab-conj');
+          const tabWave = document.getElementById('m4-tab-wave');
+          const panelConj = document.getElementById('m4-panel-conj');
+          const panelWave = document.getElementById('m4-panel-wave');
+
+          tabConj.addEventListener('click', () => {
+            this.activeTab = 'conj';
+            tabConj.classList.add('bg-ink', 'text-paper');
+            tabConj.classList.remove('text-slateink');
+            tabWave.classList.remove('bg-ink', 'text-paper');
+            tabWave.classList.add('text-slateink');
+            panelConj.classList.remove('hidden');
+            panelConj.classList.add('grid');
+            panelWave.classList.add('hidden');
+            panelWave.classList.remove('grid');
+          });
+
+          tabWave.addEventListener('click', () => {
+            this.activeTab = 'wave';
+            tabWave.classList.add('bg-ink', 'text-paper');
+            tabWave.classList.remove('text-slateink');
+            tabConj.classList.remove('bg-ink', 'text-paper');
+            tabConj.classList.add('text-slateink');
+            panelWave.classList.remove('hidden');
+            panelWave.classList.add('grid');
+            panelConj.classList.add('hidden');
+            panelConj.classList.remove('grid');
+          });
+
+          // Tab A events
+          document.getElementById('m4-collapse-btn').addEventListener('click', () => {
+            this.collapseT = 0;
+            this.collapseAnim = true;
+          });
+
+          const startDragA = (e) => {
+            const pos = getPointerPos(this.canvasA, e);
+            const rect = this.canvasA.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const scale = Math.min(rect.width, rect.height) / 9.5;
+            const zx = cx + this.z.a * scale;
+            const zy = cy - this.z.b * scale;
+            if (Math.hypot(pos.x - zx, pos.y - zy) < 28) {
+              this.draggingA = true;
+              this.collapseAnim = false;
+              this.collapseT = 0;
+              e.preventDefault();
+            }
+          };
+
+          const moveDragA = (e) => {
+            if (!this.draggingA) return;
+            e.preventDefault();
+            const pos = getPointerPos(this.canvasA, e);
+            const rect = this.canvasA.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const scale = Math.min(rect.width, rect.height) / 9.5;
+
+            let a = (pos.x - cx) / scale;
+            let b = (cy - pos.y) / scale;
+            const mag0 = Math.hypot(a, b);
+            if (mag0 > 2.1) { a *= 2.1 / mag0; b *= 2.1 / mag0; } // keeps |z|² on screen
+            if (Math.hypot(a, b) < 0.45) {
+              const ang = Math.atan2(b, a);
+              a = Math.cos(ang) * 0.45;
+              b = Math.sin(ang) * 0.45;
+            }
+            this.z = { a: Number(a.toFixed(2)), b: Number(b.toFixed(2)) };
+            this.updateReadoutA();
+          };
+
+          const endDragA = () => {
+            this.draggingA = false;
+          };
+
+          this.canvasA.addEventListener('mousedown', startDragA);
+          window.addEventListener('mousemove', moveDragA);
+          window.addEventListener('mouseup', endDragA);
+
+          this.canvasA.addEventListener('touchstart', startDragA, { passive: false });
+          window.addEventListener('touchmove', moveDragA, { passive: false });
+          window.addEventListener('touchend', endDragA);
+          window.addEventListener('touchcancel', endDragA);
+
+          if (!this.playingWave) document.getElementById('m4b-toggle-play').textContent = 'Resume Spin';
+          // Tab B events
+          document.getElementById('m4b-toggle-play').addEventListener('click', (e) => {
+            this.playingWave = !this.playingWave;
+            e.target.textContent = this.playingWave ? 'Pause Spin' : 'Resume Spin';
+          });
+
+          document.getElementById('m4b-step-90').addEventListener('click', () => {
+            this.jump = (this.jump || 0) + Math.PI / 2; // eased phase jump
+          });
+
+          const speedEl = document.getElementById('m4b-speed');
+          speedEl.addEventListener('input', () => {
+            this.speed = parseFloat(speedEl.value);
+            document.getElementById('m4b-speed-val').textContent = `${this.speed.toFixed(1)}x`;
+          });
+
+          this.updateReadoutA();
+        },
+
+        updateReadoutA() {
+          const { a, b } = this.z;
+          const magSq = a * a + b * b;
+          const invA = a / magSq;
+          const invB = -b / magSq;
+
+          const zEl = document.getElementById('m4a-readout-z');
+          const prodEl = document.getElementById('m4a-readout-prod');
+          const invEl = document.getElementById('m4a-readout-inv');
+
+          zEl.innerHTML = `$z = ${fmtComplex(a, b)} \\quad \\longrightarrow \\quad \\bar{z} = ${fmtComplex(a, -b)}$`;
+          prodEl.innerHTML = `$z \\cdot \\bar{z} = (${a.toFixed(2)})^2 + (${Math.abs(b).toFixed(2)})^2 = ${magSq.toFixed(2)}$`;
+          invEl.innerHTML = `$\\frac{1}{z} = \\frac{\\bar{z}}{|z|^2} = ${fmtComplex(invA, invB)}$`;
+
+          ['m4a-readout-z','m4a-readout-prod','m4a-readout-inv'].forEach((id) => renderMath(document.getElementById(id)));
+        },
+
+        render(dt) {
+          if (this.activeTab === 'conj') {
+            this.renderA(dt);
+          } else {
+            this.renderB(dt);
+          }
+        },
+
+        renderA(dt) {
+          if (this.collapseAnim) {
+            this.collapseT += dt * 0.9;
+            if (this.collapseT >= 1) {
+              this.collapseT = 1;
+              this.collapseAnim = false;
+            }
+          }
+
+          const { ctx, w, h } = setupHiDPICanvas(this.canvasA);
+          const cx = w / 2;
+          const cy = h / 2;
+          const scale = Math.min(w, h) / 9.5;
+
+          drawComplexGrid(ctx, w, h, cx, cy, scale, { showUnitCircle: true });
+
+          const { a, b } = this.z;
+          const magSq = a * a + b * b;
+          const zx = cx + a * scale;
+          const zy = cy - b * scale;
+          const czx = cx + a * scale;
+          const czy = cy + b * scale; // reflected across Real axis
+
+          // Vertical mirror line connecting z and conjugate(z)
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(zx, zy);
+          ctx.lineTo(czx, czy);
+          ctx.stroke();
+          ctx.restore();
+
+          // Reciprocal vector 1/z = conj(z) / |z|^2
+          const invX = cx + (a / magSq) * scale;
+          const invY = cy - (-b / magSq) * scale;
+          drawArrow(ctx, cx, cy, invX, invY, '#047857', 2.4, 9);
+          ctx.beginPath();
+          ctx.arc(invX, invY, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#047857';
+          ctx.fill();
+          ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#047857';
+          ctx.fillText('1/z', invX + 7, invY + 12);
+
+          // Draw z and conjugate(z)
+          drawArrow(ctx, cx, cy, zx, zy, '#1D4ED8', 2.8, 11);
+          drawArrow(ctx, cx, cy, czx, czy, '#C2410C', 2.8, 11);
+
+          // If animating z * conj(z) = |z|^2 collapse onto positive Real axis
+          if (this.collapseAnim || this.collapseT > 0) {
+            const ease = 1 - Math.pow(1 - this.collapseT, 3);
+            const r = Math.hypot(a, b);
+            const ang = Math.atan2(b, a);
+            const curR = Math.pow(r, 1 + ease);
+            const curAng = ang * (1 - ease);
+            const px = cx + curR * Math.cos(curAng) * scale;
+            const py = cy - curR * Math.sin(curAng) * scale;
+
+            drawArrow(ctx, cx, cy, px, py, '#6D28D9', 3.4, 12);
+            ctx.beginPath();
+            ctx.arc(px, py, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#6D28D9';
+            ctx.fill();
+            ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+            ctx.fillStyle = '#6D28D9';
+            ctx.fillText(`z·z̄ = ${magSq.toFixed(2)}`, px + 8, py - 10);
+          }
+
+          drawHandle(ctx, zx, zy, '#1D4ED8', 'z', this.draggingA);
+          drawHandle(ctx, czx, czy, '#C2410C', 'z̄', false);
+        },
+
+        renderB(dt) {
+          if (this.jump) {
+            const s = this.jump * Math.min(1, dt * 7);
+            this.theta += s; this.jump -= s;
+            if (this.jump < 0.002) { this.theta += this.jump; this.jump = 0; }
+          }
+          if (this.playingWave) {
+            this.theta += dt * 1.4 * this.speed;
+          }
+
+          const deg = ((Math.round((this.theta * 180) / Math.PI) % 360) + 360) % 360;
+          document.getElementById('m4b-angle-readout').textContent = `θ = ${deg}°`;
+
+          const cosVal = Math.cos(this.theta);
+          const sinVal = Math.sin(this.theta);
+          const liveEl = document.getElementById('m4b-live-values');
+          if (liveEl) {
+            const lk = deg + '|' + cosVal.toFixed(2) + '|' + sinVal.toFixed(2);
+            if (lk !== this._lk) {
+              this._lk = lk;
+              liveEl.innerHTML = `<div>θ = ${deg}° &nbsp;|&nbsp; Amplitude A = 1.00</div><div class="text-accentAmber">cos θ = ${cosVal.toFixed(2)}</div><div class="text-accentBlue">sin θ = ${sinVal.toFixed(2)}</div>`;
+            }
+          }
+
+          const { ctx, w, h } = setupHiDPICanvas(this.canvasB);
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = '#FDFCFB';
+          ctx.fillRect(0, 0, w, h);
+
+          // Left side: Unit Circle; Right side: Scrolling Sine & Cosine Waves
+          const circleCx = Math.min(w * 0.25, 145);
+          const circleCy = h * 0.5;
+          const radius = Math.min(circleCx - 28, h * 0.34);
+
+          // Unit circle grid
+          ctx.strokeStyle = '#E7E5E4';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(circleCx - radius - 16, circleCy);
+          ctx.lineTo(circleCx + radius + 16, circleCy);
+          ctx.moveTo(circleCx, circleCy - radius - 16);
+          ctx.lineTo(circleCx, circleCy + radius + 16);
+          ctx.stroke();
+
+          // Amplitude reference lines (+A and -A)
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = 'rgba(4, 120, 87, 0.45)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(circleCx - radius - 12, circleCy - radius);
+          ctx.lineTo(w - 16, circleCy - radius);
+          ctx.moveTo(circleCx - radius - 12, circleCy + radius);
+          ctx.lineTo(w - 16, circleCy + radius);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#047857';
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText('+A (amp = 1)', circleCx - radius - 10, circleCy - radius - 3);
+          ctx.textBaseline = 'top';
+          ctx.fillText('−A', circleCx - radius - 10, circleCy + radius + 3);
+
+          // Unit circle outline
+          ctx.beginPath();
+          ctx.arc(circleCx, circleCy, radius, 0, Math.PI * 2);
+          ctx.strokeStyle = '#D6D3D1';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          const px = circleCx + cosVal * radius;
+          const py = circleCy - sinVal * radius;
+
+          // Angle arc for theta
+          ctx.save();
+          ctx.beginPath();
+          const arcR = Math.min(28, radius * 0.42);
+          const normTheta = ((this.theta % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          ctx.arc(circleCx, circleCy, arcR, 0, -normTheta, true);
+          ctx.strokeStyle = '#6D28D9';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          const midAng = -normTheta / 2;
+          ctx.fillStyle = '#6D28D9';
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('θ', circleCx + Math.cos(midAng) * (arcR + 10), circleCy + Math.sin(midAng) * (arcR + 10));
+          ctx.restore();
+
+          // cos(theta) segment along horizontal axis (Amber)
+          ctx.save();
+          ctx.strokeStyle = '#C2410C';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(circleCx, circleCy);
+          ctx.lineTo(px, circleCy);
+          ctx.stroke();
+          ctx.fillStyle = '#C2410C';
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = sinVal >= 0 ? 'top' : 'bottom';
+          ctx.fillText('cos θ', (circleCx + px) / 2, circleCy + (sinVal >= 0 ? 5 : -5));
+          ctx.restore();
+
+          // sin(theta) vertical projection segment (Blue)
+          ctx.save();
+          ctx.strokeStyle = '#1D4ED8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(px, circleCy);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+          ctx.fillStyle = '#1D4ED8';
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.textAlign = cosVal >= 0 ? 'left' : 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('sin θ', px + (cosVal >= 0 ? 6 : -6), (circleCy + py) / 2);
+          ctx.restore();
+
+          // Rotating radius arrow (also represents Amplitude A = 1)
+          drawArrow(ctx, circleCx, circleCy, px, py, '#6D28D9', 2.8, 10);
+
+          // Wave start X
+          const waveStartX = circleCx + radius + 46;
+          const waveWidth = w - waveStartX - 16;
+
+          if (waveWidth > 40) {
+            // Wave baseline
+            ctx.strokeStyle = '#D6D3D1';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(waveStartX, circleCy);
+            ctx.lineTo(w - 16, circleCy);
+            ctx.stroke();
+
+            // Horizontal projection line to Sine wave
+            ctx.save();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = '#1D4ED8';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(waveStartX, py);
+            ctx.stroke();
+            ctx.restore();
+
+            // Draw Sine wave (Imaginary part)
+            ctx.beginPath();
+            ctx.strokeStyle = '#1D4ED8';
+            ctx.lineWidth = 2.4;
+            for (let x = 0; x <= waveWidth; x += 2) {
+              const phase = this.theta - (x / waveWidth) * Math.PI * 2.5;
+              const y = circleCy - Math.sin(phase) * radius;
+              if (x === 0) ctx.moveTo(waveStartX + x, y);
+              else ctx.lineTo(waveStartX + x, y);
+            }
+            ctx.stroke();
+
+            // Draw Cosine wave (Real part)
+            ctx.beginPath();
+            ctx.strokeStyle = '#C2410C';
+            ctx.lineWidth = 2;
+            for (let x = 0; x <= waveWidth; x += 2) {
+              const phase = this.theta - (x / waveWidth) * Math.PI * 2.5;
+              const y = circleCy - Math.cos(phase) * radius;
+              if (x === 0) ctx.moveTo(waveStartX + x, y);
+              else ctx.lineTo(waveStartX + x, y);
+            }
+            ctx.stroke();
+
+            // Leading dots on wave axis
+            const cosY = circleCy - cosVal * radius;
+            ctx.beginPath();
+            ctx.arc(waveStartX, py, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#1D4ED8';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(waveStartX, cosY, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#C2410C';
+            ctx.fill();
+
+            // Labels on the wave curves
+            ctx.font = '700 11px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#1D4ED8';
+            ctx.fillText('sin θ', waveStartX + 10, circleCy - radius + 12);
+            ctx.fillStyle = '#C2410C';
+            ctx.fillText('cos θ', waveStartX + 46, circleCy - radius + 12);
+          }
+
+          // Rotating point handle
+          ctx.beginPath();
+          ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#6D28D9';
+          ctx.fill();
+        }
+      };
+
+      // =========================================================
+      // INITIALIZE ALL MODULES & START 60FPS ANIMATION LOOP
+      // =========================================================
+      m1.init();
+      m2.init();
+      m3.init();
+      m4.init();
+
+      const seen = new Set();
+      const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id))), { rootMargin: '120px' }) : null;
+      ['canvas-m1', 'canvas-m2', 'canvas-m3', 'canvas-m4a', 'canvas-m4b'].forEach((id) => io && io.observe(document.getElementById(id)));
+      const on = (id) => !io || seen.has(id);
+
+      let lastTime = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (on('canvas-m1')) m1.render(dt);
+        if (on('canvas-m2')) m2.render(dt);
+        if (on('canvas-m3')) m3.render(dt);
+        if (on(m4.activeTab === 'conj' ? 'canvas-m4a' : 'canvas-m4b')) m4.render(dt);
+
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    });
+  </script>
+</body>
+</html>
