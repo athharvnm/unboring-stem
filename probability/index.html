@@ -266,9 +266,39 @@
     .cc-chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #E4D3C0;background:#FFF8F0;border-radius:999px;padding:.25rem .65rem;font-size:.72rem;min-height:36px;transition:background .15s,transform .15s}
     .cc-chip:hover{background:#FFEFDD;transform:translateY(-1px)}.cc-chipsym{font-size:.85rem;max-width:11rem;overflow:hidden}.cc-chiptxt{color:#52525B;font-weight:600}
     .cc-where{margin-top:.5rem;padding:.5rem .65rem;background:#F4F4F5;border-radius:.5rem;font-size:.76rem}
+
+    /* ---- Detail levels: Intuition / Formula (default) / Deep ---- */
+    body[data-depth="intuition"] [data-depth="standard"],
+    body[data-depth="intuition"] [data-depth="proof"],
+    body[data-depth="standard"] [data-depth="proof"]{display:none!important}
+
+    /* ---- Key-word boxes, start strip, deep boxes, glossary ---- */
+    .cc-word{margin-top:.85rem;max-width:48rem;padding:.7rem .95rem;border-left:4px solid #C2410C;background:#FFF8F0;border-radius:.5rem;font-size:.8125rem;line-height:1.65;color:#3F3F46}
+    .cc-word p{margin:0}.cc-word p+p{margin-top:.35rem}
+    .cc-wordterm{font-weight:800;font-size:.9rem;color:#18181B}
+    .cc-wordsay{font:500 .72rem 'JetBrains Mono',monospace;color:#71717A;margin-left:.5rem}
+    .cc-map{display:grid;gap:.4rem;margin-top:.5rem}
+    .cc-map>span{border:1px solid #E4D3C0;background:#fff;border-radius:.6rem;padding:.3rem .65rem;font-size:.75rem;line-height:1.5}
+    .cc-deep{border-left:4px solid #1D4ED8;background:#F8FAFF;border-radius:.75rem;padding:1rem 1.15rem;font-size:.8125rem;line-height:1.7;color:#3F3F46}
+    .cc-deep p{margin:0}.cc-deep p+p{margin-top:.5rem}
+    .cc-deeptitle{font-weight:800;font-size:.9rem;color:#18181B}
+    .cc-start dt{font-weight:800;font-size:.9rem;color:#18181B}
+    .cc-start dd{margin:.25rem 0 0;font-size:.8125rem;line-height:1.6;color:#52525B}
+    .cc-pill{min-height:36px;padding:.35rem .85rem;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid #D4D4D8;background:#fff;color:#18181B;transition:background-color .15s}
+    .cc-pill:hover{background:#F4F4F5}
+    .cc-pill[aria-pressed="true"]{background:#18181B;color:#fff;border-color:#18181B}
+    .cc-gloss-grid{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+    .cc-gcard{background:#fff;border:1px solid #E4E4E7;border-radius:.9rem;padding:.85rem 1rem;font-size:.78rem;line-height:1.6;color:#3F3F46}
+    .cc-gcard[hidden]{display:none}
+    .cc-gcard h3{font-weight:800;font-size:.9rem;color:#18181B}
+    .cc-gcard p{margin:.25rem 0 0}
+    .cc-gsay{font:italic .7rem 'JetBrains Mono',monospace;color:#0F766E}
+    .cc-gsym{font-size:1.05rem;overflow-x:auto;padding:.2rem 0}
+    .cc-gex{background:#F0FDFA;border-radius:.45rem;padding:.3rem .5rem}
+    .cc-gch{font-size:.68rem;color:#71717A}
   </style>
 </head>
-<body>
+<body data-depth="standard">
   <!-- Sticky Top Navigation Bar -->
   <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-zinc-200 relative">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-14 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
@@ -290,12 +320,14 @@
         <a href="#sec-6" data-stage="6" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">6. Shapes</a>
         <a href="#sec-7" data-stage="7" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">7. Darts</a>
         <a href="#sec-8" data-stage="8" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">8. Chains</a>
+        <a href="#glossary" class="px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">Glossary</a>
       </nav>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="math-btn-intuition" type="button" onclick="setMathDepth('intuition')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-white transition">Intuition</button>
-        <button id="math-btn-standard" type="button" onclick="setMathDepth('standard')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-700 hover:bg-zinc-300 transition">Formula</button>
-        <button id="math-btn-proof" type="button" onclick="setMathDepth('proof')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-700 hover:bg-zinc-300 transition">Deep</button>
+      <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Detail level">
+        <span class="hidden lg:inline text-[11px] font-semibold text-muted mr-0.5">Detail</span>
+        <button id="math-btn-intuition" type="button" onclick="setMathDepth('intuition')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-700 hover:bg-zinc-300 transition" aria-pressed="false" title="Plain words and pictures, no equations">Intuition</button>
+        <button id="math-btn-standard" type="button" onclick="setMathDepth('standard')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-white transition" aria-pressed="true" title="Adds equations and symbol tips (default)">Formula</button>
+        <button id="math-btn-proof" type="button" onclick="setMathDepth('proof')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-700 hover:bg-zinc-300 transition" aria-pressed="false" title="Adds short derivations: why the formulas work">Deep</button>
       </div>
     </div>
     <div id="cc-progress" aria-hidden="true"></div>
@@ -341,6 +373,34 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- START HERE: core words + detail-level picker                         -->
+    <!-- =================================================================== -->
+    <section id="start" class="scroll-mt-28 space-y-5" aria-labelledby="start-h">
+      <div class="space-y-1.5">
+        <h2 id="start-h" class="text-xl sm:text-2xl font-bold text-ink">Start here: six words used all through this page</h2>
+        <p class="text-sm text-muted max-w-3xl">You only need school fractions. Every other technical word is explained where it first appears, and words with a dotted underline show a definition when you hover, focus or tap them.</p>
+      </div>
+      <dl class="cc-start grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="card-surface p-4"><dt>Trial</dt><dd>One go at a random process: a coin flip, a die roll, a dart throw.</dd></div>
+        <div class="card-surface p-4"><dt>Outcome</dt><dd>One possible result of a trial. A die has six outcomes.</dd></div>
+        <div class="card-surface p-4"><dt>Event</dt><dd>A group of outcomes you care about, such as &ldquo;an even number&rdquo;.</dd></div>
+        <div class="card-surface p-4"><dt>Probability</dt><dd>How likely an event is, from 0 (never) to 1 (always). Multiply by 100 for a percentage.</dd></div>
+        <div class="card-surface p-4"><dt>Distribution</dt><dd>A picture of how likely each possible result is. Tall bars are common results, short bars are rare ones.</dd></div>
+        <div class="card-surface p-4"><dt>Average (mean)</dt><dd>Add up the results and divide by how many there are.</dd></div>
+      </dl>
+      <p class="text-sm text-muted max-w-3xl">Bigger ideas coming up, each explained in its own chapter: <span data-term="lln">Law of Large Numbers</span>, <span data-term="combinatorics">combinatorics</span>, <span data-term="independent">independence</span>, <span data-term="bayesian">Bayesian updating</span>, <span data-term="binomial">binomial distribution</span>, <span data-term="clt">Central Limit Theorem</span>, <span data-term="montecarlo">Monte Carlo method</span>, <span data-term="markov">Markov chain</span>.</p>
+      <div class="card-surface p-4 flex flex-wrap items-center gap-x-4 gap-y-2" role="group" aria-label="Detail level">
+        <div class="text-sm text-ink font-semibold">How much maths do you want to see?</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="start-btn-intuition" type="button" class="cc-pill" aria-pressed="false" onclick="setMathDepth('intuition')">Intuition: words and pictures</button>
+          <button id="start-btn-standard" type="button" class="cc-pill" aria-pressed="true" onclick="setMathDepth('standard')">Formula: adds equations</button>
+          <button id="start-btn-proof" type="button" class="cc-pill" aria-pressed="false" onclick="setMathDepth('proof')">Deep: adds derivations</button>
+        </div>
+        <p class="text-xs text-muted w-full">You can change this any time from the top bar.</p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- CHAPTER 1: PROBABILITY & LAW OF LARGE NUMBERS                        -->
     <!-- =================================================================== -->
     <section id="sec-1" class="scroll-mt-28 space-y-6">
@@ -350,6 +410,7 @@
         <p class="text-sm sm:text-base text-muted max-w-3xl">
           A fair six-sided die can roll three 6s in a row and trick you into calling it rigged. Keep rolling and watch the hit share settle toward its true probability \(p\).
         </p>
+        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Law of Large Numbers</p><p>The more <span data-term="trial">trials</span> you run, the closer the share of hits gets to the true <span data-term="probability">probability</span>. It does not mean a streak gets &ldquo;paid back&rdquo;: a fair coin has no memory, so early flukes are simply diluted by later flips.</p></aside>
       </div>
 
       <!-- Visual Choice Cards -->
@@ -423,7 +484,7 @@
             </div>
           </div>
 
-          <p id="s1-p-formula" class="text-xs text-muted bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5">
+          <p id="s1-p-formula" data-depth="standard" class="text-xs text-muted bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5">
             How \(p\) is calculated: for a fair coin, \(\text{True } p = \frac{\text{favorable sides}}{\text{total sides}} = \frac{1}{2} = 0.500\).
           </p>
 
@@ -481,6 +542,7 @@
           Small samples bounce wildly—rolling three 6s in a row happens in \(\left(\frac{1}{6}\right)^3 \approx 0.46\%\) of triples, and across dozens of rolls you will spot streaks just by chance. Over thousands of rolls, lucky and unlucky streaks balance out toward \(p\).
         </div>
       </div>
+      <div class="cc-deep" data-depth="proof"><p class="cc-deeptitle">Deep: why the band shrinks like \(1/\sqrt n\)</p><p>Score each trial 1 for a hit and 0 for a miss. One trial has mean \(p\) and variance \(p(1-p)\). The hit share \(\hat p\) is the average of \(n\) such scores, and variances of independent trials add, so \(\operatorname{Var}(\hat p)=\dfrac{p(1-p)}{n}\).</p><p>The square root gives the spread \(\sqrt{p(1-p)/n}\), which is the band in the chart. To halve the band you need four times as many trials.</p></div>
     </section>
 
     <!-- =================================================================== -->
@@ -493,6 +555,7 @@
         <p class="text-sm sm:text-base text-muted max-w-3xl">
           Sometimes you do not care about one single path—you care how many paths exist, or how fast pair comparisons multiply inside a crowd.
         </p>
+        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Combinatorics<span class="cc-wordsay">kom-bih-nuh-TOR-iks</span></p><p>The maths of counting: in how many ways can something happen? Many probabilities are just (ways it can happen) divided by (all equally likely ways), so counting comes first. Each <span data-term="trial">trial</span> here is a coin flip or a birthday.</p></aside>
       </div>
 
       <div class="card-surface p-5 sm:p-6 space-y-5">
@@ -588,6 +651,7 @@
           <span id="p2-feedback" class="text-xs font-medium text-muted">Drag every card into its matching bin.</span>
         </div>
       </div>
+      <div class="cc-deep" data-depth="proof"><p class="cc-deeptitle">Deep: why Pascal&rsquo;s triangle adds, and why 23 people is enough</p><p>Look at the last flip. If it is heads, the other \(n-1\) flips hold \(k-1\) heads; if tails, they hold \(k\) heads. So \(\dbinom{n}{k}=\dbinom{n-1}{k-1}+\dbinom{n-1}{k}\): each entry is the sum of the two above it.</p><p>For birthdays, \(P(\text{no match})=\prod_{i=0}^{n-1}\left(1-\tfrac{i}{365}\right)\approx e^{-n(n-1)/730}\), using \(1-x\approx e^{-x}\) for small \(x\). Setting this equal to \(\tfrac12\) gives \(n(n-1)\approx 730\ln 2\approx 506\), so \(n\approx 23\).</p></div>
     </section>
 
     <!-- =================================================================== -->
@@ -600,6 +664,7 @@
         <p class="text-sm sm:text-base text-muted max-w-3xl">
           Adding two chances together double-counts their overlap. Taking a marble out without putting it back shifts what is left for the next pick.
         </p>
+        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Independent events</p><p>Two <span data-term="event">events</span> are <span data-term="independent">independent</span> when knowing one happened tells you nothing about the other. Two coin flips are independent. Drawing marbles without putting them back is not, because the first draw changes what is left.</p></aside>
       </div>
 
       <div class="card-surface p-5 sm:p-6 space-y-5">
@@ -661,6 +726,7 @@
           </div>
         </div>
       </div>
+      <div class="cc-deep" data-depth="proof"><p class="cc-deeptitle">Deep: the product rule that Bayes grows from</p><p>The definition \(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\) rearranges to \(P(A\cap B)=P(A\mid B)\,P(B)\). The overlap is the same whichever event you condition on, so also \(P(A\cap B)=P(B\mid A)\,P(A)\).</p><p>If \(A\) and \(B\) are independent, \(P(A\mid B)=P(A)\), and the rule collapses to \(P(A\cap B)=P(A)\,P(B)\). Setting the two versions equal is the seed of Bayes&rsquo; rule in the next chapter.</p></div>
     </section>
 
     <!-- =================================================================== -->
@@ -671,14 +737,15 @@
         <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 04 · Updating Beliefs</div>
         <h2 class="text-2xl sm:text-3xl font-bold text-ink">A positive test or an open goat door changes the picture.</h2>
         <p class="text-sm sm:text-base text-muted max-w-3xl">
-          When a condition is rare, false alarms from the healthy crowd can outnumber true hits. And when a host reveals a goat, the odds do not split 50/50.
+          When a condition is rare, false alarms from the healthy crowd can outnumber true hits. And when a host reveals a goat, the odds do not split 50/50. Both are <span data-term="bayesian">Bayesian updating</span>: start with a belief, add evidence, end with a better belief.
         </p>
+        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Bayesian updating<span class="cc-wordsay">BAYZ-ee-un</span></p><p>Start with a belief, look at the evidence, and end with a better-informed belief. Thomas Bayes, an 18th-century English minister and mathematician, worked out the arithmetic. Three names to learn, matched to the grid below:</p><div class="cc-map"><span><b><span data-term="prior">Prior</span></b> = what you believed before the test: the base rate.</span><span><b><span data-term="likelihood">Likelihood</span></b> = how likely this evidence is under each possibility: sensitivity and false positive rate.</span><span><b><span data-term="posterior">Posterior</span></b> = your updated belief: the &ldquo;chance sick given positive&rdquo; in the result box.</span></div></aside>
       </div>
 
       <div class="card-surface p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap gap-2" role="tablist">
           <button id="s4-tab-bayes" role="tab" aria-selected="true" type="button" onclick="switchS4Tab('bayes')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
-            1,000-Person Bayes Grid
+            Bayesian Update: 1,000-Person Grid
           </button>
           <button id="s4-tab-monty" role="tab" aria-selected="false" type="button" onclick="switchS4Tab('monty')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
             Monty Hall Door Lab
@@ -689,7 +756,7 @@
         <div id="s4-panel-bayes" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 <div class="cc-guide lg:col-span-12 col-span-full">
   <div class="cc-guide-grid">
-    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why a positive test is not a verdict</div><p>A screening test is <b>90% sensitive</b> (it catches 90% of sick people) and gives a <b>10% false alarm</b> rate. Only <b>5%</b> of people are sick. You test positive. Most people say &ldquo;about 90% sure I am sick.&rdquo; The honest answer is far lower, and the grid shows why.</p><p class="mt-2">Picture 1,000 real people. Each dot is one person. <span class="text-teal font-semibold">Teal</span> = sick and flagged. <span class="text-amber-600 font-semibold">Amber</span> = sick but missed. <span class="text-terracotta font-semibold">Terracotta</span> = healthy but flagged. <span class="text-zinc-400 font-semibold">Grey</span> = healthy and cleared.</p><p class="mt-2">A positive test puts you in the teal-or-terracotta crowd, so your chance is \(\dfrac{\text{teal}}{\text{teal}+\text{terracotta}}\). That is Bayes&rsquo; rule, done by counting.</p><p class="cc-where"><b>Decoding it:</b> The bar \(\mid\) reads &ldquo;given that&rdquo;, so \(P(\text{sick}\mid +)\) means &ldquo;the chance of being sick given a positive test&rdquo;. The \(+\) stands for a positive result, and \(\dfrac{a}{a+b}\) is a share: the part \(a\) out of the whole \(a+b\).</p></div>
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why a positive test is not a verdict</div><p>A screening test is <b>90% sensitive</b> (it catches 90% of sick people) and gives a <b>10% false alarm</b> rate. Only <b>5%</b> of people are sick. You test positive. Most people say &ldquo;about 90% sure I am sick.&rdquo; The honest answer is far lower, and the grid shows why.</p><p class="mt-2">Picture 1,000 real people. Each dot is one person. <span class="text-teal font-semibold">Teal</span> = sick and flagged. <span class="text-amber-600 font-semibold">Amber</span> = sick but missed. <span class="text-terracotta font-semibold">Terracotta</span> = healthy but flagged. <span class="text-zinc-400 font-semibold">Grey</span> = healthy and cleared.</p><p class="mt-2">A positive test puts you in the teal-or-terracotta crowd, so your chance is \(\dfrac{\text{teal}}{\text{teal}+\text{terracotta}}\). That is Bayes&rsquo; rule, done by counting.</p><p class="cc-where" data-depth="standard"><b>Decoding it:</b> The bar \(\mid\) reads &ldquo;given that&rdquo;, so \(P(\text{sick}\mid +)\) means &ldquo;the chance of being sick given a positive test&rdquo;. The \(+\) stands for a positive result, and \(\dfrac{a}{a+b}\) is a share: the part \(a\) out of the whole \(a+b\).</p></div>
     <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Guess first.</b> With the starting sliders, say your gut answer to &ldquo;I tested positive, how likely am I sick?&rdquo; Then read the result box.</li><li><b>Shrink the Base Rate</b> to 1%. Watch the teal dots nearly vanish while the terracotta ones barely change. The result collapses.</li><li><b>Now shrink the False Positive Rate</b> to 1%. Which slider rescued the answer more, sensitivity or false alarms?</li><li><b>Push the Base Rate to 50%.</b> The surprise disappears: when the condition is common, a positive really does mean something.</li></ol></div>
   </div>
   <div class="cc-notice"><b>What to notice:</b> Sensitivity answers &ldquo;if sick, will it flag me?&rdquo; You care about the flipped question, &ldquo;if flagged, am I sick?&rdquo; These are different numbers, and rarity makes the gap huge. The same logic applies to spam filters, fraud alerts and airport scanners.</div>
@@ -770,6 +837,7 @@
           <span id="p4-feedback" class="text-xs font-medium text-muted">Drag every card into its matching bin.</span>
         </div>
       </div>
+      <div class="cc-deep" data-depth="proof"><p class="cc-deeptitle">Deep: Bayes&rsquo; rule, odds form, and why Monty Hall is 2/3</p><p>Write \(D\) for &ldquo;sick&rdquo;. Since \(P(D\mid +)\,P(+)=P(D\cap +)=P(+\mid D)\,P(D)\), dividing by \(P(+)\) gives \(P(D\mid +)=\dfrac{P(+\mid D)\,P(D)}{P(+)}\), where \(P(+)=P(+\mid D)P(D)+P(+\mid \neg D)P(\neg D)\) counts every way to get a positive.</p><p>In odds form: posterior odds = prior odds \(\times\) likelihood ratio. With the defaults, \(\tfrac{0.05}{0.95}\times\tfrac{0.90}{0.10}=\tfrac{1}{19}\times 9=\tfrac{9}{19}\), which is a probability of \(\tfrac{9}{28}\approx 32\%\).</p><p>Monty Hall: your first pick is the trophy with probability \(\tfrac13\). The host&rsquo;s choice is forced (he must avoid the trophy and your door), so his reveal carries no information about your door. Switching wins exactly when the first pick was wrong, which has probability \(\tfrac23\).</p></div>
     </section>
 
     <!-- =================================================================== -->
@@ -780,8 +848,9 @@
         <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 05 · Average Payoff &amp; Spread</div>
         <h2 class="text-2xl sm:text-3xl font-bold text-ink">A game can win rarely and still pay off—or lose slowly every time.</h2>
         <p class="text-sm sm:text-base text-muted max-w-3xl">
-          Expected value weights every outcome by how often it happens. The binomial distribution shows how many hits you can expect across repeated tries.
+          Expected value weights every outcome by how often it happens. The <span data-term="binomial">binomial</span> <span data-term="distribution">distribution</span> shows how many hits you can expect across repeated tries.
         </p>
+        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Binomial distribution<span class="cc-wordsay">by-NOH-mee-ul</span></p><p><i>Bi</i> means two: every <span data-term="trial">trial</span> has two results, hit or miss, with the same chance each time and no influence between tries (<span data-term="independent">independent</span>). The binomial <span data-term="distribution">distribution</span> gives the chance of each possible count of hits. <span data-term="expected value">Expected value</span> is the <span data-term="average">average</span> payoff per play if you could repeat the game forever, and <span data-term="variance">variance</span> measures how widely results scatter around it.</p></aside>
       </div>
 
       <div class="card-surface p-5 sm:p-6 space-y-5">
@@ -798,7 +867,7 @@
         <div id="s5-panel-ev" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 <div class="cc-guide lg:col-span-12 col-span-full">
   <div class="cc-guide-grid">
-    <div class="cc-idea"><div class="cc-eyebrow">The idea · What a game is worth on average</div><p>Expected value (EV) is the long-run average result of one play: weight each outcome by how often it happens. Here you pay a ticket and win with chance \(p\), so</p><p class="my-1.5">\(\text{EV} = p\cdot\text{payout} - \text{cost}\)</p><p class="cc-where"><b>Decoding it:</b> \(\text{EV}\) = expected value, the long-run average result per play. \(p\) = chance you win one play (0 to 1). \(\text{payout}\) = money you get on a win. \(\text{cost}\) = the ticket you always pay. The dot \(\cdot\) means multiply.</p><p>The default game has \(0.20\times 4 - 1 = -\$0.20\): you lose 20 cents per play on average, even though you win one play in five.</p></div>
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · What a game is worth on average</div><p>Expected value (EV) is the long-run average result of one play: weight each outcome by how often it happens. Here you pay a ticket and win with chance \(p\), so</p><p class="my-1.5" data-depth="standard">\(\text{EV} = p\cdot\text{payout} - \text{cost}\)</p><p class="cc-where" data-depth="standard"><b>Decoding it:</b> \(\text{EV}\) = expected value, the long-run average result per play. \(p\) = chance you win one play (0 to 1). \(\text{payout}\) = money you get on a win. \(\text{cost}\) = the ticket you always pay. The dot \(\cdot\) means multiply.</p><p>The default game has \(0.20\times 4 - 1 = -\$0.20\): you lose 20 cents per play on average, even though you win one play in five.</p></div>
     <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Read the True EV</b> tile. The dashed teal line on the chart is that number.</li><li><b>Press &ldquo;Play 500 Times.&rdquo;</b> The orange line is your running average. It swings early, then settles toward the dashed line. The shaded band shows where the average usually sits (about \(\pm 2\) standard errors) and tightens as plays pile up.</li><li><b>Make it fair.</b> With \(p=0.20\) and cost $1, slide the payout until True EV hits $0.00. The note under the tiles tells you the break-even.</li><li><b>Try a long shot:</b> \(p=0.05\), payout $15, cost $0.50. The EV is positive, but run 500 plays a few times and watch how often the average still ends below zero.</li><li><b>Press &ldquo;Play 3,000 Times.&rdquo;</b> Notice the band narrows. Four times the plays halves the uncertainty.</li></ol></div>
   </div>
   <div class="cc-notice"><b>What to notice:</b> A positive EV does not promise a win on any single play or even in a short run. EV is a statement about the long run, and the long run arrives slowly when wins are rare and big. This is why casinos win steadily while individual gamblers sometimes get lucky.</div>
@@ -843,7 +912,7 @@
         <div id="s5-panel-binom" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 <div class="cc-guide lg:col-span-12 col-span-full">
   <div class="cc-guide-grid">
-    <div class="cc-idea"><div class="cc-eyebrow">The idea · Counting hits across repeated tries</div><p>Repeat \(n\) independent tries, each succeeding with chance \(p\). The number of hits \(k\) is random, and the binomial formula gives the chance of each value:</p><p class="my-1.5">\(P(k)=\binom{n}{k}p^k(1-p)^{n-k}\)</p><p class="cc-where"><b>Decoding it:</b> \(P(k)\) = chance of exactly \(k\) hits. \(n\) = number of tries. \(p\) = chance of a hit on each try, so \(1-p\) is the chance of a miss. \(\binom{n}{k}\) ("n choose k") counts the different orders that give \(k\) hits. The small raised numbers are powers: \(p^k\) means \(p\) multiplied by itself \(k\) times. <b>\(\sigma\) (sigma)</b> is the standard deviation: the typical distance a result sits from the average. About 68% of results fall within \(\pm1\sigma\) and about 95% within \(\pm2\sigma\).</p><p>Each bar is the chance of exactly \(k\) hits. The average is \(np\) and the typical spread is \(\sqrt{np(1-p)}\). The black curve is the smooth bell that approximates the bars; the tinted band is one standard deviation either side of the mean.</p></div>
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · Counting hits across repeated tries</div><p>Repeat \(n\) independent tries, each succeeding with chance \(p\). The number of hits \(k\) is random, and the binomial formula gives the chance of each value:</p><p class="my-1.5" data-depth="standard">\(P(k)=\binom{n}{k}p^k(1-p)^{n-k}\)</p><p class="cc-where" data-depth="standard"><b>Decoding it:</b> \(P(k)\) = chance of exactly \(k\) hits. \(n\) = number of tries. \(p\) = chance of a hit on each try, so \(1-p\) is the chance of a miss. \(\binom{n}{k}\) ("n choose k") counts the different orders that give \(k\) hits. The small raised numbers are powers: \(p^k\) means \(p\) multiplied by itself \(k\) times. <b>\(\sigma\) (sigma)</b> is the standard deviation: the typical distance a result sits from the average. About 68% of results fall within \(\pm1\sigma\) and about 95% within \(\pm2\sigma\).</p><p>Each bar is the chance of exactly \(k\) hits. The average is \(np\) and the typical spread is \(\sqrt{np(1-p)}\). The black curve is the smooth bell that approximates the bars; the tinted band is one standard deviation either side of the mean.</p></div>
     <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Start at \(n=20\), \(p=0.40\).</b> The orange bar (the single most likely count) sits near 8, which matches \(np=8\).</li><li><b>Slide \(p\)</b> left and right. The whole pile slides with it, and it is widest when \(p\) is near 0.5.</li><li><b>Slide \(n\) up to 50.</b> The counts spread out in absolute terms but get relatively tighter, and the bell fits the bars better.</li><li><b>Break the bell:</b> set \(n=5\) and \(p=0.05\). The bars pile against zero and the curve fits badly. Rule of thumb: the bell is trustworthy only when \(np\) and \(n(1-p)\) are both at least 10.</li><li><b>Read the coverage line</b> under the tiles: how much probability falls within \(\pm1\sigma\) and \(\pm2\sigma\) of the mean.</li></ol></div>
   </div>
   <div class="cc-notice"><b>What to notice:</b> Results cluster tightly around \(np\): usually within about two standard deviations. A surprising count is not impossible, just rare, and this chart tells you how rare. The same shape reappears in the next chapter.</div>
@@ -876,6 +945,7 @@
           </div>
         </div>
       </div>
+      <div class="cc-deep" data-depth="proof"><p class="cc-deeptitle">Deep: where the binomial formula and its spread come from</p><p>Any one sequence with \(k\) hits and \(n-k\) misses has probability \(p^k(1-p)^{n-k}\). There are \(\dbinom{n}{k}\) such sequences and they cannot happen together, so their chances add: \(P(k)=\dbinom{n}{k}p^k(1-p)^{n-k}\).</p><p>Write the hit count as a sum of \(n\) trial scores, each 1 or 0 with mean \(p\) and variance \(p(1-p)\). Means add, and for independent trials variances add, giving mean \(np\) and variance \(np(1-p)\), so \(\sigma=\sqrt{np(1-p)}\). The bell approximation is usually sound when \(np\ge 10\) and \(n(1-p)\ge 10\).</p></div>
     </section>
 
     <!-- =================================================================== -->
@@ -888,12 +958,13 @@
         <p class="text-sm sm:text-base text-muted max-w-3xl">
           Single draws can be flat, skewed, or U-shaped. Average groups of \(n\) draws together and watch the bell shape emerge.
         </p>
+        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Central Limit Theorem</p><p>A <span data-term="distribution">distribution</span> shows how likely each value is. Average many random draws and the averages pile up in a bell shape around the true mean, even when a single draw is <span data-term="skewed">skewed</span> (lopsided). That is the <span data-term="clt">Central Limit Theorem</span>: more draws per average gives a narrower bell.</p></aside>
       </div>
 
       <div class="card-surface p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 <div class="cc-guide lg:col-span-12 col-span-full">
   <div class="cc-guide-grid">
-    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why averages look bell-shaped</div><p>A single draw can be flat, lopsided or two-peaked. But take \(n\) draws, average them, and repeat 1,000 times, and the pile of averages takes a bell shape centred on the true mean \(\mu\), with spread \(\sigma/\sqrt{n}\). That is the Central Limit Theorem, and it holds almost regardless of the starting shape.</p><p class="cc-where"><b>Decoding it:</b> \(\mu\) (mu) = the true average of the source. \(\sigma\) (sigma) = the standard deviation, the typical spread of single draws. \(n\) = draws per average. \(\sigma/\sqrt{n}\) is called the <b>standard error</b>: the spread of an <i>average</i>, smaller than \(\sigma\) because averaging cancels noise. \(\bar{x}\) ("x-bar") is the average of one batch of draws.</p><p class="mt-2">Teal bars are your 1,000 averages. The orange curve is what the theorem predicts. Notice the horizontal axis always runs 0 to 1.</p></div>
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why averages look bell-shaped</div><p>A single draw can be flat, lopsided or two-peaked. But take \(n\) draws, average them, and repeat 1,000 times, and the pile of averages takes a bell shape centred on the true mean \(\mu\), with spread \(\sigma/\sqrt{n}\). That is the Central Limit Theorem, and it holds almost regardless of the starting shape.</p><p class="cc-where" data-depth="standard"><b>Decoding it:</b> \(\mu\) (mu) = the true average of the source. \(\sigma\) (sigma) = the standard deviation, the typical spread of single draws. \(n\) = draws per average. \(\sigma/\sqrt{n}\) is called the <b>standard error</b>: the spread of an <i>average</i>, smaller than \(\sigma\) because averaging cancels noise. \(\bar{x}\) ("x-bar") is the average of one batch of draws.</p><p class="mt-2">Teal bars are your 1,000 averages. The orange curve is what the theorem predicts. Notice the horizontal axis always runs 0 to 1.</p></div>
     <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Set \(n=1\) and choose Right-Skewed.</b> With one draw per average, the chart shows the raw lopsided shape of the source.</li><li><b>Slide \(n\) up</b> through 2, 5, 10, 30. Watch the skew melt into a bell and the pile narrow. The orange curve tracks it more closely each step.</li><li><b>Switch to Two-Peak</b> at \(n=1\): two spikes. At \(n=2\) a hump appears in the middle. By \(n=10\) it is a bell.</li><li><b>Press &ldquo;Draw 1,000 Averages&rdquo;</b> several times at one \(n\). Each pile differs slightly, yet all hug the same orange curve.</li><li><b>Check the readout:</b> the observed spread should sit near \(\sigma/\sqrt{n}\). Quadruple \(n\) and the spread halves.</li></ol></div>
   </div>
   <div class="cc-notice"><b>What to notice:</b> The centre never moves. Only the width shrinks, and it shrinks slowly (square-root speed). Heavily skewed sources need larger \(n\) before the bell appears. The theorem needs independent draws with finite variance, so it can fail for extremely heavy-tailed data.</div>
@@ -923,6 +994,7 @@
           <canvas id="clt-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
         </div>
       </div>
+      <div class="cc-deep" data-depth="proof"><p class="cc-deeptitle">Deep: standardising, and why skewed sources need larger n</p><p>Subtract the true mean and divide by the standard error: \(Z=\dfrac{\bar x-\mu}{\sigma/\sqrt n}\). The theorem says the distribution of \(Z\) approaches the standard normal \(\mathcal{N}(0,1)\) as \(n\) grows.</p><p>How fast it gets there depends on the source: the Berry&ndash;Esseen bound says the gap shrinks roughly like \(1/\sqrt n\), with a larger constant for more skewed sources. If the source has infinite variance (the Cauchy distribution, for example) the theorem does not apply at all.</p></div>
     </section>
 
     <!-- =================================================================== -->
@@ -935,6 +1007,7 @@
         <p class="text-sm sm:text-base text-muted max-w-3xl">
           A quarter-circle inside a \(1\times 1\) square covers \(\frac{\pi}{4}\) of the area. Toss random points and multiply the inside ratio by \(4\).
         </p>
+        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Monte Carlo method<span class="cc-wordsay">MON-tee KAR-loh</span></p><p>Answer a question by running lots of random <span data-term="trial">trials</span> and counting what happens. Here, random darts estimate &pi; because the share landing inside a quarter circle is &pi;/4 of the square. Scientists use this <span data-term="simulation">simulation</span> trick when exact maths is hard, from physics to finance to film graphics.</p></aside>
       </div>
 
       <div class="card-surface p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -960,6 +1033,7 @@
           <canvas id="mc-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
         </div>
       </div>
+      <div class="cc-deep" data-depth="proof"><p class="cc-deeptitle">Deep: the error formula for the &pi; estimate</p><p>Each dart is inside with probability \(p=\tfrac{\pi}{4}\), so the inside count is binomial. Then \(\hat\pi=4\cdot\dfrac{\text{inside}}{N}\) has standard deviation \(4\sqrt{\dfrac{p(1-p)}{N}}=\dfrac{\sqrt{\pi(4-\pi)}}{\sqrt N}\approx\dfrac{1.64}{\sqrt N}\).</p><p>The \(\sqrt N\) is the price of randomness: each extra digit of accuracy costs about 100 times more darts.</p></div>
     </section>
 
     <!-- =================================================================== -->
@@ -970,8 +1044,9 @@
         <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 08 · Step-by-Step Chains</div>
         <h2 class="text-2xl sm:text-3xl font-bold text-ink">Tomorrow depends on today—not last week.</h2>
         <p class="text-sm sm:text-base text-muted max-w-3xl">
-          In a Markov chain, today&rsquo;s state sets the odds for tomorrow. Watch the weather hop from day to day and settle into a steady rhythm.
+          In a <span data-term="markov">Markov chain</span>, today&rsquo;s state sets the odds for tomorrow. Watch the weather hop from day to day and settle into a steady rhythm.
         </p>
+        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Markov chain<span class="cc-wordsay">MAR-kof</span></p><p>A sequence of states (here Sunny or Rainy) where tomorrow&rsquo;s chances depend only on today&rsquo;s state, not on the days before it. It is named after the Russian mathematician Andrey Markov and powers weather models, predictive text and web page ranking.</p></aside>
       </div>
 
       <div class="card-surface p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -993,6 +1068,24 @@
           <canvas id="markov-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
         </div>
       </div>
+      <div class="cc-deep" data-depth="proof"><p class="cc-deeptitle">Deep: solving for the steady state</p><p>Write the rules as a matrix \(P=\begin{bmatrix}0.75&0.25\\0.45&0.55\end{bmatrix}\) with rows Sunny and Rainy. The long-run shares \(\pi=(\pi_S,\pi_R)\) satisfy \(\pi P=\pi\) and \(\pi_S+\pi_R=1\).</p><p>The Sunny equation is \(0.75\pi_S+0.45\pi_R=\pi_S\), so \(0.45\pi_R=0.25\pi_S\). With \(\pi_R=1-\pi_S\) this gives \(\pi_S=\dfrac{0.45}{0.25+0.45}\approx 0.643\), whatever the starting day.</p></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GLOSSARY (filled from the same data as the tooltips)                -->
+    <!-- =================================================================== -->
+    <section id="glossary" class="scroll-mt-28 space-y-6">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Reference</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Every term and symbol, in plain words.</h2>
+        <p class="text-sm sm:text-base text-muted max-w-3xl">Alphabetical, with a worked example for each. Type to filter.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="sr-only" for="glossary-q">Filter terms</label>
+        <input id="glossary-q" type="search" placeholder="Filter, e.g. Bayes, binomial, mean" autocomplete="off" class="w-full sm:w-80 px-3 py-2 rounded-xl border border-zinc-300 bg-white text-sm" />
+        <span id="glossary-count" class="text-xs text-muted" aria-live="polite"></span>
+      </div>
+      <div id="glossary-body" class="space-y-6"></div>
     </section>
   </main>
 
@@ -1069,21 +1162,31 @@
       }
     }
 
-    let currentMathDepth = 'intuition';
+    let currentMathDepth = 'standard';
+    const DEPTHS = ['intuition', 'standard', 'proof'];
+    const ON = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-white transition';
+    const OFF = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-700 hover:bg-zinc-300 transition';
     function setMathDepth(depth) {
+      if (!DEPTHS.includes(depth)) depth = 'standard';
       currentMathDepth = depth;
-      ['intuition', 'standard', 'proof'].forEach((d) => {
+      // CSS hides [data-depth="standard"] in Intuition and [data-depth="proof"] unless Deep.
+      document.body.setAttribute('data-depth', depth);
+      DEPTHS.forEach((d) => {
         const btn = document.getElementById(`math-btn-${d}`);
-        if (!btn) return;
-        const active = d === depth;
-        btn.className = active
-          ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-white transition'
-          : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-700 hover:bg-zinc-300 transition';
+        if (btn) { btn.className = d === depth ? ON : OFF; btn.setAttribute('aria-pressed', String(d === depth)); }
+        const pill = document.getElementById(`start-btn-${d}`);
+        if (pill) pill.setAttribute('aria-pressed', String(d === depth));
       });
+      try { localStorage.setItem('ub-depth', depth); } catch (_err) { /* storage unavailable */ }
       updateS1PFormula();
       updateBirthdayLab(false);
       renderMath(document.body);
     }
+    window.addEventListener('load', () => {
+      let saved = 'standard';
+      try { saved = localStorage.getItem('ub-depth') || saved; } catch (_err) { /* ignore */ }
+      if (saved !== 'standard' && DEPTHS.includes(saved)) setMathDepth(saved);
+    });
 
     const exploredStages = new Set(['1']);
     function markStageExplored(stageId) {
@@ -3484,19 +3587,40 @@ const G=[
 [[7],R`\dfrac{1.64}{\sqrt N}`,'typical error',R`"1.64 over root N"`,R`The usual size of the estimate's error after \(N\) darts: \(4\sqrt{p(1-p)/N}\) with \(p=\tfrac\pi4\). To get 10 times more accurate you need 100 times more darts.`,R`\(N=10{,}000\): error about \(0.016\).`],
 [[8],R`P(\text{Sunny}\mid\text{Rainy})=0.45`,'transition probability',R`"chance of sunny tomorrow, given rainy today"`,R`The chance of moving from one state to another in one step. Each row of rules sums to 100%.`,R`Sunny to Sunny 75%, so Sunny to Rainy 25%.`],
 [[8],R`P(X_{t+1}\mid X_t,X_{t-1},\ldots)=P(X_{t+1}\mid X_t)`,'Markov property (memoryless)',R`"tomorrow given all past days equals tomorrow given today only"`,R`\(X_t\) is the state on day \(t\). Tomorrow's chance depends only on today's state, not on how you got there.`,R`Three rainy days in a row still give Rainy a 55% chance of rain tomorrow.`],
-[[8],R`\dfrac{0.45}{0.25+0.45}\approx0.643`,'steady-state share',R`"point-four-five over point-two-five plus point-four-five"`,R`The long-run fraction of sunny days. It balances flows: sunny to rainy 25% of the time, rainy to sunny 45%, so sunny share \(\times0.25=\) rainy share \(\times0.45\). Solving gives \(\tfrac{0.45}{0.25+0.45}\).`,R`About 64.3% of days are sunny in the long run, whatever day 1 was.`]
+[[8],R`\dfrac{0.45}{0.25+0.45}\approx0.643`,'steady-state share',R`"point-four-five over point-two-five plus point-four-five"`,R`The long-run fraction of sunny days. It balances flows: sunny to rainy 25% of the time, rainy to sunny 45%, so sunny share \(\times0.25=\) rainy share \(\times0.45\). Solving gives \(\tfrac{0.45}{0.25+0.45}\).`,R`About 64.3% of days are sunny in the long run, whatever day 1 was.`],
+// ---- plain-language vocabulary: [chapters, '', name, say/origin, meaning, example, 'w', key] ----
+[[1,2,5,7],'','trial','',R`One go at a random process: one coin flip, one die roll, one dart. The letter \(n\) counts how many trials you have run.`,R`Rolling a die 200 times is 200 trials.`,'w','trial'],
+[[1,3],'','outcome','',R`One possible result of a single trial, such as "4" on a die. The full list of outcomes is called the sample space.`,R`A coin has 2 outcomes, a die has 6, and two dice together have 36.`,'w','outcome'],
+[[3,4],'','event','',R`A group of outcomes you care about, drawn as a circle in the Venn picture. "Roll an even number" is one event that contains three outcomes.`,R`Event \(A=\{2,4,6\}\) on a die, so \(P(A)=\tfrac12\).`,'w','event'],
+[[1],'','probability','',R`A number from 0 to 1 saying how likely something is. 0 means impossible, 1 means certain, 0.5 means a coin-flip. Multiply by 100 for a percentage.`,R`A die landing on 6: \(\tfrac16\approx0.167\), about 16.7%.`,'w','probability'],
+[[5,6],'','distribution','',R`A picture or list of how likely each possible result is. In the bar charts of Chapters 5 and 6, tall bars are likely results and short bars are rare ones.`,R`Heads in 4 fair flips: 0, 1, 2, 3, 4 heads have chances \(\tfrac1{16},\tfrac4{16},\tfrac6{16},\tfrac4{16},\tfrac1{16}\).`,'w','distribution'],
+[[5,6],'','average (mean)','',R`Add up the results and divide by how many there are. The "expected value" is the average you would get if you could repeat a game forever.`,R`Rolls 2, 6 and 4 have average \(\tfrac{2+6+4}{3}=4\).`,'w','average'],
+[[1],'','Law of Large Numbers','',R`The more trials you run, the closer the observed hit share gets to the true probability. It does not say a streak must be "paid back": a fair coin has no memory, so early flukes are simply diluted by later flips.`,R`After 10 flips you might see 70% heads. After 10,000 flips you will see very close to 50%.`,'w','lln'],
+[[4,7],'','simulation','',R`Letting a computer (or real coins and dice) run many random trials and counting what happened, instead of working the answer out with algebra.`,R`The "Sim 500 Switch" button in the Monty Hall lab plays 500 games for you.`,'w','simulation'],
+[[2],'','combinatorics','pronounced kom-bih-nuh-TOR-iks',R`The maths of counting: in how many ways can something happen? Many probabilities are just (ways it can happen) divided by (all equally likely ways).`,R`3 heads in 5 flips can happen in 10 ways out of 32.`,'w','combinatorics'],
+[[3,5],'','independent events','',R`Two things are independent when knowing the result of one tells you nothing about the other. Two coin flips are independent. Drawing marbles without putting them back is not.`,R`A coin that has landed heads 5 times in a row still has a 50% chance of heads next time.`,'w','independent'],
+[[4],'','Bayesian updating','pronounced BAYZ-ee-un · named after Thomas Bayes (died 1761)',R`Start with a belief (the prior), look at the evidence, and end with a better-informed belief (the posterior). Bayes' rule is the arithmetic for doing this correctly.`,R`Before the test you are 5% likely to be sick. After a positive test you are about 32% likely.`,'w','bayesian'],
+[[4],'','prior','',R`What you believed before seeing the evidence. In the grid, the base rate (how many people are sick) is the prior.`,R`5 in 100 people are sick: prior = 5%.`,'w','prior'],
+[[4],'','likelihood','',R`How likely the evidence you saw would be under each possibility. A test that flags 90% of sick people and 10% of healthy people has likelihoods 0.90 and 0.10 for a positive result.`,R`\(P(+\mid\text{sick})=0.90\) versus \(P(+\mid\text{healthy})=0.10\).`,'w','likelihood'],
+[[4],'','posterior','',R`Your updated belief after seeing the evidence: the answer Bayes' rule gives you.`,R`After a positive test with the default sliders, the posterior is \(\approx 32\%\).`,'w','posterior'],
+[[5],'','binomial','pronounced by-NOH-mee-ul · bi- means two',R`Describes the count of hits when you repeat the same two-result trial (hit or miss) \(n\) times, with the same chance \(p\) each time and no influence between trials. The binomial distribution gives the chance of each possible count.`,R`Heads in 10 coin flips, or sixes in 20 die rolls.`,'w','binomial'],
+[[5,6],'','variance','standard deviation squared',R`A measure of spread: the average squared distance from the mean. Its square root is the standard deviation, which is easier to read because it is in the same units as the data.`,R`Results 4 and 6 have mean 5. Each is 1 away, so the variance is 1 and the standard deviation is 1.`,'w','variance'],
+[[6],'','Central Limit Theorem','',R`Take many random draws and average them. The averages pile up in a bell shape around the true mean, whatever shape a single draw had. More draws per average gives a narrower bell.`,R`One draw from a lopsided source looks lopsided. The average of 30 draws looks like a bell.`,'w','clt'],
+[[6],'','skewed','',R`Lopsided: most values are small and a few are very large (or the reverse), giving one long tail.`,R`Incomes are right-skewed: most people earn modest amounts and a few earn a great deal.`,'w','skewed'],
+[[7],'','Monte Carlo method','pronounced MON-tee KAR-loh · named after the Monte Carlo casino',R`Estimate an answer by running lots of random trials and counting. It is useful when exact maths is hard. The method was developed in the 1940s by Stanislaw Ulam, John von Neumann and Nicholas Metropolis.`,R`Throwing random darts at a square to estimate \(\pi\) (Chapter 7).`,'w','montecarlo'],
+[[8],'','Markov chain','pronounced MAR-kof · named after Andrey Markov (1856-1922)',R`A sequence of states (here Sunny or Rainy) where the chances for the next step depend only on the current state, not on the history. Used for weather models, predictive text and web page ranking.`,R`If today is Rainy, tomorrow is Sunny with chance 45%, however many rainy days came before.`,'w','markov']
 ];
 const mathHtml=(s)=>{try{return typeof katex!=='undefined'?katex.renderToString(s,{throwOnError:false}):s}catch(e){return s}};
 const norm=(t)=>t.replace(/\\left|\\right/g,'').replace(/\\[dt]frac/g,'\\frac').replace(/\\[dt]binom/g,'\\binom').replace(/[\s{}]/g,'');
 const byShort=(s)=>G.findIndex(g=>g[2]===s);
-const MAP={};G.forEach((g,i)=>{MAP[norm(g[1])]=i;});
+const MAP={};G.forEach((g,i)=>{if(g[6]!=='w')MAP[norm(g[1])]=i;});const WORD={};G.forEach((g,i)=>{if(g[6]==='w')WORD[g[7]]=i;});
 Object.assign(MAP,{'k':byShort('number of hits'),'N':byShort('number of tries / trials'),'\\sqrtn':byShort('square root'),'\\sqrtN':byShort('square root'),'\\sigma/\\sqrtn':byShort('standard error'),'\\textEV':byShort('expected value'),'A':byShort('events'),'B':byShort('events'),'\\pi':byShort('pi'),'\\hatp':byShort('hit share (observed)')});
 const tip=document.createElement('div');tip.id='cc-tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
 const cache={};let cur=null;
 const _render=window.renderMath;
 function body(i){
   if(cache[i])return cache[i];
-  const g=G[i];tip.innerHTML=`<div class="cc-tsym">${mathHtml(g[1])}</div><div class="cc-tname">${g[2]}</div><div class="cc-tsay">Read as: ${g[3].replace(/</g,'&lt;')}</div><p>${g[4]}</p><p class="cc-tex"><b>Example:</b> ${g[5]}</p>`;
+  const g=G[i],w=g[6]==='w';tip.innerHTML=(w?'':`<div class="cc-tsym">${mathHtml(g[1])}</div>`)+`<div class="cc-tname">${g[2]}</div>`+(g[3]?`<div class="cc-tsay">${w?'':'Read as: '}${g[3].replace(/</g,'&lt;')}</div>`:'')+`<p>${g[4]}</p><p class="cc-tex"><b>Example:</b> ${g[5]}</p>`;
   _render(tip);cache[i]=tip.innerHTML;return cache[i];
 }
 function show(el){
@@ -3523,24 +3647,46 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
 addEventListener('scroll',hide,{passive:true});
 function decorate(root){
+  (root||document).querySelectorAll('[data-term]').forEach(el=>{if(el.closest('#cc-tip'))return;const k=el.dataset.term,i=WORD[k]!==undefined?WORD[k]:byShort(k);if(i>=0){el.classList.add('cc-tipsym');el.dataset.i=i;el.tabIndex=0;}});
   (root||document).querySelectorAll('.katex').forEach(k=>{
-    if(k.dataset.tipDone||k.closest('#cc-tip,.cc-chip,.katex-display'))return;k.dataset.tipDone='1';
+    if(k.dataset.tipDone||k.closest('#cc-tip,.cc-chip,.cc-gsym,.katex-display'))return;k.dataset.tipDone='1';
     const a=k.querySelector('annotation[encoding="application/x-tex"]');if(!a)return;
     const i=MAP[norm(a.textContent)];
     if(i>=0){k.classList.add('cc-tipsym');k.dataset.i=i;k.tabIndex=0;}
   });
 }
 window.renderMath=function(el){_render(el);decorate(el||document.body);};
+function glossary(){
+  const host=document.getElementById('glossary-body');if(!host||host.dataset.done)return;host.dataset.done='1';
+  const all=G.map((g,i)=>[g,i]),by=(a,b)=>a[0][2].localeCompare(b[0][2]);
+  const words=all.filter(([g])=>g[6]==='w').sort(by),syms=all.filter(([g])=>g[6]!=='w').sort(by);
+  const ch=(g)=>'Chapter'+(g[0].length>1?'s ':' ')+g[0].join(', ');
+  const wcard=([g])=>`<article class="cc-gcard"><h3>${g[2]}</h3>${g[3]?`<p class="cc-gsay">${g[3].replace(/</g,'&lt;')}</p>`:''}<p>${g[4]}</p><p class="cc-gex"><b>Example:</b> ${g[5]}</p><p class="cc-gch">${ch(g)}</p></article>`;
+  const scard=([g])=>`<article class="cc-gcard"><div class="cc-gsym">${mathHtml(g[1])}</div><h3>${g[2]}</h3><p class="cc-gsay">Read as: ${g[3].replace(/</g,'&lt;')}</p><p>${g[4]}</p><p class="cc-gex"><b>Example:</b> ${g[5]}</p><p class="cc-gch">${ch(g)}</p></article>`;
+  host.innerHTML=`<div><h3 class="text-lg font-bold text-ink mb-3">Words (${words.length})</h3><div class="cc-gloss-grid">${words.map(wcard).join('')}</div></div>`
+    +`<details class="group"><summary class="cursor-pointer text-lg font-bold text-ink mb-3">Symbols and formulas (${syms.length})</summary><div class="cc-gloss-grid mt-3">${syms.map(scard).join('')}</div></details>`;
+  const q=document.getElementById('glossary-q'),cnt=document.getElementById('glossary-count');
+  if(q)q.addEventListener('input',()=>{
+    const t=q.value.trim().toLowerCase();let n=0;
+    host.querySelectorAll('.cc-gcard').forEach(c=>{const m=!t||c.textContent.toLowerCase().includes(t);c.hidden=!m;if(m)n++;});
+    if(t)host.querySelectorAll('details').forEach(d=>{d.open=true;});
+    if(cnt)cnt.textContent=t?n+(n===1?' match':' matches'):'';
+  });
+  window.renderMath(host);
+}
 function rows(){
   for(let c=1;c<=8;c++){
     const sec=document.getElementById('sec-'+c);if(!sec||sec.querySelector('.cc-symrow'))continue;
     const row=document.createElement('div');row.className='cc-symrow';
-    row.innerHTML='<span class="cc-symlab">Symbols in this chapter <em>(hover, focus or tap)</em></span>'+G.map((g,i)=>[g,i]).filter(([g])=>g[0].includes(c)).map(([g,i])=>`<button type="button" class="cc-chip" data-i="${i}"><span class="cc-chipsym">${mathHtml(g[1])}</span><span class="cc-chiptxt">${g[2]}</span></button>`).join('');
-    sec.firstElementChild.after(row);
+    row.innerHTML='<span class="cc-symlab">Symbols in this chapter <em>(hover, focus or tap)</em></span>'+G.map((g,i)=>[g,i]).filter(([g])=>g[0].includes(c)&&g[6]!=='w').map(([g,i])=>`<button type="button" class="cc-chip" data-i="${i}"><span class="cc-chipsym">${mathHtml(g[1])}</span><span class="cc-chiptxt">${g[2]}</span></button>`).join('');
+    row.setAttribute('data-depth','standard');sec.firstElementChild.after(row);
+    const wr=document.createElement('div');wr.className='cc-symrow';
+    wr.innerHTML='<span class="cc-symlab">Key words in this chapter <em>(hover, focus or tap)</em></span>'+G.map((g,i)=>[g,i]).filter(([g])=>g[0].includes(c)&&g[6]==='w').map(([g,i])=>`<button type="button" class="cc-chip" data-i="${i}"><span class="cc-chiptxt">${g[2]}</span></button>`).join('');
+    sec.firstElementChild.after(wr);
   }
 }
-addEventListener('load',()=>{rows();decorate(document.body);});
-if(document.readyState==='complete'){rows();decorate(document.body);}
+addEventListener('load',()=>{rows();glossary();decorate(document.body);});
+if(document.readyState==='complete'){rows();glossary();decorate(document.body);}
 window.ccTipTest={decorate,show,MAP};
 })();
 
