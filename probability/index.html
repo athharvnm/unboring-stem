@@ -253,23 +253,14 @@
     .cc-check{margin-top:.6rem;padding:.7rem .85rem;background:#fff;border:1px dashed #D4D4D8;border-radius:.6rem}
     .cc-live{padding:.65rem .8rem;border-radius:.75rem;background:#FFFBEB;border:1px solid #FDE68A;font-size:.75rem;line-height:1.55;color:#18181B}
 
-    #cc-fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:45;background:#18181B;color:#fff;font:700 .8rem 'Plus Jakarta Sans',sans-serif;padding:.65rem 1rem;border-radius:999px;box-shadow:0 8px 22px rgba(24,24,27,.28);min-height:44px;transition:transform .15s}
-    #cc-fab:hover{transform:translateY(-2px)}#cc-fab span{color:#5EEAD4;font-size:1rem;margin-right:.2rem}
-    #cc-gloss{border:0;border-radius:1.1rem;padding:0;width:min(760px,calc(100% - 1rem));max-height:88vh;background:#FAF8F5;color:#18181B;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-    #cc-gloss[open]{display:flex;flex-direction:column;animation:panelReveal .25s ease}
-    #cc-gloss::backdrop{background:rgba(24,24,27,.5);backdrop-filter:blur(2px)}
-    .cc-gh{display:flex;justify-content:space-between;gap:1rem;padding:1rem 1.2rem .6rem}
-    .cc-gt{font:800 1.15rem 'Plus Jakarta Sans',sans-serif}.cc-gs{font-size:.78rem;color:#52525B}
-    #cc-gx{font-size:1.7rem;line-height:1;width:44px;height:44px;border-radius:12px;border:1px solid #D4D4D8;background:#fff}
-    .cc-gtools{display:flex;gap:.5rem;padding:0 1.2rem}.cc-gtools input,.cc-gtools select{border:1px solid #D4D4D8;border-radius:.7rem;padding:.55rem .75rem;font-size:16px;background:#fff;min-height:44px}.cc-gtools input{flex:1;min-width:0}
-    .cc-gn{font:.7rem 'JetBrains Mono',monospace;color:#71717A;padding:.5rem 1.2rem}
-    .cc-glist{overflow-y:auto;padding:0 1.2rem 1.2rem;display:grid;gap:.7rem;overscroll-behavior:contain}
-    .cc-g{display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:.9rem;background:#fff;border:1px solid #E4E4E7;border-radius:.9rem;padding:.85rem 1rem;font-size:.8rem;line-height:1.55}
-    .cc-g[hidden]{display:none}.cc-g.hl{animation:ccHl 1.6s ease}@keyframes ccHl{0%,60%{box-shadow:0 0 0 3px #C2410C}100%{box-shadow:0 0 0 0 transparent}}
-    .cc-gsym{display:grid;place-items:center;text-align:center;background:#FFF8F0;border-radius:.7rem;padding:.5rem;overflow-x:auto;font-size:1.05rem}
-    .cc-gname{font-weight:800;font-size:.9rem}.cc-gname span{font:600 .65rem 'JetBrains Mono',monospace;color:#C2410C;margin-left:.3rem}
-    .cc-gsay{font:italic .72rem 'JetBrains Mono',monospace;color:#0F766E;margin:.1rem 0 .35rem}.cc-g p{margin:.2rem 0}.cc-gex{background:#F0FDFA;border-radius:.5rem;padding:.4rem .6rem}
-    @media(max-width:560px){#cc-gloss{width:100%;max-height:94vh;margin:auto 0 0;border-radius:1.1rem 1.1rem 0 0}.cc-g{grid-template-columns:1fr}.cc-gsym{justify-content:start;text-align:left}}
+    #cc-tip{position:fixed;z-index:70;max-width:min(340px,calc(100vw - 16px));background:#18181B;color:#F4F4F5;border-radius:.8rem;padding:.75rem .9rem;font:500 .75rem/1.55 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;visibility:hidden}
+    #cc-tip.on{opacity:1;transform:none;visibility:visible}
+    #cc-tip p{margin:.3rem 0 0}#cc-tip .katex{color:#fff}
+    .cc-tsym{font-size:1.05rem;padding:.3rem .5rem;margin-bottom:.35rem;background:rgba(255,255,255,.08);border-radius:.5rem;overflow-x:auto}
+    .cc-tname{font-weight:800;font-size:.85rem}.cc-tsay{font:italic .68rem 'JetBrains Mono',monospace;color:#5EEAD4;margin-top:.1rem}
+    .cc-tex{color:#E4E4E7;background:rgba(94,234,212,.1);border-radius:.45rem;padding:.35rem .5rem}
+    .cc-tipsym{cursor:help;border-bottom:1.5px dotted #C2410C;border-radius:2px;transition:background .12s}.cc-tipsym:hover,.cc-tipsym:focus-visible{background:#FFEFDD}
+    .cc-symlab em{text-transform:none;letter-spacing:0;font-weight:500;color:#A1A1AA}
     .cc-symrow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.9rem}
     .cc-symlab{font:700 .65rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#71717A;margin-right:.2rem}
     .cc-chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #E4D3C0;background:#FFF8F0;border-radius:999px;padding:.25rem .65rem;font-size:.72rem;min-height:36px;transition:background .15s,transform .15s}
@@ -1008,7 +999,7 @@
   <footer class="border-t border-zinc-200 bg-white/70 mt-16 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
       <span>ChanceCraft is part of <a href="https://unboringstem.pages.dev/" class="font-semibold text-ink hover:text-terracotta underline-offset-2 hover:underline">UnboringSTEM</a>: hands-on probability simulations &amp; visual intuition.</span>
-      <span class="flex items-center gap-4"><button type="button" onclick="openSymbolGuide()" class="font-semibold text-ink hover:text-terracotta transition">&Sigma; Symbol guide</button><a href="#top" class="font-semibold text-ink hover:text-terracotta transition">Back to Top</a></span>
+      <a href="#top" class="font-semibold text-ink hover:text-terracotta transition">Back to Top</a>
     </div>
   </footer>
 
@@ -3445,6 +3436,7 @@
 const R=String.raw,$=(i)=>document.getElementById(i);
 // [chapters, latex, short name, read it as, plain meaning, worked example]
 const G=[
+[[2,5],R`k`,'number of hits',R`"k"`,R`The count of hits you are asking about, from 0 up to \(n\).`,R`"Exactly 3 heads in 5 flips" means \(k=3\), \(n=5\).`],
 [[1,5],R`p`,'probability of a hit',R`"p"`,R`A number from 0 to 1 saying how likely one try is to succeed. 0 means never, 1 means always, 0.5 means a coin-flip. Multiply by 100 for a percentage.`,R`A fair die landing on 6: \(p=\tfrac16\approx0.167\), about 16.7%.`],
 [[1,3,4],R`P(\text{event})`,'probability of an event',R`"the probability of ..."`,R`The capital P is a function: put an event inside the brackets and it returns that event's chance.`,R`\(P(\text{Heads})=\tfrac12\). \(P(6)=\tfrac16\) for one roll of a fair die.`],
 [[1,2,5,8],R`\tfrac{a}{b}\approx`,'fraction and approx. sign',R`"a over b, roughly equals"`,R`A fraction is favourable outcomes divided by total equally likely outcomes. The wavy equals sign means "approximately", used when a decimal has been rounded.`,R`\(\tfrac16=0.1666\ldots\approx0.167\).`],
@@ -3468,7 +3460,7 @@ const G=[
 [[3,4],R`P(A\mid B)`,'conditional probability',R`"the probability of A given B"`,R`The vertical bar means "given that". Restrict attention to the world where B happened, then ask how much of it is A. Formula: \(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\).`,R`\(P(A\cap B)=0.15\), \(P(B)=0.40\) gives \(P(A\mid B)=0.375\).`],
 [[3],R`P(A\cap B)=P(A)\,P(B)`,'independence',R`"A and B are independent"`,R`Two events are independent when knowing one happened tells you nothing about the other. Then the overlap equals the product. Use the "Make A and B independent" button to see it.`,R`\(0.5\times0.4=0.20\): an overlap of 0.20 means independent.`],
 [[3],R`\tfrac{4}{10}\times\tfrac{3}{9}`,'without replacement',R`"four tenths times three ninths"`,R`Draw a gold marble and keep it out: now 3 gold remain among 9. The second fraction changes. With replacement, the marble goes back and it stays \(\tfrac{4}{10}\).`,R`Without: \(\tfrac{12}{90}=0.1333\). With: \(\tfrac{16}{100}=0.16\).`],
-[[4],R`\text{base rate}\ P(\text{sick})`,'base rate / prevalence',R`"the chance a random person is sick"`,R`How common the condition is before any test. It is the starting point that Bayes' rule updates.`,R`5% in the lab: 50 of 1,000 people are sick.`],
+[[4],R`P(\text{sick})`,'base rate / prevalence',R`"the chance a random person is sick"`,R`How common the condition is before any test. It is the starting point that Bayes' rule updates.`,R`5% in the lab: 50 of 1,000 people are sick.`],
 [[4],R`P(+\mid\text{sick})`,'sensitivity',R`"chance of a positive, given sick"`,R`If you truly have it, how often the test says so. High sensitivity means few missed cases (amber dots).`,R`90%: of 50 sick people, 45 test positive, 5 are missed.`],
 [[4],R`P(+\mid\text{healthy})`,'false positive rate',R`"chance of a positive, given healthy"`,R`If you are healthy, how often the test wrongly flags you (terracotta dots).`,R`10%: of 950 healthy people, 95 are flagged.`],
 [[4],R`P(\text{sick}\mid+)`,'positive predictive value',R`"chance of being sick, given a positive"`,R`The number you really want after a positive test. It is not the same as sensitivity: the bar reads the other way round.`,R`\(\tfrac{45}{45+95}\approx32\%\), far below 90%.`],
@@ -3481,62 +3473,75 @@ const G=[
 [[5,6],R`\sigma`,'standard deviation',R`"sigma"`,R`The typical distance between a result and the average. Small \(\sigma\) means results bunch up; large means they scatter. For bell-shaped data about 68% of results are within \(\pm1\sigma\) of the average and about 95% within \(\pm2\sigma\).`,R`Mean 8 and \(\sigma=2.19\): about 68% of runs give 6 to 10 hits, about 95% give 4 to 12.`],
 [[5],R`\sigma=\sqrt{np(1-p)}`,'binomial standard deviation',R`"sigma equals root n p one-minus-p"`,R`The spread for \(n\) tries with hit chance \(p\). It is largest when \(p=0.5\) and shrinks near 0 or 1, because outcomes become predictable.`,R`\(\sqrt{20\times0.4\times0.6}=\sqrt{4.8}\approx2.19\).`],
 [[5,6],R`\dfrac{\sigma}{\sqrt n}`,'standard error',R`"sigma over root n"`,R`The \(\sigma\) of an average of \(n\) results instead of a single one. Averaging cancels noise, so it is smaller by \(\sqrt n\). The EV chart band and the bell curve in Chapter 6 both use it.`,R`\(\sigma=0.29\), \(n=36\): \(0.29/6\approx0.048\).`],
-[[5,6],R`\text{bell curve (normal)}`,'normal distribution',R`"the normal curve"`,R`The smooth symmetric hump determined by only its centre and \(\sigma\). Many averages and counts follow it closely.`,R`The black curve in the binomial chart, the orange curve in Chapter 6.`],
+[[5,6],R`\mathcal{N}(\mu,\sigma^2)`,'normal curve (bell curve)',R`"normal with mean mu and variance sigma squared"`,R`The smooth symmetric hump fully set by its centre \(\mu\) and its spread \(\sigma\). \(\sigma^2\) (sigma squared) is called the variance. Many averages and counts follow this shape closely.`,R`The black curve in the binomial chart, the orange curve in Chapter 6.`],
 [[6],R`\mu`,'true mean',R`"mu"`,R`The true long-run average of the source you draw from (a Greek m for "mean").`,R`Flat 0 to 1: \(\mu=0.5\). Right-skewed here: \(\mu\approx0.278\).`],
 [[6],R`\bar x`,'sample mean',R`"x-bar"`,R`The average of the \(n\) numbers you actually drew. Each teal bar counts how many \(\bar x\) values fell in its slot.`,R`Draws 0.2, 0.6, 0.7: \(\bar x=0.5\).`],
-[[6],R`\text{Central Limit Theorem}`,'CLT',R`"the central limit theorem"`,R`Averages of many independent draws are approximately normal around \(\mu\) with spread \(\sigma/\sqrt n\), whatever the source's shape (given finite variance).`,R`Skewed source, \(n=1\): lopsided. \(n=30\): nearly a bell.`],
-[[6],R`\text{Uniform}(0,1)`,'flat distribution',R`"uniform on zero to one"`,R`Every value between 0 and 1 is equally likely. Its mean is 0.5 and \(\sigma=\sqrt{1/12}\approx0.289\).`,R`A random-number generator.`],
+[[6],R`\bar x\approx\mathcal{N}\!\left(\mu,\tfrac{\sigma^2}{n}\right)`,'central limit theorem (CLT)',R`"x-bar is approximately normal, centred on mu, with variance sigma squared over n"`,R`Averages of many independent draws are approximately normal around \(\mu\) with spread \(\sigma/\sqrt n\), whatever the source's shape (given finite variance).`,R`Skewed source, \(n=1\): lopsided. \(n=30\): nearly a bell.`],
+[[6],R`X\sim U(0,1)`,'flat (uniform) distribution',R`"X is uniform on zero to one"`,R`The wave \(\sim\) means "is distributed as". Every value between 0 and 1 is equally likely. Its mean is 0.5 and \(\sigma=\sqrt{1/12}\approx0.289\).`,R`A random-number generator.`],
 [[7],R`\pi`,'pi',R`"pi"`,R`The ratio of a circle's circumference to its diameter, about 3.14159. Also the circle's area is \(\pi r^2\).`,R`Unit circle (\(r=1\)): area \(=\pi\).`],
 [[7],R`x^2+y^2\le1`,'inside the circle test',R`"x squared plus y squared is at most one"`,R`A dart at \((x,y)\) is inside the arc if its distance from the corner is at most 1 (Pythagoras). The symbol \(\le\) means "less than or equal to".`,R`\((0.6,0.7)\): \(0.36+0.49=0.85\le1\), inside.`],
 [[7],R`\hat\pi=4\times\dfrac{\text{inside}}{N}`,'the pi estimate',R`"pi-hat equals four times inside over N"`,R`The quarter circle fills \(\tfrac\pi4\) of the unit square, so the inside fraction estimates \(\tfrac\pi4\). Multiply by 4 to estimate \(\pi\). \(N\) is the total number of darts.`,R`785 inside out of 1,000: \(4\times0.785=3.14\).`],
 [[7],R`\dfrac{1.64}{\sqrt N}`,'typical error',R`"1.64 over root N"`,R`The usual size of the estimate's error after \(N\) darts: \(4\sqrt{p(1-p)/N}\) with \(p=\tfrac\pi4\). To get 10 times more accurate you need 100 times more darts.`,R`\(N=10{,}000\): error about \(0.016\).`],
 [[8],R`P(\text{Sunny}\mid\text{Rainy})=0.45`,'transition probability',R`"chance of sunny tomorrow, given rainy today"`,R`The chance of moving from one state to another in one step. Each row of rules sums to 100%.`,R`Sunny to Sunny 75%, so Sunny to Rainy 25%.`],
-[[8],R`\text{Markov property}`,'memorylessness',R`"the Markov property"`,R`Tomorrow depends only on today's state, not on how you got there.`,R`Three rainy days in a row still give Rainy a 55% chance of rain tomorrow.`],
+[[8],R`P(X_{t+1}\mid X_t,X_{t-1},\ldots)=P(X_{t+1}\mid X_t)`,'Markov property (memoryless)',R`"tomorrow given all past days equals tomorrow given today only"`,R`\(X_t\) is the state on day \(t\). Tomorrow's chance depends only on today's state, not on how you got there.`,R`Three rainy days in a row still give Rainy a 55% chance of rain tomorrow.`],
 [[8],R`\dfrac{0.45}{0.25+0.45}\approx0.643`,'steady-state share',R`"point-four-five over point-two-five plus point-four-five"`,R`The long-run fraction of sunny days. It balances flows: sunny to rainy 25% of the time, rainy to sunny 45%, so sunny share \(\times0.25=\) rainy share \(\times0.45\). Solving gives \(\tfrac{0.45}{0.25+0.45}\).`,R`About 64.3% of days are sunny in the long run, whatever day 1 was.`]
 ];
 const mathHtml=(s)=>{try{return typeof katex!=='undefined'?katex.renderToString(s,{throwOnError:false}):s}catch(e){return s}};
-const chips=(ch)=>G.map((g,i)=>[g,i]).filter(([g])=>g[0].includes(ch));
-function open(i){
-  const d=$('cc-gloss');build();
-  if(!d.open)d.showModal();
-  const q=$('cc-gq');q.value='';filter();
-  const a=$('sym-'+(i??-1));
-  if(a){requestAnimationFrame(()=>{a.scrollIntoView({block:'center'});a.classList.remove('hl');void a.offsetWidth;a.classList.add('hl');});}
+const norm=(t)=>t.replace(/\\left|\\right/g,'').replace(/\\[dt]frac/g,'\\frac').replace(/\\[dt]binom/g,'\\binom').replace(/[\s{}]/g,'');
+const byShort=(s)=>G.findIndex(g=>g[2]===s);
+const MAP={};G.forEach((g,i)=>{MAP[norm(g[1])]=i;});
+Object.assign(MAP,{'k':byShort('number of hits'),'N':byShort('number of tries / trials'),'\\sqrtn':byShort('square root'),'\\sqrtN':byShort('square root'),'\\sigma/\\sqrtn':byShort('standard error'),'\\textEV':byShort('expected value'),'A':byShort('events'),'B':byShort('events'),'\\pi':byShort('pi'),'\\hatp':byShort('hit share (observed)')});
+const tip=document.createElement('div');tip.id='cc-tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+const cache={};let cur=null;
+const _render=window.renderMath;
+function body(i){
+  if(cache[i])return cache[i];
+  const g=G[i];tip.innerHTML=`<div class="cc-tsym">${mathHtml(g[1])}</div><div class="cc-tname">${g[2]}</div><div class="cc-tsay">Read as: ${g[3].replace(/</g,'&lt;')}</div><p>${g[4]}</p><p class="cc-tex"><b>Example:</b> ${g[5]}</p>`;
+  _render(tip);cache[i]=tip.innerHTML;return cache[i];
 }
-let built=false;
-function build(){
-  if(built)return;built=true;
-  const list=$('cc-glist');
-  list.innerHTML=G.map((g,i)=>`<article id="sym-${i}" class="cc-g" data-ch="${g[0].join(' ')}" data-t="${(g[2]+' '+g[3]+' '+g[4]).toLowerCase().replace(/"/g,'')}"><div class="cc-gsym">${mathHtml(g[1])}</div><div><div class="cc-gname">${g[2]} <span>Ch ${g[0].join(', ')}</span></div><div class="cc-gsay">Read as: ${g[3].replace(/</g,'&lt;')}</div><p>${g[4]}</p><p class="cc-gex"><b>Example:</b> ${g[5]}</p></div></article>`).join('');
-  renderMath(list);
+function show(el){
+  const i=+el.dataset.i;if(!(i>=0))return;
+  tip.innerHTML=body(i);cur=el;tip.classList.add('on');
+  el.setAttribute('aria-describedby','cc-tip');
+  const r=el.getBoundingClientRect(),t=tip.getBoundingClientRect(),vw=document.documentElement.clientWidth;
+  let top=r.top-t.height-10;if(top<8)top=r.bottom+10;
+  let left=Math.min(Math.max(8,r.left+r.width/2-t.width/2),vw-t.width-8);
+  tip.style.top=top+'px';tip.style.left=left+'px';
 }
-function filter(){
-  const t=$('cc-gq').value.trim().toLowerCase(),c=$('cc-gc').value;let n=0;
-  document.querySelectorAll('.cc-g').forEach(a=>{const ok=(!t||a.dataset.t.includes(t))&&(!c||a.dataset.ch.split(' ').includes(c));a.hidden=!ok;if(ok)n++;});
-  $('cc-gn').textContent=n+' of '+G.length+' symbols';
+function hide(){tip.classList.remove('on');if(cur)cur.removeAttribute('aria-describedby');cur=null;}
+const trig=(e)=>e.target.closest&&e.target.closest('[data-i].cc-tipsym,.cc-chip');
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=trig(e);if(t)show(t);});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;if(trig(e))hide();});
+document.addEventListener('focusin',e=>{const t=trig(e);if(t)show(t);});
+document.addEventListener('focusout',e=>{if(trig(e))hide();});
+document.addEventListener('click',e=>{
+  const t=trig(e);
+  if(!t){hide();return;}
+  if(e.pointerType==='mouse'||e.pointerType===undefined&&e.detail>0&&cur===t)return;
+  cur===t?hide():show(t);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+addEventListener('scroll',hide,{passive:true});
+function decorate(root){
+  (root||document).querySelectorAll('.katex').forEach(k=>{
+    if(k.dataset.tipDone||k.closest('#cc-tip,.cc-chip,.katex-display'))return;k.dataset.tipDone='1';
+    const a=k.querySelector('annotation[encoding="application/x-tex"]');if(!a)return;
+    const i=MAP[norm(a.textContent)];
+    if(i>=0){k.classList.add('cc-tipsym');k.dataset.i=i;k.tabIndex=0;}
+  });
 }
-const dlg=document.createElement('dialog');dlg.id='cc-gloss';dlg.setAttribute('aria-label','Symbol and notation guide');
-dlg.innerHTML=`<div class="cc-gh"><div><div class="cc-gt">Symbol &amp; notation guide</div><div class="cc-gs">Every symbol on this page, in plain English, with a worked example.</div></div><button type="button" id="cc-gx" aria-label="Close">&times;</button></div><div class="cc-gtools"><input id="cc-gq" type="search" placeholder="Search: sigma, binomial, given..." aria-label="Search symbols"><select id="cc-gc" aria-label="Filter by chapter"><option value="">All chapters</option>${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Chapter ${n}</option>`).join('')}</select></div><div id="cc-gn" class="cc-gn"></div><div id="cc-glist" class="cc-glist"></div>`;
-document.body.appendChild(dlg);
-const fab=document.createElement('button');fab.type='button';fab.id='cc-fab';fab.innerHTML='<span aria-hidden="true">&Sigma;</span> Symbols';fab.setAttribute('aria-label','Open symbol and notation guide');document.body.appendChild(fab);
-fab.onclick=()=>open();
-$('cc-gx').onclick=()=>dlg.close();
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
-dlg.addEventListener('close',()=>document.body.style.overflow='');
-dlg.addEventListener('toggle',()=>{});
-$('cc-gq').addEventListener('input',filter);$('cc-gc').addEventListener('change',filter);
-const _o=open;window.openSymbolGuide=_o;
+window.renderMath=function(el){_render(el);decorate(el||document.body);};
 function rows(){
   for(let c=1;c<=8;c++){
-    const sec=$('sec-'+c);if(!sec||sec.querySelector('.cc-symrow'))continue;
+    const sec=document.getElementById('sec-'+c);if(!sec||sec.querySelector('.cc-symrow'))continue;
     const row=document.createElement('div');row.className='cc-symrow';
-    row.innerHTML='<span class="cc-symlab">Symbols in this chapter</span>'+chips(c).map(([g,i])=>`<button type="button" class="cc-chip" data-i="${i}" title="${g[2]}: tap for the full explanation"><span class="cc-chipsym">${mathHtml(g[1])}</span><span class="cc-chiptxt">${g[2]}</span></button>`).join('');
-    row.addEventListener('click',e=>{const b=e.target.closest('.cc-chip');if(b)open(+b.dataset.i);});
+    row.innerHTML='<span class="cc-symlab">Symbols in this chapter <em>(hover, focus or tap)</em></span>'+G.map((g,i)=>[g,i]).filter(([g])=>g[0].includes(c)).map(([g,i])=>`<button type="button" class="cc-chip" data-i="${i}"><span class="cc-chipsym">${mathHtml(g[1])}</span><span class="cc-chiptxt">${g[2]}</span></button>`).join('');
     sec.firstElementChild.after(row);
   }
 }
-addEventListener('load',()=>{rows();});
-if(document.readyState==='complete')rows();
+addEventListener('load',()=>{rows();decorate(document.body);});
+if(document.readyState==='complete'){rows();decorate(document.body);}
+window.ccTipTest={decorate,show,MAP};
 })();
 
   </script>
