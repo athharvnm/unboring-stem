@@ -272,6 +272,12 @@
     body[data-depth="intuition"] [data-depth="proof"],
     body[data-depth="standard"] [data-depth="proof"]{display:none!important}
 
+    /* ---- Pascal panel ---- */
+    .cc-parent{outline:2px solid #1D4ED8;outline-offset:1px;background:#EFF6FF!important;color:#1E3A8A!important}
+    .cc-rowlab{min-width:4.4rem;text-align:right;font:500 10px 'JetBrains Mono',monospace;color:#71717A;padding-right:.35rem}
+    .cc-klab{display:block;text-align:center;font:500 9px 'JetBrains Mono',monospace;color:#71717A;margin-top:2px}
+    .cc-seq{display:inline-block;font:600 11px 'JetBrains Mono',monospace;padding:1px 6px;border-radius:6px;background:#fff;border:1px solid #E4E4E7;margin:2px 0;letter-spacing:.04em}
+    .cc-sw{display:inline-block;width:.8rem;height:.8rem;border-radius:.25rem;vertical-align:-2px;margin-right:.3rem}
     /* ---- Key-word boxes, start strip, deep boxes, glossary ---- */
     .cc-word{margin-top:.85rem;max-width:48rem;padding:.7rem .95rem;border-left:4px solid #C2410C;background:#FFF8F0;border-radius:.5rem;font-size:.8125rem;line-height:1.65;color:#3F3F46}
     .cc-word p{margin:0}.cc-word p+p{margin-top:.35rem}
@@ -555,13 +561,13 @@
         <p class="text-sm sm:text-base text-muted max-w-3xl">
           Sometimes you do not care about one single path—you care how many paths exist, or how fast pair comparisons multiply inside a crowd.
         </p>
-        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Combinatorics<span class="cc-wordsay">kom-bih-nuh-TOR-iks</span></p><p>The maths of counting: in how many ways can something happen? Many probabilities are just (ways it can happen) divided by (all equally likely ways), so counting comes first. Each <span data-term="trial">trial</span> here is a coin flip or a birthday.</p></aside>
+        <aside class="cc-word" aria-label="Key word for this chapter"><p class="cc-wordterm">Key word: Combinatorics<span class="cc-wordsay">kom-bih-nuh-TOR-iks</span></p><p>The maths of counting: in how many ways can something happen? Many probabilities are just (ways it can happen) divided by (all equally likely ways), so counting comes first. Pascal&rsquo;s triangle is a ready-made lookup table for one kind of count (coin-flip orders), and the birthday lab counts pairs of people. Each <span data-term="trial">trial</span> here is a coin flip or a birthday.</p></aside>
       </div>
 
       <div class="card-surface p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap gap-2" role="tablist">
           <button id="s2-tab-pascal" role="tab" aria-selected="true" type="button" onclick="switchS2Tab('pascal')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
-            Pascal&rsquo;s Coin Paths
+            Pascal&rsquo;s Triangle: Coin Paths
           </button>
           <button id="s2-tab-birthday" role="tab" aria-selected="false" type="button" onclick="switchS2Tab('birthday')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
             Birthday Match Lab
@@ -570,9 +576,13 @@
 
         <!-- Pascal Panel -->
         <div id="s2-panel-pascal" class="panel-anim space-y-4">
-          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed space-y-1">
-            <div class="font-semibold text-ink">Why do this &amp; what to do:</div>
-            <div>Each number in Pascal&rsquo;s Triangle counts how many flip orders give \(k\) heads in \(n\) flips. Drag <strong>Coin Flips \(n\)</strong> and <strong>Exact Heads \(k\)</strong> to see how many sequences match out of \(2^n\).</div>
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed space-y-2">
+            <div class="font-semibold text-ink">What is this triangle, and why is it here?</div>
+            <div><strong class="text-ink">The question:</strong> flip a coin <em>n</em> times. In how many different <em>orders</em> can exactly <em>k</em> of the flips land heads? With 3 flips, 2 heads can happen as HHT, HTH or THH, so the answer is 3.</div>
+            <div><strong class="text-ink">Why it matters:</strong> counting orders is the first half of finding a chance: (orders that match) &divide; (all possible orders). With a fair coin, all possible orders is always 2 &times; 2 &times; &hellip; = 2<sup><em>n</em></sup>. Counting like this is exact, with no need to simulate.</div>
+            <div><strong class="text-ink">The triangle is a lookup table for those counts.</strong> Row <em>n</em> is the answer for <em>n</em> flips, and position <em>k</em> in that row (counting from 0 on the left) is the answer for exactly <em>k</em> heads. You can build it with no formula: every number is the two numbers above it added together.</div>
+            <div><strong class="text-ink">Why &ldquo;paths&rdquo;:</strong> picture a ball dropping from the top. Each flip sends it one step down-left (tails) or down-right (heads). The number in a spot is how many different routes reach it, and each route is one possible order of flips.</div>
+            <div><strong class="text-ink">Try it:</strong> set <em>n</em> = 5 and <em>k</em> = 3, then read the explanation under the triangle. Next, raise <em>n</em> by one and watch the two blue numbers feed the orange one.</div>
           </div>
 
           <div class="flex flex-wrap items-center gap-4">
@@ -587,7 +597,25 @@
             <div id="s2-pascal-summary" class="text-xs font-mono bg-stone-100 px-3 py-1.5 rounded-lg text-ink"></div>
           </div>
 
-          <div id="s2-pascal-grid" class="overflow-x-auto py-2 space-y-1.5"></div>
+          <div id="s2-pascal-grid" class="overflow-x-auto py-2 space-y-1.5" role="img" aria-label="Pascal's triangle with the selected entry highlighted; the text below describes it"></div>
+
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[11px] text-muted">
+            <span><i class="cc-sw bg-terracotta"></i>your answer: orders with exactly <em>k</em> heads</span>
+            <span><i class="cc-sw bg-amber-50 border border-amber-200"></i>same row: every other number of heads</span>
+            <span><i class="cc-sw cc-parent"></i>the two numbers above that add up to your answer</span>
+            <span><i class="cc-sw bg-stone-100"></i>earlier rows, used to build this one</span>
+          </div>
+
+          <div id="s2-pascal-explain" class="p-3.5 rounded-xl bg-white border border-stone-200 text-xs text-ink leading-relaxed space-y-2"></div>
+
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed space-y-2">
+            <div class="font-semibold text-ink">How this fits into the rest of the page</div>
+            <ol class="list-decimal pl-4 space-y-1.5">
+              <li><strong class="text-ink">Counting is step one of probability.</strong> Chapter 1 estimated chances by repeating trials. Here you get the exact chance by counting orders.</li>
+              <li><strong class="text-ink">These are the numbers behind the binomial distribution.</strong> In Chapter 5, the chance of exactly <em>k</em> hits is (the count from this triangle) &times; (the chance of one particular order). <a href="#sec-5" class="underline text-cobalt font-semibold">Jump to Chapter 5</a></li>
+              <li><strong class="text-ink">The <em>k</em> = 2 diagonal counts pairs.</strong> It tells you how many different pairs you can pick from <em>n</em> things (5 things: 10 pairs). A room of <em>n</em> people has that many pairs, and every pair is a chance for a shared birthday. <button type="button" class="underline text-cobalt font-semibold" onclick="switchS2Tab('birthday')">Open the Birthday Match Lab</button></li>
+            </ol>
+          </div>
         </div>
 
         <!-- Birthday Panel -->
@@ -1988,6 +2016,7 @@
       const kVal = document.getElementById('s2-k-val');
       const summary = document.getElementById('s2-pascal-summary');
       const grid = document.getElementById('s2-pascal-grid');
+      const explain = document.getElementById('s2-pascal-explain');
       if (!nSlider || !kSlider || !grid) return;
 
       const n = Number(nSlider.value);
@@ -2000,30 +2029,80 @@
 
       const ways = nCr(n, k);
       const total = Math.pow(2, n);
-      const prob = ways / total;
+      const pct = ((ways / total) * 100).toFixed(1);
+      const plural = (x, word) => `${x} ${word}${x === 1 ? '' : 's'}`;
 
       if (summary) {
-        summary.textContent = `C(${n}, ${k}) = ${ways} paths out of ${total} (${(prob * 100).toFixed(1)}%)`;
+        summary.textContent = `${plural(n, 'flip')}, exactly ${plural(k, 'head')}: ${ways} ${ways === 1 ? 'order' : 'orders'} out of ${total} (${pct}%)`;
       }
 
+      // ---- the triangle, with row labels, k labels on the chosen row, and the two "parent" cells
       grid.innerHTML = '';
       for (let row = 0; row <= n; row++) {
         const rowDiv = document.createElement('div');
-        rowDiv.className = 'flex items-center justify-center gap-1.5 min-w-max mx-auto';
+        rowDiv.className = 'flex items-start justify-center gap-1.5 min-w-max mx-auto';
+        const lab = document.createElement('span');
+        lab.className = 'cc-rowlab';
+        lab.style.paddingTop = '5px';
+        lab.textContent = plural(row, 'flip');
+        rowDiv.appendChild(lab);
         for (let col = 0; col <= row; col++) {
           const val = nCr(row, col);
           const isTarget = row === n && col === k;
+          const isParent = row === n - 1 && n >= 2 && (col === k - 1 || col === k) && k >= 1 && k <= n - 1;
           const cell = document.createElement('span');
           cell.className = isTarget
             ? 'px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-terracotta text-white card-landed'
-            : row === n
-              ? 'px-2 py-1 rounded-lg font-mono text-xs font-semibold bg-amber-50 text-ink border border-amber-200'
-              : 'px-2 py-1 rounded-lg font-mono text-xs bg-stone-100 text-zinc-700';
+            : isParent
+              ? 'px-2 py-1 rounded-lg font-mono text-xs font-semibold cc-parent'
+              : row === n
+                ? 'px-2 py-1 rounded-lg font-mono text-xs font-semibold bg-amber-50 text-ink border border-amber-200'
+                : 'px-2 py-1 rounded-lg font-mono text-xs bg-stone-100 text-zinc-700';
           cell.textContent = String(val);
-          rowDiv.appendChild(cell);
+          if (row === n) {
+            const wrap = document.createElement('span');
+            wrap.className = 'flex flex-col items-center';
+            wrap.appendChild(cell);
+            const kl = document.createElement('span');
+            kl.className = 'cc-klab';
+            kl.textContent = `k=${col}`;
+            wrap.appendChild(kl);
+            rowDiv.appendChild(wrap);
+          } else {
+            rowDiv.appendChild(cell);
+          }
         }
         grid.appendChild(rowDiv);
       }
+
+      // ---- the live walkthrough
+      if (!explain) return;
+      const seqs = [];
+      for (let m = (1 << n) - 1; m >= 0 && seqs.length < 8; m--) {
+        if (m.toString(2).split('1').length - 1 === k) seqs.push(m.toString(2).padStart(n, '0'));
+      }
+      const chip = (bits) => '<span class="cc-seq">' + bits.split('').map((c) => (c === '1' ? '<b class="text-terracotta">H</b>' : 'T')).join('') + '</span>';
+      const rowVals = Array.from({ length: n + 1 }, (_, c) => nCr(n, c));
+
+      let why;
+      if (k === 0 || k === n) {
+        why = `There is only <strong>1</strong> way: every flip lands ${k === 0 ? 'tails' : 'heads'}. That is why every row of the triangle starts and ends with 1.`;
+      } else {
+        const left = nCr(n - 1, k - 1);
+        const right = nCr(n - 1, k);
+        why = `Look only at the <em>last</em> flip. If it lands heads, the first ${plural(n - 1, 'flip')} must hold ${plural(k - 1, 'head')}: <strong>${left}</strong> ${left === 1 ? 'order' : 'orders'}. `
+          + `If it lands tails, the first ${plural(n - 1, 'flip')} must hold ${plural(k, 'head')}: <strong>${right}</strong> ${right === 1 ? 'order' : 'orders'}. `
+          + `Add them: ${left} + ${right} = <strong>${ways}</strong>. Those are the two blue numbers right above the orange one, which is why each entry is the sum of the two above it.`;
+      }
+
+      explain.innerHTML =
+        `<div><strong>1. The orders.</strong> ${plural(n, 'flip')} with exactly ${plural(k, 'head')} can happen in <strong>${ways}</strong> different ${ways === 1 ? 'order' : 'orders'}`
+        + `${ways > seqs.length ? ', for example' : ''}: ${seqs.map(chip).join(' ')}${ways > seqs.length ? ` &hellip;and ${ways - seqs.length} more` : ''}</div>`
+        + `<div><strong>2. Why that number?</strong> ${why}</div>`
+        + `<div><strong>3. The chance.</strong> All ${total} orders are equally likely, and the yellow row lists how they split by number of heads: ${rowVals.join(' + ')} = ${total}. `
+        + `So the chance of exactly ${plural(k, 'head')} is ${ways} &divide; ${total} = <strong>${pct}%</strong>.</div>`
+        + `<div data-depth="standard"><strong>4. The name.</strong> This count is written <span data-term="n choose k">${n} choose ${k}</span>, or C(${n}, ${k}). It is the same number that appears in the binomial formula in Chapter 5.</div>`;
+      if (window.ccTipTest && window.ccTipTest.decorate) window.ccTipTest.decorate(explain);
     }
 
     function exactBirthdayProb(people) {
