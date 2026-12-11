@@ -1,0 +1,3343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ChanceCraft: Visual Probability & Simulation Lab | UnboringSTEM</title>
+  <meta name="description" content="Flip coins, crowd birthday rooms, update beliefs with Bayes, play Monty Hall and throw darts to estimate π. Hands-on probability experiments from UnboringSTEM." />
+  <meta name="theme-color" content="#FAF8F5" />
+  <link rel="canonical" href="https://unboringstem.pages.dev/probability" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2318181B%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%222.7%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%222.7%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2210%22%20r%3D%222.7%22%20fill%3D%22%232DD4BF%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2222%22%20r%3D%222.7%22%20fill%3D%22%232DD4BF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223.2%22%20fill%3D%22%23EA580C%22/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="UnboringSTEM" />
+  <meta property="og:title" content="ChanceCraft: Visual Probability & Simulation Lab | UnboringSTEM" />
+  <meta property="og:description" content="Flip coins, crowd birthday rooms, update beliefs with Bayes, play Monty Hall and throw darts to estimate π. Hands-on probability experiments from UnboringSTEM." />
+  <meta property="og:url" content="https://unboringstem.pages.dev/probability" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/probability/social.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ChanceCraft by UnboringSTEM: dice, a bell curve and the words Visual Probability Lab" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ChanceCraft: Visual Probability & Simulation Lab | UnboringSTEM" />
+  <meta name="twitter:description" content="Flip coins, crowd birthday rooms, update beliefs with Bayes, play Monty Hall and throw darts to estimate π. Hands-on probability experiments from UnboringSTEM." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/probability/social.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --ink-main: #18181B;
+      --ink-muted: #52525B;
+      --accent-terracotta: #C2410C;
+      --accent-teal: #0F766E;
+      --accent-cobalt: #1D4ED8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .text-ink {
+      color: var(--ink-main);
+    }
+
+    .text-muted {
+      color: var(--ink-muted);
+    }
+
+    .text-terracotta {
+      color: var(--accent-terracotta);
+    }
+
+    .border-terracotta {
+      border-color: var(--accent-terracotta);
+    }
+
+    .bg-terracotta {
+      background-color: var(--accent-terracotta);
+    }
+
+    .text-teal {
+      color: var(--accent-teal);
+    }
+
+    .border-teal {
+      border-color: var(--accent-teal);
+    }
+
+    .bg-teal {
+      background-color: var(--accent-teal);
+    }
+
+    .text-cobalt {
+      color: var(--accent-cobalt);
+    }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 1px solid #E4E4E7;
+      border-radius: 1rem;
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      border-radius: 0.75rem;
+      transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: #9A3412;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--ink-main);
+      border: 1px solid #D4D4D8;
+      border-radius: 0.75rem;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #F4F4F5;
+      border-color: #A1A1AA;
+      transform: translateY(-1px);
+    }
+
+    [role="tab"][aria-selected="true"] {
+      background-color: #18181B;
+      color: #FFFFFF;
+      border-color: #18181B;
+    }
+
+    [role="tab"][aria-selected="false"] {
+      background-color: #F4F4F5;
+      color: #52525B;
+      border-color: transparent;
+    }
+
+    .nav-stage-link.is-active {
+      background-color: #18181B;
+      color: #FFFFFF;
+    }
+
+    .nav-stage-link.is-explored::after {
+      content: "•";
+      margin-left: 0.35rem;
+      color: #0F766E;
+      font-weight: 700;
+    }
+
+    .nav-stage-link.is-active.is-explored::after {
+      color: #5EEAD4;
+    }
+
+    .card-landed {
+      animation: pulseBadge 0.28s ease-out;
+    }
+
+    @keyframes pulseBadge {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .stat-pulse {
+      animation: pulseBadge 0.3s ease-out;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .float-soft {
+      animation: floatSoft 3.4s ease-in-out infinite;
+    }
+
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .panel-anim {
+      animation: panelReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .draggable-card {
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .draggable-card:active,
+    .draggable-card.is-dragging {
+      cursor: grabbing;
+      transform: scale(1.04);
+      box-shadow: 0 10px 20px rgba(24, 24, 27, 0.14);
+      z-index: 30;
+    }
+
+    .drop-tray {
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .drop-tray.is-over {
+      background-color: #FFF7ED;
+      border-color: #C2410C;
+      transform: scale(1.01);
+    }
+
+    canvas {
+      display: block;
+    }
+
+    input[type=range]{accent-color:#C2410C;min-height:28px;touch-action:pan-y}
+    select{font-size:16px}
+    :focus-visible{outline:3px solid #1D4ED8;outline-offset:2px;border-radius:6px}
+    .no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
+    #cc-progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:linear-gradient(90deg,#C2410C,#0F766E);transform-origin:0 50%;transform:scaleX(0)}
+    .draggable-card{border-width:2px}
+    .draggable-card.is-selected{outline:3px solid #1D4ED8;outline-offset:2px}
+    .draggable-card.drag-ok{border-color:#0F766E;background:#F0FDFA}
+    .draggable-card.drag-bad{border-color:#C2410C;background:#FFF7ED}
+    .drop-tray:focus-visible{background:#EFF6FF}
+    .btn-primary,.btn-secondary{min-height:40px}
+    .card-surface{transition:box-shadow .2s ease}
+    .card-surface:hover{box-shadow:0 6px 18px rgba(24,24,27,.06)}
+    @media (max-width:640px){.btn-primary,.btn-secondary{padding-left:.9rem;padding-right:.9rem}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-zinc-200 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-14 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-sm shrink-0">
+        <a href="https://unboringstem.pages.dev/" class="flex items-center gap-1 font-semibold text-muted hover:text-terracotta transition" title="Back to UnboringSTEM">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>
+          <span class="hidden sm:inline">UnboringSTEM</span><span class="sr-only sm:hidden">UnboringSTEM</span>
+        </a>
+        <span aria-hidden="true" class="text-zinc-400">/</span>
+        <a href="#top" aria-current="page" class="flex items-center gap-2 font-bold text-ink tracking-tight"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#18181B"/><circle cx="10" cy="10" r="2.7" fill="#fff"/><circle cx="22" cy="22" r="2.7" fill="#fff"/><circle cx="22" cy="10" r="2.7" fill="#2DD4BF"/><circle cx="10" cy="22" r="2.7" fill="#2DD4BF"/><circle cx="16" cy="16" r="3.2" fill="#EA580C"/></svg><span>ChanceCraft</span></a>
+      </nav>
+
+      <nav aria-label="Chapters" class="flex order-3 md:order-none w-full md:w-auto items-center gap-1 text-xs font-medium overflow-x-auto no-scrollbar whitespace-nowrap">
+        <a href="#sec-1" data-stage="1" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">1. Odds</a>
+        <a href="#sec-2" data-stage="2" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">2. Counting</a>
+        <a href="#sec-3" data-stage="3" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">3. Overlap</a>
+        <a href="#sec-4" data-stage="4" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">4. Bayes</a>
+        <a href="#sec-5" data-stage="5" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">5. Payoff</a>
+        <a href="#sec-6" data-stage="6" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">6. Shapes</a>
+        <a href="#sec-7" data-stage="7" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">7. Darts</a>
+        <a href="#sec-8" data-stage="8" class="nav-stage-link px-2.5 py-1.5 rounded-lg text-muted hover:text-ink transition">8. Chains</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="math-btn-intuition" type="button" onclick="setMathDepth('intuition')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-white transition">Intuition</button>
+        <button id="math-btn-standard" type="button" onclick="setMathDepth('standard')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-700 hover:bg-zinc-300 transition">Formula</button>
+        <button id="math-btn-proof" type="button" onclick="setMathDepth('proof')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-700 hover:bg-zinc-300 transition">Deep</button>
+      </div>
+    </div>
+    <div id="cc-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+    <!-- Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100/80 text-terracotta text-xs font-semibold">
+          <span>Interactive Probability Playground</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-tight">
+          Why gut instincts get luck wrong—and how to spot the real odds.
+        </h1>
+        <p class="text-base text-muted leading-relaxed max-w-2xl">
+          Flip coins, pack birthday rooms, drag cards into bins, drop darts for \(\pi\), and test if switching doors actually beats staying. No dry textbook walls—just hands-on experiments that flip surprising math into plain sight.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#sec-1" class="btn-primary px-5 py-2.5 text-sm font-semibold">
+            Start Experimenting
+          </a>
+          <button type="button" onclick="tossHero3D()" class="btn-secondary px-4 py-2.5 text-sm font-semibold">
+            Toss 3D Coin &amp; Die
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="card-surface p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-muted">3D Stage: Drag to orbit or toss</span>
+            <button type="button" onclick="tossHero3D()" class="btn-secondary px-3 py-1 text-xs font-semibold">
+              Launch Pair
+            </button>
+          </div>
+          <div id="hero-3d-container" class="w-full h-64 rounded-xl bg-gradient-to-b from-stone-100 to-stone-200/80 border border-stone-200 overflow-hidden float-soft"></div>
+          <p class="text-xs text-muted mt-2.5">
+            Every toss starts fresh. The coin and die do not remember their last roll.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 1: PROBABILITY & LAW OF LARGE NUMBERS                        -->
+    <!-- =================================================================== -->
+    <section id="sec-1" class="scroll-mt-28 space-y-6">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 01 · Long-Run Odds</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">One roll is chaos. Thousands of rolls tell the truth.</h2>
+        <p class="text-sm sm:text-base text-muted max-w-3xl">
+          A fair six-sided die can roll three 6s in a row and trick you into calling it rigged. Keep rolling and watch the hit share settle toward its true probability \(p\).
+        </p>
+      </div>
+
+      <!-- Visual Choice Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <button id="choice-coin" type="button" onclick="selectS1Prop('coin')" class="card-surface p-4 text-left border-2 border-terracotta transition hover:-translate-y-0.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold uppercase text-terracotta">Choice A</span>
+            <span class="text-xs font-mono text-muted">Hit = Heads</span>
+          </div>
+          <div class="mt-2 font-semibold text-ink text-base">Fair Coin</div>
+          <p class="text-xs text-muted mt-1">
+            1 winning side out of 2 equal sides: \(p = \frac{1}{2} = 0.500\).
+          </p>
+        </button>
+
+        <button id="choice-dice" type="button" onclick="selectS1Prop('dice')" class="card-surface p-4 text-left border border-zinc-200 hover:border-zinc-400 hover:-translate-y-0.5 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold uppercase text-cobalt">Choice B</span>
+            <span class="text-xs font-mono text-muted">Hit = Rolling 6</span>
+          </div>
+          <div class="mt-2 font-semibold text-ink text-base">Fair Six-Sided Die</div>
+          <p class="text-xs text-muted mt-1">
+            1 winning face out of 6 equal faces: \(p = \frac{1}{6} \approx 0.167\).
+          </p>
+        </button>
+
+        <button id="choice-mystery" type="button" onclick="selectS1Prop('mystery')" class="card-surface p-4 text-left border border-zinc-200 hover:border-zinc-400 hover:-translate-y-0.5 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold uppercase text-teal">Choice C</span>
+            <span class="text-xs font-mono text-muted">Hit = Rolling 6</span>
+          </div>
+          <div class="mt-2 font-semibold text-ink text-base">Mystery Weighted Die</div>
+          <p class="text-xs text-muted mt-1">
+            Loaded toward 6! Roll it to uncover its hidden \(p\) (secretly \(0.350\)).
+          </p>
+        </button>
+      </div>
+
+      <!-- Interactive Law of Large Numbers Lab -->
+      <div class="card-surface p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="s1-prop-badge" class="text-xs font-mono font-bold uppercase text-terracotta">Fair Coin · Hit = Heads</span>
+            <span id="s1-last-roll" class="text-xs font-mono px-2.5 py-1 rounded-full bg-stone-100 text-ink">Ready</span>
+          </div>
+
+          <!-- Single active icon stage -->
+          <div class="flex items-center justify-center py-3 bg-stone-50 rounded-xl border border-stone-200 min-h-[124px]">
+            <div id="s1-coin-wrap" class="flex flex-col items-center">
+              <canvas id="s1-coin-canvas" width="96" height="96" class="w-24 h-24"></canvas>
+              <span class="text-[11px] font-mono text-muted mt-1">Coin</span>
+            </div>
+            <div id="s1-die-wrap" class="hidden flex-col items-center">
+              <canvas id="s1-die-canvas" width="96" height="96" class="w-24 h-24"></canvas>
+              <span id="s1-die-label" class="text-[11px] font-mono text-muted mt-1">Fair Die</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="text-[11px] text-muted">Trials</div>
+              <div id="s1-trials" class="font-mono font-bold text-base text-ink">0</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="text-[11px] text-muted">Hit Share</div>
+              <div id="s1-obs" class="font-mono font-bold text-base text-terracotta">0.000</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="text-[11px] text-muted">True \(p\)</div>
+              <div id="s1-theo" class="font-mono font-bold text-base text-teal">0.500</div>
+            </div>
+          </div>
+
+          <p id="s1-p-formula" class="text-xs text-muted bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5">
+            How \(p\) is calculated: for a fair coin, \(\text{True } p = \frac{\text{favorable sides}}{\text{total sides}} = \frac{1}{2} = 0.500\).
+          </p>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="runS1Trials(1)" class="btn-primary px-3.5 py-2 text-xs font-semibold">+1 Roll</button>
+            <button type="button" onclick="runS1Trials(25)" class="btn-secondary px-3.5 py-2 text-xs font-semibold">+25</button>
+            <button type="button" onclick="runS1Trials(200)" class="btn-secondary px-3.5 py-2 text-xs font-semibold">+200</button>
+            <button type="button" onclick="resetS1Trials()" class="btn-secondary px-3.5 py-2 text-xs font-semibold">Reset</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-semibold text-ink">Running Hit Share vs. True \(p\)</span>
+            <span class="text-[11px] font-mono text-teal">Teal dashed = True \(p\)</span>
+          </div>
+          <canvas id="s1-chart" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+        </div>
+      </div>
+
+      <!-- Visual Drag-and-Drop Puzzle: Chapter 1 -->
+      <div class="card-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono font-bold uppercase text-terracotta">Hands-On Card Sort</div>
+            <h3 class="text-base font-bold text-ink">Drag each card into its matching odds bucket</h3>
+          </div>
+          <button type="button" onclick="resetDragPuzzle('p1')" class="btn-secondary px-3 py-1.5 text-xs font-semibold">Reset Cards</button>
+        </div>
+
+        <div id="p1-deck" class="flex flex-wrap gap-2.5 min-h-[52px] p-3 rounded-xl bg-stone-50 border border-dashed border-stone-300"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div id="p1-tray-low" data-puzzle="p1" data-bin="low" class="drop-tray p-3.5 rounded-xl border-2 border-dashed border-zinc-300 bg-white min-h-[110px] space-y-2">
+            <div class="text-xs font-mono font-bold text-zinc-700">Under 25% Chance (&lt; 0.25)</div>
+          </div>
+          <div id="p1-tray-high" data-puzzle="p1" data-bin="high" class="drop-tray p-3.5 rounded-xl border-2 border-dashed border-zinc-300 bg-white min-h-[110px] space-y-2">
+            <div class="text-xs font-mono font-bold text-zinc-700">25% or Higher (&ge; 0.25)</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="checkDragPuzzle('p1')" class="btn-primary px-4 py-2 text-xs font-semibold">Check My Cards</button>
+          <span id="p1-feedback" class="text-xs font-medium text-muted">Drag every card into one of the two trays above.</span>
+        </div>
+      </div>
+
+      <!-- Intuition Reveal -->
+      <div class="card-surface p-4 bg-stone-50/70">
+        <button type="button" onclick="toggleReveal('s1-reveal')" class="text-xs font-bold uppercase tracking-wider text-ink flex items-center gap-2">
+          <span>Why does a short streak fool us?</span>
+          <span class="text-terracotta">+</span>
+        </button>
+        <div id="s1-reveal" class="hidden mt-2 text-xs sm:text-sm text-muted leading-relaxed">
+          Small samples bounce wildly—rolling three 6s in a row happens in \(\left(\frac{1}{6}\right)^3 \approx 0.46\%\) of triples, and across dozens of rolls you will spot streaks just by chance. Over thousands of rolls, lucky and unlucky streaks balance out toward \(p\).
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 2: COMBINATORICS & BIRTHDAY MATCHING                        -->
+    <!-- =================================================================== -->
+    <section id="sec-2" class="scroll-mt-28 space-y-6">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 02 · Counting Paths &amp; Pairs</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Counting how many ways luck can line up.</h2>
+        <p class="text-sm sm:text-base text-muted max-w-3xl">
+          Sometimes you do not care about one single path—you care how many paths exist, or how fast pair comparisons multiply inside a crowd.
+        </p>
+      </div>
+
+      <div class="card-surface p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button id="s2-tab-pascal" role="tab" aria-selected="true" type="button" onclick="switchS2Tab('pascal')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
+            Pascal&rsquo;s Coin Paths
+          </button>
+          <button id="s2-tab-birthday" role="tab" aria-selected="false" type="button" onclick="switchS2Tab('birthday')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
+            Birthday Match Lab
+          </button>
+        </div>
+
+        <!-- Pascal Panel -->
+        <div id="s2-panel-pascal" class="panel-anim space-y-4">
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed space-y-1">
+            <div class="font-semibold text-ink">Why do this &amp; what to do:</div>
+            <div>Each number in Pascal&rsquo;s Triangle counts how many flip orders give \(k\) heads in \(n\) flips. Drag <strong>Coin Flips \(n\)</strong> and <strong>Exact Heads \(k\)</strong> to see how many sequences match out of \(2^n\).</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="text-xs font-medium text-ink">
+              Coin Flips \(n\): <span id="s2-n-val" class="font-mono font-bold text-terracotta">5</span>
+              <input id="s2-n-slider" type="range" min="1" max="10" value="5" oninput="updatePascalLab()" class="ml-2 align-middle" />
+            </label>
+            <label class="text-xs font-medium text-ink">
+              Exact Heads \(k\): <span id="s2-k-val" class="font-mono font-bold text-cobalt">3</span>
+              <input id="s2-k-slider" type="range" min="0" max="5" value="3" oninput="updatePascalLab()" class="ml-2 align-middle" />
+            </label>
+            <div id="s2-pascal-summary" class="text-xs font-mono bg-stone-100 px-3 py-1.5 rounded-lg text-ink"></div>
+          </div>
+
+          <div id="s2-pascal-grid" class="overflow-x-auto py-2 space-y-1.5"></div>
+        </div>
+
+        <!-- Birthday Panel -->
+        <div id="s2-panel-birthday" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed space-y-1">
+              <div class="font-semibold text-ink">Why do this &amp; what to do (and why 2,000 rooms?):</div>
+              <div>People guess it takes ~183 people to hit a 50% birthday match because they check matches against <em>one person</em>. Checking <em>any two people</em> tests every pair at once. Slide the room size and click <strong>Simulate 2,000 Rooms</strong>—one room is noisy, while 2,000 rooms show the true odds clearly.</div>
+            </div>
+
+            <label class="block text-xs font-medium text-ink">
+              People in the room: <span id="s2-bday-n" class="font-mono font-bold text-terracotta">23</span>
+              <input id="s2-bday-slider" type="range" min="2" max="365" value="23" oninput="updateBirthdayLab()" class="w-full mt-1" />
+            </label>
+
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1 text-xs">
+              <div>Exact match probability: <span id="s2-bday-theo" class="font-mono font-bold text-teal">0.507</span></div>
+              <div>Simulated (2,000 rooms): <span id="s2-bday-sim" class="font-mono font-bold text-terracotta">0.507</span></div>
+            </div>
+
+            <div id="s2-bday-calc-steps" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-ink space-y-1.5 leading-relaxed"></div>
+
+            <button type="button" onclick="updateBirthdayLab(true)" class="btn-primary px-4 py-2 text-xs font-semibold">
+              Simulate 2,000 Rooms
+            </button>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-mono font-semibold text-ink">Match Chance vs. Room Size (2 to 365 People)</span>
+              <span class="text-[11px] font-mono text-teal">Dashed = 50% (0.50)</span>
+            </div>
+            <canvas id="s2-bday-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Drag-and-Drop Puzzle: Chapter 2 -->
+      <div class="card-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono font-bold uppercase text-terracotta">Hands-On Card Sort</div>
+            <h3 class="text-base font-bold text-ink">Drag each card into Order Matters or Order Doesn&rsquo;t Matter</h3>
+          </div>
+          <button type="button" onclick="resetDragPuzzle('p2')" class="btn-secondary px-3 py-1.5 text-xs font-semibold">Reset Cards</button>
+        </div>
+
+        <div id="p2-deck" class="flex flex-wrap gap-2.5 min-h-[52px] p-3 rounded-xl bg-stone-50 border border-dashed border-stone-300"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div id="p2-tray-order" data-puzzle="p2" data-bin="order" class="drop-tray p-3.5 rounded-xl border-2 border-dashed border-zinc-300 bg-white min-h-[110px] space-y-2">
+            <div class="text-xs font-mono font-bold text-zinc-700">Order Matters (Arrangement)</div>
+          </div>
+          <div id="p2-tray-noorder" data-puzzle="p2" data-bin="noorder" class="drop-tray p-3.5 rounded-xl border-2 border-dashed border-zinc-300 bg-white min-h-[110px] space-y-2">
+            <div class="text-xs font-mono font-bold text-zinc-700">Order Doesn&rsquo;t Matter (Group/Pair)</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="checkDragPuzzle('p2')" class="btn-primary px-4 py-2 text-xs font-semibold">Check My Cards</button>
+          <span id="p2-feedback" class="text-xs font-medium text-muted">Drag every card into its matching bin.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 3: OVERLAP, INDEPENDENCE & REPLACEMENT                      -->
+    <!-- =================================================================== -->
+    <section id="sec-3" class="scroll-mt-28 space-y-6">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 03 · Overlap &amp; Changing Odds</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">When events overlap—or change the bowl after a draw.</h2>
+        <p class="text-sm sm:text-base text-muted max-w-3xl">
+          Adding two chances together double-counts their overlap. Taking a marble out without putting it back shifts what is left for the next pick.
+        </p>
+      </div>
+
+      <div class="card-surface p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button id="s3-tab-venn" role="tab" aria-selected="true" type="button" onclick="switchS3Tab('venn')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
+            Venn Overlap Lab
+          </button>
+          <button id="s3-tab-urn" role="tab" aria-selected="false" type="button" onclick="switchS3Tab('urn')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
+            Draw 2 Urn Lab
+          </button>
+        </div>
+
+        <!-- Venn Panel -->
+        <div id="s3-panel-venn" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3.5">
+            <label class="block text-xs font-medium text-ink">
+              \(P(A)\): <span id="s3-pa-val" class="font-mono font-bold text-terracotta">0.50</span>
+              <input id="venn-pa" type="range" min="0.10" max="0.85" step="0.05" value="0.50" oninput="updateVenn()" class="w-full mt-1" />
+            </label>
+            <label class="block text-xs font-medium text-ink">
+              \(P(B)\): <span id="s3-pb-val" class="font-mono font-bold text-cobalt">0.40</span>
+              <input id="venn-pb" type="range" min="0.10" max="0.85" step="0.05" value="0.40" oninput="updateVenn()" class="w-full mt-1" />
+            </label>
+            <label class="block text-xs font-medium text-ink">
+              Overlap \(P(A \cap B)\): <span id="s3-pab-val" class="font-mono font-bold text-teal">0.15</span>
+              <input id="venn-pab" type="range" min="0.00" max="0.40" step="0.05" value="0.15" oninput="updateVenn()" class="w-full mt-1" />
+            </label>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
+              Union \(P(A \cup B) = P(A) + P(B) - P(A \cap B) = \) <span id="venn-union" class="font-mono font-bold text-ink">0.75</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <canvas id="venn-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+          </div>
+        </div>
+
+        <!-- Urn Draw 2 Panel -->
+        <div id="s3-panel-urn" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed">
+              An urn holds <strong>4 Gold</strong> and <strong>6 Silver</strong> marbles (10 total). Here, a <strong>favorable</strong> outcome means drawing <strong>two Gold marbles</strong> in two picks.
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="runUrnSim('without', 2000)" class="btn-primary px-3.5 py-2 text-xs font-semibold">
+                Without Replacement (2,000)
+              </button>
+              <button type="button" onclick="runUrnSim('with', 2000)" class="btn-secondary px-3.5 py-2 text-xs font-semibold">
+                With Replacement (2,000)
+              </button>
+            </div>
+            <div id="s3-urn-result" class="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono text-ink">
+              Exact without replacement: \(\frac{4}{10}\times\frac{3}{9} = 0.1333\). With replacement: \(\frac{4}{10}\times\frac{4}{10} = 0.1600\).
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <canvas id="s3-urn-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 4: BAYES' RULE & MONTY HALL                                 -->
+    <!-- =================================================================== -->
+    <section id="sec-4" class="scroll-mt-28 space-y-6">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 04 · Updating Beliefs</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">A positive test or an open goat door changes the picture.</h2>
+        <p class="text-sm sm:text-base text-muted max-w-3xl">
+          When a condition is rare, false alarms from the healthy crowd can outnumber true hits. And when a host reveals a goat, the odds do not split 50/50.
+        </p>
+      </div>
+
+      <div class="card-surface p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button id="s4-tab-bayes" role="tab" aria-selected="true" type="button" onclick="switchS4Tab('bayes')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
+            1,000-Person Bayes Grid
+          </button>
+          <button id="s4-tab-monty" role="tab" aria-selected="false" type="button" onclick="switchS4Tab('monty')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
+            Monty Hall Door Lab
+          </button>
+        </div>
+
+        <!-- Bayes Grid Panel -->
+        <div id="s4-panel-bayes" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3.5">
+            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed space-y-1.5">
+              <div><strong class="text-ink">Try this:</strong> Drag the <strong>Base Rate</strong> down toward 1–5% while leaving <strong>Sensitivity</strong> high (90%+), then compare the teal dots (true cases) against the terracotta dots (false alarms).</div>
+              <div><strong class="text-ink">Why it matters:</strong> Medical screenings, fraud alerts, and spam filters often flag far more innocent cases than real ones whenever the target event is rare—so a single alert rarely tells the whole story on its own.</div>
+            </div>
+
+            <label class="block text-xs font-medium text-ink">
+              Base Rate (Prevalence): <span id="s4-prev-val" class="font-mono font-bold text-terracotta">5%</span>
+              <input id="s4-prev-slider" type="range" min="1" max="50" value="5" oninput="updateBayesGrid()" class="w-full mt-1" />
+            </label>
+            <label class="block text-xs font-medium text-ink">
+              True Positive Rate (Sensitivity): <span id="s4-sens-val" class="font-mono font-bold text-teal">90%</span>
+              <input id="s4-sens-slider" type="range" min="50" max="100" value="90" oninput="updateBayesGrid()" class="w-full mt-1" />
+            </label>
+            <label class="block text-xs font-medium text-ink">
+              False Positive Rate: <span id="s4-fpr-val" class="font-mono font-bold text-cobalt">10%</span>
+              <input id="s4-fpr-slider" type="range" min="1" max="40" value="10" oninput="updateBayesGrid()" class="w-full mt-1" />
+            </label>
+            <div id="s4-bayes-summary" class="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs text-ink leading-relaxed"></div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <canvas id="s4-bayes-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+          </div>
+        </div>
+
+        <!-- Monty Hall Panel -->
+        <div id="s4-panel-monty" class="hidden panel-anim space-y-4">
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed space-y-1 max-w-2xl">
+            <div><strong class="text-ink">Try this:</strong> Choose a door, watch the host eliminate an empty one, and decide whether to hold firm or trade. Run 500 automated rounds of each tactic to compare win rates.</div>
+            <div><strong class="text-ink">Why it matters:</strong> New information is not always neutral—when someone filters out bad options on purpose, sticking to a first guess wastes the signal hidden in what they left behind.</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 max-w-xl">
+            <button id="monty-door-0" type="button" onclick="pickMontyDoor(0)" class="p-4 rounded-xl border-2 border-zinc-300 bg-stone-50 font-mono font-bold text-sm hover:border-terracotta transition">Door 1</button>
+            <button id="monty-door-1" type="button" onclick="pickMontyDoor(1)" class="p-4 rounded-xl border-2 border-zinc-300 bg-stone-50 font-mono font-bold text-sm hover:border-terracotta transition">Door 2</button>
+            <button id="monty-door-2" type="button" onclick="pickMontyDoor(2)" class="p-4 rounded-xl border-2 border-zinc-300 bg-stone-50 font-mono font-bold text-sm hover:border-terracotta transition">Door 3</button>
+          </div>
+          <div id="monty-action-bar" class="flex flex-wrap gap-2"></div>
+          <div id="monty-status" class="text-xs font-medium text-ink">Pick a door to begin.</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="simMonty(500, true)" class="btn-primary px-3.5 py-2 text-xs font-semibold">Sim 500 Switch</button>
+            <button type="button" onclick="simMonty(500, false)" class="btn-secondary px-3.5 py-2 text-xs font-semibold">Sim 500 Stay</button>
+            <button type="button" onclick="resetMontyGame()" class="btn-secondary px-3.5 py-2 text-xs font-semibold">New Round</button>
+            <span id="monty-stats" class="text-xs font-mono text-muted ml-2"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Drag-and-Drop Puzzle: Chapter 4 -->
+      <div class="card-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono font-bold uppercase text-terracotta">Hands-On Card Sort</div>
+            <h3 class="text-base font-bold text-ink">Drag each card into Prior/Base Rate or Evidence/Update</h3>
+          </div>
+          <button type="button" onclick="resetDragPuzzle('p4')" class="btn-secondary px-3 py-1.5 text-xs font-semibold">Reset Cards</button>
+        </div>
+
+        <div id="p4-deck" class="flex flex-wrap gap-2.5 min-h-[52px] p-3 rounded-xl bg-stone-50 border border-dashed border-stone-300"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div id="p4-tray-prior" data-puzzle="p4" data-bin="prior" class="drop-tray p-3.5 rounded-xl border-2 border-dashed border-zinc-300 bg-white min-h-[110px] space-y-2">
+            <div class="text-xs font-mono font-bold text-zinc-700">Starting Odds / Base Rate</div>
+          </div>
+          <div id="p4-tray-evidence" data-puzzle="p4" data-bin="evidence" class="drop-tray p-3.5 rounded-xl border-2 border-dashed border-zinc-300 bg-white min-h-[110px] space-y-2">
+            <div class="text-xs font-mono font-bold text-zinc-700">New Clue / Test Result</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="checkDragPuzzle('p4')" class="btn-primary px-4 py-2 text-xs font-semibold">Check My Cards</button>
+          <span id="p4-feedback" class="text-xs font-medium text-muted">Drag every card into its matching bin.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 5: EXPECTED VALUE & BINOMIAL                                -->
+    <!-- =================================================================== -->
+    <section id="sec-5" class="scroll-mt-28 space-y-6">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 05 · Average Payoff &amp; Spread</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">A game can win rarely and still pay off—or lose slowly every time.</h2>
+        <p class="text-sm sm:text-base text-muted max-w-3xl">
+          Expected value weights every outcome by how often it happens. The binomial distribution shows how many hits you can expect across repeated tries.
+        </p>
+      </div>
+
+      <div class="card-surface p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button id="s5-tab-ev" role="tab" aria-selected="true" type="button" onclick="switchS5Tab('ev')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
+            Expected Value Lab
+          </button>
+          <button id="s5-tab-binom" role="tab" aria-selected="false" type="button" onclick="switchS5Tab('binom')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition">
+            Binomial Hit Counts
+          </button>
+        </div>
+
+        <!-- Expected Value Panel -->
+        <div id="s5-panel-ev" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <label class="block text-xs font-medium text-ink">
+              Win Probability \(p\): <span id="ev-win-p-label" class="font-mono font-bold text-terracotta">0.20</span>
+              <input id="ev-win-p" type="range" min="0.05" max="0.90" step="0.05" value="0.20" oninput="updateEVUI()" class="w-full mt-1" />
+            </label>
+            <label class="block text-xs font-medium text-ink">
+              Win Payout: <span id="ev-payout-label" class="font-mono font-bold text-teal">$4.00</span>
+              <input id="ev-payout" type="range" min="1" max="15" step="0.5" value="4" oninput="updateEVUI()" class="w-full mt-1" />
+            </label>
+            <label class="block text-xs font-medium text-ink">
+              Ticket Cost: <span id="ev-cost-label" class="font-mono font-bold text-cobalt">$1.00</span>
+              <input id="ev-cost" type="range" min="0.5" max="5" step="0.5" value="1" oninput="updateEVUI()" class="w-full mt-1" />
+            </label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+                <div class="text-muted">True EV / Play</div>
+                <div id="ev-theo" class="font-mono font-bold text-base text-teal">-$0.20</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+                <div class="text-muted">Simulated Avg</div>
+                <div id="ev-obs" class="font-mono font-bold text-base text-terracotta">-$0.20</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="runEVSim(500)" class="btn-primary px-3.5 py-2 text-xs font-semibold">Play 500 Times</button>
+              <button type="button" onclick="runEVSim(3000)" class="btn-secondary px-3.5 py-2 text-xs font-semibold">Play 3,000 Times</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <canvas id="ev-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+          </div>
+        </div>
+
+        <!-- Binomial Panel -->
+        <div id="s5-panel-binom" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3.5">
+            <label class="block text-xs font-medium text-ink">
+              Trials \(n\): <span id="binom-n-label" class="font-mono font-bold text-terracotta">20</span>
+              <input id="binom-n" type="range" min="5" max="50" step="1" value="20" oninput="updateBinomialChart()" class="w-full mt-1" />
+            </label>
+            <label class="block text-xs font-medium text-ink">
+              Hit Chance \(p\): <span id="binom-p-label" class="font-mono font-bold text-teal">0.40</span>
+              <input id="binom-p" type="range" min="0.05" max="0.95" step="0.05" value="0.40" oninput="updateBinomialChart()" class="w-full mt-1" />
+            </label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+                <div class="text-muted">Mean \(np\)</div>
+                <div id="binom-mean" class="font-mono font-bold text-base text-ink">8.00</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+                <div class="text-muted">Std Dev \(\sqrt{np(1-p)}\)</div>
+                <div id="binom-sd" class="font-mono font-bold text-base text-teal">2.19</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <canvas id="binom-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 6: DISTRIBUTION SHAPES & SAMPLE AVERAGES                    -->
+    <!-- =================================================================== -->
+    <section id="sec-6" class="scroll-mt-28 space-y-6">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 06 · Shapes &amp; Averages</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Lopsided data turns smooth when you average enough draws.</h2>
+        <p class="text-sm sm:text-base text-muted max-w-3xl">
+          Single draws can be flat, skewed, or U-shaped. Average groups of \(n\) draws together and watch the bell shape emerge.
+        </p>
+      </div>
+
+      <div class="card-surface p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-3.5">
+          <label class="block text-xs font-medium text-ink">
+            Starting Shape
+            <select id="clt-pop" onchange="runCLTSim()" class="mt-1 w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-medium text-ink">
+              <option value="uniform">Flat (Uniform 0..1)</option>
+              <option value="skewed">Right-Skewed (Mostly small, rare big spikes)</option>
+              <option value="bimodal">Two-Peak (Mostly 0 or 1)</option>
+            </select>
+          </label>
+          <label class="block text-xs font-medium text-ink">
+            Draws per Average \(n\): <span id="clt-n-label" class="font-mono font-bold text-terracotta">10</span>
+            <input id="clt-n" type="range" min="1" max="40" step="1" value="10" oninput="runCLTSim()" class="w-full mt-1" />
+          </label>
+          <div class="flex gap-2">
+            <button type="button" onclick="runCLTSim()" class="btn-primary px-4 py-2 text-xs font-semibold">Draw 1,000 Averages</button>
+          </div>
+          <div id="clt-stats" class="text-xs font-mono text-muted"></div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <canvas id="clt-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 7: MONTE CARLO PI                                           -->
+    <!-- =================================================================== -->
+    <section id="sec-7" class="scroll-mt-28 space-y-6">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 07 · Geometry by Random Darts</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Estimating \(\pi\) by throwing blind darts at a square.</h2>
+        <p class="text-sm sm:text-base text-muted max-w-3xl">
+          A quarter-circle inside a \(1\times 1\) square covers \(\frac{\pi}{4}\) of the area. Toss random points and multiply the inside ratio by \(4\).
+        </p>
+      </div>
+
+      <div class="card-surface p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="text-xs text-muted">Darts Thrown</div>
+              <div id="mc-count" class="font-mono font-bold text-lg text-ink">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="text-xs text-muted">Estimated \(\pi\)</div>
+              <div id="mc-est" class="font-mono font-bold text-lg text-teal">0.0000</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="dropMCDarts(200)" class="btn-primary px-3.5 py-2 text-xs font-semibold">+200 Darts</button>
+            <button type="button" onclick="dropMCDarts(1500)" class="btn-secondary px-3.5 py-2 text-xs font-semibold">+1,500 Darts</button>
+            <button type="button" onclick="resetMCDarts()" class="btn-secondary px-3.5 py-2 text-xs font-semibold">Clear</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <canvas id="mc-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 8: MARKOV WEATHER CHAIN                                     -->
+    <!-- =================================================================== -->
+    <section id="sec-8" class="scroll-mt-28 space-y-6">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">Chapter 08 · Step-by-Step Chains</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Tomorrow depends on today—not last week.</h2>
+        <p class="text-sm sm:text-base text-muted max-w-3xl">
+          In a Markov chain, today&rsquo;s state sets the odds for tomorrow. Watch the weather hop from day to day and settle into a steady rhythm.
+        </p>
+      </div>
+
+      <div class="card-surface p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-3.5">
+          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1">
+            <div class="font-semibold text-ink">Transition Rules:</div>
+            <div>Sunny day &rarr; <strong>75% Sunny</strong>, 25% Rainy</div>
+            <div>Rainy day &rarr; <strong>45% Sunny</strong>, 55% Rainy</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="stepMarkovDays(1)" class="btn-primary px-3.5 py-2 text-xs font-semibold">+1 Day</button>
+            <button type="button" onclick="stepMarkovDays(10)" class="btn-secondary px-3.5 py-2 text-xs font-semibold">+10 Days</button>
+            <button type="button" onclick="resetMarkov()" class="btn-secondary px-3.5 py-2 text-xs font-semibold">Reset</button>
+          </div>
+          <div id="markov-summary" class="text-xs font-mono text-ink"></div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <canvas id="markov-canvas" class="w-full h-64 rounded-xl border border-stone-200 bg-white"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white/70 mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <span>ChanceCraft is part of <a href="https://unboringstem.pages.dev/" class="font-semibold text-ink hover:text-terracotta underline-offset-2 hover:underline">UnboringSTEM</a>: hands-on probability simulations &amp; visual intuition.</span>
+      <a href="#top" class="font-semibold text-ink hover:text-terracotta transition">Back to Top</a>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // SHARED HELPERS & CANVAS / MATH UTILITIES
+    // =========================================================================
+    if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+        const radius = Math.max(0, Math.min(r || 0, Math.abs(w) / 2, Math.abs(h) / 2));
+        this.beginPath();
+        this.moveTo(x + radius, y);
+        this.lineTo(x + w - radius, y);
+        this.quadraticCurveTo(x + w, y, x + w, y + radius);
+        this.lineTo(x + w, y + h - radius);
+        this.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        this.lineTo(x + radius, y + h);
+        this.quadraticCurveTo(x, y + h, x, y + h - radius);
+        this.lineTo(x, y + radius);
+        this.quadraticCurveTo(x, y, x + radius, y);
+        this.closePath();
+        return this;
+      };
+    }
+
+    function setupHiDPICanvas(canvas, fallbackW = 480, fallbackH = 256) {
+      if (!canvas) return { ctx: null, width: 0, height: 0 };
+      const rect = canvas.getBoundingClientRect();
+      let width = rect.width;
+      let height = rect.height;
+
+      if (width < 10 && canvas.parentElement) {
+        const pRect = canvas.parentElement.getBoundingClientRect();
+        if (pRect.width > 20) width = pRect.width;
+      }
+      if (height < 10) {
+        const hClass = Array.from(canvas.classList).find((c) => c.startsWith('h-'));
+        if (hClass === 'h-24') height = 96;
+        else if (hClass === 'h-64') height = 256;
+        else height = fallbackH;
+      }
+      if (width < 10) width = fallbackW;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      return { ctx, width, height };
+    }
+
+    function renderMath(targetEl) {
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(targetEl || document.body, {
+            delimiters: [
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true },
+            ],
+            throwOnError: false,
+          });
+        } catch (_err) {
+          // Ignore transient KaTeX parse errors while typing/rendering
+        }
+      }
+    }
+
+    let currentMathDepth = 'intuition';
+    function setMathDepth(depth) {
+      currentMathDepth = depth;
+      ['intuition', 'standard', 'proof'].forEach((d) => {
+        const btn = document.getElementById(`math-btn-${d}`);
+        if (!btn) return;
+        const active = d === depth;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-white transition'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-700 hover:bg-zinc-300 transition';
+      });
+      updateS1PFormula();
+      updateBirthdayLab(false);
+      renderMath(document.body);
+    }
+
+    const exploredStages = new Set(['1']);
+    function markStageExplored(stageId) {
+      exploredStages.add(String(stageId));
+      const link = document.querySelector(`.nav-stage-link[data-stage="${stageId}"]`);
+      if (link) link.classList.add('is-explored');
+    }
+
+    function setActiveNavStage(stageId) {
+      markStageExplored(stageId);
+      document.querySelectorAll('.nav-stage-link').forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('data-stage') === String(stageId));
+      });
+    }
+
+    function initScrollSpy() {
+      const sections = Array.from(document.querySelectorAll('section[id^="sec-"]'));
+      if (!sections.length || typeof IntersectionObserver === 'undefined') return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const num = entry.target.id.replace('sec-', '');
+              setActiveNavStage(num);
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -55% 0px', threshold: 0.05 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    function toggleReveal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // HERO 3D COIN & DIE STAGE (THREE.JS)
+    // =========================================================================
+    let heroScene, heroCamera, heroRenderer, heroCoin, heroDie;
+    let heroVel = { coinRotX: 0.012, coinRotY: 0.018, dieRotX: 0.015, dieRotY: 0.012, jumpY: 0, vy: 0 };
+    let heroDrag = { active: false, lastX: 0, lastY: 0 };
+
+    function makeCoinFaceTexture(label) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(96, 84, 16, 128, 128, 124);
+      grad.addColorStop(0, '#FEF3C7');
+      grad.addColorStop(0.55, '#F59E0B');
+      grad.addColorStop(1, '#92400E');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 256, 256);
+
+      g.strokeStyle = '#78350F';
+      g.lineWidth = 10;
+      g.beginPath();
+      g.arc(128, 128, 108, 0, Math.PI * 2);
+      g.stroke();
+
+      g.fillStyle = '#451A03';
+      g.font = 'bold 104px "JetBrains Mono", monospace';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(label, 128, 134);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function makeDieFaceTexture(pipsCount) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#FAFAF9';
+      g.fillRect(0, 0, 256, 256);
+
+      g.strokeStyle = '#D6D3D1';
+      g.lineWidth = 12;
+      g.strokeRect(6, 6, 244, 244);
+
+      const map = {
+        1: [[0.5, 0.5]],
+        2: [[0.28, 0.28], [0.72, 0.72]],
+        3: [[0.28, 0.28], [0.5, 0.5], [0.72, 0.72]],
+        4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]],
+        5: [[0.28, 0.28], [0.72, 0.28], [0.5, 0.5], [0.28, 0.72], [0.72, 0.72]],
+        6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]],
+      };
+      g.fillStyle = pipsCount === 6 || pipsCount === 1 ? '#C2410C' : '#18181B';
+      (map[pipsCount] || map[1]).forEach(([px, py]) => {
+        g.beginPath();
+        g.arc(px * 256, py * 256, 22, 0, Math.PI * 2);
+        g.fill();
+      });
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function initHero3D() {
+      const container = document.getElementById('hero-3d-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = Math.max(220, container.clientWidth || 400);
+      const height = Math.max(180, container.clientHeight || 256);
+
+      heroScene = new THREE.Scene();
+      heroCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      heroCamera.position.set(0, 1.4, 5.2);
+      heroCamera.lookAt(0, 0, 0);
+
+      heroRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      heroRenderer.setSize(width, height);
+      heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = '';
+      container.appendChild(heroRenderer.domElement);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+      heroScene.add(ambient);
+      const dirLight = new THREE.DirectionalLight(0xfff7ed, 0.95);
+      dirLight.position.set(3, 5, 4);
+      heroScene.add(dirLight);
+
+      // Coin with H / T face textures
+      const coinGeo = new THREE.CylinderGeometry(0.85, 0.85, 0.15, 40);
+      coinGeo.rotateX(Math.PI / 2);
+      const edgeMat = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.6, roughness: 0.3 });
+      const headsMat = new THREE.MeshStandardMaterial({ map: makeCoinFaceTexture('H'), metalness: 0.35, roughness: 0.3 });
+      const tailsMat = new THREE.MeshStandardMaterial({ map: makeCoinFaceTexture('T'), metalness: 0.35, roughness: 0.3 });
+      heroCoin = new THREE.Mesh(coinGeo, [edgeMat, headsMat, tailsMat]);
+      heroCoin.position.set(-1.15, 0, 0);
+      heroScene.add(heroCoin);
+
+      // Die with 1..6 pip face textures
+      const dieGeo = new THREE.BoxGeometry(1.15, 1.15, 1.15);
+      const dieMats = [1, 6, 2, 5, 3, 4].map(
+        (n) => new THREE.MeshStandardMaterial({ map: makeDieFaceTexture(n), roughness: 0.32, metalness: 0.05 })
+      );
+      heroDie = new THREE.Mesh(dieGeo, dieMats);
+      heroDie.position.set(1.15, 0, 0);
+      heroScene.add(heroDie);
+
+      const dom = heroRenderer.domElement;
+      dom.addEventListener('mousedown', (e) => {
+        heroDrag.active = true;
+        heroDrag.lastX = e.clientX;
+        heroDrag.lastY = e.clientY;
+      });
+      window.addEventListener('mouseup', () => {
+        heroDrag.active = false;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!heroDrag.active) return;
+        const dx = e.clientX - heroDrag.lastX;
+        const dy = e.clientY - heroDrag.lastY;
+        heroDrag.lastX = e.clientX;
+        heroDrag.lastY = e.clientY;
+        if (heroCoin) {
+          heroCoin.rotation.y += dx * 0.012;
+          heroCoin.rotation.x += dy * 0.012;
+        }
+        if (heroDie) {
+          heroDie.rotation.y += dx * 0.012;
+          heroDie.rotation.x += dy * 0.012;
+        }
+      });
+
+      dom.addEventListener('touchstart', (e) => {
+        if (!e.touches.length) return;
+        heroDrag.active = true;
+        heroDrag.lastX = e.touches[0].clientX;
+        heroDrag.lastY = e.touches[0].clientY;
+      }, { passive: true });
+      dom.addEventListener('touchmove', (e) => {
+        if (!heroDrag.active || !e.touches.length) return;
+        const dx = e.touches[0].clientX - heroDrag.lastX;
+        const dy = e.touches[0].clientY - heroDrag.lastY;
+        heroDrag.lastX = e.touches[0].clientX;
+        heroDrag.lastY = e.touches[0].clientY;
+        if (heroCoin) {
+          heroCoin.rotation.y += dx * 0.014;
+          heroCoin.rotation.x += dy * 0.014;
+        }
+        if (heroDie) {
+          heroDie.rotation.y += dx * 0.014;
+          heroDie.rotation.x += dy * 0.014;
+        }
+      }, { passive: true });
+      dom.addEventListener('touchend', () => {
+        heroDrag.active = false;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!heroRenderer || !heroCamera || !container) return;
+        const w = Math.max(220, container.clientWidth || 400);
+        const h = Math.max(180, container.clientHeight || 256);
+        heroCamera.aspect = w / h;
+        heroCamera.updateProjectionMatrix();
+        heroRenderer.setSize(w, h);
+      });
+
+      function animateHero3D() {
+        requestAnimationFrame(animateHero3D);
+        if (!heroRenderer || !heroScene || !heroCamera) return;
+
+        if (!heroDrag.active) {
+          if (heroCoin) {
+            heroCoin.rotation.x += heroVel.coinRotX;
+            heroCoin.rotation.y += heroVel.coinRotY;
+          }
+          if (heroDie) {
+            heroDie.rotation.x += heroVel.dieRotX;
+            heroDie.rotation.y += heroVel.dieRotY;
+          }
+        }
+
+        if (heroVel.jumpY > 0 || heroVel.vy !== 0) {
+          heroVel.jumpY += heroVel.vy;
+          heroVel.vy -= 0.012;
+          if (heroVel.jumpY <= 0) {
+            heroVel.jumpY = 0;
+            heroVel.vy = 0;
+          }
+        }
+
+        if (heroCoin) heroCoin.position.y = heroVel.jumpY;
+        if (heroDie) heroDie.position.y = heroVel.jumpY * 0.85;
+
+        heroRenderer.render(heroScene, heroCamera);
+      }
+
+      animateHero3D();
+    }
+
+    function tossHero3D() {
+      heroVel.vy = 0.14;
+      heroVel.jumpY = 0.02;
+      heroVel.coinRotX = 0.24;
+      heroVel.coinRotY = 0.19;
+      heroVel.dieRotX = 0.22;
+      heroVel.dieRotY = -0.25;
+      setTimeout(() => {
+        heroVel.coinRotX = 0.012;
+        heroVel.coinRotY = 0.018;
+        heroVel.dieRotX = 0.015;
+        heroVel.dieRotY = 0.012;
+      }, 950);
+    }
+
+    // =========================================================================
+    // CHAPTER 1: COIN, DIE, MYSTERY DIE & LAW OF LARGE NUMBERS
+    // =========================================================================
+    const s1Props = {
+      coin: {
+        name: 'Fair Coin · Hit = Heads',
+        trueP: 0.5,
+        isCoin: true,
+        formula: 'How \\(p\\) is calculated: for a fair coin, \\(\\text{True } p = \\frac{\\text{Heads sides}}{\\text{total sides}} = \\frac{1}{2} = 0.500\\).',
+      },
+      dice: {
+        name: 'Fair Six-Sided Die · Hit = 6',
+        trueP: 1 / 6,
+        isCoin: false,
+        dieLabel: 'Fair Die',
+        formula: 'How \\(p\\) is calculated: for a fair 6-sided die, \\(\\text{True } p = \\frac{\\text{face } 6}{6\\text{ equal faces}} = \\frac{1}{6} \\approx 0.167\\).',
+      },
+      mystery: {
+        name: 'Mystery Weighted Die · Hit = 6',
+        trueP: 0.35,
+        isCoin: false,
+        dieLabel: 'Mystery Die',
+        formula: 'How \\(p\\) is calculated: this weighted die is tuned to land on 6 about \\(35\\%\\) of the time (\\(\\text{True } p = 0.350\\)); watch long-run rolls converge near \\(0.350\\).',
+      },
+    };
+
+    const s1State = {
+      prop: 'coin',
+      trials: 0,
+      hits: 0,
+      history: [],
+      lastCoinHeads: true,
+      lastDieVal: 6,
+    };
+
+    function updateS1PFormula() {
+      const cfg = s1Props[s1State.prop];
+      const el = document.getElementById('s1-p-formula');
+      if (!cfg || !el) return;
+      el.innerHTML = cfg.formula;
+      renderMath(el);
+    }
+
+    function drawCoinCanvas(isHeads, angleScale = 1) {
+      const canvas = document.getElementById('s1-coin-canvas');
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = 96;
+      const height = 96;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const cx = width / 2;
+      const cy = height / 2;
+      const r = 38;
+      const rx = Math.max(5, r * Math.abs(angleScale));
+
+      // Rim shadow
+      ctx.fillStyle = '#78350F';
+      ctx.beginPath();
+      ctx.ellipse(cx + 2, cy + 3, rx, r, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Metallic gold face
+      const grad = ctx.createRadialGradient(cx - rx * 0.35, cy - r * 0.35, 4, cx, cy, r);
+      grad.addColorStop(0, '#FEF3C7');
+      grad.addColorStop(0.55, '#F59E0B');
+      grad.addColorStop(1, '#B45309');
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = '#78350F';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, r, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner coin ring
+      if (Math.abs(angleScale) > 0.3) {
+        ctx.strokeStyle = 'rgba(120, 53, 15, 0.45)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx * 0.8, r * 0.8, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#451A03';
+        ctx.font = 'bold 26px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(isHeads ? 'H' : 'T', cx, cy + 1);
+      }
+    }
+
+    function drawDieCanvas(val, spinOffset = 0) {
+      const canvas = document.getElementById('s1-die-canvas');
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = 96;
+      const height = 96;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const size = 68;
+      const x = (width - size) / 2;
+      const y = (height - size) / 2;
+
+      ctx.save();
+      if (spinOffset !== 0) {
+        ctx.translate(width / 2, height / 2);
+        ctx.rotate(spinOffset);
+        ctx.translate(-width / 2, -height / 2);
+      }
+
+      // Shadow
+      ctx.fillStyle = 'rgba(24, 24, 27, 0.16)';
+      ctx.beginPath();
+      ctx.roundRect(x + 3, y + 4, size, size, 12);
+      ctx.fill();
+
+      // Die body
+      const grad = ctx.createLinearGradient(x, y, x + size, y + size);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(1, '#E7E5E4');
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = '#27272A';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(x, y, size, size, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      // Pips for 1..6
+      const pipMap = {
+        1: [[0.5, 0.5]],
+        2: [[0.28, 0.28], [0.72, 0.72]],
+        3: [[0.28, 0.28], [0.5, 0.5], [0.72, 0.72]],
+        4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]],
+        5: [[0.28, 0.28], [0.72, 0.28], [0.5, 0.5], [0.28, 0.72], [0.72, 0.72]],
+        6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]],
+      };
+      const pips = pipMap[val] || pipMap[6];
+      const dotR = 5.2;
+      ctx.fillStyle = val === 6 || val === 1 ? '#C2410C' : '#18181B';
+
+      pips.forEach(([px, py]) => {
+        ctx.beginPath();
+        ctx.arc(x + px * size, y + py * size, dotR, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.restore();
+    }
+
+    function syncS1PropVisibility() {
+      const cfg = s1Props[s1State.prop];
+      const coinWrap = document.getElementById('s1-coin-wrap');
+      const dieWrap = document.getElementById('s1-die-wrap');
+      const dieLabel = document.getElementById('s1-die-label');
+      const badge = document.getElementById('s1-prop-badge');
+      const theo = document.getElementById('s1-theo');
+
+      if (coinWrap && dieWrap) {
+        if (cfg.isCoin) {
+          coinWrap.classList.remove('hidden');
+          coinWrap.classList.add('flex');
+          dieWrap.classList.add('hidden');
+          dieWrap.classList.remove('flex');
+          drawCoinCanvas(s1State.lastCoinHeads, 1);
+        } else {
+          dieWrap.classList.remove('hidden');
+          dieWrap.classList.add('flex');
+          coinWrap.classList.add('hidden');
+          coinWrap.classList.remove('flex');
+          if (dieLabel) dieLabel.textContent = cfg.dieLabel || 'Die';
+          drawDieCanvas(s1State.lastDieVal, 0);
+        }
+      }
+      if (badge) badge.textContent = cfg.name;
+      if (theo) theo.textContent = cfg.trueP.toFixed(3);
+      updateS1PFormula();
+    }
+
+    function selectS1Prop(propKey) {
+      if (!s1Props[propKey]) return;
+      ['coin', 'dice', 'mystery'].forEach((k) => {
+        const btn = document.getElementById(`choice-${k}`);
+        if (!btn) return;
+        btn.className = k === propKey
+          ? 'card-surface p-4 text-left border-2 border-terracotta transition hover:-translate-y-0.5'
+          : 'card-surface p-4 text-left border border-zinc-200 hover:border-zinc-400 hover:-translate-y-0.5 transition';
+      });
+      s1State.prop = propKey;
+      resetS1Trials();
+    }
+
+    function resetS1Trials() {
+      s1State.trials = 0;
+      s1State.hits = 0;
+      s1State.history = [];
+      syncS1PropVisibility();
+      const trialsEl = document.getElementById('s1-trials');
+      const obsEl = document.getElementById('s1-obs');
+      const lastEl = document.getElementById('s1-last-roll');
+      if (trialsEl) trialsEl.textContent = '0';
+      if (obsEl) obsEl.textContent = '0.000';
+      if (lastEl) lastEl.textContent = 'Ready';
+      drawS1Chart();
+    }
+
+    function updateS1UI(lastLabel) {
+      const trialsEl = document.getElementById('s1-trials');
+      const obsEl = document.getElementById('s1-obs');
+      const lastEl = document.getElementById('s1-last-roll');
+      if (trialsEl) trialsEl.textContent = String(s1State.trials);
+      const share = s1State.trials > 0 ? s1State.hits / s1State.trials : 0;
+      if (obsEl) obsEl.textContent = share.toFixed(3);
+      if (lastEl && lastLabel) lastEl.textContent = lastLabel;
+    }
+
+    function drawS1Chart() {
+      const canvas = document.getElementById('s1-chart');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const padL = 42;
+      const padR = 16;
+      const padT = 18;
+      const padB = 28;
+      const pw = Math.max(10, width - padL - padR);
+      const ph = Math.max(10, height - padT - padB);
+
+      ctx.strokeStyle = '#E4E4E7';
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + ph);
+      ctx.lineTo(padL + pw, padT + ph);
+      ctx.stroke();
+
+      const trueP = s1Props[s1State.prop].trueP;
+      const yTrue = padT + (1 - trueP) * ph;
+      ctx.save();
+      ctx.strokeStyle = '#0F766E';
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padL, yTrue);
+      ctx.lineTo(padL + pw, yTrue);
+      ctx.stroke();
+      ctx.restore();
+
+      const pts = s1State.history;
+      if (pts.length > 0) {
+        ctx.strokeStyle = '#C2410C';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        pts.forEach((val, idx) => {
+          const x = pts.length === 1 ? padL + pw * 0.5 : padL + (idx / (pts.length - 1)) * pw;
+          const y = padT + (1 - val) * ph;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#52525B';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('1.0', padL - 6, padT + 8);
+      ctx.fillText('0.5', padL - 6, padT + ph * 0.5 + 3);
+      ctx.fillText('0.0', padL - 6, padT + ph);
+    }
+
+    let s1AnimTimer = null;
+
+    function animateS1Roll(isCoin, finalHeads, finalDie, onDone) {
+      if (s1AnimTimer) {
+        clearInterval(s1AnimTimer);
+        s1AnimTimer = null;
+      }
+      let frame = 0;
+      const totalFrames = 7;
+      s1AnimTimer = setInterval(() => {
+        frame++;
+        if (isCoin) {
+          const phase = (frame / totalFrames) * Math.PI * 2;
+          const scale = Math.cos(phase);
+          drawCoinCanvas(frame < totalFrames ? frame % 2 === 0 : finalHeads, scale);
+        } else {
+          const previewVal = frame < totalFrames ? ((frame + finalDie) % 6) + 1 : finalDie;
+          drawDieCanvas(previewVal, frame < totalFrames ? (frame % 2 === 0 ? 0.14 : -0.14) : 0);
+        }
+        if (frame >= totalFrames) {
+          clearInterval(s1AnimTimer);
+          s1AnimTimer = null;
+          if (isCoin) drawCoinCanvas(finalHeads, 1);
+          else drawDieCanvas(finalDie, 0);
+          if (typeof onDone === 'function') onDone();
+        }
+      }, 36);
+    }
+
+    function runS1Trials(count) {
+      const cfg = s1Props[s1State.prop];
+      let lastLabel = '';
+      for (let i = 0; i < count; i++) {
+        s1State.trials++;
+        if (cfg.isCoin) {
+          const isHeads = Math.random() < 0.5;
+          s1State.lastCoinHeads = isHeads;
+          if (isHeads) s1State.hits++;
+          lastLabel = isHeads ? 'Heads (Hit)' : 'Tails';
+        } else {
+          const roll = Math.random() < cfg.trueP ? 6 : (Math.floor(Math.random() * 5) + 1);
+          s1State.lastDieVal = roll;
+          if (roll === 6) s1State.hits++;
+          lastLabel = `Rolled ${roll}${roll === 6 ? ' (Hit)' : ''}`;
+        }
+        if (count <= 25 || i % Math.max(1, Math.floor(count / 120)) === 0 || i === count - 1) {
+          s1State.history.push(s1State.hits / s1State.trials);
+        }
+      }
+
+      animateS1Roll(cfg.isCoin, s1State.lastCoinHeads, s1State.lastDieVal, () => {
+        updateS1UI(lastLabel);
+        drawS1Chart();
+        const obsEl = document.getElementById('s1-obs');
+        if (obsEl) {
+          obsEl.classList.remove('stat-pulse');
+          void obsEl.offsetWidth;
+          obsEl.classList.add('stat-pulse');
+        }
+      });
+    }
+
+    // =========================================================================
+    // VISUAL DRAG-AND-DROP PUZZLES (POINTER EVENTS FOR MOUSE + TOUCH)
+    // =========================================================================
+    const puzzleConfigs = {
+      p1: {
+        cards: [
+          { id: 'c1', label: 'Roll a 6 on a fair die (~16.7%)', bin: 'low' },
+          { id: 'c2', label: 'Flip Heads on a fair coin (50%)', bin: 'high' },
+          { id: 'c3', label: 'Draw an Ace from 52 cards (~7.7%)', bin: 'low' },
+          { id: 'c4', label: 'Roll an even number on a die (50%)', bin: 'high' },
+        ],
+      },
+      p2: {
+        cards: [
+          { id: 'd1', label: '1st, 2nd, and 3rd place podium medals', bin: 'order' },
+          { id: 'd2', label: 'Picking 2 teammates for a relay', bin: 'noorder' },
+          { id: 'd3', label: '3-digit locker PIN code', bin: 'order' },
+          { id: 'd4', label: 'Two people sharing a birthday', bin: 'noorder' },
+        ],
+      },
+      p4: {
+        cards: [
+          { id: 'b1', label: 'Only 1% of town has the flu', bin: 'prior' },
+          { id: 'b2', label: 'Home test comes back positive', bin: 'evidence' },
+          { id: 'b3', label: 'Host opens Door 3 to show a goat', bin: 'evidence' },
+          { id: 'b4', label: '1 in 3 chance prize starts behind Door 1', bin: 'prior' },
+        ],
+      },
+    };
+
+    const dragPlacements = { p1: {}, p2: {}, p4: {} };
+
+    function renderDragPuzzle(pid) {
+      const cfg = puzzleConfigs[pid];
+      const deck = document.getElementById(`${pid}-deck`);
+      if (!cfg || !deck) return;
+
+      deck.innerHTML = '';
+      document.querySelectorAll(`.drop-tray[data-puzzle="${pid}"]`).forEach((tray) => {
+        Array.from(tray.querySelectorAll('.draggable-card')).forEach((el) => el.remove());
+      });
+
+      cfg.cards.forEach((card) => {
+        const el = document.createElement('div');
+        el.className = 'draggable-card px-3 py-2 rounded-xl bg-white border border-zinc-300 text-xs font-medium text-ink shadow-xs';
+        el.textContent = card.label;
+        el.dataset.cardId = card.id;
+        el.dataset.puzzle = pid;
+
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          el.classList.add('is-dragging');
+          el.setPointerCapture(e.pointerId);
+
+          const onMove = () => {
+            const rect = el.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            document.querySelectorAll(`.drop-tray[data-puzzle="${pid}"]`).forEach((tray) => {
+              const tRect = tray.getBoundingClientRect();
+              const inside = cx >= tRect.left && cx <= tRect.right && cy >= tRect.top && cy <= tRect.bottom;
+              tray.classList.toggle('is-over', inside);
+            });
+          };
+
+          const onUp = (upEvent) => {
+            el.classList.remove('is-dragging');
+            el.releasePointerCapture(upEvent.pointerId);
+            el.removeEventListener('pointermove', onMove);
+            el.removeEventListener('pointerup', onUp);
+
+            const rect = el.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            let landedTray = null;
+
+            document.querySelectorAll(`.drop-tray[data-puzzle="${pid}"]`).forEach((tray) => {
+              tray.classList.remove('is-over');
+              const tRect = tray.getBoundingClientRect();
+              if (cx >= tRect.left && cx <= tRect.right && cy >= tRect.top && cy <= tRect.bottom) {
+                landedTray = tray;
+              }
+            });
+
+            if (landedTray) {
+              landedTray.appendChild(el);
+              dragPlacements[pid][card.id] = landedTray.dataset.bin;
+            } else {
+              deck.appendChild(el);
+              delete dragPlacements[pid][card.id];
+            }
+            el.classList.remove('card-landed');
+            void el.offsetWidth;
+            el.classList.add('card-landed');
+          };
+
+          el.addEventListener('pointermove', onMove);
+          el.addEventListener('pointerup', onUp);
+        });
+
+        const placedBin = dragPlacements[pid][card.id];
+        if (placedBin) {
+          const targetTray = document.querySelector(`.drop-tray[data-puzzle="${pid}"][data-bin="${placedBin}"]`);
+          if (targetTray) targetTray.appendChild(el);
+          else deck.appendChild(el);
+        } else {
+          deck.appendChild(el);
+        }
+      });
+    }
+
+    function resetDragPuzzle(pid) {
+      dragPlacements[pid] = {};
+      renderDragPuzzle(pid);
+      const fb = document.getElementById(`${pid}-feedback`);
+      if (fb) {
+        fb.textContent = 'Cards reset. Drag each card into its matching bin.';
+        fb.className = 'text-xs font-medium text-muted';
+      }
+    }
+
+    function checkDragPuzzle(pid) {
+      const cfg = puzzleConfigs[pid];
+      const fb = document.getElementById(`${pid}-feedback`);
+      if (!cfg || !fb) return;
+
+      let correct = 0;
+      let placed = 0;
+      cfg.cards.forEach((card) => {
+        const chosen = dragPlacements[pid][card.id];
+        if (chosen) {
+          placed++;
+          if (chosen === card.bin) correct++;
+        }
+      });
+
+      if (placed < cfg.cards.length) {
+        fb.textContent = `Placed ${placed} of ${cfg.cards.length} cards. Move all ${cfg.cards.length} cards first.`;
+        fb.className = 'text-xs font-semibold text-terracotta';
+        return;
+      }
+
+      if (correct === cfg.cards.length) {
+        fb.textContent = `Spot on! All ${cfg.cards.length}/${cfg.cards.length} cards are in the right bin.`;
+        fb.className = 'text-xs font-semibold text-teal';
+      } else {
+        fb.textContent = `You got ${correct} of ${cfg.cards.length} right—adjust the remaining cards and check again.`;
+        fb.className = 'text-xs font-semibold text-terracotta';
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 2: PASCAL'S TRIANGLE & BIRTHDAY PARADOX
+    // =========================================================================
+    let lastBdaySimP = null;
+    let bdaySimTimer = null;
+
+    function triggerPanelAnim(el) {
+      if (!el) return;
+      el.classList.remove('panel-anim');
+      void el.offsetWidth;
+      el.classList.add('panel-anim');
+    }
+
+    function switchS2Tab(tab) {
+      const isPascal = tab === 'pascal';
+      document.getElementById('s2-tab-pascal')?.setAttribute('aria-selected', String(isPascal));
+      document.getElementById('s2-tab-birthday')?.setAttribute('aria-selected', String(!isPascal));
+
+      const pPanel = document.getElementById('s2-panel-pascal');
+      const bPanel = document.getElementById('s2-panel-birthday');
+      if (pPanel) {
+        pPanel.classList.toggle('hidden', !isPascal);
+        if (isPascal) triggerPanelAnim(pPanel);
+      }
+      if (bPanel) {
+        bPanel.classList.toggle('hidden', isPascal);
+        bPanel.classList.toggle('grid', !isPascal);
+        if (!isPascal) {
+          triggerPanelAnim(bPanel);
+          updateBirthdayLab(false);
+        }
+      }
+    }
+
+    function nCr(n, k) {
+      if (k < 0 || k > n) return 0;
+      const r = Math.min(k, n - k);
+      let num = 1;
+      let den = 1;
+      for (let i = 1; i <= r; i++) {
+        num *= n - r + i;
+        den *= i;
+      }
+      return Math.round(num / den);
+    }
+
+    function updatePascalLab() {
+      const nSlider = document.getElementById('s2-n-slider');
+      const kSlider = document.getElementById('s2-k-slider');
+      const nVal = document.getElementById('s2-n-val');
+      const kVal = document.getElementById('s2-k-val');
+      const summary = document.getElementById('s2-pascal-summary');
+      const grid = document.getElementById('s2-pascal-grid');
+      if (!nSlider || !kSlider || !grid) return;
+
+      const n = Number(nSlider.value);
+      kSlider.max = String(n);
+      if (Number(kSlider.value) > n) kSlider.value = String(n);
+      const k = Number(kSlider.value);
+
+      if (nVal) nVal.textContent = String(n);
+      if (kVal) kVal.textContent = String(k);
+
+      const ways = nCr(n, k);
+      const total = Math.pow(2, n);
+      const prob = ways / total;
+
+      if (summary) {
+        summary.textContent = `C(${n}, ${k}) = ${ways} paths out of ${total} (${(prob * 100).toFixed(1)}%)`;
+      }
+
+      grid.innerHTML = '';
+      for (let row = 0; row <= n; row++) {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'flex items-center justify-center gap-1.5 min-w-max mx-auto';
+        for (let col = 0; col <= row; col++) {
+          const val = nCr(row, col);
+          const isTarget = row === n && col === k;
+          const cell = document.createElement('span');
+          cell.className = isTarget
+            ? 'px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-terracotta text-white card-landed'
+            : row === n
+              ? 'px-2 py-1 rounded-lg font-mono text-xs font-semibold bg-amber-50 text-ink border border-amber-200'
+              : 'px-2 py-1 rounded-lg font-mono text-xs bg-stone-100 text-zinc-700';
+          cell.textContent = String(val);
+          rowDiv.appendChild(cell);
+        }
+        grid.appendChild(rowDiv);
+      }
+    }
+
+    function exactBirthdayProb(people) {
+      if (people <= 1) return 0;
+      if (people > 365) return 1;
+      let noMatch = 1;
+      for (let i = 0; i < people; i++) {
+        noMatch *= (365 - i) / 365;
+      }
+      return 1 - noMatch;
+    }
+
+    function drawBirthdayCurve(canvas, activePeople, theoProb) {
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const padL = 40;
+      const padR = 18;
+      const padT = 18;
+      const padB = 30;
+      const pw = Math.max(10, width - padL - padR);
+      const ph = Math.max(10, height - padT - padB);
+
+      ctx.strokeStyle = '#E4E4E7';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + ph);
+      ctx.lineTo(padL + pw, padT + ph);
+      ctx.stroke();
+
+      ctx.fillStyle = '#71717A';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('100%', padL - 5, padT + 7);
+      ctx.fillText('50%', padL - 5, padT + ph * 0.5 + 3);
+      ctx.fillText('0%', padL - 5, padT + ph);
+
+      const y50 = padT + ph * 0.5;
+      ctx.save();
+      ctx.strokeStyle = '#0F766E';
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padL, y50);
+      ctx.lineTo(padL + pw, y50);
+      ctx.stroke();
+      ctx.restore();
+
+      const xFromN = (nVal) => padL + ((nVal - 2) / 363) * pw;
+
+      ctx.strokeStyle = '#18181B';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let nVal = 2; nVal <= 365; nVal++) {
+        const pVal = exactBirthdayProb(nVal);
+        const x = xFromN(nVal);
+        const y = padT + (1 - pVal) * ph;
+        if (nVal === 2) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const ax = xFromN(activePeople);
+      const ay = padT + (1 - theoProb) * ph;
+      ctx.strokeStyle = '#C2410C';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(ax, padT + ph);
+      ctx.stroke();
+
+      ctx.fillStyle = '#C2410C';
+      ctx.beginPath();
+      ctx.arc(ax, ay, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#52525B';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('2', padL, height - 9);
+      ctx.textAlign = 'center';
+      ctx.fillText('23 (~50.7%)', xFromN(23), height - 9);
+      ctx.fillText(`n=${activePeople}`, Math.min(padL + pw - 22, Math.max(padL + 22, ax)), padT - 4);
+      ctx.textAlign = 'right';
+      ctx.fillText('365', padL + pw, height - 9);
+    }
+
+    function updateBirthdayLab(runSim = false) {
+      const slider = document.getElementById('s2-bday-slider');
+      const nEl = document.getElementById('s2-bday-n');
+      const theoEl = document.getElementById('s2-bday-theo');
+      const simEl = document.getElementById('s2-bday-sim');
+      const stepsEl = document.getElementById('s2-bday-calc-steps');
+      const canvas = document.getElementById('s2-bday-canvas');
+      if (!slider) return;
+
+      const people = Math.min(365, Math.max(2, Number(slider.value) || 23));
+      if (nEl) nEl.textContent = String(people);
+
+      const theoP = exactBirthdayProb(people);
+      if (theoEl) theoEl.textContent = theoP.toFixed(3);
+
+      const pairs = (people * (people - 1)) / 2;
+      if (stepsEl) {
+        if (people === 365) {
+          stepsEl.innerHTML = `<div class="font-semibold">At n = 365 people (${pairs.toLocaleString()} pairs):</div><div>No match only happens if all 365 days are distinct (\\(\\approx 1.45 \\times 10^{-99}\\)). Match chance is \\(\\approx 1.000\\) (virtually 100%, not strictly 1; 366 guarantees 1.000).</div>`;
+        } else {
+          const firstTerm = ((365 - (people - 1)) / 365).toFixed(3);
+          stepsEl.innerHTML = `<div class="font-semibold">Math for n = ${people} (${pairs} pairs):</div><div>1) No-match chance: \\(\\frac{365}{365}\\times\\frac{364}{365}\\times\\cdots\\times\\frac{${366 - people}}{365}\\) (last term \\(\\approx ${firstTerm}\\)).</div><div>2) Match chance: \\(1 - P(\\text{no match}) = \\mathbf{${theoP.toFixed(3)}}\\) (${(theoP * 100).toFixed(1)}%).</div>`;
+        }
+        renderMath(stepsEl);
+      }
+
+      if (canvas) {
+        drawBirthdayCurve(canvas, people, theoP);
+      }
+
+      if (bdaySimTimer) {
+        clearInterval(bdaySimTimer);
+        bdaySimTimer = null;
+      }
+
+      if (runSim || lastBdaySimP === null) {
+        let matches = 0;
+        const trials = 2000;
+        for (let t = 0; t < trials; t++) {
+          const seen = new Set();
+          let hit = false;
+          for (let p = 0; p < people; p++) {
+            const b = Math.floor(Math.random() * 365);
+            if (seen.has(b)) {
+              hit = true;
+              break;
+            }
+            seen.add(b);
+          }
+          if (hit) matches++;
+        }
+        const targetP = matches / trials;
+        const startP = lastBdaySimP ?? targetP;
+        let step = 0;
+        const animSteps = 12;
+        bdaySimTimer = setInterval(() => {
+          step++;
+          const eased = 1 - Math.pow(1 - step / animSteps, 3);
+          const curVal = startP + (targetP - startP) * eased;
+          if (simEl) simEl.textContent = curVal.toFixed(3);
+          if (step >= animSteps) {
+            clearInterval(bdaySimTimer);
+            bdaySimTimer = null;
+            lastBdaySimP = targetP;
+            if (simEl) {
+              simEl.textContent = targetP.toFixed(3);
+              simEl.classList.remove('stat-pulse');
+              void simEl.offsetWidth;
+              simEl.classList.add('stat-pulse');
+            }
+          }
+        }, 24);
+      } else if (simEl) {
+        simEl.textContent = lastBdaySimP.toFixed(3);
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 3: VENN OVERLAP & URN DRAW 2
+    // =========================================================================
+    let vennAnimFrame = null;
+    let vennCurrent = { pa: 0.5, pb: 0.4, pab: 0.15 };
+
+    function switchS3Tab(tab) {
+      const isVenn = tab === 'venn';
+      document.getElementById('s3-tab-venn')?.setAttribute('aria-selected', String(isVenn));
+      document.getElementById('s3-tab-urn')?.setAttribute('aria-selected', String(!isVenn));
+
+      const vPanel = document.getElementById('s3-panel-venn');
+      const uPanel = document.getElementById('s3-panel-urn');
+      if (vPanel) {
+        vPanel.classList.toggle('hidden', !isVenn);
+        vPanel.classList.toggle('grid', isVenn);
+        if (isVenn) {
+          triggerPanelAnim(vPanel);
+          updateVenn();
+        }
+      }
+      if (uPanel) {
+        uPanel.classList.toggle('hidden', isVenn);
+        uPanel.classList.toggle('grid', !isVenn);
+        if (!isVenn) {
+          triggerPanelAnim(uPanel);
+          drawUrnChart(0.1333, 0.16);
+        }
+      }
+    }
+
+    function renderVennScene(pa, pb, pab) {
+      const canvas = document.getElementById('venn-canvas');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const boxPad = 14;
+      const bx = boxPad;
+      const by = boxPad;
+      const bw = Math.max(40, width - boxPad * 2);
+      const bh = Math.max(40, height - boxPad * 2);
+
+      ctx.strokeStyle = '#D4D4D8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, 12);
+      ctx.stroke();
+
+      ctx.fillStyle = '#71717A';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('Sample Space S (1.00)', bx + 10, by + 18);
+
+      const maxR = Math.min(bw * 0.24, bh * 0.36);
+      const rA = maxR * Math.sqrt(Math.max(0.05, pa));
+      const rB = maxR * Math.sqrt(Math.max(0.05, pb));
+
+      const minProb = Math.max(0.05, Math.min(pa, pb));
+      const overlapRatio = Math.min(1, pab / minProb);
+      const minCenterDist = Math.abs(rA - rB) + 4;
+      const maxCenterDist = rA + rB + 22;
+      const centerDist = maxCenterDist - overlapRatio * (maxCenterDist - minCenterDist);
+
+      const cy = by + bh * 0.54;
+      const midX = bx + bw * 0.5;
+      const cxA = midX - centerDist * 0.5;
+      const cxB = midX + centerDist * 0.5;
+
+      ctx.fillStyle = 'rgba(194, 65, 12, 0.24)';
+      ctx.strokeStyle = '#C2410C';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cxA, cy, rA, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(29, 78, 216, 0.22)';
+      ctx.strokeStyle = '#1D4ED8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cxB, cy, rB, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      if (pab > 0.001) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cxB, cy, rB, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.fillStyle = 'rgba(15, 118, 110, 0.55)';
+        ctx.beginPath();
+        ctx.arc(cxA, cy, rA, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = '#18181B';
+      ctx.font = 'bold 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`A (${pa.toFixed(2)})`, cxA - rA * 0.25, cy - rA - 8);
+      ctx.fillText(`B (${pb.toFixed(2)})`, cxB + rB * 0.25, cy - rB - 8);
+      if (pab > 0.001) {
+        ctx.fillStyle = '#0F766E';
+        ctx.fillText(`A∩B (${pab.toFixed(2)})`, (cxA + cxB) / 2, cy + 4);
+      }
+    }
+
+    function updateVenn() {
+      const paEl = document.getElementById('venn-pa');
+      const pbEl = document.getElementById('venn-pb');
+      const pabEl = document.getElementById('venn-pab');
+      if (!paEl || !pbEl || !pabEl) return;
+
+      const pa = Number(paEl.value);
+      const pb = Number(pbEl.value);
+      const maxOverlap = Math.min(0.4, pa, pb);
+      if (Number(pabEl.value) > maxOverlap) {
+        pabEl.value = maxOverlap.toFixed(2);
+      }
+      const pab = Number(pabEl.value);
+
+      document.getElementById('s3-pa-val').textContent = pa.toFixed(2);
+      document.getElementById('s3-pb-val').textContent = pb.toFixed(2);
+      document.getElementById('s3-pab-val').textContent = pab.toFixed(2);
+      document.getElementById('venn-union').textContent = Math.min(1, Math.max(0, pa + pb - pab)).toFixed(2);
+
+      if (vennAnimFrame) cancelAnimationFrame(vennAnimFrame);
+      const start = { ...vennCurrent };
+      const target = { pa, pb, pab };
+      const startTime = performance.now();
+      const duration = 180;
+
+      function stepAnim(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        vennCurrent = {
+          pa: start.pa + (target.pa - start.pa) * eased,
+          pb: start.pb + (target.pb - start.pb) * eased,
+          pab: start.pab + (target.pab - start.pab) * eased,
+        };
+        renderVennScene(vennCurrent.pa, vennCurrent.pb, vennCurrent.pab);
+        if (t < 1) vennAnimFrame = requestAnimationFrame(stepAnim);
+        else vennAnimFrame = null;
+      }
+
+      vennAnimFrame = requestAnimationFrame(stepAnim);
+    }
+
+    let lastWithoutSim = (4 / 10) * (3 / 9);
+    let lastWithSim = (4 / 10) * (4 / 10);
+
+    function drawUrnChart(withoutRate, withRate) {
+      const canvas = document.getElementById('s3-urn-canvas');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const padL = 44;
+      const padR = 24;
+      const padT = 24;
+      const padB = 34;
+      const pw = Math.max(10, width - padL - padR);
+      const ph = Math.max(10, height - padT - padB);
+      const maxScale = 0.22;
+
+      ctx.strokeStyle = '#E4E4E7';
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + ph);
+      ctx.lineTo(padL + pw, padT + ph);
+      ctx.stroke();
+
+      const bars = [
+        { label: 'Without Repl. (2 Gold)', val: withoutRate, color: '#C2410C' },
+        { label: 'With Repl. (2 Gold)', val: withRate, color: '#0F766E' },
+      ];
+      const slotW = pw / bars.length;
+      const barW = Math.min(90, slotW * 0.45);
+
+      bars.forEach((b, i) => {
+        const bh = Math.min(1, Math.max(0, b.val / maxScale)) * ph;
+        const x = padL + i * slotW + (slotW - barW) / 2;
+        const y = padT + ph - bh;
+
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, bh, 6);
+        ctx.fill();
+
+        ctx.fillStyle = '#18181B';
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.val.toFixed(4), x + barW / 2, y - 6);
+        ctx.font = '11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(b.label, x + barW / 2, padT + ph + 18);
+      });
+    }
+
+    function runUrnSim(mode, trials) {
+      let twoGold = 0;
+      for (let t = 0; t < trials; t++) {
+        const firstGold = Math.floor(Math.random() * 10) < 4;
+        const secondGold = mode === 'without'
+          ? Math.floor(Math.random() * 9) < (firstGold ? 3 : 4)
+          : Math.floor(Math.random() * 10) < 4;
+        if (firstGold && secondGold) twoGold++;
+      }
+      const rate = twoGold / trials;
+      if (mode === 'without') lastWithoutSim = rate;
+      else lastWithSim = rate;
+
+      drawUrnChart(lastWithoutSim, lastWithSim);
+      const resEl = document.getElementById('s3-urn-result');
+      if (resEl) {
+        const modeLabel = mode === 'without' ? 'Without Replacement' : 'With Replacement';
+        const exactVal = mode === 'without' ? (12 / 90).toFixed(4) : (16 / 100).toFixed(4);
+        resEl.textContent = `${modeLabel} (${trials.toLocaleString()} draws): two Gold marbles occurred ${twoGold} times (${rate.toFixed(4)}) vs exact ${exactVal}.`;
+        resEl.classList.remove('stat-pulse');
+        void resEl.offsetWidth;
+        resEl.classList.add('stat-pulse');
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 4: BAYES GRID & MONTY HALL
+    // =========================================================================
+    function switchS4Tab(tab) {
+      const isBayes = tab === 'bayes';
+      document.getElementById('s4-tab-bayes')?.setAttribute('aria-selected', String(isBayes));
+      document.getElementById('s4-tab-monty')?.setAttribute('aria-selected', String(!isBayes));
+
+      const bPanel = document.getElementById('s4-panel-bayes');
+      const mPanel = document.getElementById('s4-panel-monty');
+      if (bPanel) {
+        bPanel.classList.toggle('hidden', !isBayes);
+        bPanel.classList.toggle('grid', isBayes);
+        if (isBayes) {
+          triggerPanelAnim(bPanel);
+          updateBayesGrid();
+        }
+      }
+      if (mPanel) {
+        mPanel.classList.toggle('hidden', isBayes);
+        if (!isBayes) triggerPanelAnim(mPanel);
+      }
+    }
+
+    function updateBayesGrid() {
+      const prevSlider = document.getElementById('s4-prev-slider');
+      const sensSlider = document.getElementById('s4-sens-slider');
+      const fprSlider = document.getElementById('s4-fpr-slider');
+      const canvas = document.getElementById('s4-bayes-canvas');
+      if (!prevSlider || !sensSlider || !fprSlider) return;
+
+      const prevPct = Number(prevSlider.value);
+      const sensPct = Number(sensSlider.value);
+      const fprPct = Number(fprSlider.value);
+
+      document.getElementById('s4-prev-val').textContent = `${prevPct}%`;
+      document.getElementById('s4-sens-val').textContent = `${sensPct}%`;
+      document.getElementById('s4-fpr-val').textContent = `${fprPct}%`;
+
+      const total = 1000;
+      const hasCond = Math.round((prevPct / 100) * total);
+      const noCond = total - hasCond;
+      const truePos = Math.round(hasCond * (sensPct / 100));
+      const falsePos = Math.round(noCond * (fprPct / 100));
+      const allPos = Math.max(1, truePos + falsePos);
+      const ppv = (truePos / allPos) * 100;
+
+      const summaryEl = document.getElementById('s4-bayes-summary');
+      if (summaryEl) {
+        summaryEl.innerHTML = `Out of 1,000 people: <strong>${truePos}</strong> true positives (teal) and <strong>${falsePos}</strong> false positives (terracotta). A positive test means a <strong>${truePos}/${allPos} = ${ppv.toFixed(1)}%</strong> chance of having it.`;
+      }
+
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const cols = 40;
+      const rows = 25;
+      const pad = 12;
+      const cellW = (width - pad * 2) / cols;
+      const cellH = (height - pad * 2) / rows;
+      const dotR = Math.max(1.8, Math.min(cellW, cellH) * 0.36);
+
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          let color = '#E4E4E7';
+          if (idx < hasCond) {
+            color = idx < truePos ? '#0F766E' : '#F59E0B';
+          } else {
+            color = idx - hasCond < falsePos ? '#C2410C' : '#E4E4E7';
+          }
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(pad + (c + 0.5) * cellW, pad + (r + 0.5) * cellH, dotR, 0, Math.PI * 2);
+          ctx.fill();
+          idx++;
+        }
+      }
+    }
+
+    const montyState = {
+      prizeDoor: 0,
+      chosenDoor: null,
+      revealedDoor: null,
+      finished: false,
+      switchWins: 0,
+      switchPlays: 0,
+      stayWins: 0,
+      stayPlays: 0,
+    };
+
+    function renderMontyStats() {
+      const statsEl = document.getElementById('monty-stats');
+      if (!statsEl) return;
+      const swRate = montyState.switchPlays > 0 ? ((montyState.switchWins / montyState.switchPlays) * 100).toFixed(1) : '0.0';
+      const stRate = montyState.stayPlays > 0 ? ((montyState.stayWins / montyState.stayPlays) * 100).toFixed(1) : '0.0';
+      statsEl.textContent = `Switch: ${montyState.switchWins}/${montyState.switchPlays} (${swRate}%) · Stay: ${montyState.stayWins}/${montyState.stayPlays} (${stRate}%)`;
+    }
+
+    function resetMontyGame() {
+      montyState.prizeDoor = Math.floor(Math.random() * 3);
+      montyState.chosenDoor = null;
+      montyState.revealedDoor = null;
+      montyState.finished = false;
+
+      for (let d = 0; d < 3; d++) {
+        const btn = document.getElementById(`monty-door-${d}`);
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = `Door ${d + 1}`;
+          btn.className = 'p-4 rounded-xl border-2 border-zinc-300 bg-stone-50 font-mono font-bold text-sm hover:border-terracotta transition';
+        }
+      }
+      const bar = document.getElementById('monty-action-bar');
+      if (bar) bar.innerHTML = '';
+      const status = document.getElementById('monty-status');
+      if (status) status.textContent = 'Pick a door to begin.';
+      renderMontyStats();
+    }
+
+    function finishMontyChoice(finalDoor, didSwitch) {
+      montyState.finished = true;
+      const won = finalDoor === montyState.prizeDoor;
+      if (didSwitch) {
+        montyState.switchPlays++;
+        if (won) montyState.switchWins++;
+      } else {
+        montyState.stayPlays++;
+        if (won) montyState.stayWins++;
+      }
+
+      for (let d = 0; d < 3; d++) {
+        const btn = document.getElementById(`monty-door-${d}`);
+        if (!btn) continue;
+        btn.disabled = true;
+        const isPrize = d === montyState.prizeDoor;
+        btn.textContent = `Door ${d + 1}: ${isPrize ? 'Trophy' : 'Goat'}`;
+        btn.className = isPrize
+          ? 'p-4 rounded-xl border-2 border-teal bg-teal-50 font-mono font-bold text-sm text-teal-900 card-landed'
+          : 'p-4 rounded-xl border-2 border-zinc-200 bg-stone-100 font-mono text-xs text-muted';
+      }
+
+      const bar = document.getElementById('monty-action-bar');
+      if (bar) bar.innerHTML = '';
+      const status = document.getElementById('monty-status');
+      if (status) {
+        status.textContent = won
+          ? `You won by ${didSwitch ? 'switching' : 'staying'}!`
+          : `Goat behind Door ${finalDoor + 1}. Trophy was behind Door ${montyState.prizeDoor + 1}.`;
+      }
+      renderMontyStats();
+    }
+
+    function pickMontyDoor(doorIdx) {
+      if (montyState.finished || montyState.chosenDoor !== null) return;
+      montyState.chosenDoor = doorIdx;
+
+      const candidates = [0, 1, 2].filter((d) => d !== doorIdx && d !== montyState.prizeDoor);
+      const hostDoor = candidates[Math.floor(Math.random() * candidates.length)];
+      montyState.revealedDoor = hostDoor;
+      const otherDoor = [0, 1, 2].find((d) => d !== doorIdx && d !== hostDoor);
+
+      for (let d = 0; d < 3; d++) {
+        const btn = document.getElementById(`monty-door-${d}`);
+        if (!btn) continue;
+        if (d === hostDoor) {
+          btn.disabled = true;
+          btn.textContent = `Door ${d + 1}: Goat`;
+          btn.className = 'p-4 rounded-xl border border-zinc-200 bg-zinc-100 font-mono text-xs text-zinc-500';
+        } else if (d === doorIdx) {
+          btn.className = 'p-4 rounded-xl border-2 border-terracotta bg-orange-50 font-mono font-bold text-sm text-terracotta';
+        }
+      }
+
+      const bar = document.getElementById('monty-action-bar');
+      if (bar) {
+        bar.innerHTML = '';
+        const stayBtn = document.createElement('button');
+        stayBtn.type = 'button';
+        stayBtn.className = 'btn-secondary px-3.5 py-1.5 text-xs font-semibold';
+        stayBtn.textContent = `Stay on Door ${doorIdx + 1}`;
+        stayBtn.onclick = () => finishMontyChoice(doorIdx, false);
+
+        const swBtn = document.createElement('button');
+        swBtn.type = 'button';
+        swBtn.className = 'btn-primary px-3.5 py-1.5 text-xs font-semibold';
+        swBtn.textContent = `Switch to Door ${otherDoor + 1}`;
+        swBtn.onclick = () => finishMontyChoice(otherDoor, true);
+
+        bar.appendChild(stayBtn);
+        bar.appendChild(swBtn);
+      }
+
+      const status = document.getElementById('monty-status');
+      if (status) {
+        status.textContent = `Host opened Door ${hostDoor + 1} (Goat). Stay on Door ${doorIdx + 1} or switch to Door ${otherDoor + 1}?`;
+      }
+    }
+
+    function simMonty(trials, alwaysSwitch) {
+      let wins = 0;
+      for (let i = 0; i < trials; i++) {
+        const prize = Math.floor(Math.random() * 3);
+        const pick = Math.floor(Math.random() * 3);
+        const openable = [0, 1, 2].filter((d) => d !== pick && d !== prize);
+        const opened = openable[Math.floor(Math.random() * openable.length)];
+        const switchedTo = [0, 1, 2].find((d) => d !== pick && d !== opened);
+        if ((alwaysSwitch ? switchedTo : pick) === prize) wins++;
+      }
+      if (alwaysSwitch) {
+        montyState.switchPlays += trials;
+        montyState.switchWins += wins;
+      } else {
+        montyState.stayPlays += trials;
+        montyState.stayWins += wins;
+      }
+      renderMontyStats();
+    }
+
+    // =========================================================================
+    // CHAPTER 5: EXPECTED VALUE & BINOMIAL
+    // =========================================================================
+    let evHistory = [];
+
+    function switchS5Tab(tab) {
+      const isEV = tab === 'ev';
+      document.getElementById('s5-tab-ev')?.setAttribute('aria-selected', String(isEV));
+      document.getElementById('s5-tab-binom')?.setAttribute('aria-selected', String(!isEV));
+
+      const evPanel = document.getElementById('s5-panel-ev');
+      const binPanel = document.getElementById('s5-panel-binom');
+      if (evPanel) {
+        evPanel.classList.toggle('hidden', !isEV);
+        evPanel.classList.toggle('grid', isEV);
+        if (isEV) {
+          triggerPanelAnim(evPanel);
+          updateEVUI();
+        }
+      }
+      if (binPanel) {
+        binPanel.classList.toggle('hidden', isEV);
+        binPanel.classList.toggle('grid', !isEV);
+        if (!isEV) {
+          triggerPanelAnim(binPanel);
+          updateBinomialChart();
+        }
+      }
+    }
+
+    function formatSignedMoney(val) {
+      const sign = val < 0 ? '-' : '';
+      return `${sign}$${Math.abs(val).toFixed(2)}`;
+    }
+
+    function drawEVChart(historyArr, theoEV) {
+      const canvas = document.getElementById('ev-canvas');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const padL = 44;
+      const padR = 16;
+      const padT = 18;
+      const padB = 26;
+      const pw = Math.max(10, width - padL - padR);
+      const ph = Math.max(10, height - padT - padB);
+
+      const vals = historyArr.length ? historyArr : [theoEV];
+      const maxAbs = Math.max(1.5, ...vals.map((v) => Math.abs(v)), Math.abs(theoEV));
+      const yFromVal = (v) => padT + ph * 0.5 - (v / maxAbs) * (ph * 0.45);
+
+      ctx.strokeStyle = '#E4E4E7';
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + ph);
+      ctx.moveTo(padL, yFromVal(0));
+      ctx.lineTo(padL + pw, yFromVal(0));
+      ctx.stroke();
+
+      ctx.save();
+      ctx.strokeStyle = '#0F766E';
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padL, yFromVal(theoEV));
+      ctx.lineTo(padL + pw, yFromVal(theoEV));
+      ctx.stroke();
+      ctx.restore();
+
+      if (historyArr.length > 1) {
+        ctx.strokeStyle = '#C2410C';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        historyArr.forEach((v, idx) => {
+          const x = padL + (idx / (historyArr.length - 1)) * pw;
+          const y = yFromVal(v);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#52525B';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`+$${maxAbs.toFixed(1)}`, padL - 6, padT + 8);
+      ctx.fillText('$0', padL - 6, yFromVal(0) + 3);
+      ctx.fillText(`-$${maxAbs.toFixed(1)}`, padL - 6, padT + ph);
+    }
+
+    function updateEVUI() {
+      const pEl = document.getElementById('ev-win-p');
+      const payEl = document.getElementById('ev-payout');
+      const costEl = document.getElementById('ev-cost');
+      if (!pEl || !payEl || !costEl) return;
+
+      const p = Number(pEl.value);
+      const payout = Number(payEl.value);
+      const cost = Number(costEl.value);
+
+      document.getElementById('ev-win-p-label').textContent = p.toFixed(2);
+      document.getElementById('ev-payout-label').textContent = `$${payout.toFixed(2)}`;
+      document.getElementById('ev-cost-label').textContent = `$${cost.toFixed(2)}`;
+
+      const theoEV = p * (payout - cost) + (1 - p) * (-cost);
+      const theoNode = document.getElementById('ev-theo');
+      const obsNode = document.getElementById('ev-obs');
+      if (theoNode) theoNode.textContent = formatSignedMoney(theoEV);
+      if (obsNode && !evHistory.length) obsNode.textContent = formatSignedMoney(theoEV);
+
+      drawEVChart(evHistory, theoEV);
+    }
+
+    function runEVSim(rounds) {
+      const p = Number(document.getElementById('ev-win-p')?.value || 0.2);
+      const payout = Number(document.getElementById('ev-payout')?.value || 4);
+      const cost = Number(document.getElementById('ev-cost')?.value || 1);
+      const theoEV = p * (payout - cost) + (1 - p) * (-cost);
+
+      let cumNet = 0;
+      const nextHist = [];
+      for (let i = 1; i <= rounds; i++) {
+        cumNet += Math.random() < p ? payout - cost : -cost;
+        if (i % Math.max(1, Math.floor(rounds / 160)) === 0 || i === rounds) {
+          nextHist.push(cumNet / i);
+        }
+      }
+
+      const finalAvg = cumNet / rounds;
+      const obsNode = document.getElementById('ev-obs');
+      if (obsNode) {
+        obsNode.textContent = formatSignedMoney(finalAvg);
+        obsNode.classList.remove('stat-pulse');
+        void obsNode.offsetWidth;
+        obsNode.classList.add('stat-pulse');
+      }
+
+      evHistory = [];
+      let idx = 0;
+      const stepTimer = setInterval(() => {
+        if (idx < nextHist.length) {
+          evHistory.push(nextHist[idx]);
+          idx++;
+          drawEVChart(evHistory, theoEV);
+        } else {
+          clearInterval(stepTimer);
+        }
+      }, 14);
+    }
+
+    function updateBinomialChart() {
+      const nEl = document.getElementById('binom-n');
+      const pEl = document.getElementById('binom-p');
+      const canvas = document.getElementById('binom-canvas');
+      if (!nEl || !pEl) return;
+
+      const n = Number(nEl.value);
+      const p = Number(pEl.value);
+      document.getElementById('binom-n-label').textContent = String(n);
+      document.getElementById('binom-p-label').textContent = p.toFixed(2);
+
+      const mean = n * p;
+      const sd = Math.sqrt(n * p * (1 - p));
+      document.getElementById('binom-mean').textContent = mean.toFixed(2);
+      document.getElementById('binom-sd').textContent = sd.toFixed(2);
+
+      const probs = [];
+      for (let k = 0; k <= n; k++) {
+        probs.push(nCr(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k));
+      }
+      const maxP = Math.max(0.05, ...probs);
+
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const padL = 36;
+      const padR = 16;
+      const padT = 18;
+      const padB = 28;
+      const pw = Math.max(10, width - padL - padR);
+      const ph = Math.max(10, height - padT - padB);
+
+      ctx.strokeStyle = '#E4E4E7';
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + ph);
+      ctx.lineTo(padL + pw, padT + ph);
+      ctx.stroke();
+
+      const barW = Math.max(3, pw / (n + 1) - 2);
+      probs.forEach((pr, k) => {
+        const bh = (pr / maxP) * ph;
+        const x = padL + k * (pw / (n + 1)) + 1;
+        const y = padT + ph - bh;
+        ctx.fillStyle = Math.round(mean) === k ? '#C2410C' : '#0F766E';
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, bh, 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#52525B';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('0', padL, height - 8);
+      ctx.textAlign = 'center';
+      ctx.fillText(`k hits (mean ${mean.toFixed(1)})`, padL + pw / 2, height - 8);
+      ctx.textAlign = 'right';
+      ctx.fillText(String(n), padL + pw, height - 8);
+    }
+
+    // =========================================================================
+    // CHAPTER 6: CENTRAL LIMIT / SAMPLE AVERAGES
+    // =========================================================================
+    function samplePopulation(popType) {
+      if (popType === 'skewed') {
+        return Math.pow(Math.random(), 2.6);
+      }
+      if (popType === 'bimodal') {
+        return Math.random() < 0.5 ? 0.15 + Math.random() * 0.15 : 0.7 + Math.random() * 0.15;
+      }
+      return Math.random();
+    }
+
+    function runCLTSim() {
+      const popType = document.getElementById('clt-pop')?.value || 'uniform';
+      const n = Number(document.getElementById('clt-n')?.value || 10);
+      const labelEl = document.getElementById('clt-n-label');
+      if (labelEl) labelEl.textContent = String(n);
+
+      const bins = 24;
+      const counts = new Array(bins).fill(0);
+      const samples = 1000;
+      let sumMeans = 0;
+
+      for (let s = 0; s < samples; s++) {
+        let sum = 0;
+        for (let i = 0; i < n; i++) sum += samplePopulation(popType);
+        const mean = sum / n;
+        sumMeans += mean;
+        const bIdx = Math.min(bins - 1, Math.max(0, Math.floor(mean * bins)));
+        counts[bIdx]++;
+      }
+
+      const statsEl = document.getElementById('clt-stats');
+      if (statsEl) {
+        statsEl.textContent = `1,000 sample means (n=${n}) · avg = ${(sumMeans / samples).toFixed(3)}`;
+      }
+
+      const canvas = document.getElementById('clt-canvas');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const padL = 34;
+      const padR = 16;
+      const padT = 18;
+      const padB = 26;
+      const pw = Math.max(10, width - padL - padR);
+      const ph = Math.max(10, height - padT - padB);
+      const maxC = Math.max(1, ...counts);
+
+      ctx.strokeStyle = '#E4E4E7';
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + ph);
+      ctx.lineTo(padL + pw, padT + ph);
+      ctx.stroke();
+
+      const bw = Math.max(3, pw / bins - 2);
+      counts.forEach((c, idx) => {
+        const bh = (c / maxC) * ph;
+        const x = padL + idx * (pw / bins) + 1;
+        const y = padT + ph - bh;
+        ctx.fillStyle = '#0F766E';
+        ctx.beginPath();
+        ctx.roundRect(x, y, bw, bh, 2);
+        ctx.fill();
+      });
+    }
+
+    // =========================================================================
+    // CHAPTER 7: MONTE CARLO PI
+    // =========================================================================
+    let mcDarts = [];
+    let mcInside = 0;
+
+    function dropMCDarts(batchCount) {
+      let added = 0;
+      const timer = setInterval(() => {
+        const step = Math.min(40, batchCount - added);
+        for (let i = 0; i < step; i++) {
+          const x = Math.random();
+          const y = Math.random();
+          const inside = x * x + y * y <= 1;
+          if (inside) mcInside++;
+          if (mcDarts.length < 1800) mcDarts.push({ x, y, inside });
+        }
+        added += step;
+
+        const cntEl = document.getElementById('mc-count');
+        const estEl = document.getElementById('mc-est');
+        const totalThrown = (Number(cntEl?.textContent || '0')) + step;
+        if (cntEl) cntEl.textContent = String(totalThrown);
+        if (estEl && totalThrown > 0) {
+          estEl.textContent = ((mcInside / totalThrown) * 4).toFixed(4);
+        }
+        drawMonteCarloCanvas();
+
+        if (added >= batchCount) clearInterval(timer);
+      }, 16);
+    }
+
+    function resetMCDarts() {
+      mcDarts = [];
+      mcInside = 0;
+      const cntEl = document.getElementById('mc-count');
+      const estEl = document.getElementById('mc-est');
+      if (cntEl) cntEl.textContent = '0';
+      if (estEl) estEl.textContent = '0.0000';
+      drawMonteCarloCanvas();
+    }
+
+    function drawMonteCarloCanvas() {
+      const canvas = document.getElementById('mc-canvas');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const pad = 16;
+      const boxSize = Math.max(40, Math.min(width - pad * 2, height - pad * 2));
+      const ox = (width - boxSize) / 2;
+      const oy = (height - boxSize) / 2;
+
+      ctx.strokeStyle = '#18181B';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(ox, oy, boxSize, boxSize);
+
+      ctx.strokeStyle = '#0F766E';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(ox, oy + boxSize, boxSize, -Math.PI / 2, 0);
+      ctx.stroke();
+
+      mcDarts.forEach((d) => {
+        const px = ox + d.x * boxSize;
+        const py = oy + (1 - d.y) * boxSize;
+        ctx.fillStyle = d.inside ? 'rgba(15, 118, 110, 0.78)' : 'rgba(194, 65, 12, 0.65)';
+        ctx.beginPath();
+        ctx.arc(px, py, 2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // =========================================================================
+    // CHAPTER 8: MARKOV WEATHER CHAIN
+    // =========================================================================
+    let markovHistory = [1]; // 1 = Sunny, 0 = Rainy
+    let markovAnimTimer = null;
+
+    function resetMarkov() {
+      if (markovAnimTimer) {
+        clearInterval(markovAnimTimer);
+        markovAnimTimer = null;
+      }
+      markovHistory = [1];
+      drawMarkovCanvas();
+    }
+
+    function stepMarkovDays(days) {
+      if (markovAnimTimer) {
+        clearInterval(markovAnimTimer);
+        markovAnimTimer = null;
+      }
+      let remaining = days;
+      markovAnimTimer = setInterval(() => {
+        const prevSunny = markovHistory[markovHistory.length - 1] === 1;
+        const pSunny = prevSunny ? 0.75 : 0.45;
+        markovHistory.push(Math.random() < pSunny ? 1 : 0);
+        if (markovHistory.length > 45) markovHistory.shift();
+        drawMarkovCanvas();
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(markovAnimTimer);
+          markovAnimTimer = null;
+        }
+      }, days === 1 ? 30 : 55);
+    }
+
+    function drawMarkovCanvas() {
+      const canvas = document.getElementById('markov-canvas');
+      const { ctx, width, height } = setupHiDPICanvas(canvas);
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
+
+      const padL = 56;
+      const padR = 20;
+      const padT = 24;
+      const padB = 30;
+      const pw = Math.max(10, width - padL - padR);
+      const ph = Math.max(10, height - padT - padB);
+
+      const ySunny = padT + ph * 0.25;
+      const yRainy = padT + ph * 0.78;
+
+      ctx.strokeStyle = '#E4E4E7';
+      ctx.beginPath();
+      ctx.moveTo(padL, ySunny);
+      ctx.lineTo(padL + pw, ySunny);
+      ctx.moveTo(padL, yRainy);
+      ctx.lineTo(padL + pw, yRainy);
+      ctx.stroke();
+
+      ctx.fillStyle = '#52525B';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('SUNNY', padL - 8, ySunny + 4);
+      ctx.fillText('RAINY', padL - 8, yRainy + 4);
+
+      const len = markovHistory.length;
+      const pts = markovHistory.map((stateVal, idx) => ({
+        x: len === 1 ? padL + pw * 0.5 : padL + (idx / (len - 1)) * pw,
+        y: stateVal === 1 ? ySunny : yRainy,
+        stateVal,
+      }));
+
+      if (pts.length > 1) {
+        ctx.strokeStyle = '#18181B';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+      }
+
+      pts.forEach((p, idx) => {
+        const isLast = idx === pts.length - 1;
+        ctx.fillStyle = p.stateVal === 1 ? '#F59E0B' : '#1D4ED8';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, isLast ? 6 : 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const sunnyCount = markovHistory.filter((s) => s === 1).length;
+      const sunnyPct = ((sunnyCount / markovHistory.length) * 100).toFixed(0);
+      const curState = markovHistory[markovHistory.length - 1] === 1 ? 'Sunny' : 'Rainy';
+      const summary = document.getElementById('markov-summary');
+      if (summary) {
+        summary.textContent = `Day ${markovHistory.length}: ${curState} · Sunny share: ${sunnyPct}% (steady state ~64%)`;
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION & RESIZE REDRAW
+    // =========================================================================
+    function redrawAllCanvases() {
+      syncS1PropVisibility();
+      drawS1Chart();
+      updatePascalLab();
+      if (!document.getElementById('s2-panel-birthday')?.classList.contains('hidden')) {
+        updateBirthdayLab(false);
+      }
+      if (!document.getElementById('s3-panel-venn')?.classList.contains('hidden')) {
+        renderVennScene(vennCurrent.pa, vennCurrent.pb, vennCurrent.pab);
+      }
+      if (!document.getElementById('s3-panel-urn')?.classList.contains('hidden')) {
+        drawUrnChart(lastWithoutSim, lastWithSim);
+      }
+      if (!document.getElementById('s4-panel-bayes')?.classList.contains('hidden')) {
+        updateBayesGrid();
+      }
+      if (!document.getElementById('s5-panel-ev')?.classList.contains('hidden')) {
+        updateEVUI();
+      }
+      if (!document.getElementById('s5-panel-binom')?.classList.contains('hidden')) {
+        updateBinomialChart();
+      }
+      runCLTSim();
+      drawMonteCarloCanvas();
+      drawMarkovCanvas();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initHero3D();
+      initScrollSpy();
+      setActiveNavStage('1');
+
+      renderDragPuzzle('p1');
+      renderDragPuzzle('p2');
+      renderDragPuzzle('p4');
+
+      resetS1Trials();
+      updatePascalLab();
+      updateVenn();
+      updateBayesGrid();
+      resetMontyGame();
+      updateEVUI();
+      runCLTSim();
+      drawMonteCarloCanvas();
+      resetMarkov();
+
+      renderMath(document.body);
+    });
+
+    window.addEventListener('load', () => {
+      renderMath(document.body);
+      redrawAllCanvases();
+    });
+
+    window.addEventListener('resize', () => {
+      redrawAllCanvases();
+    });
+  </script>
+  <script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const pulse = (el) => { if (!el) return; el.classList.remove('stat-pulse'); void el.offsetWidth; el.classList.add('stat-pulse'); };
+  const MONO = '10px "JetBrains Mono", monospace';
+  const frame = (id, L, R, T, B) => {
+    const { ctx, width, height } = setupHiDPICanvas($(id));
+    if (!ctx || width <= 0 || height <= 0) return null;
+    ctx.clearRect(0, 0, width, height);
+    return { ctx, width, height, L, T, pw: Math.max(10, width - L - R), ph: Math.max(10, height - T - B) };
+  };
+  const axes = (f) => { const c = f.ctx; c.strokeStyle = '#E4E4E7'; c.lineWidth = 1; c.beginPath(); c.moveTo(f.L, f.T); c.lineTo(f.L, f.T + f.ph); c.lineTo(f.L + f.pw, f.T + f.ph); c.stroke(); };
+
+  /* ---------- Chapter 1: LLN chart on a log trial axis with a 95% envelope ---------- */
+  window.runS1Trials = function (count) {
+    const cfg = s1Props[s1State.prop];
+    let last = '';
+    const stride = Math.max(1, Math.floor(count / 120));
+    for (let i = 0; i < count; i++) {
+      s1State.trials++;
+      if (cfg.isCoin) {
+        const h = Math.random() < 0.5; s1State.lastCoinHeads = h; if (h) s1State.hits++;
+        last = h ? 'Heads (Hit)' : 'Tails';
+      } else {
+        const r = Math.random() < cfg.trueP ? 6 : Math.floor(Math.random() * 5) + 1;
+        s1State.lastDieVal = r; if (r === 6) s1State.hits++;
+        last = `Rolled ${r}${r === 6 ? ' (Hit)' : ''}`;
+      }
+      if (count <= 25 || (i + 1) % stride === 0 || i === count - 1) s1State.history.push({ n: s1State.trials, v: s1State.hits / s1State.trials });
+    }
+    if (s1State.history.length > 2000) s1State.history = s1State.history.filter((_, i, a) => i % 2 === 0 || i === a.length - 1);
+    animateS1Roll(cfg.isCoin, s1State.lastCoinHeads, s1State.lastDieVal, () => { updateS1UI(last); drawS1Chart(); pulse($('s1-obs')); });
+  };
+
+  window.drawS1Chart = function () {
+    const f = frame('s1-chart', 42, 16, 18, 32); if (!f) return;
+    const { ctx, L, T, pw, ph } = f;
+    const p = s1Props[s1State.prop].trueP, h = s1State.history, N = Math.max(10, s1State.trials);
+    const X = (n) => L + (Math.log10(Math.max(1, n)) / Math.log10(N)) * pw, Y = (v) => T + (1 - v) * ph;
+    ctx.font = MONO; ctx.fillStyle = '#52525B'; ctx.textAlign = 'right';
+    [0, 0.25, 0.5, 0.75, 1].forEach((v) => { ctx.strokeStyle = '#F1F1F3'; ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(L + pw, Y(v)); ctx.stroke(); ctx.fillText(v.toFixed(2), L - 6, Y(v) + 3); });
+    ctx.textAlign = 'center';
+    for (let t = 1; t <= N; t *= 10) ctx.fillText(t >= 1000 ? t / 1000 + 'k' : String(t), X(t), T + ph + 14);
+    ctx.fillText('trials (log scale)', L + pw / 2, T + ph + 27);
+    const steps = Math.max(20, Math.floor(pw / 3));
+    ctx.fillStyle = 'rgba(15,118,110,0.13)'; ctx.beginPath();
+    for (let i = 0; i <= steps; i++) { const n = Math.pow(N, i / steps); const y = Y(Math.min(1, p + 2 * Math.sqrt(p * (1 - p) / n))); i ? ctx.lineTo(X(n), y) : ctx.moveTo(X(n), y); }
+    for (let i = steps; i >= 0; i--) { const n = Math.pow(N, i / steps); ctx.lineTo(X(n), Y(Math.max(0, p - 2 * Math.sqrt(p * (1 - p) / n)))); }
+    ctx.fill();
+    ctx.save(); ctx.strokeStyle = '#0F766E'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(L, Y(p)); ctx.lineTo(L + pw, Y(p)); ctx.stroke(); ctx.restore();
+    if (h.length) {
+      ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath();
+      h.forEach((pt, i) => { const x = X(pt.n), y = Y(pt.v); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+      const q = h[h.length - 1]; ctx.fillStyle = '#C2410C'; ctx.beginPath(); ctx.arc(X(q.n), Y(q.v), 4.5, 0, 6.2832); ctx.fill();
+    }
+    ctx.fillStyle = '#0F766E'; ctx.textAlign = 'right'; ctx.fillText('shaded: where 95% of fair runs land', L + pw, T + 10);
+  };
+
+  /* ---------- Chapter 2: birthday curve (sqrt axis), corrected text, live simulation ---------- */
+  window.drawBirthdayCurve = function (canvas, active, theo) {
+    const f = frame('s2-bday-canvas', 40, 18, 22, 32); if (!f) return;
+    const { ctx, L, T, pw, ph } = f; axes(f);
+    const X = (n) => L + Math.sqrt((n - 2) / 363) * pw, Y = (v) => T + (1 - v) * ph;
+    ctx.font = MONO; ctx.fillStyle = '#71717A'; ctx.textAlign = 'right';
+    [0, 0.5, 1].forEach((v) => ctx.fillText(Math.round(v * 100) + '%', L - 5, Y(v) + 3));
+    ctx.save(); ctx.strokeStyle = '#0F766E'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(L, Y(0.5)); ctx.lineTo(L + pw, Y(0.5)); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = '#18181B'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let n = 2; n <= 365; n++) { const x = X(n), y = Y(exactBirthdayProb(n)); n === 2 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+    const ax = X(active), ay = Y(theo);
+    ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax, T + ph); ctx.stroke();
+    ctx.fillStyle = '#C2410C'; ctx.beginPath(); ctx.arc(ax, ay, 5, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#52525B'; ctx.textAlign = 'center';
+    [[2, 'left'], [23, 'center'], [70, 'center'], [150, 'center'], [365, 'right']].forEach(([n, a]) => { ctx.textAlign = a; ctx.fillText(String(n), X(n), T + ph + 14); });
+    ctx.textAlign = 'center'; ctx.fillText('people (square-root scale: the action is on the left)', L + pw / 2, T + ph + 28);
+    ctx.fillStyle = '#C2410C'; ctx.fillText(`n=${active} → ${(theo * 100).toFixed(1)}%`, Math.min(L + pw - 50, Math.max(L + 50, ax)), T - 7);
+  };
+
+  let bdayLast = { n: -1, p: 0 };
+  window.updateBirthdayLab = function (runSim) {
+    const slider = $('s2-bday-slider'); if (!slider) return;
+    const n = Math.min(365, Math.max(2, Number(slider.value) || 23));
+    $('s2-bday-n').textContent = String(n);
+    const theo = exactBirthdayProb(n); $('s2-bday-theo').textContent = theo.toFixed(3);
+    const pairs = (n * (n - 1)) / 2, el = $('s2-bday-calc-steps');
+    if (el) {
+      el.innerHTML = n === 365
+        ? `<div class="font-semibold">At n = 365 (${pairs.toLocaleString()} pairs):</div><div>A no-match room needs all 365 birthdays distinct: \\(P \\approx 1.5\\times10^{-157}\\). So the match chance is \\(1-10^{-157}\\), printed as 1.000. Only at 366 people is a match guaranteed.</div>`
+        : `<div class="font-semibold">Math for n = ${n} (${pairs.toLocaleString()} pairs):</div><div>1) No match: \\(\\frac{365}{365}\\times\\frac{364}{365}\\times\\cdots\\times\\frac{${366 - n}}{365} = ${(1 - theo).toFixed(3)}\\)</div><div>2) Match: \\(1 - ${(1 - theo).toFixed(3)} = \\mathbf{${theo.toFixed(3)}}\\) (${(theo * 100).toFixed(1)}%)</div>`;
+      renderMath(el);
+    }
+    drawBirthdayCurve($('s2-bday-canvas'), n, theo);
+    if (runSim === true || bdayLast.n !== n) {
+      let m = 0; const T = 2000;
+      for (let t = 0; t < T; t++) { const seen = new Set(); for (let i = 0; i < n; i++) { const b = (Math.random() * 365) | 0; if (seen.has(b)) { m++; break; } seen.add(b); } }
+      bdayLast = { n, p: m / T };
+      if (runSim === true) pulse($('s2-bday-sim'));
+    }
+    $('s2-bday-sim').textContent = bdayLast.p.toFixed(3);
+  };
+
+  /* ---------- Chapter 3: Venn with true area-proportional overlap ---------- */
+  function lens(r1, r2, d) {
+    if (d >= r1 + r2) return 0;
+    if (d <= Math.abs(r1 - r2)) return Math.PI * Math.min(r1, r2) ** 2;
+    const a = r1 * r1 * Math.acos((d * d + r1 * r1 - r2 * r2) / (2 * d * r1));
+    const b = r2 * r2 * Math.acos((d * d + r2 * r2 - r1 * r1) / (2 * d * r2));
+    return a + b - 0.5 * Math.sqrt((-d + r1 + r2) * (d + r1 - r2) * (d - r1 + r2) * (d + r1 + r2));
+  }
+  window.renderVennScene = function (pa, pb, pab) {
+    const { ctx, width, height } = setupHiDPICanvas($('venn-canvas')); if (!ctx || width <= 0) return;
+    ctx.clearRect(0, 0, width, height);
+    const bx = 14, by = 14, bw = Math.max(40, width - 28), bh = Math.max(40, height - 28);
+    ctx.strokeStyle = '#D4D4D8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.stroke();
+    ctx.fillStyle = '#71717A'; ctx.font = '11px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText('Sample Space S (1.00)', bx + 10, by + 18);
+    const maxR = Math.min(bw * 0.24, bh * 0.36), K = Math.PI * maxR * maxR;
+    const rA = maxR * Math.sqrt(pa), rB = maxR * Math.sqrt(pb);
+    let d = rA + rB + 8;
+    if (pab > 0.0005) { let lo = Math.abs(rA - rB), hi = rA + rB; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; lens(rA, rB, m) > pab * K ? (lo = m) : (hi = m); } d = (lo + hi) / 2; }
+    const cy = by + bh * 0.56, cxA = bx + bw / 2 - (rA + d + rB) / 2 + rA, cxB = cxA + d;
+    const disc = (x, r, fill, stroke) => { ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, cy, r, 0, 6.2832); ctx.fill(); ctx.stroke(); };
+    disc(cxA, rA, 'rgba(194,65,12,0.24)', '#C2410C'); disc(cxB, rB, 'rgba(29,78,216,0.22)', '#1D4ED8');
+    if (pab > 0.001) { ctx.save(); ctx.beginPath(); ctx.arc(cxB, cy, rB, 0, 6.2832); ctx.clip(); ctx.fillStyle = 'rgba(15,118,110,0.55)'; ctx.beginPath(); ctx.arc(cxA, cy, rA, 0, 6.2832); ctx.fill(); ctx.restore(); }
+    ctx.font = 'bold 12px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#18181B';
+    ctx.fillText(`A (${pa.toFixed(2)})`, cxA - rA * 0.25, cy - rA - 8); ctx.fillText(`B (${pb.toFixed(2)})`, cxB + rB * 0.25, cy - rB - 8);
+    if (pab > 0.001) { ctx.fillStyle = '#0F766E'; ctx.fillText(`A∩B ${pab.toFixed(2)}`, ((cxB - rB) + (cxA + rA)) / 2, cy + 4); }
+  };
+  window.makeVennIndependent = function () { $('venn-pab').value = (Number($('venn-pa').value) * Number($('venn-pb').value)).toFixed(2); updateVenn(); };
+  window.updateVenn = function () {
+    const paEl = $('venn-pa'), pbEl = $('venn-pb'), pabEl = $('venn-pab'); if (!paEl || !pbEl || !pabEl) return;
+    const pa = Number(paEl.value), pb = Number(pbEl.value);
+    const lo = Math.max(0, +(pa + pb - 1).toFixed(2)), hi = Math.min(pa, pb);
+    pabEl.step = '0.01'; pabEl.min = lo.toFixed(2); pabEl.max = hi.toFixed(2);
+    const pab = Math.min(hi, Math.max(lo, Number(pabEl.value))); pabEl.value = pab.toFixed(2);
+    $('s3-pa-val').textContent = pa.toFixed(2); $('s3-pb-val').textContent = pb.toFixed(2); $('s3-pab-val').textContent = pab.toFixed(2);
+    $('venn-union').textContent = (pa + pb - pab).toFixed(2);
+    let info = $('venn-info');
+    if (!info) { info = document.createElement('div'); info.id = 'venn-info'; info.className = 'p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-2'; $('venn-union').parentElement.after(info); }
+    const prod = pa * pb, ind = Math.abs(pab - prod) < 0.005;
+    info.innerHTML = `<div>P(A|B) = P(A∩B)/P(B) = <b class="font-mono">${(pab / pb).toFixed(2)}</b> · P(B|A) = <b class="font-mono">${(pab / pa).toFixed(2)}</b></div><div>P(A)·P(B) = <b class="font-mono">${prod.toFixed(3)}</b> → ${ind ? '<b class="text-teal">independent</b>: knowing A tells you nothing about B' : pab > prod ? 'A and B show up together more than chance' : 'A and B show up together less than chance'}</div><button type="button" class="btn-secondary px-3 py-1.5 text-xs font-semibold" onclick="makeVennIndependent()">Make A and B independent</button>`;
+    if (vennAnimFrame) cancelAnimationFrame(vennAnimFrame);
+    const s = { ...vennCurrent }, t0 = performance.now();
+    const go = (now) => {
+      const t = Math.min(1, (now - t0) / 260), e = 1 - Math.pow(1 - t, 3);
+      vennCurrent = { pa: s.pa + (pa - s.pa) * e, pb: s.pb + (pb - s.pb) * e, pab: s.pab + (pab - s.pab) * e };
+      renderVennScene(vennCurrent.pa, vennCurrent.pb, vennCurrent.pab);
+      vennAnimFrame = t < 1 ? requestAnimationFrame(go) : null;
+    };
+    vennAnimFrame = requestAnimationFrame(go);
+  };
+
+  /* ---------- Chapter 4: exact Bayes headline; Monty theory ---------- */
+  const _bayes = window.updateBayesGrid;
+  window.updateBayesGrid = function () {
+    _bayes();
+    const el = $('s4-bayes-summary'); if (!el) return;
+    const pr = Number($('s4-prev-slider').value) / 100, se = Number($('s4-sens-slider').value) / 100, fp = Number($('s4-fpr-slider').value) / 100;
+    const D = Math.round(pr * 1000), tp = Math.round(D * se), fn = D - tp, fpc = Math.round((1000 - D) * fp);
+    const ppv = (pr * se) / (pr * se + (1 - pr) * fp) * 100;
+    el.innerHTML = `Of 1,000 people: <strong>${tp}</strong> true positives (teal), <strong>${fpc}</strong> false positives (terracotta), <strong>${fn}</strong> missed cases (amber). Only <strong>${tp}</strong> of the <strong>${tp + fpc}</strong> positive tests are real, so a positive result means about <strong>${ppv.toFixed(1)}%</strong>.<div class="mt-1.5 text-muted">\\(P(\\text{sick}\\mid +)=\\dfrac{${pr.toFixed(2)}\\cdot${se.toFixed(2)}}{${pr.toFixed(2)}\\cdot${se.toFixed(2)}+${(1 - pr).toFixed(2)}\\cdot${fp.toFixed(2)}}\\) (dots are rounded to whole people; the percentage is exact)</div>`;
+    renderMath(el);
+  };
+  const _ms = window.renderMontyStats;
+  window.renderMontyStats = function () { _ms(); const e = $('monty-stats'); if (e) e.textContent += ' · Theory: switch 66.7%, stay 33.3%'; };
+
+  /* ---------- Chapter 5: honest EV axis, no stale runs, binomial with normal overlay ---------- */
+  let evT = null, evNs = [], evRounds = 0, evKey = '';
+  window.drawEVChart = function (hist, theo) {
+    const f = frame('ev-canvas', 46, 16, 18, 28); if (!f) return;
+    const { ctx, L, T, pw, ph } = f;
+    const p = Number($('ev-win-p').value), pay = Number($('ev-payout').value);
+    const sd1 = pay * Math.sqrt(p * (1 - p));
+    const maxAbs = Math.max(1.5, ...hist.map(Math.abs), Math.abs(theo));
+    const Y = (v) => T + ph / 2 - (v / maxAbs) * (ph / 2), X = (n) => L + (n / Math.max(1, evRounds)) * pw;
+    ctx.strokeStyle = '#E4E4E7'; ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(L, T + ph); ctx.moveTo(L, Y(0)); ctx.lineTo(L + pw, Y(0)); ctx.stroke();
+    if (evRounds) {
+      ctx.fillStyle = 'rgba(15,118,110,0.12)'; ctx.beginPath();
+      for (let i = 0; i <= 60; i++) { const n = Math.max(1, (evRounds * i) / 60); const y = Y(theo + 2 * sd1 / Math.sqrt(n)); i ? ctx.lineTo(X(n), y) : ctx.moveTo(X(n), y); }
+      for (let i = 60; i >= 0; i--) { const n = Math.max(1, (evRounds * i) / 60); ctx.lineTo(X(n), Y(theo - 2 * sd1 / Math.sqrt(n))); }
+      ctx.fill();
+    }
+    ctx.save(); ctx.strokeStyle = '#0F766E'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(L, Y(theo)); ctx.lineTo(L + pw, Y(theo)); ctx.stroke(); ctx.restore();
+    if (hist.length > 1) { ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 2; ctx.beginPath(); hist.forEach((v, i) => { const x = X(evNs[i]), y = Y(v); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); }
+    ctx.fillStyle = '#52525B'; ctx.font = MONO; ctx.textAlign = 'right';
+    ctx.fillText(`+$${maxAbs.toFixed(1)}`, L - 6, T + 8); ctx.fillText('$0', L - 6, Y(0) + 3); ctx.fillText(`-$${maxAbs.toFixed(1)}`, L - 6, T + ph);
+    ctx.textAlign = 'right'; ctx.fillText(evRounds ? `${evRounds.toLocaleString()} plays · band = typical range of the average` : 'press Play to start', L + pw, T + ph + 16);
+  };
+  const _evui = window.updateEVUI;
+  window.updateEVUI = function () {
+    const k = ['ev-win-p', 'ev-payout', 'ev-cost'].map((i) => $(i)?.value).join();
+    if (k !== evKey) { evKey = k; evHistory = []; evNs = []; evRounds = 0; }
+    _evui();
+    if (!evHistory.length && $('ev-obs')) $('ev-obs').textContent = '—';
+  };
+  window.runEVSim = function (rounds) {
+    const p = Number($('ev-win-p').value), pay = Number($('ev-payout').value), cost = Number($('ev-cost').value);
+    const theo = p * pay - cost, stride = Math.max(1, Math.floor(rounds / 160));
+    let net = 0; const hs = [], ns = [];
+    for (let i = 1; i <= rounds; i++) { net += Math.random() < p ? pay - cost : -cost; if (i % stride === 0 || i === rounds) { hs.push(net / i); ns.push(i); } }
+    $('ev-obs').textContent = formatSignedMoney(net / rounds); pulse($('ev-obs'));
+    clearInterval(evT); evHistory = []; evNs = []; evRounds = rounds; let i = 0;
+    evT = setInterval(() => { if (i < hs.length) { evHistory.push(hs[i]); evNs.push(ns[i]); i++; drawEVChart(evHistory, theo); } else clearInterval(evT); }, 14);
+  };
+
+  window.updateBinomialChart = function () {
+    const nEl = $('binom-n'), pEl = $('binom-p'); if (!nEl || !pEl) return;
+    const n = Number(nEl.value), p = Number(pEl.value), mean = n * p, sd = Math.sqrt(n * p * (1 - p));
+    $('binom-n-label').textContent = n; $('binom-p-label').textContent = p.toFixed(2); $('binom-mean').textContent = mean.toFixed(2); $('binom-sd').textContent = sd.toFixed(2);
+    const lg = [0]; for (let i = 1; i <= n; i++) lg[i] = lg[i - 1] + Math.log(i);
+    const probs = []; for (let k = 0; k <= n; k++) probs.push(Math.exp(lg[n] - lg[k] - lg[n - k] + k * Math.log(p) + (n - k) * Math.log(1 - p)));
+    const norm = (x) => Math.exp(-0.5 * ((x - mean) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI));
+    const maxP = Math.max(...probs, norm(mean)), mode = probs.indexOf(Math.max(...probs));
+    const f = frame('binom-canvas', 36, 16, 18, 30); if (!f) return; axes(f);
+    const { ctx, L, T, pw, ph } = f, slot = pw / (n + 1), X = (x) => L + (x + 0.5) * slot, Y = (v) => T + ph - (v / maxP) * ph * 0.95;
+    ctx.fillStyle = 'rgba(194,65,12,0.08)'; ctx.fillRect(X(mean - sd), T, X(mean + sd) - X(mean - sd), ph);
+    probs.forEach((pr, k) => { ctx.fillStyle = k === mode ? '#C2410C' : '#0F766E'; ctx.beginPath(); ctx.roundRect(L + k * slot + 1, Y(pr), Math.max(2, slot - 2), T + ph - Y(pr), 2); ctx.fill(); });
+    ctx.strokeStyle = '#18181B'; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (let i = 0; i <= 120; i++) { const x = (i / 120) * n, y = Y(norm(x)); i ? ctx.lineTo(X(x), y) : ctx.moveTo(X(x), y); } ctx.stroke();
+    ctx.fillStyle = '#52525B'; ctx.font = MONO; ctx.textAlign = 'center';
+    const tick = n > 30 ? 10 : 5; for (let k = 0; k <= n; k += tick) ctx.fillText(String(k), X(k), T + ph + 13);
+    ctx.fillText(`hits k · orange bar = most likely (${mode}) · black = normal curve · tint = ±1σ`, L + pw / 2, T + ph + 26);
+  };
+
+  /* ---------- Chapter 6: cached samples, theory curve ---------- */
+  const POP = { uniform: [0.5, Math.sqrt(1 / 12)], skewed: [1 / 3.6, Math.sqrt(1 / 6.2 - 1 / 12.96)], bimodal: [0.5, Math.sqrt(0.0775)] };
+  let cltC = null;
+  window.runCLTSim = function () {
+    const pop = $('clt-pop').value, n = Number($('clt-n').value), bins = 24, S = 1000, counts = new Array(bins).fill(0);
+    $('clt-n-label').textContent = n; $('clt-pop').options[2].textContent = 'Two-Peak (clusters near 0.22 and 0.78)';
+    let s1 = 0, s2 = 0;
+    for (let s = 0; s < S; s++) { let t = 0; for (let i = 0; i < n; i++) t += samplePopulation(pop); const m = t / n; s1 += m; s2 += m * m; counts[Math.min(bins - 1, Math.floor(m * bins))]++; }
+    const avg = s1 / S; cltC = { pop, n, bins, counts, avg, sd: Math.sqrt(Math.max(0, s2 / S - avg * avg)) };
+    drawCLT();
+  };
+  window.drawCLT = function () {
+    if (!cltC) return; const { pop, n, bins, counts, avg, sd } = cltC, [mu, sg] = POP[pop], se = sg / Math.sqrt(n);
+    $('clt-stats').textContent = `1,000 averages of n=${n} · mean ${avg.toFixed(3)} (theory ${mu.toFixed(3)}) · spread ${sd.toFixed(3)} (theory σ/√n = ${se.toFixed(3)})`;
+    const f = frame('clt-canvas', 34, 16, 18, 30); if (!f) return; axes(f);
+    const { ctx, L, T, pw, ph } = f, pdf = (x) => Math.exp(-0.5 * ((x - mu) / se) ** 2) / (se * Math.sqrt(2 * Math.PI)) * (1000 / bins);
+    const maxC = Math.max(1, ...counts, pdf(mu)), Y = (v) => T + ph - (v / maxC) * ph * 0.95;
+    counts.forEach((c, i) => { ctx.fillStyle = '#0F766E'; ctx.beginPath(); ctx.roundRect(L + (i * pw) / bins + 1, Y(c), Math.max(2, pw / bins - 2), T + ph - Y(c), 2); ctx.fill(); });
+    ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let i = 0; i <= 160; i++) { const x = i / 160, px = L + x * pw, y = Y(pdf(x)); i ? ctx.lineTo(px, y) : ctx.moveTo(px, y); } ctx.stroke();
+    ctx.fillStyle = '#52525B'; ctx.font = MONO; ctx.textAlign = 'center';
+    [0, 0.5, 1].forEach((v) => ctx.fillText(v.toFixed(1), L + v * pw, T + ph + 13));
+    ctx.fillText('teal = your averages · orange = the bell the theory predicts', L + pw / 2, T + ph + 26);
+  };
+  window.redrawAllCanvases = function () {
+    syncS1PropVisibility(); drawS1Chart(); updatePascalLab();
+    const vis = (id) => !$(id)?.classList.contains('hidden');
+    if (vis('s2-panel-birthday')) updateBirthdayLab(false);
+    if (vis('s3-panel-venn')) renderVennScene(vennCurrent.pa, vennCurrent.pb, vennCurrent.pab);
+    if (vis('s3-panel-urn')) drawUrnChart(lastWithoutSim, lastWithSim);
+    if (vis('s4-panel-bayes')) updateBayesGrid();
+    if (vis('s5-panel-ev')) updateEVUI();
+    if (vis('s5-panel-binom')) updateBinomialChart();
+    drawCLT(); drawMonteCarloCanvas(); drawMarkovCanvas();
+  };
+
+  /* ---------- Chapter 7: queued darts, true error readout ---------- */
+  let mcN = 0, mcQ = 0, mcRAF = 0;
+  function mcShow() {
+    $('mc-count').textContent = mcN.toLocaleString();
+    $('mc-est').textContent = mcN ? ((4 * mcInside) / mcN).toFixed(4) : '0.0000';
+    let e = $('mc-err');
+    if (!e) { e = document.createElement('div'); e.id = 'mc-err'; e.className = 'text-xs font-mono text-muted leading-relaxed'; $('mc-est').closest('.grid').after(e); }
+    e.textContent = mcN ? `Error |est − π| = ${Math.abs((4 * mcInside) / mcN - Math.PI).toFixed(4)} · typical error ≈ 1.64/√N = ${(1.642 / Math.sqrt(mcN)).toFixed(4)}. Quadruple the darts to halve the error. (Canvas draws the first 1,800 darts; the estimate uses all.)` : 'Each dart lands inside the arc with probability π/4 ≈ 0.785.';
+  }
+  function mcStep() {
+    const step = Math.min(mcQ, Math.max(20, Math.ceil(mcQ / 40)));
+    for (let i = 0; i < step; i++) { const x = Math.random(), y = Math.random(), inside = x * x + y * y <= 1; if (inside) mcInside++; mcN++; if (mcDarts.length < 1800) mcDarts.push({ x, y, inside }); }
+    mcQ -= step; mcShow(); drawMonteCarloCanvas(); mcRAF = mcQ > 0 ? requestAnimationFrame(mcStep) : 0;
+  }
+  window.dropMCDarts = function (b) { mcQ += b; if (!mcRAF) mcRAF = requestAnimationFrame(mcStep); };
+  window.resetMCDarts = function () { cancelAnimationFrame(mcRAF); mcRAF = 0; mcQ = 0; mcN = 0; mcInside = 0; mcDarts = []; mcShow(); drawMonteCarloCanvas(); };
+
+  /* ---------- Chapter 8: queued days, honest day counter ---------- */
+  let mkN = 1, mkS = 1, mkQ = 0;
+  window.resetMarkov = function () { clearInterval(markovAnimTimer); markovAnimTimer = null; mkQ = 0; markovHistory = [1]; mkN = 1; mkS = 1; drawMarkovCanvas(); };
+  window.stepMarkovDays = function (days) {
+    mkQ += days; if (markovAnimTimer) return;
+    markovAnimTimer = setInterval(() => {
+      const s = Math.random() < (markovHistory[markovHistory.length - 1] === 1 ? 0.75 : 0.45) ? 1 : 0;
+      markovHistory.push(s); if (markovHistory.length > 45) markovHistory.shift(); mkN++; mkS += s; drawMarkovCanvas();
+      if (--mkQ <= 0) { clearInterval(markovAnimTimer); markovAnimTimer = null; }
+    }, days === 1 ? 30 : 55);
+  };
+  const _mk = window.drawMarkovCanvas;
+  window.drawMarkovCanvas = function () {
+    _mk(); const e = $('markov-summary'); if (!e) return;
+    e.textContent = `Day ${mkN}: ${markovHistory[markovHistory.length - 1] === 1 ? 'Sunny' : 'Rainy'} · Sunny so far ${((100 * mkS) / mkN).toFixed(0)}% → long-run 64.3% (0.45 ÷ (0.25 + 0.45)). Chart shows the last 45 days.`;
+  };
+
+  /* ---------- Card sorting: cards that actually move; tap or keyboard also works ---------- */
+  let sel = null;
+  const trayAt = (pid, x, y) => [...document.querySelectorAll(`.drop-tray[data-puzzle="${pid}"]`)].find((t) => { const r = t.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
+  function place(pid, el, tray) {
+    if (tray) { tray.appendChild(el); dragPlacements[pid][el.dataset.cardId] = tray.dataset.bin; } else { $(pid + '-deck').appendChild(el); delete dragPlacements[pid][el.dataset.cardId]; }
+    el.style.transform = ''; el.classList.remove('drag-ok', 'drag-bad', 'is-selected', 'card-landed'); void el.offsetWidth; el.classList.add('card-landed');
+  }
+  window.renderDragPuzzle = function (pid) {
+    const cfg = puzzleConfigs[pid], deck = $(pid + '-deck'); if (!cfg || !deck) return;
+    deck.innerHTML = ''; const trays = [...document.querySelectorAll(`.drop-tray[data-puzzle="${pid}"]`)];
+    trays.forEach((t) => t.querySelectorAll('.draggable-card').forEach((c) => c.remove()));
+    [deck, ...trays].forEach((z) => {
+      if (z.dataset.bound) return; z.dataset.bound = '1';
+      if (z !== deck) { z.tabIndex = 0; z.setAttribute('role', 'button'); z.setAttribute('aria-label', 'Drop zone: ' + z.textContent.trim()); }
+      const drop = () => { if (sel && sel.dataset.puzzle === pid) { place(pid, sel, z === deck ? null : z); sel = null; } };
+      z.addEventListener('click', (e) => { if (!e.target.closest('.draggable-card')) drop(); });
+      z.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(); } });
+    });
+    cfg.cards.forEach((card) => {
+      const el = document.createElement('div');
+      el.className = 'draggable-card px-3 py-2 rounded-xl bg-white border-2 border-zinc-300 text-xs font-medium text-ink'; el.textContent = card.label;
+      el.dataset.cardId = card.id; el.dataset.puzzle = pid; el.tabIndex = 0; el.setAttribute('role', 'button');
+      let sx = 0, sy = 0, moved = false;
+      const toggle = () => { if (sel) sel.classList.remove('is-selected'); sel = sel === el ? null : el; if (sel) el.classList.add('is-selected'); };
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      el.addEventListener('pointerdown', (e) => { e.preventDefault(); sx = e.clientX; sy = e.clientY; moved = false; el.setPointerCapture(e.pointerId); el.classList.add('is-dragging'); el.style.transition = 'none'; });
+      el.addEventListener('pointermove', (e) => {
+        if (!el.hasPointerCapture(e.pointerId)) return; const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.hypot(dx, dy) > 6) moved = true; if (!moved) return;
+        el.style.transform = `translate(${dx}px,${dy}px) scale(1.05) rotate(${Math.max(-4, Math.min(4, dx / 40))}deg)`;
+        const over = trayAt(pid, e.clientX, e.clientY); trays.forEach((t) => t.classList.toggle('is-over', t === over));
+      });
+      const end = (e, cancel) => {
+        if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+        el.classList.remove('is-dragging'); el.style.transition = ''; trays.forEach((t) => t.classList.remove('is-over'));
+        if (cancel) { el.style.transform = ''; return; }
+        moved ? place(pid, el, trayAt(pid, e.clientX, e.clientY)) : toggle();
+      };
+      el.addEventListener('pointerup', (e) => end(e, false)); el.addEventListener('pointercancel', (e) => end(e, true));
+      const bin = dragPlacements[pid][card.id], t = bin && document.querySelector(`.drop-tray[data-puzzle="${pid}"][data-bin="${bin}"]`);
+      (t || deck).appendChild(el);
+    });
+  };
+  window.checkDragPuzzle = function (pid) {
+    const cfg = puzzleConfigs[pid], fb = $(pid + '-feedback'); if (!cfg || !fb) return;
+    let ok = 0, placed = 0;
+    cfg.cards.forEach((c) => { const b = dragPlacements[pid][c.id]; if (b) placed++; if (b === c.bin) ok++; });
+    if (placed < cfg.cards.length) { fb.textContent = `Placed ${placed} of ${cfg.cards.length}. Drag (or tap a card, then tap a tray) to place the rest.`; fb.className = 'text-xs font-semibold text-terracotta'; return; }
+    document.querySelectorAll(`.draggable-card[data-puzzle="${pid}"]`).forEach((el) => { const c = cfg.cards.find((x) => x.id === el.dataset.cardId); el.classList.remove('drag-ok', 'drag-bad'); el.classList.add(dragPlacements[pid][c.id] === c.bin ? 'drag-ok' : 'drag-bad'); });
+    fb.textContent = ok === cfg.cards.length ? `Spot on! ${ok}/${ok} correct.` : `${ok} of ${cfg.cards.length} correct. Orange cards are in the wrong tray; move them and check again.`;
+    fb.className = 'text-xs font-semibold ' + (ok === cfg.cards.length ? 'text-teal' : 'text-terracotta');
+  };
+
+  /* ---------- Polish: scroll progress, a11y labels, 3D resize ---------- */
+  const bar = $('cc-progress');
+  const onScroll = () => { if (bar) bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`; };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { const c = $('hero-3d-container'); if (heroRenderer && heroCamera && c) { const w = Math.max(220, c.clientWidth), h = Math.max(180, c.clientHeight); heroRenderer.setSize(w, h); heroCamera.aspect = w / h; heroCamera.updateProjectionMatrix(); } });
+  const labels = { 's1-chart': 'Running share of hits converging on the true probability', 's2-bday-canvas': 'Birthday match probability by room size', 'venn-canvas': 'Venn diagram of two events', 's3-urn-canvas': 'Two-gold-marble probability with and without replacement', 's4-bayes-canvas': 'Grid of 1,000 people showing true and false positives', 'ev-canvas': 'Average payoff per play over many plays', 'binom-canvas': 'Binomial distribution of hits', 'clt-canvas': 'Histogram of sample averages with normal curve', 'mc-canvas': 'Random darts in a unit square with a quarter circle', 'markov-canvas': 'Sunny and rainy days over time' };
+  Object.entries(labels).forEach(([id, t]) => { const c = $(id); if (c) { c.setAttribute('role', 'img'); c.setAttribute('aria-label', t); } });
+  addEventListener('load', () => { onScroll(); mcShow(); });
+})();
+
+  </script>
+</body>
+</html>
