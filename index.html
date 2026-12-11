@@ -1,10 +1,15 @@
+
+
+
+HTML icon
+index
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unboring STEM — Interactive Math & Science Explorations</title>
-  <meta name="description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, and Data." />
+  <meta name="description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, and Probability." />
 
   <!-- Inline SVG Favicon (Temporary Lettermark: US) -->
   <link
@@ -18,7 +23,7 @@
   <meta property="og:site_name" content="Unboring STEM" />
   <meta property="og:url" content="https://unboringstem.pages.dev/" />
   <meta property="og:title" content="Unboring STEM — Interactive Math & Science Explorations" />
-  <meta property="og:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, and Data." />
+  <meta property="og:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, and Probability." />
   <meta property="og:image" content="https://unboringstem.pages.dev/social.png" />
   <meta property="og:image:alt" content="Unboring STEM — Interactive STEM Modules Preview" />
 
@@ -27,7 +32,7 @@
   <meta name="twitter:creator" content="@nikhilnarayanan" />
   <meta name="twitter:url" content="https://unboringstem.pages.dev/" />
   <meta name="twitter:title" content="Unboring STEM — Interactive Math & Science Explorations" />
-  <meta name="twitter:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, and Data." />
+  <meta name="twitter:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, and Probability." />
   <meta name="twitter:image" content="https://unboringstem.pages.dev/social.png" />
 
   <!-- Fonts: Instrument Serif, Inter & JetBrains Mono -->
@@ -133,7 +138,7 @@
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <span class="font-mono text-[11px] uppercase tracking-wider text-slate-600">
-              Interactive Workbench, 19 Modules Live
+              Interactive Workbench, 20 Modules Live
             </span>
           </div>
         </div>
@@ -154,7 +159,7 @@
           <input
             id="moduleSearch"
             type="search"
-            placeholder="Search modules (e.g. i, pi, optics)..."
+            placeholder="Search modules (e.g. probability, pi, optics)..."
             class="w-full rounded-xl bg-white/90 border border-slate-200/90 px-3.5 py-2 pr-8 text-xs font-mono text-slate-800 placeholder:text-slate-400 shadow-2xs focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 transition-colors"
           />
           <button
@@ -175,7 +180,7 @@
             aria-selected="true"
             class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-white transition-colors"
           >
-            All (19)
+            All (20)
           </button>
           <button
             type="button"
@@ -184,7 +189,7 @@
             aria-selected="false"
             class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors"
           >
-            Math (12)
+            Math (13)
           </button>
           <button
             type="button"
@@ -209,7 +214,7 @@
     </div>
   </header>
 
-  <!-- Main Grid: Physics (01-05), Chemistry (06-07), and Math (08-19) -->
+  <!-- Main Grid: Physics (01-05), Chemistry (06-07), and Math (08-20) -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-6 sm:px-8 pb-20">
     <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -1019,6 +1024,51 @@
         </div>
       </a>
 
+      <!-- 20 · Probability (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/probability"
+        data-domain="math"
+        data-search="20 probability chance random events bayes conditional expectation trials dice coins"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-teal-950/5 hover:border-teal-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-teal-600 transition-colors">20</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 border border-teal-200/70">
+              Chance, Bayes & Trials
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-teal-50/75 to-cyan-50/45 border border-teal-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-teal-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <rect x="34" y="22" width="36" height="36" rx="8" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.08" class="group-hover:fill-opacity-15 transition-all" />
+              <circle cx="45" cy="33" r="2.6" fill="currentColor" />
+              <circle cx="59" cy="47" r="2.6" fill="currentColor" />
+              <circle cx="52" cy="40" r="2.2" fill="currentColor" fill-opacity="0.7" />
+              <line x1="84" y1="58" x2="152" y2="58" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="84" y1="20" x2="84" y2="58" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="84" y1="36" x2="150" y2="36" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.5" stroke-opacity="0.6" />
+              <path d="M84 56 L98 26 L112 44 L126 32 L140 39 L150 35.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-[2.3] transition-all" />
+              <circle cx="150" cy="35.5" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-teal-700 transition-colors mb-2">
+            Probability
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Run repeated trials, watch empirical frequencies settle toward theoretical odds, and explore conditional events and Bayes' intuition.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-teal-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
     </div>
 
     <!-- Empty Search / Filter State -->
@@ -1042,7 +1092,7 @@
           <p class="text-xs text-slate-500">Direct links to every live module across Physics, Chemistry, and Math.</p>
         </div>
         <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 self-start sm:self-auto">
-          19 Direct URLs
+          20 Direct URLs
         </span>
       </div>
 
@@ -1142,6 +1192,11 @@
             19. Imaginary Unit (i) → /i
           </a>
         </li>
+        <li data-index-item data-domain="math" data-search="20 probability chance random events bayes conditional">
+          <a href="https://unboringstem.pages.dev/probability" class="text-slate-700 hover:text-teal-700 underline decoration-slate-300 underline-offset-4">
+            20. Probability → /probability
+          </a>
+        </li>
       </ul>
     </section>
 
@@ -1170,7 +1225,7 @@
                 Textbooks often hand over a finished formula and ask you to plug in numbers before you have ever seen how the pieces behave. Unboring STEM flips that order. Every module gives you a small visual lab where you can drag a slider, move a point, change a scale, and watch the math or science respond right away.
               </p>
               <p>
-                The workbench started with simple visual questions across physics, chemistry, and mathematics, from bending light rays and tracking orbits to unpacking exponential growth, prime patterns, imaginary numbers, calculus, and statistical spread. Each page stays focused on one idea at a time so you can experiment freely without clutter.
+                The workbench started with simple visual questions across physics, chemistry, and mathematics, from bending light rays and tracking orbits to unpacking exponential growth, prime patterns, imaginary numbers, calculus, statistical spread, and probability. Each page stays focused on one idea at a time so you can experiment freely without clutter.
               </p>
               <p>
                 Created by Nikhil Narayanan as an open, interactive space for curious learners, teachers, and anyone who enjoys seeing how ideas fit together from the inside out.
@@ -1319,7 +1374,7 @@
         <p class="text-xs text-slate-500">New visual simulations are added steadily across physics, chemistry, calculus, data, and number intuition.</p>
       </div>
       <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto">
-        19 / ∞ Shipped
+        20 / ∞ Shipped
       </span>
     </div>
   </main>
@@ -1491,3 +1546,4 @@
   <script src="https://buymeatea.in/embed.js" data-user="nikhilnarayanan" data-style="tapri" data-size="md" data-float="right"></script>
 </body>
 </html>
+Analysing
