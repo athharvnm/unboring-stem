@@ -252,6 +252,29 @@
     .cc-check-btn:hover{border-color:#A1A1AA}
     .cc-check{margin-top:.6rem;padding:.7rem .85rem;background:#fff;border:1px dashed #D4D4D8;border-radius:.6rem}
     .cc-live{padding:.65rem .8rem;border-radius:.75rem;background:#FFFBEB;border:1px solid #FDE68A;font-size:.75rem;line-height:1.55;color:#18181B}
+
+    #cc-fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:45;background:#18181B;color:#fff;font:700 .8rem 'Plus Jakarta Sans',sans-serif;padding:.65rem 1rem;border-radius:999px;box-shadow:0 8px 22px rgba(24,24,27,.28);min-height:44px;transition:transform .15s}
+    #cc-fab:hover{transform:translateY(-2px)}#cc-fab span{color:#5EEAD4;font-size:1rem;margin-right:.2rem}
+    #cc-gloss{border:0;border-radius:1.1rem;padding:0;width:min(760px,calc(100% - 1rem));max-height:88vh;background:#FAF8F5;color:#18181B;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+    #cc-gloss[open]{display:flex;flex-direction:column;animation:panelReveal .25s ease}
+    #cc-gloss::backdrop{background:rgba(24,24,27,.5);backdrop-filter:blur(2px)}
+    .cc-gh{display:flex;justify-content:space-between;gap:1rem;padding:1rem 1.2rem .6rem}
+    .cc-gt{font:800 1.15rem 'Plus Jakarta Sans',sans-serif}.cc-gs{font-size:.78rem;color:#52525B}
+    #cc-gx{font-size:1.7rem;line-height:1;width:44px;height:44px;border-radius:12px;border:1px solid #D4D4D8;background:#fff}
+    .cc-gtools{display:flex;gap:.5rem;padding:0 1.2rem}.cc-gtools input,.cc-gtools select{border:1px solid #D4D4D8;border-radius:.7rem;padding:.55rem .75rem;font-size:16px;background:#fff;min-height:44px}.cc-gtools input{flex:1;min-width:0}
+    .cc-gn{font:.7rem 'JetBrains Mono',monospace;color:#71717A;padding:.5rem 1.2rem}
+    .cc-glist{overflow-y:auto;padding:0 1.2rem 1.2rem;display:grid;gap:.7rem;overscroll-behavior:contain}
+    .cc-g{display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:.9rem;background:#fff;border:1px solid #E4E4E7;border-radius:.9rem;padding:.85rem 1rem;font-size:.8rem;line-height:1.55}
+    .cc-g[hidden]{display:none}.cc-g.hl{animation:ccHl 1.6s ease}@keyframes ccHl{0%,60%{box-shadow:0 0 0 3px #C2410C}100%{box-shadow:0 0 0 0 transparent}}
+    .cc-gsym{display:grid;place-items:center;text-align:center;background:#FFF8F0;border-radius:.7rem;padding:.5rem;overflow-x:auto;font-size:1.05rem}
+    .cc-gname{font-weight:800;font-size:.9rem}.cc-gname span{font:600 .65rem 'JetBrains Mono',monospace;color:#C2410C;margin-left:.3rem}
+    .cc-gsay{font:italic .72rem 'JetBrains Mono',monospace;color:#0F766E;margin:.1rem 0 .35rem}.cc-g p{margin:.2rem 0}.cc-gex{background:#F0FDFA;border-radius:.5rem;padding:.4rem .6rem}
+    @media(max-width:560px){#cc-gloss{width:100%;max-height:94vh;margin:auto 0 0;border-radius:1.1rem 1.1rem 0 0}.cc-g{grid-template-columns:1fr}.cc-gsym{justify-content:start;text-align:left}}
+    .cc-symrow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.9rem}
+    .cc-symlab{font:700 .65rem 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#71717A;margin-right:.2rem}
+    .cc-chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #E4D3C0;background:#FFF8F0;border-radius:999px;padding:.25rem .65rem;font-size:.72rem;min-height:36px;transition:background .15s,transform .15s}
+    .cc-chip:hover{background:#FFEFDD;transform:translateY(-1px)}.cc-chipsym{font-size:.85rem;max-width:11rem;overflow:hidden}.cc-chiptxt{color:#52525B;font-weight:600}
+    .cc-where{margin-top:.5rem;padding:.5rem .65rem;background:#F4F4F5;border-radius:.5rem;font-size:.76rem}
   </style>
 </head>
 <body>
@@ -675,7 +698,7 @@
         <div id="s4-panel-bayes" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 <div class="cc-guide lg:col-span-12 col-span-full">
   <div class="cc-guide-grid">
-    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why a positive test is not a verdict</div><p>A screening test is <b>90% sensitive</b> (it catches 90% of sick people) and gives a <b>10% false alarm</b> rate. Only <b>5%</b> of people are sick. You test positive. Most people say &ldquo;about 90% sure I am sick.&rdquo; The honest answer is far lower, and the grid shows why.</p><p class="mt-2">Picture 1,000 real people. Each dot is one person. <span class="text-teal font-semibold">Teal</span> = sick and flagged. <span class="text-amber-600 font-semibold">Amber</span> = sick but missed. <span class="text-terracotta font-semibold">Terracotta</span> = healthy but flagged. <span class="text-zinc-400 font-semibold">Grey</span> = healthy and cleared.</p><p class="mt-2">A positive test puts you in the teal-or-terracotta crowd, so your chance is \(\dfrac{\text{teal}}{\text{teal}+\text{terracotta}}\). That is Bayes&rsquo; rule, done by counting.</p></div>
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why a positive test is not a verdict</div><p>A screening test is <b>90% sensitive</b> (it catches 90% of sick people) and gives a <b>10% false alarm</b> rate. Only <b>5%</b> of people are sick. You test positive. Most people say &ldquo;about 90% sure I am sick.&rdquo; The honest answer is far lower, and the grid shows why.</p><p class="mt-2">Picture 1,000 real people. Each dot is one person. <span class="text-teal font-semibold">Teal</span> = sick and flagged. <span class="text-amber-600 font-semibold">Amber</span> = sick but missed. <span class="text-terracotta font-semibold">Terracotta</span> = healthy but flagged. <span class="text-zinc-400 font-semibold">Grey</span> = healthy and cleared.</p><p class="mt-2">A positive test puts you in the teal-or-terracotta crowd, so your chance is \(\dfrac{\text{teal}}{\text{teal}+\text{terracotta}}\). That is Bayes&rsquo; rule, done by counting.</p><p class="cc-where"><b>Decoding it:</b> The bar \(\mid\) reads &ldquo;given that&rdquo;, so \(P(\text{sick}\mid +)\) means &ldquo;the chance of being sick given a positive test&rdquo;. The \(+\) stands for a positive result, and \(\dfrac{a}{a+b}\) is a share: the part \(a\) out of the whole \(a+b\).</p></div>
     <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Guess first.</b> With the starting sliders, say your gut answer to &ldquo;I tested positive, how likely am I sick?&rdquo; Then read the result box.</li><li><b>Shrink the Base Rate</b> to 1%. Watch the teal dots nearly vanish while the terracotta ones barely change. The result collapses.</li><li><b>Now shrink the False Positive Rate</b> to 1%. Which slider rescued the answer more, sensitivity or false alarms?</li><li><b>Push the Base Rate to 50%.</b> The surprise disappears: when the condition is common, a positive really does mean something.</li></ol></div>
   </div>
   <div class="cc-notice"><b>What to notice:</b> Sensitivity answers &ldquo;if sick, will it flag me?&rdquo; You care about the flipped question, &ldquo;if flagged, am I sick?&rdquo; These are different numbers, and rarity makes the gap huge. The same logic applies to spam filters, fraud alerts and airport scanners.</div>
@@ -784,7 +807,7 @@
         <div id="s5-panel-ev" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 <div class="cc-guide lg:col-span-12 col-span-full">
   <div class="cc-guide-grid">
-    <div class="cc-idea"><div class="cc-eyebrow">The idea · What a game is worth on average</div><p>Expected value (EV) is the long-run average result of one play: weight each outcome by how often it happens. Here you pay a ticket and win with chance \(p\), so</p><p class="my-1.5">\(\text{EV} = p\cdot\text{payout} - \text{cost}\)</p><p>The default game has \(0.20\times 4 - 1 = -\$0.20\): you lose 20 cents per play on average, even though you win one play in five.</p></div>
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · What a game is worth on average</div><p>Expected value (EV) is the long-run average result of one play: weight each outcome by how often it happens. Here you pay a ticket and win with chance \(p\), so</p><p class="my-1.5">\(\text{EV} = p\cdot\text{payout} - \text{cost}\)</p><p class="cc-where"><b>Decoding it:</b> \(\text{EV}\) = expected value, the long-run average result per play. \(p\) = chance you win one play (0 to 1). \(\text{payout}\) = money you get on a win. \(\text{cost}\) = the ticket you always pay. The dot \(\cdot\) means multiply.</p><p>The default game has \(0.20\times 4 - 1 = -\$0.20\): you lose 20 cents per play on average, even though you win one play in five.</p></div>
     <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Read the True EV</b> tile. The dashed teal line on the chart is that number.</li><li><b>Press &ldquo;Play 500 Times.&rdquo;</b> The orange line is your running average. It swings early, then settles toward the dashed line. The shaded band shows where the average usually sits (about \(\pm 2\) standard errors) and tightens as plays pile up.</li><li><b>Make it fair.</b> With \(p=0.20\) and cost $1, slide the payout until True EV hits $0.00. The note under the tiles tells you the break-even.</li><li><b>Try a long shot:</b> \(p=0.05\), payout $15, cost $0.50. The EV is positive, but run 500 plays a few times and watch how often the average still ends below zero.</li><li><b>Press &ldquo;Play 3,000 Times.&rdquo;</b> Notice the band narrows. Four times the plays halves the uncertainty.</li></ol></div>
   </div>
   <div class="cc-notice"><b>What to notice:</b> A positive EV does not promise a win on any single play or even in a short run. EV is a statement about the long run, and the long run arrives slowly when wins are rare and big. This is why casinos win steadily while individual gamblers sometimes get lucky.</div>
@@ -829,7 +852,7 @@
         <div id="s5-panel-binom" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 <div class="cc-guide lg:col-span-12 col-span-full">
   <div class="cc-guide-grid">
-    <div class="cc-idea"><div class="cc-eyebrow">The idea · Counting hits across repeated tries</div><p>Repeat \(n\) independent tries, each succeeding with chance \(p\). The number of hits \(k\) is random, and the binomial formula gives the chance of each value:</p><p class="my-1.5">\(P(k)=\binom{n}{k}p^k(1-p)^{n-k}\)</p><p>Each bar is the chance of exactly \(k\) hits. The average is \(np\) and the typical spread is \(\sqrt{np(1-p)}\). The black curve is the smooth bell that approximates the bars; the tinted band is one standard deviation either side of the mean.</p></div>
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · Counting hits across repeated tries</div><p>Repeat \(n\) independent tries, each succeeding with chance \(p\). The number of hits \(k\) is random, and the binomial formula gives the chance of each value:</p><p class="my-1.5">\(P(k)=\binom{n}{k}p^k(1-p)^{n-k}\)</p><p class="cc-where"><b>Decoding it:</b> \(P(k)\) = chance of exactly \(k\) hits. \(n\) = number of tries. \(p\) = chance of a hit on each try, so \(1-p\) is the chance of a miss. \(\binom{n}{k}\) ("n choose k") counts the different orders that give \(k\) hits. The small raised numbers are powers: \(p^k\) means \(p\) multiplied by itself \(k\) times. <b>\(\sigma\) (sigma)</b> is the standard deviation: the typical distance a result sits from the average. About 68% of results fall within \(\pm1\sigma\) and about 95% within \(\pm2\sigma\).</p><p>Each bar is the chance of exactly \(k\) hits. The average is \(np\) and the typical spread is \(\sqrt{np(1-p)}\). The black curve is the smooth bell that approximates the bars; the tinted band is one standard deviation either side of the mean.</p></div>
     <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Start at \(n=20\), \(p=0.40\).</b> The orange bar (the single most likely count) sits near 8, which matches \(np=8\).</li><li><b>Slide \(p\)</b> left and right. The whole pile slides with it, and it is widest when \(p\) is near 0.5.</li><li><b>Slide \(n\) up to 50.</b> The counts spread out in absolute terms but get relatively tighter, and the bell fits the bars better.</li><li><b>Break the bell:</b> set \(n=5\) and \(p=0.05\). The bars pile against zero and the curve fits badly. Rule of thumb: the bell is trustworthy only when \(np\) and \(n(1-p)\) are both at least 10.</li><li><b>Read the coverage line</b> under the tiles: how much probability falls within \(\pm1\sigma\) and \(\pm2\sigma\) of the mean.</li></ol></div>
   </div>
   <div class="cc-notice"><b>What to notice:</b> Results cluster tightly around \(np\): usually within about two standard deviations. A surprising count is not impossible, just rare, and this chart tells you how rare. The same shape reappears in the next chapter.</div>
@@ -879,7 +902,7 @@
       <div class="card-surface p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 <div class="cc-guide lg:col-span-12 col-span-full">
   <div class="cc-guide-grid">
-    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why averages look bell-shaped</div><p>A single draw can be flat, lopsided or two-peaked. But take \(n\) draws, average them, and repeat 1,000 times, and the pile of averages takes a bell shape centred on the true mean \(\mu\), with spread \(\sigma/\sqrt{n}\). That is the Central Limit Theorem, and it holds almost regardless of the starting shape.</p><p class="mt-2">Teal bars are your 1,000 averages. The orange curve is what the theorem predicts. Notice the horizontal axis always runs 0 to 1.</p></div>
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why averages look bell-shaped</div><p>A single draw can be flat, lopsided or two-peaked. But take \(n\) draws, average them, and repeat 1,000 times, and the pile of averages takes a bell shape centred on the true mean \(\mu\), with spread \(\sigma/\sqrt{n}\). That is the Central Limit Theorem, and it holds almost regardless of the starting shape.</p><p class="cc-where"><b>Decoding it:</b> \(\mu\) (mu) = the true average of the source. \(\sigma\) (sigma) = the standard deviation, the typical spread of single draws. \(n\) = draws per average. \(\sigma/\sqrt{n}\) is called the <b>standard error</b>: the spread of an <i>average</i>, smaller than \(\sigma\) because averaging cancels noise. \(\bar{x}\) ("x-bar") is the average of one batch of draws.</p><p class="mt-2">Teal bars are your 1,000 averages. The orange curve is what the theorem predicts. Notice the horizontal axis always runs 0 to 1.</p></div>
     <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Set \(n=1\) and choose Right-Skewed.</b> With one draw per average, the chart shows the raw lopsided shape of the source.</li><li><b>Slide \(n\) up</b> through 2, 5, 10, 30. Watch the skew melt into a bell and the pile narrow. The orange curve tracks it more closely each step.</li><li><b>Switch to Two-Peak</b> at \(n=1\): two spikes. At \(n=2\) a hump appears in the middle. By \(n=10\) it is a bell.</li><li><b>Press &ldquo;Draw 1,000 Averages&rdquo;</b> several times at one \(n\). Each pile differs slightly, yet all hug the same orange curve.</li><li><b>Check the readout:</b> the observed spread should sit near \(\sigma/\sqrt{n}\). Quadruple \(n\) and the spread halves.</li></ol></div>
   </div>
   <div class="cc-notice"><b>What to notice:</b> The centre never moves. Only the width shrinks, and it shrinks slowly (square-root speed). Heavily skewed sources need larger \(n\) before the bell appears. The theorem needs independent draws with finite variance, so it can fail for extremely heavy-tailed data.</div>
@@ -985,7 +1008,7 @@
   <footer class="border-t border-zinc-200 bg-white/70 mt-16 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
       <span>ChanceCraft is part of <a href="https://unboringstem.pages.dev/" class="font-semibold text-ink hover:text-terracotta underline-offset-2 hover:underline">UnboringSTEM</a>: hands-on probability simulations &amp; visual intuition.</span>
-      <a href="#top" class="font-semibold text-ink hover:text-terracotta transition">Back to Top</a>
+      <span class="flex items-center gap-4"><button type="button" onclick="openSymbolGuide()" class="font-semibold text-ink hover:text-terracotta transition">&Sigma; Symbol guide</button><a href="#top" class="font-semibold text-ink hover:text-terracotta transition">Back to Top</a></span>
     </div>
   </footer>
 
@@ -3416,6 +3439,106 @@
     };
     addEventListener('load',()=>{updateEVUI();updateBinomialChart();renderMath(document.body);});
   })();
+  </script>
+  <script>
+(function(){
+const R=String.raw,$=(i)=>document.getElementById(i);
+// [chapters, latex, short name, read it as, plain meaning, worked example]
+const G=[
+[[1,5],R`p`,'probability of a hit',R`"p"`,R`A number from 0 to 1 saying how likely one try is to succeed. 0 means never, 1 means always, 0.5 means a coin-flip. Multiply by 100 for a percentage.`,R`A fair die landing on 6: \(p=\tfrac16\approx0.167\), about 16.7%.`],
+[[1,3,4],R`P(\text{event})`,'probability of an event',R`"the probability of ..."`,R`The capital P is a function: put an event inside the brackets and it returns that event's chance.`,R`\(P(\text{Heads})=\tfrac12\). \(P(6)=\tfrac16\) for one roll of a fair die.`],
+[[1,2,5,8],R`\tfrac{a}{b}\approx`,'fraction and approx. sign',R`"a over b, roughly equals"`,R`A fraction is favourable outcomes divided by total equally likely outcomes. The wavy equals sign means "approximately", used when a decimal has been rounded.`,R`\(\tfrac16=0.1666\ldots\approx0.167\).`],
+[[1,2,5,6],R`n`,'number of tries / trials',R`"n"`,R`How many times something is repeated. On this page it means: trials so far (Ch 1), coin flips (Ch 2), tries in a binomial (Ch 5), or draws per average (Ch 6), and N for darts (Ch 7).`,R`Rolling a die 200 times gives \(n=200\).`],
+[[1],R`\hat p=\dfrac{\text{hits}}{n}`,'hit share (observed)',R`"p-hat equals hits over n"`,R`What actually happened: the fraction of your tries that were hits. The hat means "measured from data" as opposed to the true \(p\). The Law of Large Numbers says \(\hat p\) drifts toward \(p\) as \(n\) grows.`,R`37 sixes in 200 rolls: \(\hat p=\tfrac{37}{200}=0.185\), versus true \(p=0.167\).`],
+[[1],R`\left(\tfrac16\right)^3`,'exponent (power)',R`"one-sixth cubed"`,R`A small raised number says how many times to multiply a value by itself. Independent events all happening is a multiplication of their chances.`,R`\(\left(\tfrac16\right)^3=\tfrac16\times\tfrac16\times\tfrac16\approx0.0046=0.46\%\).`],
+[[1],R`p\pm2\sqrt{\dfrac{p(1-p)}{n}}`,'95% envelope (shaded band)',R`"p plus or minus two root p-times-one-minus-p over n"`,R`The teal band in the chart. If the die or coin is fair, about 95% of runs of \(n\) trials land with a hit share inside it. The \(\sqrt{n}\) in the bottom is why the band narrows slowly: 100 times more trials makes it only 10 times tighter.`,R`Fair coin: \(n=100\) gives \(0.5\pm2\sqrt{0.25/100}=0.5\pm0.10\), so 0.40 to 0.60. At \(n=10{,}000\) it is \(0.5\pm0.01\).`],
+[[1,5,6],R`\pm`,'plus or minus',R`"plus or minus"`,R`A range reaching equally far on both sides of a centre value.`,R`\(8\pm2.2\) means from 5.8 up to 10.2.`],
+[[1,6,7],R`\sqrt{x}`,'square root',R`"square root of x"`,R`The number that multiplies by itself to give \(x\). It appears wherever uncertainty shrinks as data grows: quadruple the data, halve the noise.`,R`\(\sqrt{16}=4\), \(\sqrt{100}=10\).`],
+[[2],R`n!`,'factorial',R`"n factorial"`,R`Multiply every whole number from \(n\) down to 1. It counts the ways to line up \(n\) different things in order.`,R`\(5!=5\times4\times3\times2\times1=120\).`],
+[[2,5],R`\dbinom{n}{k}`,'n choose k',R`"n choose k"`,R`The number of different ways to pick which \(k\) of \(n\) tries are hits, ignoring order. Equal to \(\dfrac{n!}{k!\,(n-k)!}\), and it is the number in Pascal's triangle at row \(n\), position \(k\).`,R`3 heads in 5 flips: \(\binom{5}{3}=\tfrac{120}{6\cdot2}=10\) different sequences.`],
+[[2],R`2^n`,'total flip sequences',R`"two to the n"`,R`Each flip doubles the number of possible sequences. So \(n\) flips have \(2^n\) equally likely sequences, and \(P(k\text{ heads})=\binom{n}{k}/2^n\).`,R`5 flips: \(2^5=32\) sequences; 10 of them have 3 heads, so \(P=\tfrac{10}{32}\approx31\%\).`],
+[[2],R`\dfrac{n(n-1)}{2}`,'number of pairs',R`"n times n minus one, over two"`,R`How many different pairs you can form from \(n\) people. Each person pairs with the other \(n-1\); dividing by 2 stops each pair being counted twice.`,R`23 people: \(\tfrac{23\cdot22}{2}=253\) pairs, each a chance for a shared birthday.`],
+[[2],R`\tfrac{365}{365}\times\tfrac{364}{365}\times\cdots`,'long product',R`"times ... and so on"`,R`The \(\times\) means multiply and the \(\cdots\) means "keep following the pattern". Person 1 can have any birthday; person 2 must avoid 1 day (364 of 365); person 3 must avoid 2 days; and so on. Multiplying gives the chance that everyone differs.`,R`First three people all different: \(1\times\tfrac{364}{365}\times\tfrac{363}{365}\approx0.992\).`],
+[[2,3],R`1-P(\text{no match})`,'complement trick',R`"one minus the chance of none"`,R`Often the opposite event is easier to count. The chance of something happening is 1 minus the chance of it not happening.`,R`If no match has chance 0.493, a match has \(1-0.493=0.507\).`],
+[[3],R`S`,'sample space',R`"S"`,R`The set of every possible outcome: the whole box in the Venn picture. Its probability is always 1 (something must happen).`,R`One die roll: \(S=\{1,2,3,4,5,6\}\).`],
+[[3],R`A,\;B`,'events',R`"event A, event B"`,R`An event is a chosen group of outcomes you care about, drawn as a circle. Bigger circle, more likely event.`,R`A = "roll even" \(=\{2,4,6\}\), \(P(A)=0.5\).`],
+[[3],R`A\cap B`,'intersection ("and")',R`"A and B", "A intersect B"`,R`Outcomes that belong to both events: the overlapping lens.`,R`A = even, B = more than 3: \(A\cap B=\{4,6\}\), \(P=\tfrac26\).`],
+[[3],R`A\cup B`,'union ("or")',R`"A or B", "A union B"`,R`Outcomes in A, in B, or in both: the whole outline of the two circles.`,R`A = even, B = more than 3: \(A\cup B=\{2,4,5,6\}\).`],
+[[3],R`P(A\cup B)=P(A)+P(B)-P(A\cap B)`,'inclusion-exclusion',R`"P of A or B equals ..."`,R`Adding the two circles counts the overlap twice, so subtract it once.`,R`\(0.50+0.40-0.15=0.75\), the Union tile in the lab.`],
+[[3,4],R`P(A\mid B)`,'conditional probability',R`"the probability of A given B"`,R`The vertical bar means "given that". Restrict attention to the world where B happened, then ask how much of it is A. Formula: \(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\).`,R`\(P(A\cap B)=0.15\), \(P(B)=0.40\) gives \(P(A\mid B)=0.375\).`],
+[[3],R`P(A\cap B)=P(A)\,P(B)`,'independence',R`"A and B are independent"`,R`Two events are independent when knowing one happened tells you nothing about the other. Then the overlap equals the product. Use the "Make A and B independent" button to see it.`,R`\(0.5\times0.4=0.20\): an overlap of 0.20 means independent.`],
+[[3],R`\tfrac{4}{10}\times\tfrac{3}{9}`,'without replacement',R`"four tenths times three ninths"`,R`Draw a gold marble and keep it out: now 3 gold remain among 9. The second fraction changes. With replacement, the marble goes back and it stays \(\tfrac{4}{10}\).`,R`Without: \(\tfrac{12}{90}=0.1333\). With: \(\tfrac{16}{100}=0.16\).`],
+[[4],R`\text{base rate}\ P(\text{sick})`,'base rate / prevalence',R`"the chance a random person is sick"`,R`How common the condition is before any test. It is the starting point that Bayes' rule updates.`,R`5% in the lab: 50 of 1,000 people are sick.`],
+[[4],R`P(+\mid\text{sick})`,'sensitivity',R`"chance of a positive, given sick"`,R`If you truly have it, how often the test says so. High sensitivity means few missed cases (amber dots).`,R`90%: of 50 sick people, 45 test positive, 5 are missed.`],
+[[4],R`P(+\mid\text{healthy})`,'false positive rate',R`"chance of a positive, given healthy"`,R`If you are healthy, how often the test wrongly flags you (terracotta dots).`,R`10%: of 950 healthy people, 95 are flagged.`],
+[[4],R`P(\text{sick}\mid+)`,'positive predictive value',R`"chance of being sick, given a positive"`,R`The number you really want after a positive test. It is not the same as sensitivity: the bar reads the other way round.`,R`\(\tfrac{45}{45+95}\approx32\%\), far below 90%.`],
+[[4],R`P(D\mid+)=\dfrac{P(+\mid D)\,P(D)}{P(+)}`,"Bayes' rule",R`"P of D given positive equals ..."`,R`Flip a conditional around. \(D\) = has the disease. Top: how many true positives. Bottom \(P(+)\): all positives, true plus false. The 1,000-person grid is this formula done by counting dots.`,R`\(\tfrac{0.05\times0.90}{0.05\times0.90+0.95\times0.10}=\tfrac{0.045}{0.140}\approx0.32\).`],
+[[4],R`\tfrac13,\ \tfrac23`,'Monty Hall odds',R`"one third, two thirds"`,R`Your first pick wins with \(\tfrac13\). The other two doors together hold \(\tfrac23\), and after the host reveals a goat that entire \(\tfrac23\) sits on the one remaining door.`,R`Stay: 33.3%. Switch: 66.7%.`],
+[[5],R`\text{EV}=p\cdot\text{payout}-\text{cost}`,'expected value',R`"expected value equals p times payout minus cost"`,R`The average result per play if you could repeat it forever. The dot is multiplication. \(p\) = chance of winning a play, payout = what you receive on a win, cost = the ticket price you always pay.`,R`\(0.20\times4-1=-0.20\): you lose 20 cents per play on average.`],
+[[5],R`p=\dfrac{\text{cost}}{\text{payout}}`,'break-even chance',R`"cost over payout"`,R`The win chance at which expected value is exactly zero: a fair game.`,R`Cost $1, payout $4: break-even \(p=0.25\).`],
+[[5],R`\dbinom{n}{k}p^k(1-p)^{n-k}`,'binomial probability',R`"n choose k, p to the k, one-minus-p to the n-minus-k"`,R`The chance of exactly \(k\) hits in \(n\) tries. Three pieces: how many orders give \(k\) hits, \(p^k\) for the hits, \((1-p)^{n-k}\) for the misses, where \(1-p\) is the chance of a miss.`,R`3 heads in 5 fair flips: \(10\times0.5^3\times0.5^2=0.3125\).`],
+[[5],R`np`,'mean (average hits)',R`"n times p"`,R`The average number of hits across many repeats of the \(n\)-try experiment. It is the centre of the bar chart.`,R`\(20\times0.40=8\) hits.`],
+[[5,6],R`\sigma`,'standard deviation',R`"sigma"`,R`The typical distance between a result and the average. Small \(\sigma\) means results bunch up; large means they scatter. For bell-shaped data about 68% of results are within \(\pm1\sigma\) of the average and about 95% within \(\pm2\sigma\).`,R`Mean 8 and \(\sigma=2.19\): about 68% of runs give 6 to 10 hits, about 95% give 4 to 12.`],
+[[5],R`\sigma=\sqrt{np(1-p)}`,'binomial standard deviation',R`"sigma equals root n p one-minus-p"`,R`The spread for \(n\) tries with hit chance \(p\). It is largest when \(p=0.5\) and shrinks near 0 or 1, because outcomes become predictable.`,R`\(\sqrt{20\times0.4\times0.6}=\sqrt{4.8}\approx2.19\).`],
+[[5,6],R`\dfrac{\sigma}{\sqrt n}`,'standard error',R`"sigma over root n"`,R`The \(\sigma\) of an average of \(n\) results instead of a single one. Averaging cancels noise, so it is smaller by \(\sqrt n\). The EV chart band and the bell curve in Chapter 6 both use it.`,R`\(\sigma=0.29\), \(n=36\): \(0.29/6\approx0.048\).`],
+[[5,6],R`\text{bell curve (normal)}`,'normal distribution',R`"the normal curve"`,R`The smooth symmetric hump determined by only its centre and \(\sigma\). Many averages and counts follow it closely.`,R`The black curve in the binomial chart, the orange curve in Chapter 6.`],
+[[6],R`\mu`,'true mean',R`"mu"`,R`The true long-run average of the source you draw from (a Greek m for "mean").`,R`Flat 0 to 1: \(\mu=0.5\). Right-skewed here: \(\mu\approx0.278\).`],
+[[6],R`\bar x`,'sample mean',R`"x-bar"`,R`The average of the \(n\) numbers you actually drew. Each teal bar counts how many \(\bar x\) values fell in its slot.`,R`Draws 0.2, 0.6, 0.7: \(\bar x=0.5\).`],
+[[6],R`\text{Central Limit Theorem}`,'CLT',R`"the central limit theorem"`,R`Averages of many independent draws are approximately normal around \(\mu\) with spread \(\sigma/\sqrt n\), whatever the source's shape (given finite variance).`,R`Skewed source, \(n=1\): lopsided. \(n=30\): nearly a bell.`],
+[[6],R`\text{Uniform}(0,1)`,'flat distribution',R`"uniform on zero to one"`,R`Every value between 0 and 1 is equally likely. Its mean is 0.5 and \(\sigma=\sqrt{1/12}\approx0.289\).`,R`A random-number generator.`],
+[[7],R`\pi`,'pi',R`"pi"`,R`The ratio of a circle's circumference to its diameter, about 3.14159. Also the circle's area is \(\pi r^2\).`,R`Unit circle (\(r=1\)): area \(=\pi\).`],
+[[7],R`x^2+y^2\le1`,'inside the circle test',R`"x squared plus y squared is at most one"`,R`A dart at \((x,y)\) is inside the arc if its distance from the corner is at most 1 (Pythagoras). The symbol \(\le\) means "less than or equal to".`,R`\((0.6,0.7)\): \(0.36+0.49=0.85\le1\), inside.`],
+[[7],R`\hat\pi=4\times\dfrac{\text{inside}}{N}`,'the pi estimate',R`"pi-hat equals four times inside over N"`,R`The quarter circle fills \(\tfrac\pi4\) of the unit square, so the inside fraction estimates \(\tfrac\pi4\). Multiply by 4 to estimate \(\pi\). \(N\) is the total number of darts.`,R`785 inside out of 1,000: \(4\times0.785=3.14\).`],
+[[7],R`\dfrac{1.64}{\sqrt N}`,'typical error',R`"1.64 over root N"`,R`The usual size of the estimate's error after \(N\) darts: \(4\sqrt{p(1-p)/N}\) with \(p=\tfrac\pi4\). To get 10 times more accurate you need 100 times more darts.`,R`\(N=10{,}000\): error about \(0.016\).`],
+[[8],R`P(\text{Sunny}\mid\text{Rainy})=0.45`,'transition probability',R`"chance of sunny tomorrow, given rainy today"`,R`The chance of moving from one state to another in one step. Each row of rules sums to 100%.`,R`Sunny to Sunny 75%, so Sunny to Rainy 25%.`],
+[[8],R`\text{Markov property}`,'memorylessness',R`"the Markov property"`,R`Tomorrow depends only on today's state, not on how you got there.`,R`Three rainy days in a row still give Rainy a 55% chance of rain tomorrow.`],
+[[8],R`\dfrac{0.45}{0.25+0.45}\approx0.643`,'steady-state share',R`"point-four-five over point-two-five plus point-four-five"`,R`The long-run fraction of sunny days. It balances flows: sunny to rainy 25% of the time, rainy to sunny 45%, so sunny share \(\times0.25=\) rainy share \(\times0.45\). Solving gives \(\tfrac{0.45}{0.25+0.45}\).`,R`About 64.3% of days are sunny in the long run, whatever day 1 was.`]
+];
+const mathHtml=(s)=>{try{return typeof katex!=='undefined'?katex.renderToString(s,{throwOnError:false}):s}catch(e){return s}};
+const chips=(ch)=>G.map((g,i)=>[g,i]).filter(([g])=>g[0].includes(ch));
+function open(i){
+  const d=$('cc-gloss');build();
+  if(!d.open)d.showModal();
+  const q=$('cc-gq');q.value='';filter();
+  const a=$('sym-'+(i??-1));
+  if(a){requestAnimationFrame(()=>{a.scrollIntoView({block:'center'});a.classList.remove('hl');void a.offsetWidth;a.classList.add('hl');});}
+}
+let built=false;
+function build(){
+  if(built)return;built=true;
+  const list=$('cc-glist');
+  list.innerHTML=G.map((g,i)=>`<article id="sym-${i}" class="cc-g" data-ch="${g[0].join(' ')}" data-t="${(g[2]+' '+g[3]+' '+g[4]).toLowerCase().replace(/"/g,'')}"><div class="cc-gsym">${mathHtml(g[1])}</div><div><div class="cc-gname">${g[2]} <span>Ch ${g[0].join(', ')}</span></div><div class="cc-gsay">Read as: ${g[3].replace(/</g,'&lt;')}</div><p>${g[4]}</p><p class="cc-gex"><b>Example:</b> ${g[5]}</p></div></article>`).join('');
+  renderMath(list);
+}
+function filter(){
+  const t=$('cc-gq').value.trim().toLowerCase(),c=$('cc-gc').value;let n=0;
+  document.querySelectorAll('.cc-g').forEach(a=>{const ok=(!t||a.dataset.t.includes(t))&&(!c||a.dataset.ch.split(' ').includes(c));a.hidden=!ok;if(ok)n++;});
+  $('cc-gn').textContent=n+' of '+G.length+' symbols';
+}
+const dlg=document.createElement('dialog');dlg.id='cc-gloss';dlg.setAttribute('aria-label','Symbol and notation guide');
+dlg.innerHTML=`<div class="cc-gh"><div><div class="cc-gt">Symbol &amp; notation guide</div><div class="cc-gs">Every symbol on this page, in plain English, with a worked example.</div></div><button type="button" id="cc-gx" aria-label="Close">&times;</button></div><div class="cc-gtools"><input id="cc-gq" type="search" placeholder="Search: sigma, binomial, given..." aria-label="Search symbols"><select id="cc-gc" aria-label="Filter by chapter"><option value="">All chapters</option>${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Chapter ${n}</option>`).join('')}</select></div><div id="cc-gn" class="cc-gn"></div><div id="cc-glist" class="cc-glist"></div>`;
+document.body.appendChild(dlg);
+const fab=document.createElement('button');fab.type='button';fab.id='cc-fab';fab.innerHTML='<span aria-hidden="true">&Sigma;</span> Symbols';fab.setAttribute('aria-label','Open symbol and notation guide');document.body.appendChild(fab);
+fab.onclick=()=>open();
+$('cc-gx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+dlg.addEventListener('close',()=>document.body.style.overflow='');
+dlg.addEventListener('toggle',()=>{});
+$('cc-gq').addEventListener('input',filter);$('cc-gc').addEventListener('change',filter);
+const _o=open;window.openSymbolGuide=_o;
+function rows(){
+  for(let c=1;c<=8;c++){
+    const sec=$('sec-'+c);if(!sec||sec.querySelector('.cc-symrow'))continue;
+    const row=document.createElement('div');row.className='cc-symrow';
+    row.innerHTML='<span class="cc-symlab">Symbols in this chapter</span>'+chips(c).map(([g,i])=>`<button type="button" class="cc-chip" data-i="${i}" title="${g[2]}: tap for the full explanation"><span class="cc-chipsym">${mathHtml(g[1])}</span><span class="cc-chiptxt">${g[2]}</span></button>`).join('');
+    row.addEventListener('click',e=>{const b=e.target.closest('.cc-chip');if(b)open(+b.dataset.i);});
+    sec.firstElementChild.after(row);
+  }
+}
+addEventListener('load',()=>{rows();});
+if(document.readyState==='complete')rows();
+})();
+
   </script>
 </body>
 </html>
