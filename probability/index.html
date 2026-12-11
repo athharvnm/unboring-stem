@@ -239,6 +239,19 @@
     .card-surface:hover{box-shadow:0 6px 18px rgba(24,24,27,.06)}
     @media (max-width:640px){.btn-primary,.btn-secondary{padding-left:.9rem;padding-right:.9rem}}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+    .cc-guide{background:linear-gradient(180deg,#FFF8F0,#FFFFFF);border:1px solid #F1DCC6;border-radius:1rem;padding:1.1rem 1.2rem;font-size:.8125rem;line-height:1.6;color:#3F3F46}
+    .cc-guide-grid{display:grid;gap:1.1rem}
+    @media(min-width:900px){.cc-guide-grid{grid-template-columns:5fr 7fr;gap:1.6rem}}
+    .cc-eyebrow{font:700 .6875rem 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#C2410C;margin-bottom:.45rem}
+    .cc-steps{list-style:none;counter-reset:s;display:grid;gap:.55rem;padding:0;margin:0}
+    .cc-steps li{counter-increment:s;position:relative;padding-left:2rem}
+    .cc-steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.35rem;height:1.35rem;border-radius:999px;background:#18181B;color:#fff;font:700 .6875rem 'JetBrains Mono',monospace;display:grid;place-items:center}
+    .cc-notice{margin-top:.9rem;padding:.7rem .85rem;border-left:4px solid #0F766E;background:#F0FDFA;border-radius:.5rem}
+    .cc-check-btn{margin-top:.7rem;font-weight:700;font-size:.75rem;color:#18181B;border:1px solid #D4D4D8;background:#fff;border-radius:.6rem;padding:.4rem .8rem;min-height:36px}
+    .cc-check-btn:hover{border-color:#A1A1AA}
+    .cc-check{margin-top:.6rem;padding:.7rem .85rem;background:#fff;border:1px dashed #D4D4D8;border-radius:.6rem}
+    .cc-live{padding:.65rem .8rem;border-radius:.75rem;background:#FFFBEB;border:1px solid #FDE68A;font-size:.75rem;line-height:1.55;color:#18181B}
   </style>
 </head>
 <body>
@@ -660,12 +673,16 @@
 
         <!-- Bayes Grid Panel -->
         <div id="s4-panel-bayes" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="cc-guide lg:col-span-12 col-span-full">
+  <div class="cc-guide-grid">
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why a positive test is not a verdict</div><p>A screening test is <b>90% sensitive</b> (it catches 90% of sick people) and gives a <b>10% false alarm</b> rate. Only <b>5%</b> of people are sick. You test positive. Most people say &ldquo;about 90% sure I am sick.&rdquo; The honest answer is far lower, and the grid shows why.</p><p class="mt-2">Picture 1,000 real people. Each dot is one person. <span class="text-teal font-semibold">Teal</span> = sick and flagged. <span class="text-amber-600 font-semibold">Amber</span> = sick but missed. <span class="text-terracotta font-semibold">Terracotta</span> = healthy but flagged. <span class="text-zinc-400 font-semibold">Grey</span> = healthy and cleared.</p><p class="mt-2">A positive test puts you in the teal-or-terracotta crowd, so your chance is \(\dfrac{\text{teal}}{\text{teal}+\text{terracotta}}\). That is Bayes&rsquo; rule, done by counting.</p></div>
+    <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Guess first.</b> With the starting sliders, say your gut answer to &ldquo;I tested positive, how likely am I sick?&rdquo; Then read the result box.</li><li><b>Shrink the Base Rate</b> to 1%. Watch the teal dots nearly vanish while the terracotta ones barely change. The result collapses.</li><li><b>Now shrink the False Positive Rate</b> to 1%. Which slider rescued the answer more, sensitivity or false alarms?</li><li><b>Push the Base Rate to 50%.</b> The surprise disappears: when the condition is common, a positive really does mean something.</li></ol></div>
+  </div>
+  <div class="cc-notice"><b>What to notice:</b> Sensitivity answers &ldquo;if sick, will it flag me?&rdquo; You care about the flipped question, &ldquo;if flagged, am I sick?&rdquo; These are different numbers, and rarity makes the gap huge. The same logic applies to spam filters, fraud alerts and airport scanners.</div>
+  <button type="button" class="cc-check-btn" onclick="toggleReveal('cc-chk-1')" aria-controls="cc-chk-1">Check yourself <span aria-hidden="true">+</span></button>
+  <div id="cc-chk-1" class="hidden cc-check"><p><b>Base rate 1%, sensitivity 90%, false positive rate 10%. What is the chance a positive result is real?</b></p><p class="mt-1">Of 1,000 people, 10 are sick and 9 are caught; of 990 healthy people, 99 are falsely flagged. So \(\frac{9}{9+99}\approx 8.3\%\). Set the sliders to check it.</p></div>
+</div>
           <div class="lg:col-span-5 space-y-3.5">
-            <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed space-y-1.5">
-              <div><strong class="text-ink">Try this:</strong> Drag the <strong>Base Rate</strong> down toward 1–5% while leaving <strong>Sensitivity</strong> high (90%+), then compare the teal dots (true cases) against the terracotta dots (false alarms).</div>
-              <div><strong class="text-ink">Why it matters:</strong> Medical screenings, fraud alerts, and spam filters often flag far more innocent cases than real ones whenever the target event is rare—so a single alert rarely tells the whole story on its own.</div>
-            </div>
-
             <label class="block text-xs font-medium text-ink">
               Base Rate (Prevalence): <span id="s4-prev-val" class="font-mono font-bold text-terracotta">5%</span>
               <input id="s4-prev-slider" type="range" min="1" max="50" value="5" oninput="updateBayesGrid()" class="w-full mt-1" />
@@ -688,11 +705,15 @@
 
         <!-- Monty Hall Panel -->
         <div id="s4-panel-monty" class="hidden panel-anim space-y-4">
-          <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-muted leading-relaxed space-y-1 max-w-2xl">
-            <div><strong class="text-ink">Try this:</strong> Choose a door, watch the host eliminate an empty one, and decide whether to hold firm or trade. Run 500 automated rounds of each tactic to compare win rates.</div>
-            <div><strong class="text-ink">Why it matters:</strong> New information is not always neutral—when someone filters out bad options on purpose, sticking to a first guess wastes the signal hidden in what they left behind.</div>
-          </div>
-
+<div class="cc-guide lg:col-span-12 col-span-full">
+  <div class="cc-guide-grid">
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · The host is not choosing at random</div><p>Three doors: one hides a trophy, two hide goats. You pick a door. The host, who <b>knows</b> where the trophy is, opens a different door that he knows hides a goat. Do you stay or switch?</p><p class="mt-2">It feels like 50/50, but it is not. Your first pick was right with chance \(\tfrac13\) and the host cannot change that. The other \(\tfrac23\) of the probability sat on the two doors you did not pick. When he opens a goat door, that whole \(\tfrac23\) lands on the one remaining door.</p></div>
+    <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Play 5 rounds by hand.</b> Pick a door, then press Stay or Switch. Try to keep a mental tally.</li><li><b>Press &ldquo;Sim 500 Switch&rdquo;</b> and then <b>&ldquo;Sim 500 Stay.&rdquo;</b> Compare the two win rates in the stats line. They should land near 66.7% and 33.3%.</li><li><b>Press them again.</b> The numbers wobble but the gap never closes. Hand-played streaks mislead; hundreds of rounds do not.</li></ol></div>
+  </div>
+  <div class="cc-notice"><b>What to notice:</b> The reveal tells you nothing new about your own door, which stays at \(\tfrac13\). It only squeezes the other two doors into one. This works because the host always avoids the trophy and your door. If he opened a door at random and happened to show a goat, switching would be 50/50.</div>
+  <button type="button" class="cc-check-btn" onclick="toggleReveal('cc-chk-2')" aria-controls="cc-chk-2">Check yourself <span aria-hidden="true">+</span></button>
+  <div id="cc-chk-2" class="hidden cc-check"><p><b>Imagine 100 doors. You pick one, and the host opens 98 goat doors, leaving yours and one other. Switch?</b></p><p class="mt-1">Yes. Your pick was right only \(\tfrac{1}{100}\) of the time, so the other remaining door holds the trophy \(\tfrac{99}{100}\) of the time. Three doors is the same story, just less dramatic.</p></div>
+</div>
           <div class="grid grid-cols-3 gap-3 max-w-xl">
             <button id="monty-door-0" type="button" onclick="pickMontyDoor(0)" class="p-4 rounded-xl border-2 border-zinc-300 bg-stone-50 font-mono font-bold text-sm hover:border-terracotta transition">Door 1</button>
             <button id="monty-door-1" type="button" onclick="pickMontyDoor(1)" class="p-4 rounded-xl border-2 border-zinc-300 bg-stone-50 font-mono font-bold text-sm hover:border-terracotta transition">Door 2</button>
@@ -761,6 +782,15 @@
 
         <!-- Expected Value Panel -->
         <div id="s5-panel-ev" class="panel-anim grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="cc-guide lg:col-span-12 col-span-full">
+  <div class="cc-guide-grid">
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · What a game is worth on average</div><p>Expected value (EV) is the long-run average result of one play: weight each outcome by how often it happens. Here you pay a ticket and win with chance \(p\), so</p><p class="my-1.5">\(\text{EV} = p\cdot\text{payout} - \text{cost}\)</p><p>The default game has \(0.20\times 4 - 1 = -\$0.20\): you lose 20 cents per play on average, even though you win one play in five.</p></div>
+    <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Read the True EV</b> tile. The dashed teal line on the chart is that number.</li><li><b>Press &ldquo;Play 500 Times.&rdquo;</b> The orange line is your running average. It swings early, then settles toward the dashed line. The shaded band shows where the average usually sits (about \(\pm 2\) standard errors) and tightens as plays pile up.</li><li><b>Make it fair.</b> With \(p=0.20\) and cost $1, slide the payout until True EV hits $0.00. The note under the tiles tells you the break-even.</li><li><b>Try a long shot:</b> \(p=0.05\), payout $15, cost $0.50. The EV is positive, but run 500 plays a few times and watch how often the average still ends below zero.</li><li><b>Press &ldquo;Play 3,000 Times.&rdquo;</b> Notice the band narrows. Four times the plays halves the uncertainty.</li></ol></div>
+  </div>
+  <div class="cc-notice"><b>What to notice:</b> A positive EV does not promise a win on any single play or even in a short run. EV is a statement about the long run, and the long run arrives slowly when wins are rare and big. This is why casinos win steadily while individual gamblers sometimes get lucky.</div>
+  <button type="button" class="cc-check-btn" onclick="toggleReveal('cc-chk-3')" aria-controls="cc-chk-3">Check yourself <span aria-hidden="true">+</span></button>
+  <div id="cc-chk-3" class="hidden cc-check"><p><b>A ticket costs $1 and you win with chance 0.20. What payout makes the game exactly fair?</b></p><p class="mt-1">Fair means EV = 0, so \(0.20\times\text{payout}=1\), giving a payout of \(\$5.00\). In general the break-even win chance is cost &divide; payout.</p></div>
+</div>
           <div class="lg:col-span-5 space-y-3">
             <label class="block text-xs font-medium text-ink">
               Win Probability \(p\): <span id="ev-win-p-label" class="font-mono font-bold text-terracotta">0.20</span>
@@ -797,6 +827,15 @@
 
         <!-- Binomial Panel -->
         <div id="s5-panel-binom" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="cc-guide lg:col-span-12 col-span-full">
+  <div class="cc-guide-grid">
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · Counting hits across repeated tries</div><p>Repeat \(n\) independent tries, each succeeding with chance \(p\). The number of hits \(k\) is random, and the binomial formula gives the chance of each value:</p><p class="my-1.5">\(P(k)=\binom{n}{k}p^k(1-p)^{n-k}\)</p><p>Each bar is the chance of exactly \(k\) hits. The average is \(np\) and the typical spread is \(\sqrt{np(1-p)}\). The black curve is the smooth bell that approximates the bars; the tinted band is one standard deviation either side of the mean.</p></div>
+    <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Start at \(n=20\), \(p=0.40\).</b> The orange bar (the single most likely count) sits near 8, which matches \(np=8\).</li><li><b>Slide \(p\)</b> left and right. The whole pile slides with it, and it is widest when \(p\) is near 0.5.</li><li><b>Slide \(n\) up to 50.</b> The counts spread out in absolute terms but get relatively tighter, and the bell fits the bars better.</li><li><b>Break the bell:</b> set \(n=5\) and \(p=0.05\). The bars pile against zero and the curve fits badly. Rule of thumb: the bell is trustworthy only when \(np\) and \(n(1-p)\) are both at least 10.</li><li><b>Read the coverage line</b> under the tiles: how much probability falls within \(\pm1\sigma\) and \(\pm2\sigma\) of the mean.</li></ol></div>
+  </div>
+  <div class="cc-notice"><b>What to notice:</b> Results cluster tightly around \(np\): usually within about two standard deviations. A surprising count is not impossible, just rare, and this chart tells you how rare. The same shape reappears in the next chapter.</div>
+  <button type="button" class="cc-check-btn" onclick="toggleReveal('cc-chk-4')" aria-controls="cc-chk-4">Check yourself <span aria-hidden="true">+</span></button>
+  <div id="cc-chk-4" class="hidden cc-check"><p><b>50 fair coin flips: roughly what range of heads covers about 95% of outcomes?</b></p><p class="mt-1">Mean \(=25\), standard deviation \(=\sqrt{12.5}\approx 3.5\). Two standard deviations gives about \(25\pm7\), so roughly 18 to 32 heads.</p></div>
+</div>
           <div class="lg:col-span-5 space-y-3.5">
             <label class="block text-xs font-medium text-ink">
               Trials \(n\): <span id="binom-n-label" class="font-mono font-bold text-terracotta">20</span>
@@ -838,6 +877,15 @@
       </div>
 
       <div class="card-surface p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="cc-guide lg:col-span-12 col-span-full">
+  <div class="cc-guide-grid">
+    <div class="cc-idea"><div class="cc-eyebrow">The idea · Why averages look bell-shaped</div><p>A single draw can be flat, lopsided or two-peaked. But take \(n\) draws, average them, and repeat 1,000 times, and the pile of averages takes a bell shape centred on the true mean \(\mu\), with spread \(\sigma/\sqrt{n}\). That is the Central Limit Theorem, and it holds almost regardless of the starting shape.</p><p class="mt-2">Teal bars are your 1,000 averages. The orange curve is what the theorem predicts. Notice the horizontal axis always runs 0 to 1.</p></div>
+    <div class="cc-do"><div class="cc-eyebrow">Your turn · try this in order</div><ol class="cc-steps"><li><b>Set \(n=1\) and choose Right-Skewed.</b> With one draw per average, the chart shows the raw lopsided shape of the source.</li><li><b>Slide \(n\) up</b> through 2, 5, 10, 30. Watch the skew melt into a bell and the pile narrow. The orange curve tracks it more closely each step.</li><li><b>Switch to Two-Peak</b> at \(n=1\): two spikes. At \(n=2\) a hump appears in the middle. By \(n=10\) it is a bell.</li><li><b>Press &ldquo;Draw 1,000 Averages&rdquo;</b> several times at one \(n\). Each pile differs slightly, yet all hug the same orange curve.</li><li><b>Check the readout:</b> the observed spread should sit near \(\sigma/\sqrt{n}\). Quadruple \(n\) and the spread halves.</li></ol></div>
+  </div>
+  <div class="cc-notice"><b>What to notice:</b> The centre never moves. Only the width shrinks, and it shrinks slowly (square-root speed). Heavily skewed sources need larger \(n\) before the bell appears. The theorem needs independent draws with finite variance, so it can fail for extremely heavy-tailed data.</div>
+  <button type="button" class="cc-check-btn" onclick="toggleReveal('cc-chk-5')" aria-controls="cc-chk-5">Check yourself <span aria-hidden="true">+</span></button>
+  <div id="cc-chk-5" class="hidden cc-check"><p><b>The skewed source has \(\sigma\approx0.29\). What spread should averages of \(n=36\) draws have?</b></p><p class="mt-1">\(0.29/\sqrt{36}=0.29/6\approx0.048\). Set \(n=36\) and compare with the readout.</p></div>
+</div>
         <div class="lg:col-span-5 space-y-3.5">
           <label class="block text-xs font-medium text-ink">
             Starting Shape
@@ -3338,6 +3386,36 @@
   addEventListener('load', () => { onScroll(); mcShow(); });
 })();
 
+  </script>
+
+  <script>
+  (function(){
+    const $=(i)=>document.getElementById(i);
+    const live=(id,anchor)=>{let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.className='cc-live';e.setAttribute('aria-live','polite');anchor.after(e);}return e;};
+    const _ev=window.updateEVUI;
+    window.updateEVUI=function(){
+      _ev();
+      const p=+$('ev-win-p').value,pay=+$('ev-payout').value,c=+$('ev-cost').value,ev=p*pay-c;
+      const e=live('ev-verdict',$('ev-theo').closest('.grid'));
+      const bp=c/pay,bpay=c/p;
+      const need=bp<=1?`Break-even needs a win chance of <b>${(bp*100).toFixed(0)}%</b> at this payout, or a payout of <b>$${bpay.toFixed(2)}</b> at this win chance.`:`At this price and payout no win chance can break even (you would need a payout of at least <b>$${c.toFixed(2)}</b>).`;
+      e.innerHTML=Math.abs(ev)<0.005?`<b class="text-teal">Fair game.</b> You neither gain nor lose on average. ${need}`:ev>0?`<b class="text-teal">Favourable.</b> You gain about <b>$${ev.toFixed(2)}</b> per play in the long run, though short runs can still lose. ${need}`:`<b class="text-terracotta">Unfavourable.</b> You lose about <b>$${(-ev).toFixed(2)}</b> per play in the long run. ${need}`;
+    };
+    const _bn=window.updateBinomialChart;
+    window.updateBinomialChart=function(){
+      _bn();
+      const nEl=$('binom-n'),pEl=$('binom-p');if(!nEl||!pEl)return;
+      const n=+nEl.value,p=+pEl.value,m=n*p,sd=Math.sqrt(n*p*(1-p));
+      const lg=[0];for(let i=1;i<=n;i++)lg[i]=lg[i-1]+Math.log(i);
+      const pr=(k)=>Math.exp(lg[n]-lg[k]-lg[n-k]+k*Math.log(p)+(n-k)*Math.log(1-p));
+      const cov=(w)=>{let s=0,lo=n,hi=0;for(let k=0;k<=n;k++)if(Math.abs(k-m)<=w*sd){s+=pr(k);lo=Math.min(lo,k);hi=Math.max(hi,k);}return[s,lo,hi];};
+      const [a,al,ah]=cov(1),[b,bl,bh]=cov(2);
+      const e=live('binom-cover',$('binom-mean').closest('.grid'));
+      const ok=n*p>=10&&n*(1-p)>=10;
+      e.innerHTML=`Within \u00b11\u03c3 (k = ${al} to ${ah}): <b>${(a*100).toFixed(0)}%</b> \u00b7 within \u00b12\u03c3 (k = ${bl} to ${bh}): <b>${(b*100).toFixed(0)}%</b>. Bell approximation is ${ok?'<b class="text-teal">trustworthy</b>':'<b class="text-terracotta">shaky</b>'} here (np = ${m.toFixed(1)}, n(1\u2212p) = ${(n-m).toFixed(1)}).`;
+    };
+    addEventListener('load',()=>{updateEVUI();updateBinomialChart();renderMath(document.body);});
+  })();
   </script>
 </body>
 </html>
