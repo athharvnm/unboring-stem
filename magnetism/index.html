@@ -181,7 +181,16 @@
       display: none;
     }
 
-    .anim-btn { position:absolute; top:6px; right:6px; z-index:5; padding:2px 10px; min-height:28px; font-size:11px; font-weight:700; background:#fff; font-family:'JetBrains Mono',monospace; }
+    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    header .tactile-btn { min-height: 34px; }
+    @media (max-width: 639px) {
+      .bento-card { box-shadow: 3px 3px 0 #121212; }
+      .story-box { font-size: .84rem; padding: .6rem .7rem; }
+      .tactile-btn { min-height: 38px; }
+      input[type="range"].tactile-slider { touch-action: pan-y; }
+    }
+    .anim-btn { padding:2px 12px; min-height:30px !important; font-size:11px; font-weight:700; background:#fff; font-family:'JetBrains Mono',monospace; }
     .bigidea { background:#ECFDF5; border:1.5px solid #121212; border-radius:10px; padding:.5rem .8rem; font-size:.86rem; line-height:1.45; color:#14532D; }
     .bigidea b { color:#121212; }
     .level-next { display:flex; justify-content:center; padding-top:.5rem; }
@@ -204,7 +213,7 @@
 
   <!-- BROADSHEET MASTHEAD & LEVEL FILTER -->
   <header class="sticky top-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-sm border-b-2 border-ink">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3 flex-wrap">
         <a href="https://unboringstem.pages.dev" class="inline-flex items-center gap-2.5 group focus:outline-none" aria-label="UnBoringSTEM Home">
           <!-- Custom Inline SVG Logo: Horseshoe Magnet + Compass Needle -->
@@ -220,7 +229,7 @@
         </a>
 
         <!-- Breadcrumb Trail -->
-        <nav aria-label="Breadcrumb" class="flex items-center text-xs sm:text-sm font-mono bg-white px-3 py-1.5 rounded-lg border border-ink">
+        <nav aria-label="Breadcrumb" class="hidden sm:flex items-center text-xs sm:text-sm font-mono bg-white px-3 py-1.5 rounded-lg border border-ink">
           <a href="https://unboringstem.pages.dev" class="hover:text-north underline decoration-dotted underline-offset-4 font-semibold text-ink">UnBoringSTEM</a>
           <span class="mx-1.5 text-gray-400">/</span>
           <span class="font-bold text-south">Magnetism</span>
@@ -228,23 +237,23 @@
       </div>
 
       <!-- Difficulty Tier Filter -->
-      <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Filter exhibit by difficulty level">
+      <div class="flex items-center gap-1.5 flex-nowrap overflow-x-auto sm:flex-wrap sm:overflow-visible w-full sm:w-auto pb-1 no-scrollbar" role="group" aria-label="Filter exhibit by difficulty level">
         <span class="text-xs font-mono uppercase tracking-wider text-muted mr-1 hidden xl:inline">Level:</span>
-        <button data-filter="all" class="filter-btn tactile-btn is-active px-3 py-1.5 text-xs font-bold">All Levels</button>
-        <button data-filter="1" class="filter-btn tactile-btn bg-white px-3 py-1.5 text-xs font-bold text-rose-800">L1 Explorer</button>
-        <button data-filter="2" class="filter-btn tactile-btn bg-white px-3 py-1.5 text-xs font-bold text-emerald-800">L2 Builder</button>
-        <button data-filter="3" class="filter-btn tactile-btn bg-white px-3 py-1.5 text-xs font-bold text-blue-800">L3 Engineer</button>
-        <button data-filter="4" class="filter-btn tactile-btn bg-white px-3 py-1.5 text-xs font-bold text-amber-800">L4 Big Ideas</button>
+        <button data-filter="all" class="filter-btn shrink-0 whitespace-nowrap tactile-btn is-active px-3 py-1.5 text-xs font-bold">All<span class="hidden sm:inline"> Levels</span></button>
+        <button data-filter="1" class="filter-btn shrink-0 whitespace-nowrap tactile-btn bg-white px-3 py-1.5 text-xs font-bold text-rose-800">L1<span class="hidden sm:inline"> Explorer</span></button>
+        <button data-filter="2" class="filter-btn shrink-0 whitespace-nowrap tactile-btn bg-white px-3 py-1.5 text-xs font-bold text-emerald-800">L2<span class="hidden sm:inline"> Builder</span></button>
+        <button data-filter="3" class="filter-btn shrink-0 whitespace-nowrap tactile-btn bg-white px-3 py-1.5 text-xs font-bold text-blue-800">L3<span class="hidden sm:inline"> Engineer</span></button>
+        <button data-filter="4" class="filter-btn shrink-0 whitespace-nowrap tactile-btn bg-white px-3 py-1.5 text-xs font-bold text-amber-800">L4<span class="hidden sm:inline"> Big Ideas</span></button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-8 sm:space-y-12">
 
     <!-- ===================================================================== -->
     <!-- HERO IRON-FILINGS & DIPOLE FIELD BENCH                                -->
     <!-- ===================================================================== -->
-    <section class="bento-card p-6 sm:p-8 lg:p-10">
+    <section class="bento-card p-4 sm:p-8 lg:p-10">
       <div class="border-b-2 border-ink pb-4 mb-6 flex flex-wrap items-center justify-between gap-2 text-xs font-mono uppercase tracking-wider text-muted">
         <span>Special Physics Feature • Interactive Field Bench</span>
         <span>unboringstem.pages.dev/magnetism</span>
@@ -339,7 +348,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Exhibit 1A: Magnetic Materials & Domain Stroking -->
-        <article class="bento-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <article class="bento-card p-3.5 sm:p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl sm:text-3xl text-ink">1A. What sticks? Make your own magnet</h3>
@@ -370,7 +379,7 @@
         </article>
 
         <!-- Exhibit 1B: Cutting Magnets & Gilbert's Terrella Dip Globe -->
-        <article class="bento-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <article class="bento-card p-3.5 sm:p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl sm:text-3xl text-ink">1B. Cut a magnet, and a magnet as big as Earth</h3>
@@ -417,7 +426,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Exhibit 2A: Oersted's Compass & Conductor Shapes -->
-        <article class="bento-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <article class="bento-card p-3.5 sm:p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl sm:text-3xl text-ink">2A. Current makes a magnetic field</h3>
@@ -450,7 +459,7 @@
         </article>
 
         <!-- Exhibit 2B: Variable Electromagnet Crane & Electric Bell -->
-        <article class="bento-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <article class="bento-card p-3.5 sm:p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl sm:text-3xl text-ink">2B. Electromagnet Crane &amp; Electric Bell</h3>
@@ -495,7 +504,7 @@
       </div>
 
       <!-- Dedicated Instrument Layout: Moving-Coil Galvanometer -->
-      <article class="bento-card p-5 sm:p-6">
+      <article class="bento-card p-3.5 sm:p-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -532,7 +541,7 @@
       <!-- Bento Row for Cyclotron, Parallel Wires & Domestic MCB Safety -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- 3A: Cyclotron Lorentz Force -->
-        <article class="bento-card p-5 flex flex-col justify-between space-y-3">
+        <article class="bento-card p-3.5 sm:p-5 flex flex-col justify-between space-y-3">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl text-ink">3A. Magnets steer moving charges</h3>
@@ -544,7 +553,7 @@
             </div>
           </div>
           <div class="bento-subcard p-1.5">
-            <div class="w-full h-56 relative">
+            <div class="w-full h-64 sm:h-60 relative">
               <canvas id="canvas3A" class="lab-canvas"></canvas>
             </div>
           </div>
@@ -560,7 +569,7 @@
         </article>
 
         <!-- 3B: Ampère's Parallel Wires -->
-        <article class="bento-card p-5 flex flex-col justify-between space-y-3">
+        <article class="bento-card p-3.5 sm:p-5 flex flex-col justify-between space-y-3">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl text-ink">3B. Wires that pull and push</h3>
@@ -572,7 +581,7 @@
             </div>
           </div>
           <div class="bento-subcard p-1.5">
-            <div class="w-full h-56 relative">
+            <div class="w-full h-64 sm:h-60 relative">
               <canvas id="canvas3B" class="lab-canvas"></canvas>
             </div>
           </div>
@@ -590,7 +599,7 @@
         </article>
 
         <!-- 3C: Domestic Circuit Safety (MCB Overload & Short-Circuit) -->
-        <article class="bento-card p-5 flex flex-col justify-between space-y-3">
+        <article class="bento-card p-3.5 sm:p-5 flex flex-col justify-between space-y-3">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl text-ink">3C. Why the breaker trips</h3>
@@ -602,7 +611,7 @@
             </div>
           </div>
           <div class="bento-subcard p-1.5">
-            <div class="w-full h-56 relative">
+            <div class="w-full h-64 sm:h-60 relative">
               <canvas id="canvas3C" class="lab-canvas"></canvas>
             </div>
           </div>
@@ -630,7 +639,7 @@
       </div>
 
       <!-- Two-Column Side-by-Side Split: Purcell's Relativistic Proof -->
-      <article class="bento-card p-5 sm:p-6 space-y-4">
+      <article class="bento-card p-3.5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="text-xs font-mono font-bold uppercase text-induct">Two views of one wire</span>
@@ -659,13 +668,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bento-subcard p-2.5 space-y-1.5">
             <div class="text-xs font-mono font-bold uppercase text-ink px-1">Frame A • Laboratory Rest Frame</div>
-            <div class="w-full h-56 relative">
+            <div class="w-full h-64 sm:h-60 relative">
               <canvas id="canvas4RelLab" class="lab-canvas"></canvas>
             </div>
           </div>
           <div class="bento-subcard p-2.5 space-y-1.5">
             <div class="text-xs font-mono font-bold uppercase text-induct px-1">Frame B • Moving Charge Frame</div>
-            <div class="w-full h-56 relative">
+            <div class="w-full h-64 sm:h-60 relative">
               <canvas id="canvas4RelMove" class="lab-canvas"></canvas>
             </div>
           </div>
@@ -675,7 +684,7 @@
       <!-- Bento Row: Induction + Jumping Ring, Magnetic Matter, and GMR Read Head -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- 4A: Faraday Induction + Feynman's Jumping Ring -->
-        <article class="bento-card p-5 flex flex-col justify-between space-y-3">
+        <article class="bento-card p-3.5 sm:p-5 flex flex-col justify-between space-y-3">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl text-ink">4A. Magnet + coil = electricity</h3>
@@ -687,7 +696,7 @@
             </div>
           </div>
           <div class="bento-subcard p-1.5">
-            <div class="w-full h-56 relative">
+            <div class="w-full h-64 sm:h-60 relative">
               <canvas id="canvas4A" class="lab-canvas"></canvas>
             </div>
           </div>
@@ -699,7 +708,7 @@
         </article>
 
         <!-- 4B: Diamagnetic / Paramagnetic / Ferromagnetic Matter -->
-        <article class="bento-card p-5 flex flex-col justify-between space-y-3">
+        <article class="bento-card p-3.5 sm:p-5 flex flex-col justify-between space-y-3">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl text-ink">4B. Which materials like magnets?</h3>
@@ -711,7 +720,7 @@
             </div>
           </div>
           <div class="bento-subcard p-1.5">
-            <div class="w-full h-56 relative">
+            <div class="w-full h-64 sm:h-60 relative">
               <canvas id="canvas4B" class="lab-canvas"></canvas>
             </div>
           </div>
@@ -723,7 +732,7 @@
         </article>
 
         <!-- 4C: Giant Magnetoresistance (GMR) Hard-Disk Read Head -->
-        <article class="bento-card p-5 flex flex-col justify-between space-y-3">
+        <article class="bento-card p-3.5 sm:p-5 flex flex-col justify-between space-y-3">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl text-ink">4C. How a Hard Disk Reads a Bit (GMR)</h3>
@@ -735,7 +744,7 @@
             </div>
           </div>
           <div class="bento-subcard p-1.5">
-            <div class="w-full h-56 relative">
+            <div class="w-full h-64 sm:h-60 relative">
               <canvas id="canvas4C" class="lab-canvas" data-drag></canvas>
             </div>
           </div>
@@ -859,6 +868,30 @@
       } catch (e) {}
     }
 
+    // Text guard: any canvas label that would run past the edge is wrapped (or nudged) so it always stays inside
+    (function () {
+      const ft = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function (txt, x, y) {
+        const m = this.getTransform();
+        if (m.b || m.c || m.e || m.f || Math.abs(m.a - m.d) > 1e-6 || typeof txt !== "string" || !this.canvas.clientWidth) return ft.call(this, txt, x, y);
+        const cw = this.canvas.clientWidth, ch = this.canvas.clientHeight, pad = 6, maxW = cw - 2 * pad, al = this.textAlign;
+        const wid = s => this.measureText(s).width;
+        const place = (s, yy) => {
+          const w = wid(s);
+          let l = al === "center" ? x - w / 2 : (al === "right" || al === "end") ? x - w : x;
+          l = Math.max(pad, Math.min(cw - pad - w, l));
+          this.textAlign = "left"; ft.call(this, s, l, yy); this.textAlign = al;
+        };
+        if (wid(txt) <= maxW) { place(txt, y); return; }
+        const fm = /(\d+(?:\.\d+)?)px/.exec(this.font), lh = (fm ? parseFloat(fm[1]) : 11) * 1.25;
+        const lines = []; let cur = "";
+        txt.split(" ").forEach(wd => { const tr = cur ? cur + " " + wd : wd; if (wid(tr) > maxW && cur) { lines.push(cur); cur = wd; } else cur = tr; });
+        if (cur) lines.push(cur);
+        const y0 = y > ch * 0.6 ? y - (lines.length - 1) * lh : y;
+        lines.forEach((ln, i) => place(ln, y0 + i * lh));
+      };
+    })();
+
     // Skip drawing while a canvas is off-screen or the tab is hidden
     function next(fn, st) {
       if (st.visible === false || document.hidden) setTimeout(() => next(fn, st), 200);
@@ -873,9 +906,11 @@
       const A = { playing: Anim.on && !matchMedia("(prefers-reduced-motion: reduce)").matches, touched: false, t: 0, last: performance.now() };
       const btn = document.createElement("button");
       btn.type = "button"; btn.className = "anim-btn tactile-btn";
-      A.upd = () => { btn.textContent = A.playing ? "⏸ Pause" : "▶ Play"; btn.setAttribute("aria-pressed", String(A.playing)); };
+      A.upd = () => { btn.textContent = A.playing ? "Pause" : "Play"; btn.setAttribute("aria-pressed", String(A.playing)); };
       btn.onclick = e => { e.stopPropagation(); A.playing = !A.playing; if (A.playing) A.touched = false; A.upd(); };
-      canvas.parentElement.appendChild(btn); A.upd();
+      const host = canvas.parentElement, row = document.createElement("div");
+      row.className = "flex justify-end pb-1.5"; row.appendChild(btn);
+      host.insertAdjacentElement("beforebegin", row); A.upd();
       const art = canvas.closest("article, section");
       const touch = () => { A.touched = true; };
       canvas.addEventListener("pointerdown", touch);
@@ -1162,15 +1197,17 @@
 
       let sub = "mat";
       const items = [
-        { name: "Iron", mag: true, x: 0.18, y: 0.26, col: "#64748B" },
-        { name: "Cobalt", mag: true, x: 0.18, y: 0.52, col: "#475569" },
-        { name: "Nickel", mag: true, x: 0.18, y: 0.78, col: "#94A3B8" },
-        { name: "Copper", mag: false, x: 0.82, y: 0.26, col: "#B45309" },
-        { name: "Wood", mag: false, x: 0.82, y: 0.52, col: "#92400E" },
-        { name: "Alum.", mag: false, x: 0.82, y: 0.78, col: "#0284C7" }
+        { name: "Iron", mag: true, x: 0.17, y: 0.26, col: "#64748B" },
+        { name: "Cobalt", mag: true, x: 0.17, y: 0.52, col: "#475569" },
+        { name: "Nickel", mag: true, x: 0.17, y: 0.78, col: "#94A3B8" },
+        { name: "Copper", mag: false, x: 0.83, y: 0.26, col: "#B45309" },
+        { name: "Wood", mag: false, x: 0.83, y: 0.52, col: "#92400E" },
+        { name: "Alum.", mag: false, x: 0.83, y: 0.78, col: "#0284C7" }
       ];
       let dragged = null;
-      const HOME = [[0.18,0.26],[0.18,0.52],[0.18,0.78],[0.82,0.26],[0.82,0.52],[0.82,0.78]];
+      const HOME = [[0.17,0.26],[0.17,0.52],[0.17,0.78],[0.83,0.26],[0.83,0.52],[0.83,0.78]];
+      const mwid = () => Math.min(114, state.width * 0.3);
+      const snapX = left => (state.width * 0.5 + (left ? -1 : 1) * (mwid() / 2 + 34)) / state.width;
       let demoIdx = -1;
       let msg = "Drag a sample near the center magnet.";
       const NOTES = {
@@ -1195,7 +1232,7 @@
             <button id="reset1AMat" class="tactile-btn bg-white px-2.5 py-1 text-xs font-bold">Reset</button>
           `;
           document.getElementById("reset1AMat").onclick = () => {
-            const pos = [[0.18,0.26],[0.18,0.52],[0.18,0.78],[0.82,0.26],[0.82,0.52],[0.82,0.78]];
+            const pos = HOME;
             items.forEach((it, i) => { it.x = pos[i][0]; it.y = pos[i][1]; });
             msg = "Samples reset.";
             refreshControls();
@@ -1266,9 +1303,9 @@
         if (sub === "mat" && dragged) {
           dragged.x = px;
           dragged.y = py;
-          if (Math.hypot((px - 0.5) * state.width, (py - 0.5) * state.height) < 95) {
+          if (Math.hypot((px - 0.5) * state.width, (py - 0.5) * state.height) < mwid() / 2 + 70) {
             if (dragged.mag) {
-              dragged.x = px < 0.5 ? 0.37 : 0.63;
+              dragged.x = snapX(px < 0.5);
               dragged.y = 0.5;
               msg = NOTES[dragged.name];
             } else {
@@ -1298,7 +1335,7 @@
             const per = 3, k = Math.floor(A1.t / per) % 6, f = (A1.t % per) / per, e = Math.sin(Math.PI * Math.min(1, f * 1.1));
             items.forEach((it, i) => { it.x = HOME[i][0]; it.y = HOME[i][1]; });
             const it = items[k], left = HOME[k][0] < 0.5;
-            const tx = it.mag ? (left ? 0.37 : 0.63) : (left ? 0.27 : 0.73), ty = it.mag ? 0.5 : 0.5 + (HOME[k][1] - 0.5) * 0.5;
+            const tx = it.mag ? snapX(left) : snapX(left) + (left ? -0.03 : 0.03), ty = it.mag ? 0.5 : 0.5 + (HOME[k][1] - 0.5) * 0.5;
             it.x = HOME[k][0] + (tx - HOME[k][0]) * e + (it.mag ? 0 : Math.sin(A1.t * 22) * 0.006 * e);
             it.y = HOME[k][1] + (ty - HOME[k][1]) * e;
             if (k !== demoIdx) { demoIdx = k; msg = NOTES[it.name]; refreshControls(); }
@@ -1312,7 +1349,7 @@
         }
 
         if (sub === "mat") {
-          paintMagnet(ctx, w * 0.5, h * 0.5, 114, 34, 0, false);
+          paintMagnet(ctx, w * 0.5, h * 0.5, mwid(), 34, 0, false);
           items.forEach(it => {
             const ix = it.x * w, iy = it.y * h;
             ctx.fillStyle = "#FFFFFF";
@@ -2015,10 +2052,10 @@
           ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * 124, cy + Math.sin(a) * 124); ctx.lineTo(cx + Math.cos(a) * (124 + len), cy + Math.sin(a) * (124 + len)); ctx.stroke();
           if (k % 5 === 0) label(ctx, String(k), cx + Math.cos(a) * 144, cy + Math.sin(a) * 144 + 4, "#121212", 10, "center");
         }
-        label(ctx, "mA", cx, cy - 150 > 10 ? cy - 150 : 12, "#52525B", 10, "center");
+        { const a10 = -Math.PI / 2 + 60 * Math.PI / 180; label(ctx, "mA", cx + Math.cos(a10) * 144, cy + Math.sin(a10) * 144 + 16, "#52525B", 10, "center"); }
         // numbered parts
         const tag = (n, x, y) => { ctx.fillStyle = "#121212"; ctx.beginPath(); ctx.arc(x, y, 8, 0, 6.28); ctx.fill(); label(ctx, String(n), x, y + 4, "#fff", 10, "center"); };
-        tag(1, cx - 104, cy + 48); tag(2, cx - 20, cy + 46); tag(3, cx + 60, cy - 14); tag(4, cx + 18, cy + 24); tag(5, cx + 10, cy - 70); tag(6, cx + 112, cy - 80);
+        tag(1, cx - 104, cy + 48); tag(2, cx - 20, cy + 46); tag(3, cx + 60, cy - 14); tag(4, cx + 18, cy + 24); tag(5, cx + 10, cy - 70); tag(6, cx + 90, cy - 98);
         next(frame, state);
       }
       syncGalv(4);
@@ -2108,7 +2145,7 @@
     // =========================================================================
     (function setup3B() {
       const canvas = document.getElementById("canvas3B");
-      canvas.parentElement.className = canvas.parentElement.className.replace("h-56", "h-80");
+      canvas.parentElement.style.height = "24rem";
       const slider = document.getElementById("l3WireSlider");
       const label_ = document.getElementById("l3WireILabel");
       const { ctx, state } = attachCanvas(canvas);
@@ -2174,12 +2211,12 @@
         ctx.strokeStyle = "rgba(18,18,18,.2)"; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(10, h * 0.36); ctx.lineTo(w - 10, h * 0.36); ctx.stroke(); ctx.setLineDash([]);
         label(ctx, "End-on view: looking along the wires", 10, h * 0.36 + 14, "#52525B", 10);
         const x1 = w / 2 - d / 2, x2 = w / 2 + d / 2, a0 = A.t * 0.9;
-        loops(x1, cy, true, Math.min(d * 0.5, 60), a0); loops(x2, cy, s2 > 0, Math.min(d * 0.5, 60), a0);
+        loops(x1, cy, true, Math.min(d * 0.34, 40), a0); loops(x2, cy, s2 > 0, Math.min(d * 0.34, 40), a0);
         [[x1, s1], [x2, s2]].forEach(([x, s]) => {
           ctx.fillStyle = "#FDE68A"; ctx.strokeStyle = "#B45309"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, cy, 13, 0, 6.28); ctx.fill(); ctx.stroke();
           if (s > 0) symbolOut(ctx, x, cy, 8, "#121212"); else symbolIn(ctx, x, cy, 8, "#121212");
         });
-        label(ctx, "Wire 1", x1, cy + 34, "#121212", 11, "center"); label(ctx, "Wire 2", x2, cy + 48, "#121212", 11, "center");
+        label(ctx, "1", x1, cy + 4, "#121212", 10, "center"); label(ctx, "2", x2, cy + 4, "#121212", 10, "center");
         const calc = (P, S, sS, sP) => { const rx = P[0] - S[0], rY = -(P[1] - S[1]), L = Math.hypot(rx, rY); const Bx = sS * (-rY) / L, By = sS * rx / L; return { B: [Bx, -By], F: [sP * (-By), -(sP * Bx)] }; };
         const r2 = calc([x2, cy], [x1, cy], s1, s2), r1 = calc([x1, cy], [x2, cy], s2, s1);
         const fl2 = 22 + amp * 3.2;
@@ -2191,8 +2228,8 @@
         const fa = 16 + amp * 1.6;
         arrow(ctx, w - 18, y1 + 10, w - 18, y1 + 10 + r1.F[0] * fa, "#D92D43", 3);
         arrow(ctx, w - 18, y2 + 10, w - 18, y2 + 10 + r2.F[0] * fa, "#D92D43", 3);
-        label(ctx, "green = field from the other wire", 10, h - 28, "#047857", 10);
-        label(ctx, "red = push or pull on each wire", 10, h - 12, "#D92D43", 10);
+        label(ctx, "green = field from the other wire", 10, h - 24, "#047857", 10);
+        label(ctx, "red = push or pull on each wire", 10, h - 10, "#D92D43", 10);
         const Bt = 2e-7 * amp / 0.02 * 1e6;
         setStory(story, `${same}${amp}`, same
           ? `<b>Same direction: they pull together.</b><br>1) Wire 1's current wraps a ring of magnetic field around it (thumb along the current, fingers curl along the field).<br>2) At wire 2 that field points <b>up</b> (${Bt.toFixed(0)} µT at 2 cm for ${amp} A).<br>3) Wire 2 carries current through that field, so it feels a sideways force: <b>towards wire 1</b>.<br>4) Wire 2's field pulls wire 1 back with an equal force. Press <b>Release wires</b> and watch them come together.`
@@ -2207,7 +2244,7 @@
     // =========================================================================
     (function setup3C() {
       const canvas = document.getElementById("canvas3C");
-      canvas.parentElement.className = canvas.parentElement.className.replace("h-56", "h-80");
+      canvas.parentElement.style.height = "24rem";
       const btnsWrap = document.getElementById("l3ApButtons");
       const { ctx, state } = attachCanvas(canvas);
       const A = makeAnim(canvas);
@@ -2264,12 +2301,12 @@
         const flow = tripped ? 0 : current;
         if (A.playing) dots += dt * Math.min(140, 14 + flow * 5);
 
-        const yL = 90, yN = h - 70, mx = w * 0.16, bw = 72, bx2 = mx + bw;
+        const yL = 90, yN = h - 78, mx = w * 0.16, bw = 72, bx2 = mx + bw;
         const ys = (yL + yN) / 2;
         const live = tripped ? "#A1A1AA" : shortFault ? "#D92D43" : "#D92D43";
         // mains source
         ctx.fillStyle = "#fff"; ctx.strokeStyle = "#121212"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(26, ys, 17, 0, 6.28); ctx.fill(); ctx.stroke();
-        label(ctx, "~", 26, ys + 6, "#121212", 18, "center"); label(ctx, "230 V", 26, ys + 34, "#52525B", 10, "center"); label(ctx, "wall", 26, ys + 46, "#52525B", 10, "center");
+        label(ctx, "230V", 26, ys - 2, "#121212", 9, "center"); label(ctx, "AC", 26, ys + 9, "#52525B", 8, "center");
         // wires
         const wire = (x0, x1, y, col) => { ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); };
         ctx.strokeStyle = "#D92D43"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(26, ys - 17); ctx.lineTo(26, yL); ctx.lineTo(mx, yL); ctx.stroke();
@@ -2299,7 +2336,7 @@
         ctx.strokeStyle = cg ? "#F59E0B" : "#B45309"; ctx.lineWidth = 3;
         for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(mx + 18 + i * 12, by + 34, 5, 9, 0, 0, 6.28); ctx.stroke(); }
         label(ctx, "magnet coil", mx + bw / 2, bt + bh + 12, "#52525B", 9, "center");
-        label(ctx, "breaker (MCB)", mx + bw / 2, bt - 6, "#121212", 10, "center");
+        label(ctx, "breaker (MCB)", mx + bw / 2, bt + bh + 26, "#121212", 10, "center");
 
         // appliances (parallel branches). Tap one to toggle.
         const draw = [
@@ -2317,17 +2354,17 @@
           label(ctx, `${amps.toFixed(1)} A`, x, yN + 30, ld.on ? "#B45309" : "#A1A1AA", 10, "center");
         });
         if (shortFault) { // short circuit: a bare link across the wires
-          const x = w - 20; ctx.strokeStyle = "#D92D43"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, yL); for (let y = yL + 10; y < yN; y += 14) ctx.lineTo(x + (Math.random() - 0.5) * (tripped ? 2 : 14), y); ctx.lineTo(x, yN); ctx.stroke();
-          label(ctx, "SHORT", x - 8, ys, "#D92D43", 10, "right");
+          const x = w - 12; ctx.strokeStyle = "#D92D43"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, yL); for (let y = yL + 10; y < yN; y += 14) ctx.lineTo(x + (Math.random() - 0.5) * (tripped ? 2 : 14), y); ctx.lineTo(x, yN); ctx.stroke();
+          label(ctx, "SHORT!", x - 14, yL - 10, "#D92D43", 10, "center");
         }
         // current meter vs 20 A limit
-        const my = h - 24, mw2 = w - 28, scale = 40, fillA = Math.min(scale, current);
+        const my = h - 34, mw2 = w - 28, scale = 40, fillA = Math.min(scale, current);
         ctx.fillStyle = "#E4E4E7"; ctx.fillRect(14, my, mw2, 10);
         ctx.fillStyle = current > 20 ? (tripped ? "#A1A1AA" : "#D92D43") : "#047857"; ctx.fillRect(14, my, mw2 * fillA / scale, 10);
         ctx.strokeStyle = "#121212"; ctx.lineWidth = 2; ctx.strokeRect(14, my, mw2, 10);
         const lx = 14 + mw2 * 20 / scale; ctx.beginPath(); ctx.moveTo(lx, my - 5); ctx.lineTo(lx, my + 15); ctx.stroke();
-        label(ctx, "20 A limit", lx + 4, my - 6, "#121212", 10);
-        label(ctx, tripped ? "Power cut" : `${current} A flowing${current > 20 ? ` • trips in ~${eta.toFixed(0)} s (time-lapse)` : ""}`, 14, my - 6, current > 20 ? "#D92D43" : "#047857", 10);
+        label(ctx, "20 A limit", lx, my + 26, "#121212", 10, "center");
+        label(ctx, tripped ? "Power cut" : `${current} A flowing${current > 20 ? ` • trips in ~${eta.toFixed(0)} s (time-lapse)` : ""}`, 14, my - 8, current > 20 ? "#D92D43" : "#047857", 10);
 
         const key = tripped ? cause : current > 20 ? "warm" : "ok";
         setStory(story, key, {
@@ -2361,7 +2398,7 @@
         <li><b>Now ride along with the charge (right).</b> Everything must look consistent, but the charge is standing still, and a still charge feels no magnetic force. So where does the push come from?</li>
         <li><b>Moving things look squeezed.</b> In this frame the electrons are at rest and spread <b>wider</b> than in the lab. The ions are the ones now moving, so they get squeezed <b>closer</b> together.</li>
         <li><b>Count them.</b> More + ions than − electrons per metre: the wire has a net positive charge, which pushes the +q away by ordinary electric repulsion. Same push, two explanations. Magnetism is what electricity looks like when charges move.</li></ol>
-        <p class="mt-1">Real drift speeds are ~1 mm/s, so β is exaggerated here. The wire only has a ~10⁻¹⁹ imbalance, but with 10²³ charges it adds up to a real force.</p>`;
+        <p class="mt-1">Real drift speeds are about a millimetre per second, so β is exaggerated here. The real imbalance is only about one part in 10²³, but a wire holds so many charges that the push adds up to something you can measure.</p>`;
       const pb = document.createElement("button");
       pb.className = "tactile-btn bg-white px-3 py-1 text-xs font-mono font-bold"; pb.textContent = "Pause";
       pb.onclick = () => { paused = !paused; pb.textContent = paused ? "Play" : "Pause"; };
@@ -2382,7 +2419,7 @@
       }
       function draw(ctx, w, h, isMove) {
         ctx.clearRect(0, 0, w, h);
-        const gamma = 1 / Math.sqrt(1 - beta * beta), a = 30, shift = beta * 110 * t, wy = h * 0.58, W = Math.min(150, w * 0.5);
+        const gamma = 1 / Math.sqrt(1 - beta * beta), a = 30, shift = beta * 110 * t, wy = h * 0.64, W = Math.min(150, w * 0.5);
         const spIon = isMove ? a / gamma : a, spEl = isMove ? a * gamma : a;
         ctx.fillStyle = "#FEF3C7"; ctx.strokeStyle = "#121212"; ctx.lineWidth = 2;
         ctx.fillRect(12, wy - 26, w - 24, 52); ctx.strokeRect(12, wy - 26, w - 24, 52);
@@ -2394,19 +2431,19 @@
         label(ctx, `In this box:  + ${nI.toFixed(1)}   − ${nE.toFixed(1)}`, w / 2, wy + 52, "#121212", 11, "center");
         label(ctx, net < 0.05 ? "net charge 0: neutral wire" : `net charge +${net.toFixed(1)}`, w / 2, wy + 67, net < 0.05 ? "#047857" : "#D92D43", 11, "center");
         // test charge
-        const qx = w / 2, qy = wy - 78;
+        const qx = w / 2, qy = wy - 70;
         ctx.fillStyle = "#D92D43"; ctx.strokeStyle = "#121212"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(qx, qy, 11, 0, 6.28); ctx.fill(); ctx.stroke();
         label(ctx, "+q", qx, qy + 4, "#fff", 11, "center");
         if (!isMove) {
           arrow(ctx, qx - 18, qy, qx - 52, qy, "#121212", 2); label(ctx, "v", qx - 46, qy - 8, "#121212", 11);
           arrow(ctx, w - 70, wy + 38 > h - 4 ? h - 4 : wy + 38, w - 100, wy + 38 > h - 4 ? h - 4 : wy + 38, "#1D4ED8", 2);
-          symbolOut(ctx, qx - 40, qy - 26, 6, "#047857"); symbolOut(ctx, qx + 40, qy - 26, 6, "#047857"); label(ctx, "B", qx + 52, qy - 22, "#047857", 10);
-          arrow(ctx, qx, qy - 12, qx, qy - 40, "#B45309", 3); label(ctx, "magnetic push", qx + 8, qy - 34, "#B45309", 10);
-          label(ctx, "electrons drift ←", 14, 18, "#1D4ED8", 10); label(ctx, "charge moves with them", 14, 32, "#D92D43", 10);
+          symbolOut(ctx, qx - 62, qy - 28, 6, "#047857"); symbolOut(ctx, qx + 62, qy - 28, 6, "#047857"); label(ctx, "B", qx + 74, qy - 24, "#047857", 10);
+          arrow(ctx, qx, qy - 12, qx, qy - 40, "#B45309", 3); label(ctx, "magnetic push", qx + 8, qy - 44, "#B45309", 10);
+          label(ctx, "electrons drift ←", 10, 14, "#1D4ED8", 10); label(ctx, "charge moves with them", 10, 27, "#D92D43", 10);
         } else {
           for (let k = -2; k <= 2; k++) { const e = Math.min(26, net * 8 + 4); arrow(ctx, qx + k * 34, wy - 28, qx + k * 34 + k * 3, wy - 28 - e, "rgba(180,83,9,.6)", 1.5); }
-          arrow(ctx, qx, qy - 12, qx, qy - 40, "#B45309", 3); label(ctx, "electric push", qx + 8, qy - 34, "#B45309", 10);
-          label(ctx, "electrons at rest, spread out", 14, 18, "#1D4ED8", 10); label(ctx, "ions rush by →, squeezed", 14, 32, "#D92D43", 10);
+          arrow(ctx, qx, qy - 12, qx, qy - 40, "#B45309", 3); label(ctx, "electric push", qx + 8, qy - 44, "#B45309", 10);
+          label(ctx, "electrons at rest, spread out", 10, 14, "#1D4ED8", 10); label(ctx, "ions rush by →, squeezed", 10, 27, "#D92D43", 10);
         }
       }
       function frame() {
@@ -2674,7 +2711,7 @@
         if (b !== lastB) { lastB = b; updateReadout(); }
         fv += (target - fv) * 0.12;
         // zoomed sensor
-        const sx = w * 0.14, sw = w * 0.72, sy = 34, sh = h * 0.42;
+        const sx = w * 0.14, sw = w * 0.72, sy = 30, sh = h * 0.36;
         const lw = sw * 0.34, gap = sw * 0.12; // free | spacer | pinned
         const fx0 = sx, sp0 = sx + lw, pn0 = sx + lw + gap;
         ctx.fillStyle = "#FEF3C7"; ctx.strokeStyle = "#121212"; ctx.lineWidth = 2;
@@ -2686,7 +2723,7 @@
         arrow(ctx, pn0 + lw / 2, mid + 28, pn0 + lw / 2, mid - 28, "#1D4ED8", 4);
         label(ctx, "FREE layer", fx0 + lw / 2, sy - 18, "#D92D43", 10, "center"); label(ctx, "(follows the bit)", fx0 + lw / 2, sy - 6, "#D92D43", 9, "center");
         label(ctx, "PINNED layer", pn0 + lw / 2, sy - 18, "#1D4ED8", 10, "center"); label(ctx, "(always ↑)", pn0 + lw / 2, sy - 6, "#1D4ED8", 9, "center");
-        label(ctx, "spacer", sp0 + gap / 2, sy + sh + 14, "#52525B", 9, "center");
+        label(ctx, "spacer", sp0 + gap / 2, sy + sh + 13, "#52525B", 9, "center");
         // electrons: spin up (blue) / down (orange) travel left -> right; scattered in layers whose magnetisation is opposite to their spin
         let flow = 0;
         els.forEach(e => {
@@ -2701,13 +2738,13 @@
           ctx.fillStyle = e.spin > 0 ? "#1D4ED8" : "#F59E0B"; ctx.beginPath(); ctx.arc(sx - 20 + e.f * (sw + 40), y, 4.5, 0, 6.28); ctx.fill();
           ctx.fillStyle = "#fff"; ctx.font = "bold 7px monospace"; ctx.textAlign = "center"; ctx.fillText(e.spin > 0 ? "↑" : "↓", sx - 20 + e.f * (sw + 40), y + 2.5);
         });
-        label(ctx, "blue = spin ↑, orange = spin ↓. A layer scatters opposite-spin electrons.", w / 2, h * 0.58, "#52525B", 9, "center");
+        label(ctx, "blue = spin ↑   orange = spin ↓", w / 2, sy + sh + 31, "#52525B", 9, "center");
         const R = 100 + 16 * (1 - fv) / 2;
-        label(ctx, `Resistance ≈ ${R.toFixed(0)} Ω`, w / 2, h * 0.58 + 16, b === 1 ? "#047857" : "#D92D43", 12, "center");
+        label(ctx, `Resistance ≈ ${R.toFixed(0)} Ω`, w / 2, sy + sh + 50, b === 1 ? "#047857" : "#D92D43", 12, "center");
         // zoom lines + disk track
         const tx = 24, tw = w - 48, ty = h - 52, bw = tw / bits.length, hx = tx + headPos * tw;
         ctx.strokeStyle = "rgba(18,18,18,.35)"; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(hx - 14, ty - 16); ctx.lineTo(sx, sy + sh + 20); ctx.moveTo(hx + 14, ty - 16); ctx.lineTo(sx + sw, sy + sh + 20); ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(hx - 14, ty - 16); ctx.lineTo(sx, sy + sh); ctx.moveTo(hx + 14, ty - 16); ctx.lineTo(sx + sw, sy + sh); ctx.stroke(); ctx.setLineDash([]);
         bits.forEach((bt, i) => {
           const x = tx + i * bw;
           ctx.fillStyle = bt === 1 ? "#FFE4E6" : "#DBEAFE"; ctx.strokeStyle = "#121212"; ctx.lineWidth = 2; ctx.fillRect(x, ty, bw, 36); ctx.strokeRect(x, ty, bw, 36);
@@ -2841,8 +2878,8 @@
     (function () {
       const grp = document.querySelector('header [role="group"]');
       const gb = document.createElement("button");
-      gb.type = "button"; gb.className = "tactile-btn bg-white px-3 py-1.5 text-xs font-bold";
-      const upd = () => { gb.textContent = Anim.on ? "Animations: ON" : "Animations: OFF"; gb.setAttribute("aria-pressed", String(Anim.on)); };
+      gb.type = "button"; gb.className = "tactile-btn shrink-0 whitespace-nowrap bg-white px-3 py-1.5 text-xs font-bold";
+      const upd = () => { gb.innerHTML = `<span class="sm:hidden">Anim</span><span class="hidden sm:inline">Animations</span>: ${Anim.on ? "ON" : "OFF"}`; gb.setAttribute("aria-pressed", String(Anim.on)); };
       gb.onclick = () => { Anim.on = !Anim.on; Anim.list.forEach(a => { a.playing = Anim.on; if (Anim.on) a.touched = false; a.upd(); }); upd(); };
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { upd(); } else { Anim.on = false; upd(); }
       grp.appendChild(gb);
