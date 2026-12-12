@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unboring STEM — Interactive Math & Science Explorations</title>
-  <meta name="description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, and Probability." />
+  <meta name="description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Magnetism, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, and Probability." />
 
   <!-- Inline SVG Favicon (Temporary Lettermark: US) -->
   <link
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Unboring STEM" />
   <meta property="og:url" content="https://unboringstem.pages.dev/" />
   <meta property="og:title" content="Unboring STEM — Interactive Math & Science Explorations" />
-  <meta property="og:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, and Probability." />
+  <meta property="og:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Magnetism, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, and Probability." />
   <meta property="og:image" content="https://unboringstem.pages.dev/social.png" />
   <meta property="og:image:alt" content="Unboring STEM — Interactive STEM Modules Preview" />
 
@@ -27,7 +27,7 @@
   <meta name="twitter:creator" content="@nikhilnarayanan" />
   <meta name="twitter:url" content="https://unboringstem.pages.dev/" />
   <meta name="twitter:title" content="Unboring STEM — Interactive Math & Science Explorations" />
-  <meta name="twitter:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, and Probability." />
+  <meta name="twitter:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Magnetism, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, and Probability." />
   <meta name="twitter:image" content="https://unboringstem.pages.dev/social.png" />
 
   <!-- Fonts: Instrument Serif, Inter & JetBrains Mono -->
@@ -133,7 +133,7 @@
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <span class="font-mono text-[11px] uppercase tracking-wider text-slate-600">
-              Interactive Workbench, 20 Modules Live
+              Interactive Workbench, 21 Modules Live
             </span>
           </div>
         </div>
@@ -154,7 +154,7 @@
           <input
             id="moduleSearch"
             type="search"
-            placeholder="Search modules (e.g. probability, pi, optics)..."
+            placeholder="Search modules (e.g. magnetism, pi, optics)..."
             class="w-full rounded-xl bg-white/90 border border-slate-200/90 px-3.5 py-2 pr-8 text-xs font-mono text-slate-800 placeholder:text-slate-400 shadow-2xs focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 transition-colors"
           />
           <button
@@ -175,7 +175,7 @@
             aria-selected="true"
             class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-white transition-colors"
           >
-            All (20)
+            All (21)
           </button>
           <button
             type="button"
@@ -193,7 +193,7 @@
             aria-selected="false"
             class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 transition-colors"
           >
-            Physics (5)
+            Physics (6)
           </button>
           <button
             type="button"
@@ -209,7 +209,7 @@
     </div>
   </header>
 
-  <!-- Main Grid: Physics (01-05), Chemistry (06-07), and Math (08-20) -->
+  <!-- Main Grid: Physics (01-06), Chemistry (07-08), and Math (09-21) -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-6 sm:px-8 pb-20">
     <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -417,16 +417,72 @@
         </div>
       </a>
 
-      <!-- 06 · Bonds (Chemistry) -->
+      <!-- 06 · Magnetism (Physics) -->
+      <a
+        href="https://unboringstem.pages.dev/magnetism/"
+        data-domain="physics"
+        data-search="06 magnetism magnetic fields poles dipole compass flux attraction repulsion electromagnetism"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-sky-950/5 hover:border-sky-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-sky-600 transition-colors">06</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 border border-sky-200/70">
+              Fields, Poles & Flux
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-rose-50/60 via-slate-50/70 to-sky-50/70 border border-sky-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <!-- Outer Dipole Field Loops -->
+              <path d="M58 34 C34 10, 146 10, 122 34" stroke="#0284c7" stroke-width="1.35" stroke-opacity="0.45" stroke-dasharray="3 2.5" fill="none" />
+              <path d="M58 46 C34 70, 146 70, 122 46" stroke="#0284c7" stroke-width="1.35" stroke-opacity="0.45" stroke-dasharray="3 2.5" fill="none" />
+              <!-- Inner Dipole Field Loops -->
+              <path d="M62 34 C48 20, 132 20, 118 34" stroke="#0284c7" stroke-width="1.5" stroke-opacity="0.75" fill="none" />
+              <path d="M62 46 C48 60, 132 60, 118 46" stroke="#0284c7" stroke-width="1.5" stroke-opacity="0.75" fill="none" />
+              <!-- Field Direction Chevrons -->
+              <polyline points="88,13 92,16 88,19" stroke="#0284c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7" />
+              <polyline points="88,61 92,64 88,67" stroke="#0284c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7" />
+              <!-- Bar Magnet North Half (Red/Rose) -->
+              <path d="M58 34 H90 V46 H58 A3 3 0 0 1 55 43 V37 A3 3 0 0 1 58 34 Z" fill="#e11d48" fill-opacity="0.16" stroke="#e11d48" stroke-width="1.7" />
+              <!-- Bar Magnet South Half (Blue/Sky) -->
+              <path d="M90 34 H122 A3 3 0 0 1 125 37 V43 A3 3 0 0 1 122 46 H90 V34 Z" fill="#0284c7" fill-opacity="0.16" stroke="#0284c7" stroke-width="1.7" />
+              <!-- Pole Labels -->
+              <text x="72" y="42.5" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8.5" font-weight="700">N</text>
+              <text x="108" y="42.5" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="8.5" font-weight="700">S</text>
+              <!-- Mini Compass Probe -->
+              <circle cx="148" cy="24" r="7.5" fill="#ffffff" stroke="#64748b" stroke-width="1.3" />
+              <polygon points="152,20 147.5,25.5 145.5,23.5" fill="#e11d48" />
+              <polygon points="144,28 148.5,22.5 150.5,24.5" fill="#0284c7" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-sky-700 transition-colors mb-2">
+            Magnetism
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Probe magnetic field lines with virtual compasses, flip north and south poles, and see how attraction, repulsion, and flux patterns take shape.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-sky-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 07 · Bonds (Chemistry) -->
       <a
         href="https://unboringstem.pages.dev/bonds/"
         data-domain="chemistry"
-        data-search="06 chemical bonds ionic covalent polarity valence electrons molecule chemistry"
+        data-search="07 chemical bonds ionic covalent polarity valence electrons molecule chemistry"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-blue-950/5 hover:border-blue-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-blue-600 transition-colors">06</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-blue-600 transition-colors">07</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200/70">
               Ionic, Covalent & Polarity
             </span>
@@ -460,16 +516,16 @@
         </div>
       </a>
 
-      <!-- 07 · The Mole (Chemistry) -->
+      <!-- 08 · The Mole (Chemistry) -->
       <a
         href="https://unboringstem.pages.dev/mole"
         data-domain="chemistry"
-        data-search="07 mole avogadro mass stoichiometry molar chemistry particles"
+        data-search="08 mole avogadro mass stoichiometry molar chemistry particles"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-emerald-950/5 hover:border-emerald-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-emerald-700 transition-colors">07</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-emerald-700 transition-colors">08</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/70">
               Avogadro, Mass & Stoichiometry
             </span>
@@ -510,16 +566,16 @@
         </div>
       </a>
 
-      <!-- 08 · Mensuration (Math) -->
+      <!-- 09 · Mensuration (Math) -->
       <a
         href="https://unboringstem.pages.dev/mensuration"
         data-domain="math"
-        data-search="08 mensuration 3d solids area volume surface perimeter geometry"
+        data-search="09 mensuration 3d solids area volume surface perimeter geometry"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-emerald-950/5 hover:border-emerald-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-emerald-600 transition-colors">08</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-emerald-600 transition-colors">09</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/70">
               3D & Solids
             </span>
@@ -549,16 +605,16 @@
         </div>
       </a>
 
-      <!-- 09 · Trigonometry (Math) -->
+      <!-- 10 · Trigonometry (Math) -->
       <a
         href="https://unboringstem.pages.dev/trigonometry"
         data-domain="math"
-        data-search="09 trigonometry unit circle sine cosine tangent wave angle triangle"
+        data-search="10 trigonometry unit circle sine cosine tangent wave angle triangle"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-indigo-950/5 hover:border-indigo-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-indigo-600 transition-colors">09</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-indigo-600 transition-colors">10</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70">
               Unit Circle & Waves
             </span>
@@ -589,16 +645,16 @@
         </div>
       </a>
 
-      <!-- 10 · Polynomials (Math) -->
+      <!-- 11 · Polynomials (Math) -->
       <a
         href="https://unboringstem.pages.dev/polynomials/"
         data-domain="math"
-        data-search="10 polynomials roots argand complex quadratic cubic algebra graph"
+        data-search="11 polynomials roots argand complex quadratic cubic algebra graph"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-violet-950/5 hover:border-violet-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-violet-600 transition-colors">10</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-violet-600 transition-colors">11</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-violet-50 text-violet-700 border border-violet-200/70">
               Roots & Argand Plane
             </span>
@@ -630,16 +686,16 @@
         </div>
       </a>
 
-      <!-- 11 · Logarithms (Math) -->
+      <!-- 12 · Logarithms (Math) -->
       <a
         href="https://unboringstem.pages.dev/log/"
         data-domain="math"
-        data-search="11 logarithms log scales exponential slide rule base"
+        data-search="12 logarithms log scales exponential slide rule base"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-cyan-950/5 hover:border-cyan-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-600 transition-colors">11</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-600 transition-colors">12</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-700 border border-cyan-200/70">
               Scales, e & Slide Rule
             </span>
@@ -670,16 +726,16 @@
         </div>
       </a>
 
-      <!-- 12 · Circle Theorems (Math) -->
+      <!-- 13 · Circle Theorems (Math) -->
       <a
         href="https://unboringstem.pages.dev/circle-theorems/"
         data-domain="math"
-        data-search="12 circle theorems angles chords cyclic tangent geometry proof"
+        data-search="13 circle theorems angles chords cyclic tangent geometry proof"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-teal-950/5 hover:border-teal-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-teal-600 transition-colors">12</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-teal-600 transition-colors">13</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 border border-teal-200/70">
               Angles, Chords & Cyclic
             </span>
@@ -711,16 +767,16 @@
         </div>
       </a>
 
-      <!-- 13 · Euler's Constant (e) (Math) -->
+      <!-- 14 · Euler's Constant (e) (Math) -->
       <a
         href="https://unboringstem.pages.dev/e"
         data-domain="math"
-        data-search="13 euler constant e limits compounding natural growth exponential"
+        data-search="14 euler constant e limits compounding natural growth exponential"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-orange-950/5 hover:border-orange-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-orange-600 transition-colors">13</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-orange-600 transition-colors">14</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-orange-50 text-orange-700 border border-orange-200/70">
               Limits, Compounding & e
             </span>
@@ -753,16 +809,16 @@
         </div>
       </a>
 
-      <!-- 14 · Pi (π) (Math) -->
+      <!-- 15 · Pi (π) (Math) -->
       <a
         href="https://unboringstem.pages.dev/pi"
         data-domain="math"
-        data-search="14 pi circles polygons circumference area monte carlo geometry"
+        data-search="15 pi circles polygons circumference area monte carlo geometry"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-sky-950/5 hover:border-sky-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-sky-600 transition-colors">14</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-sky-600 transition-colors">15</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 border border-sky-200/70">
               Circles, Polygons & π
             </span>
@@ -799,16 +855,16 @@
         </div>
       </a>
 
-      <!-- 15 · Primes (Math) -->
+      <!-- 16 · Primes (Math) -->
       <a
         href="https://unboringstem.pages.dev/primes/"
         data-domain="math"
-        data-search="15 primes ulam spiral sieve goldbach factors number theory"
+        data-search="16 primes ulam spiral sieve goldbach factors number theory"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-lime-950/5 hover:border-lime-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-lime-700 transition-colors">15</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-lime-700 transition-colors">16</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-lime-50 text-lime-800 border border-lime-200/70">
               Spirals, Sieves & Goldbach
             </span>
@@ -852,16 +908,16 @@
         </div>
       </a>
 
-      <!-- 16 · Sets (Math) -->
+      <!-- 17 · Sets (Math) -->
       <a
         href="https://unboringstem.pages.dev/sets/"
         data-domain="math"
-        data-search="16 sets venn union intersection complement subset logic"
+        data-search="17 sets venn union intersection complement subset logic"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-fuchsia-950/5 hover:border-fuchsia-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-fuchsia-600 transition-colors">16</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-fuchsia-600 transition-colors">17</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200/70">
               Venn, Unions & Logic
             </span>
@@ -891,16 +947,16 @@
         </div>
       </a>
 
-      <!-- 17 · Calculus (Math) -->
+      <!-- 18 · Calculus (Math) -->
       <a
         href="https://unboringstem.pages.dev/calculus"
         data-domain="math"
-        data-search="17 calculus limits derivatives integrals tangent area under curve rate of change"
+        data-search="18 calculus limits derivatives integrals tangent area under curve rate of change"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-indigo-950/5 hover:border-indigo-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-indigo-600 transition-colors">17</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-indigo-600 transition-colors">18</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70">
               Limits, Derivatives & Integrals
             </span>
@@ -933,16 +989,16 @@
         </div>
       </a>
 
-      <!-- 18 · Data (Math) -->
+      <!-- 19 · Data (Math) -->
       <a
         href="https://unboringstem.pages.dev/data"
         data-domain="math"
-        data-search="18 data statistics mean median mode variance standard deviation z-curve normal distribution"
+        data-search="19 data statistics mean median mode variance standard deviation z-curve normal distribution"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-slate-950/5 hover:border-slate-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-600 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-slate-700 transition-colors">18</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-slate-700 transition-colors">19</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80">
               Stats, Spread & Z-Curves
             </span>
@@ -976,16 +1032,16 @@
         </div>
       </a>
 
-      <!-- 19 · Imaginary Unit (i) (Math) -->
+      <!-- 20 · Imaginary Unit (i) (Math) -->
       <a
         href="https://unboringstem.pages.dev/i"
         data-domain="math"
-        data-search="19 imaginary unit i complex numbers argand rotation square root minus one"
+        data-search="20 imaginary unit i complex numbers argand rotation square root minus one"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-violet-950/5 hover:border-violet-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-violet-600 transition-colors">19</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-violet-600 transition-colors">20</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-violet-50 text-violet-700 border border-violet-200/70">
               Complex Plane & i
             </span>
@@ -1019,16 +1075,16 @@
         </div>
       </a>
 
-      <!-- 20 · Probability (Math) -->
+      <!-- 21 · Probability (Math) -->
       <a
         href="https://unboringstem.pages.dev/probability"
         data-domain="math"
-        data-search="20 probability chance random events bayes conditional expectation trials dice coins"
+        data-search="21 probability chance random events bayes conditional expectation trials dice coins"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-teal-950/5 hover:border-teal-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
-            <span class="font-mono text-xs text-slate-400 group-hover:text-teal-600 transition-colors">20</span>
+            <span class="font-mono text-xs text-slate-400 group-hover:text-teal-600 transition-colors">21</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 border border-teal-200/70">
               Chance, Bayes & Trials
             </span>
@@ -1087,7 +1143,7 @@
           <p class="text-xs text-slate-500">Direct links to every live module across Physics, Chemistry, and Math.</p>
         </div>
         <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 self-start sm:self-auto">
-          20 Direct URLs
+          21 Direct URLs
         </span>
       </div>
 
@@ -1117,79 +1173,84 @@
             05. Simple Machines → /simplemachines/
           </a>
         </li>
-        <li data-index-item data-domain="chemistry" data-search="06 chemical bonds ionic covalent polarity">
+        <li data-index-item data-domain="physics" data-search="06 magnetism magnetic fields poles dipole compass">
+          <a href="https://unboringstem.pages.dev/magnetism/" class="text-slate-700 hover:text-sky-700 underline decoration-slate-300 underline-offset-4">
+            06. Magnetism → /magnetism/
+          </a>
+        </li>
+        <li data-index-item data-domain="chemistry" data-search="07 chemical bonds ionic covalent polarity">
           <a href="https://unboringstem.pages.dev/bonds/" class="text-slate-700 hover:text-blue-700 underline decoration-slate-300 underline-offset-4">
-            06. Chemical Bonds → /bonds/
+            07. Chemical Bonds → /bonds/
           </a>
         </li>
-        <li data-index-item data-domain="chemistry" data-search="07 mole avogadro stoichiometry">
+        <li data-index-item data-domain="chemistry" data-search="08 mole avogadro stoichiometry">
           <a href="https://unboringstem.pages.dev/mole" class="text-slate-700 hover:text-emerald-700 underline decoration-slate-300 underline-offset-4">
-            07. The Mole → /mole
+            08. The Mole → /mole
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="08 mensuration 3d solids area volume">
+        <li data-index-item data-domain="math" data-search="09 mensuration 3d solids area volume">
           <a href="https://unboringstem.pages.dev/mensuration" class="text-slate-700 hover:text-emerald-700 underline decoration-slate-300 underline-offset-4">
-            08. Mensuration → /mensuration
+            09. Mensuration → /mensuration
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="09 trigonometry unit circle waves">
+        <li data-index-item data-domain="math" data-search="10 trigonometry unit circle waves">
           <a href="https://unboringstem.pages.dev/trigonometry" class="text-slate-700 hover:text-indigo-700 underline decoration-slate-300 underline-offset-4">
-            09. Trigonometry → /trigonometry
+            10. Trigonometry → /trigonometry
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="10 polynomials roots argand">
+        <li data-index-item data-domain="math" data-search="11 polynomials roots argand">
           <a href="https://unboringstem.pages.dev/polynomials/" class="text-slate-700 hover:text-violet-700 underline decoration-slate-300 underline-offset-4">
-            10. Polynomials → /polynomials/
+            11. Polynomials → /polynomials/
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="11 logarithms log scales slide rule">
+        <li data-index-item data-domain="math" data-search="12 logarithms log scales slide rule">
           <a href="https://unboringstem.pages.dev/log/" class="text-slate-700 hover:text-cyan-700 underline decoration-slate-300 underline-offset-4">
-            11. Logarithms → /log/
+            12. Logarithms → /log/
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="12 circle theorems angles chords cyclic">
+        <li data-index-item data-domain="math" data-search="13 circle theorems angles chords cyclic">
           <a href="https://unboringstem.pages.dev/circle-theorems/" class="text-slate-700 hover:text-teal-700 underline decoration-slate-300 underline-offset-4">
-            12. Circle Theorems → /circle-theorems/
+            13. Circle Theorems → /circle-theorems/
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="13 euler constant e limits compounding">
+        <li data-index-item data-domain="math" data-search="14 euler constant e limits compounding">
           <a href="https://unboringstem.pages.dev/e" class="text-slate-700 hover:text-orange-700 underline decoration-slate-300 underline-offset-4">
-            13. Euler's Constant (e) → /e
+            14. Euler's Constant (e) → /e
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="14 pi circles polygons monte carlo">
+        <li data-index-item data-domain="math" data-search="15 pi circles polygons monte carlo">
           <a href="https://unboringstem.pages.dev/pi" class="text-slate-700 hover:text-sky-700 underline decoration-slate-300 underline-offset-4">
-            14. Pi (π) → /pi
+            15. Pi (π) → /pi
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="15 primes ulam spiral sieve goldbach">
+        <li data-index-item data-domain="math" data-search="16 primes ulam spiral sieve goldbach">
           <a href="https://unboringstem.pages.dev/primes/" class="text-slate-700 hover:text-lime-700 underline decoration-slate-300 underline-offset-4">
-            15. Primes → /primes/
+            16. Primes → /primes/
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="16 sets venn union intersection logic">
+        <li data-index-item data-domain="math" data-search="17 sets venn union intersection logic">
           <a href="https://unboringstem.pages.dev/sets/" class="text-slate-700 hover:text-fuchsia-700 underline decoration-slate-300 underline-offset-4">
-            16. Sets → /sets/
+            17. Sets → /sets/
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="17 calculus limits derivatives integrals">
+        <li data-index-item data-domain="math" data-search="18 calculus limits derivatives integrals">
           <a href="https://unboringstem.pages.dev/calculus" class="text-slate-700 hover:text-indigo-700 underline decoration-slate-300 underline-offset-4">
-            17. Calculus → /calculus
+            18. Calculus → /calculus
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="18 data statistics mean median mode z-curve">
+        <li data-index-item data-domain="math" data-search="19 data statistics mean median mode z-curve">
           <a href="https://unboringstem.pages.dev/data" class="text-slate-700 hover:text-slate-950 underline decoration-slate-300 underline-offset-4">
-            18. Data → /data
+            19. Data → /data
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="19 imaginary unit i complex numbers plane">
+        <li data-index-item data-domain="math" data-search="20 imaginary unit i complex numbers plane">
           <a href="https://unboringstem.pages.dev/i" class="text-slate-700 hover:text-violet-700 underline decoration-slate-300 underline-offset-4">
-            19. Imaginary Unit (i) → /i
+            20. Imaginary Unit (i) → /i
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="20 probability chance random events bayes conditional">
+        <li data-index-item data-domain="math" data-search="21 probability chance random events bayes conditional">
           <a href="https://unboringstem.pages.dev/probability" class="text-slate-700 hover:text-teal-700 underline decoration-slate-300 underline-offset-4">
-            20. Probability → /probability
+            21. Probability → /probability
           </a>
         </li>
       </ul>
@@ -1369,7 +1430,7 @@
         <p class="text-xs text-slate-500">New visual simulations are added steadily across physics, chemistry, calculus, data, and number intuition.</p>
       </div>
       <span class="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 self-start sm:self-auto">
-        20 / ∞ Shipped
+        21 / ∞ Shipped
       </span>
     </div>
   </main>
@@ -1541,4 +1602,3 @@
   <script src="https://buymeatea.in/embed.js" data-user="nikhilnarayanan" data-style="tapri" data-size="md" data-float="right"></script>
 </body>
 </html>
-Analysing
