@@ -3,52 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cadence Lab — Sequences, Progressions &amp; Series</title>
+  <title>Cadence 3D Lab — Complete Sequences, Progressions &amp; Series</title>
+  <meta name="description" content="Interactive 2D and 3D visual lab covering sequences, arithmetic and geometric progressions, series, means, and special sums." />
+  <meta name="theme-color" content="#FFF8F0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+      }
+    }
+  </script>
   <style>
     :root {
-      --bg: #FFF9F2;
+      --bg: #FFF8F0;
       --surface: #FFFFFF;
-      --surface-2: #FFF0E3;
-      --ink: #161524;
-      --muted: #55526B;
-      --border: #E7D8C9;
+      --surface-2: #F7EFE4;
+      --ink: #171625;
+      --muted: #58556E;
+      --border: #E5D7C6;
       --coral: #FF5A36;
       --coral-soft: rgba(255, 90, 54, 0.14);
-      --teal: #009E8E;
-      --teal-soft: rgba(0, 158, 142, 0.14);
-      --amber: #E59500;
-      --amber-soft: rgba(229, 149, 0, 0.16);
-      --violet: #6D4AFF;
-      --violet-soft: rgba(109, 74, 255, 0.14);
-      --good: #168A56;
-      --good-soft: rgba(22, 138, 86, 0.14);
-      --bad: #D63649;
-      --bad-soft: rgba(214, 54, 73, 0.14);
-      --shadow: 0 10px 28px rgba(22, 21, 36, 0.08);
+      --teal: #009688;
+      --teal-soft: rgba(0, 150, 136, 0.14);
+      --amber: #D98A00;
+      --amber-soft: rgba(217, 138, 0, 0.15);
+      --violet: #6845FF;
+      --violet-soft: rgba(104, 69, 255, 0.14);
+      --good: #158654;
+      --good-soft: rgba(21, 134, 84, 0.14);
+      --bad: #D43447;
+      --bad-soft: rgba(212, 52, 71, 0.14);
+      --shadow: 0 10px 28px rgba(23, 22, 37, 0.08);
       --radius: 18px;
     }
 
     [data-theme="dark"] {
-      --bg: #0D1021;
-      --surface: #161B33;
-      --surface-2: #1E2544;
-      --ink: #F5F7FF;
-      --muted: #A7B0D6;
-      --border: #2B335C;
-      --coral: #FF7354;
-      --coral-soft: rgba(255, 115, 84, 0.18);
-      --teal: #26D0BE;
-      --teal-soft: rgba(38, 208, 190, 0.18);
+      --bg: #0C1020;
+      --surface: #151B32;
+      --surface-2: #1D2442;
+      --ink: #F4F7FF;
+      --muted: #A6B0D6;
+      --border: #2B345E;
+      --coral: #FF7456;
+      --coral-soft: rgba(255, 116, 86, 0.18);
+      --teal: #27D1C0;
+      --teal-soft: rgba(39, 209, 192, 0.18);
       --amber: #FFB830;
       --amber-soft: rgba(255, 184, 48, 0.18);
-      --violet: #957BFF;
-      --violet-soft: rgba(149, 123, 255, 0.18);
+      --violet: #977BFF;
+      --violet-soft: rgba(151, 123, 255, 0.18);
       --good: #34D38B;
       --good-soft: rgba(52, 211, 139, 0.18);
       --bad: #FF6376;
@@ -57,18 +66,19 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 12% 8%, var(--coral-soft), transparent 36%),
-        radial-gradient(circle at 88% 12%, var(--teal-soft), transparent 38%),
+        radial-gradient(circle at 10% 6%, var(--coral-soft), transparent 35%),
+        radial-gradient(circle at 90% 10%, var(--teal-soft), transparent 36%),
         var(--bg);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       line-height: 1.65;
       font-variant-numeric: tabular-nums;
-      transition: background 0.3s ease, color 0.3s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     body.no-anim, body.no-anim * {
@@ -83,30 +93,25 @@
       }
     }
 
-    @keyframes floatTile {
+    @keyframes floatUp {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-4px); }
     }
 
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(255, 90, 54, 0.45); }
-      70% { box-shadow: 0 0 0 10px rgba(255, 90, 54, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 90, 54, 0); }
-    }
-
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -120,26 +125,25 @@
       gap: 12px;
     }
 
-    .brand-mark {
+    .brand-badge {
       width: 40px;
       height: 40px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--coral), var(--violet));
-      display: grid;
-      place-items: center;
       color: #fff;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 1rem;
+      display: grid;
+      place-items: center;
       box-shadow: 0 6px 16px var(--coral-soft);
     }
 
-    .brand-title {
+    .brand-name {
       font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.32rem;
       font-weight: 700;
-      font-size: 1.3rem;
-      display: block;
       line-height: 1.1;
+      display: block;
     }
 
     .brand-sub {
@@ -147,10 +151,11 @@
       color: var(--muted);
     }
 
-    .btn-row {
+    .row-btns {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .btn {
@@ -161,52 +166,81 @@
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--coral);
-    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--coral); }
+    .btn.primary { background: linear-gradient(135deg, var(--coral), #E24422); color: #fff; border-color: transparent; }
+    .btn.toggled { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
 
-    .btn.primary {
-      background: linear-gradient(135deg, var(--coral), #E04322);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .btn.active-toggle {
-      background: var(--teal-soft);
-      border-color: var(--teal);
-      color: var(--teal);
+    .prog-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
     }
 
     .wrap {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 24px 18px 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+      padding: 22px 18px 80px;
     }
 
-    .hero {
+    /* Level Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 720px) { .tabs { grid-template-columns: 1fr; } }
+
+    .tab {
+      min-height: 58px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tab[aria-selected="true"] {
+      border-color: var(--coral);
+      box-shadow: var(--shadow);
+      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Banner */
+    .banner {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 24px;
+      margin-bottom: 22px;
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
     }
 
-    .hero::before {
+    .banner::before {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
@@ -214,148 +248,163 @@
       background: linear-gradient(90deg, var(--coral), var(--amber), var(--teal), var(--violet));
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--coral-soft);
-      color: var(--coral);
-      margin-bottom: 10px;
-    }
-
-    h1 {
+    .banner h1 {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
-      margin: 0 0 10px;
-      line-height: 1.15;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      margin: 0 0 8px;
     }
 
-    .lead {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 1.03rem;
-      max-width: 72ch;
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .opener-box {
+    .chip {
+      padding: 6px 12px;
+      border-radius: 10px;
       background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
     }
 
-    .opener-head {
+    /* Concept Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .opener-q {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--ink);
+    .card-head h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      margin: 0;
+      font-size: 1.35rem;
     }
 
-    .t4-badge {
-      background: var(--good-soft);
-      color: var(--good);
-      border: 1px solid color-mix(in srgb, var(--good) 45%, transparent);
-      padding: 5px 12px;
+    .tag {
+      padding: 4px 11px;
       border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .seq-track {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 16px;
-    }
-
-    .node {
-      min-width: 78px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .node:hover {
-      transform: translateY(-3px);
-      border-color: var(--teal);
-    }
-
-    .node.is-t4 {
-      border-color: var(--coral);
-      background: var(--coral-soft);
-      animation: pulseRing 2.2s infinite;
-    }
-
-    .node.floating {
-      animation: floatTile 2.8s ease-in-out infinite;
-    }
-
-    .node-idx {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--teal-soft);
+      color: var(--teal);
     }
 
-    .node-val {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--ink);
+    .tag.coral { background: var(--coral-soft); color: var(--coral); }
+    .tag.violet { background: var(--violet-soft); color: var(--violet); }
+
+    .spotlight-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
     }
 
-    .gap-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--amber-soft);
-      color: var(--amber);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .seq-tile {
+      min-width: 72px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      text-align: center;
+      cursor: pointer;
     }
 
-    .funda-grid {
+    .seq-tile.focus {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      animation: floatUp 2.4s ease-in-out infinite;
+    }
+
+    .seq-tile small { display: block; font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 0.72rem; }
+    .seq-tile strong { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; }
+
+    .split {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: start;
       margin-top: 12px;
     }
 
-    .funda-card {
+    @media (max-width: 840px) { .split { grid-template-columns: 1fr; } }
+
+    .stage-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stage-box canvas, .stage-box .three-mount {
+      display: block;
+      width: 100%;
+      height: 270px;
+      border-radius: 10px;
       background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .ctrl-box {
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
 
-    .funda-card h3 {
-      margin: 0 0 6px;
-      font-size: 0.96rem;
-      color: var(--violet);
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; }
+    .field input[type="range"] { width: 100%; accent-color: var(--coral); cursor: pointer; }
+    .field select, .field input[type="number"] {
+      min-height: 40px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
     }
 
-    .term-btn {
+    .readout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .formula-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+      font-size: 1.05rem;
+      overflow-x: auto;
+    }
+
+    /* Inline First-Mention Term Definition */
+    .defn-btn {
       display: inline;
       padding: 1px 7px;
       border-radius: 6px;
@@ -368,454 +417,147 @@
       cursor: pointer;
     }
 
-    .term-btn:hover {
-      background: var(--violet);
-      color: #fff;
-    }
+    .defn-btn:hover { background: var(--violet); color: #fff; }
 
-    .lab-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 18px;
-    }
-
-    @media (max-width: 820px) {
-      .lab-grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .card h2 {
-      font-family: 'Fraunces', Georgia, serif;
-      margin: 0 0 8px;
-      font-size: 1.35rem;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 250px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .control {
-      margin-bottom: 14px;
-    }
-
-    .control label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--coral);
-      cursor: pointer;
-    }
-
-    .callout {
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--teal-soft);
-      border-left: 4px solid var(--teal);
-      font-size: 0.94rem;
-    }
-
-    .quick-check {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .num-inp {
-      width: 120px;
-      min-height: 42px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem;
-    }
-
-    .feedback {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .feedback.ok { display: block; background: var(--good-soft); color: var(--good); }
-    .feedback.err { display: block; background: var(--bad-soft); color: var(--bad); }
-
-    .def-banner {
+    .defn-pop {
       position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(520px, 92vw);
+      z-index: 80;
+      width: min(350px, 92vw);
       background: var(--surface);
       border: 2px solid var(--violet);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 14px;
       box-shadow: var(--shadow);
-      z-index: 50;
       display: none;
     }
 
-    .def-banner.open { display: block; }
+    .defn-pop.open { display: block; }
+
+    /* Drawer */
+    .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 60; display: none; }
+    .scrim.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(410px, 94vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 70;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-list { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .drawer-item { padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+
+    /* Try-It & Quiz */
+    .try-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .try-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .try-inp { flex: 1; min-height: 38px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+    .msg { font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: none; font-weight: 600; }
+    .msg.ok { display: block; background: var(--good-soft); color: var(--good); }
+    .msg.err { display: block; background: var(--bad-soft); color: var(--bad); }
+
+    .q-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 8px; }
+    .opt { min-height: 40px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+    .opt[aria-pressed="true"] { border-color: var(--violet); background: var(--violet-soft); font-weight: 700; }
+    .opt.right { border-color: var(--good); background: var(--good-soft); }
+    .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark">tₙ</div>
+        <div class="brand-badge">3D</div>
         <div>
-          <span class="brand-title">Cadence Lab</span>
-          <span class="brand-sub">Interactive Sequences &amp; Progressions</span>
+          <span class="brand-name">Cadence 3D Lab</span>
+          <span class="brand-sub">Sequences, Arithmetic &amp; Geometric Progressions, Series</span>
         </div>
       </div>
-      <div class="btn-row">
-        <button type="button" class="btn active-toggle" id="animBtn" aria-pressed="true">Motion: On</button>
-        <button type="button" class="btn" id="themeBtn">Switch Palette</button>
+      <div class="row-btns">
+        <span class="prog-pill" id="progText">0 / 12 checked</span>
+        <button type="button" class="btn toggled" id="animBtn" aria-pressed="true">Animations: On</button>
+        <button type="button" class="btn" id="openGlossary">Definitions</button>
+        <button type="button" class="btn" id="themeBtn">Theme</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <span class="pill">Spotlight Question · Term Position</span>
-      <h1>In $4, 7, 12, 19, 28, \dots$, what is $t_4$?</h1>
-      <p class="lead">
-        A <button type="button" class="term-btn" data-key="seq">sequence</button> is a line of numbers where every slot has an address. Each entry is a <button type="button" class="term-btn" data-key="term">term</button> written with a subscript index—so $t_4$ asks for the number sitting in the 4th slot.
+    <!-- Spotlight on 4, 7, 12, 19, 28, ... -->
+    <section class="card" id="spotlight-4-7-12-19-28">
+      <div class="card-head">
+        <h2>Spotlight: In $4, 7, 12, 19, 28, \dots$, what is $t_4$?</h2>
+        <span class="tag coral">Answer: $t_4 = 19$</span>
+      </div>
+      <p style="margin:0 0 10px;">
+        A <button type="button" class="defn-btn" data-d="seq">sequence</button> is an ordered list of numbers where each position has an index: $t_1$ is first, $t_2$ is second, $t_3$ is third, and $t_4$ is fourth. Each single value in the list is called a <button type="button" class="defn-btn" data-d="term">term</button>. Here, $t_1 = 4$, $t_2 = 7$, $t_3 = 12$, and <strong>$t_4 = 19$</strong>.
       </p>
-
-      <div class="opener-box">
-        <div class="opener-head">
-          <span class="opener-q">Sequence: 4, 7, 12, 19, 28, …</span>
-          <span class="t4-badge" id="t4Readout">t₄ = 19 (Slot 4)</span>
-        </div>
-
-        <div class="seq-track" id="seqTrack"></div>
-
-        <div class="btn-row">
-          <button type="button" class="btn primary" id="stepAnimBtn">Animate Step-by-Step</button>
-          <button type="button" class="btn" id="highlightT4Btn">Focus t₄ = 19</button>
-        </div>
-
-        <div class="funda-grid">
-          <div class="funda-card">
-            <h3>1. Slot Counting</h3>
-            <p style="margin:0;font-size:0.92rem;">
-              $t_1 = 4$, $t_2 = 7$, $t_3 = 12$, and <strong>$t_4 = 19$</strong>. Subscripts count position from left to right.
-            </p>
-          </div>
-          <div class="funda-card">
-            <h3>2. Growing Gaps</h3>
-            <p style="margin:0;font-size:0.92rem;">
-              Differences are $+3, +5, +7, +9$. Unlike an <button type="button" class="term-btn" data-key="ap">arithmetic progression</button>, the step grows by $+2$ each hop.
-            </p>
-          </div>
-          <div class="funda-card">
-            <h3>3. Direct Formula</h3>
-            <p style="margin:0;font-size:0.92rem;">
-              An <button type="button" class="term-btn" data-key="explicit">explicit formula</button> $t_n = n^2 + 3$ gives $t_4 = 4^2 + 3 = 19$ in one jump.
-            </p>
-          </div>
-        </div>
-      </div>
+      <div class="spotlight-strip" id="spotStrip"></div>
+      <p style="margin:8px 0 0;font-size:0.94rem;">
+        <strong>The Funda:</strong> The jumps between neighbours are $+3, +5, +7, +9$—growing by $+2$ each step. Because the step is not constant, it is not an <button type="button" class="defn-btn" data-d="ap">arithmetic progression</button> (a sequence with a fixed add-on step). Instead, the <button type="button" class="defn-btn" data-d="explicit">explicit formula</button> (a direct rule from slot $n$) is $t_n = n^2 + 3$, giving $t_4 = 4^2 + 3 = \mathbf{19}$.
+      </p>
     </section>
 
-    <section class="lab-grid">
-      <div class="card">
-        <h2>Visual Step &amp; Curve Lab</h2>
-        <p style="margin:0 0 12px;color:var(--muted);font-size:0.94rem;">
-          Watch how $t_n = n^2 + c$ behaves as you change the slot index $n$ or shift the starting offset $c$.
+    <nav class="tabs" role="tablist" aria-label="Syllabus levels">
+      <button type="button" class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="p1">
+        <span><strong>Level 1</strong> · Foundations &amp; Patterns</span>
+        <span class="tag" id="b1">0/4</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="p2">
+        <span><strong>Level 2</strong> · Arithmetic Progressions</span>
+        <span class="tag coral" id="b2">0/4</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="p3">
+        <span><strong>Level 3</strong> · Series, GPs &amp; Means</span>
+        <span class="tag violet" id="b3">0/4</span>
+      </button>
+    </nav>
+
+    <!-- LEVEL 1 -->
+    <section class="panel active" id="p1" role="tabpanel" aria-labelledby="tab1">
+      <div class="banner">
+        <h1>Level 1 · Foundations, Rules, Triangular Numbers &amp; 3D GPs</h1>
+        <p style="margin:0;color:var(--muted);">
+          Spot how slot position $n$ and step rules work, flip dot triangles into rectangles, and inspect 3D geometric growth.
         </p>
-        <canvas id="labCanvas"></canvas>
+        <div class="chips">
+          <span class="chip">$t_n = n^2 + 3$</span>
+          <span class="chip">$T_n = \frac{n(n+1)}{2}$</span>
+          <span class="chip">$t_n^{\text{AP}} = a + (n-1)d$</span>
+          <span class="chip">$t_n^{\text{GP}} = a r^{n-1}$</span>
+        </div>
       </div>
 
-      <div class="card">
-        <h2>Tune the Rule</h2>
-        <div class="control">
-          <label for="nSlider"><span>Slot position $n$</span><strong id="nVal">4</strong></label>
-          <input type="range" id="nSlider" min="1" max="8" value="4" />
+      <article class="card" id="m-l1-1">
+        <div class="card-head">
+          <h2>1.1 Sequences, Explicit vs. Recursive Rules &amp; Virahānka–Fibonacci</h2>
+          <span class="tag">2D Rule Lab</span>
         </div>
-        <div class="control">
-          <label for="cSlider"><span>Offset $c$ in $t_n = n^2 + c$</span><strong id="cVal">3</strong></label>
-          <input type="range" id="cSlider" min="0" max="10" value="3" />
-        </div>
-        <div class="callout" id="labReadout"></div>
-
-        <div style="margin-top:16px;">
-          <strong style="font-size:0.92rem;">Quick check: What is $t_5$ in $4, 7, 12, 19, 28, \dots$?</strong>
-          <div class="quick-check">
-            <input type="number" id="ansInput" class="num-inp" placeholder="e.g. 28" />
-            <button type="button" class="btn primary" id="checkAnsBtn">Check</button>
+        <p style="margin:0;">
+          A <button type="button" class="defn-btn" data-d="recursive">recursive rule</button> builds later terms from earlier ones (such as Virahānka–Fibonacci $1, 2, 3, 5, 8, 13, \dots$ where $F_n = F_{n-1} + F_{n-2}$), while an explicit formula computes $t_n$ straight from $n$.
+        </p>
+        <div class="split">
+          <div class="stage-box">
+            <canvas id="cL1_1"></canvas>
+            <div class="row-btns" style="margin-top:8px;">
+              <button type="button" class="btn primary" id="playL1_1">Animate Hops</button>
+              <button type="button" class="btn" id="resetL1_1">Reset</button>
+            </div>
           </div>
-          <div class="feedback" id="ansFeedback"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="def-banner" id="defBanner" role="dialog" aria-live="polite">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <strong id="defTitle" style="color:var(--violet);font-size:1rem;"></strong>
-      <button type="button" class="btn" id="closeDefBtn" style="min-height:34px;padding:0 10px;">Close</button>
-    </div>
-    <p id="defText" style="margin:6px 0 0;font-size:0.92rem;"></p>
-  </div>
-
-  <script>
-    (function () {
-      const seqData = [4, 7, 12, 19, 28];
-      const gaps = [3, 5, 7, 9];
-      let motionOn = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      let activeHighlight = 3; // index 3 -> t_4 = 19
-      let animTimer = null;
-
-      const animBtn = document.getElementById('animBtn');
-      function syncMotion() {
-        document.body.classList.toggle('no-anim', !motionOn);
-        animBtn.classList.toggle('active-toggle', motionOn);
-        animBtn.setAttribute('aria-pressed', motionOn ? 'true' : 'false');
-        animBtn.textContent = motionOn ? 'Motion: On' : 'Motion: Off';
-        drawTrack();
-        drawLab();
-      }
-      animBtn.addEventListener('click', () => {
-        motionOn = !motionOn;
-        syncMotion();
-      });
-
-      const themeBtn = document.getElementById('themeBtn');
-      let dark = false;
-      themeBtn.addEventListener('click', () => {
-        dark = !dark;
-        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-        setTimeout(drawLab, 40);
-      });
-
-      const seqTrack = document.getElementById('seqTrack');
-      const t4Readout = document.getElementById('t4Readout');
-
-      function drawTrack() {
-        seqTrack.innerHTML = '';
-        seqData.forEach((val, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'node' + (idx === 3 ? ' is-t4' : '') + (motionOn ? ' floating' : '');
-          btn.style.animationDelay = (idx * 0.14) + 's';
-          if (idx === activeHighlight) {
-            btn.style.borderColor = getComputedStyle(document.body).getPropertyValue('--teal');
-            btn.style.transform = 'translateY(-4px)';
-          }
-          btn.innerHTML = `<span class="node-idx">t<sub>${idx + 1}</sub></span><span class="node-val">${val}</span>`;
-          btn.addEventListener('click', () => {
-            activeHighlight = idx;
-            t4Readout.textContent = `t${idx + 1} = ${val} (Slot ${idx + 1})`;
-            drawTrack();
-          });
-          seqTrack.appendChild(btn);
-
-          if (idx < gaps.length) {
-            const g = document.createElement('span');
-            g.className = 'gap-pill';
-            g.textContent = `+${gaps[idx]}`;
-            seqTrack.appendChild(g);
-          }
-        });
-        const dots = document.createElement('span');
-        dots.className = 'gap-pill';
-        dots.textContent = '…';
-        seqTrack.appendChild(dots);
-      }
-
-      document.getElementById('stepAnimBtn').addEventListener('click', () => {
-        if (animTimer) { clearInterval(animTimer); animTimer = null; }
-        if (!motionOn) {
-          activeHighlight = 3;
-          t4Readout.textContent = 't₄ = 19 (Slot 4)';
-          drawTrack();
-          return;
-        }
-        let step = 0;
-        activeHighlight = 0;
-        t4Readout.textContent = `t₁ = ${seqData[0]} (Slot 1)`;
-        drawTrack();
-        animTimer = setInterval(() => {
-          step++;
-          if (step >= seqData.length) {
-            clearInterval(animTimer);
-            animTimer = null;
-            activeHighlight = 3;
-            t4Readout.textContent = 't₄ = 19 (Slot 4)';
-            drawTrack();
-            return;
-          }
-          activeHighlight = step;
-          t4Readout.textContent = `t${step + 1} = ${seqData[step]} (Slot ${step + 1})`;
-          drawTrack();
-        }, 550);
-      });
-
-      document.getElementById('highlightT4Btn').addEventListener('click', () => {
-        if (animTimer) { clearInterval(animTimer); animTimer = null; }
-        activeHighlight = 3;
-        t4Readout.textContent = 't₄ = 19 (Slot 4)';
-        drawTrack();
-      });
-
-      const defs = {
-        seq: {
-          title: 'Sequence',
-          text: 'An ordered list of numbers where position matters. Swapping order changes the sequence.'
-        },
-        term: {
-          title: 'Term (tₙ)',
-          text: 'A single value inside a sequence at slot n. In 4, 7, 12, 19, 28, …, t₄ = 19.'
-        },
-        ap: {
-          title: 'Arithmetic Progression',
-          text: 'A sequence that adds the exact same number every step. Here, +3, +5, +7, +9 change, so it is not an arithmetic progression.'
-        },
-        explicit: {
-          title: 'Explicit Formula',
-          text: 'A direct rule using slot number n to find tₙ immediately, such as tₙ = n² + 3.'
-        }
-      };
-
-      const banner = document.getElementById('defBanner');
-      document.querySelectorAll('.term-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          const item = defs[b.dataset.key];
-          if (!item) return;
-          document.getElementById('defTitle').textContent = item.title;
-          document.getElementById('defText').textContent = item.text;
-          banner.classList.add('open');
-        });
-      });
-      document.getElementById('closeDefBtn').addEventListener('click', () => banner.classList.remove('open'));
-
-      const canvas = document.getElementById('labCanvas');
-      const nSlider = document.getElementById('nSlider');
-      const cSlider = document.getElementById('cSlider');
-      const labReadout = document.getElementById('labReadout');
-
-      function drawLab() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(260, Math.floor(canvas.getBoundingClientRect().width || 520));
-        const h = 250;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const st = getComputedStyle(document.body);
-        const coral = st.getPropertyValue('--coral').trim();
-        const teal = st.getPropertyValue('--teal').trim();
-        const ink = st.getPropertyValue('--ink').trim();
-        const muted = st.getPropertyValue('--muted').trim();
-
-        const n = Number(nSlider.value);
-        const c = Number(cSlider.value);
-        document.getElementById('nVal').textContent = n;
-        document.getElementById('cVal').textContent = c;
-
-        const maxVal = 64 + c;
-        const padL = 42, padR = 24, padT = 26, padB = 34;
-        const toX = k => padL + ((k - 1) / 7) * (w - padL - padR);
-        const toY = v => padT + ((maxVal - v) / maxVal) * (h - padT - padB);
-
-        ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = muted;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(padL, padT);
-        ctx.lineTo(padL, h - padB);
-        ctx.lineTo(w - padR, h - padB);
-        ctx.stroke();
-
-        ctx.beginPath();
-        for (let k = 1; k <= 8; k++) {
-          const val = k * k + c;
-          const x = toX(k), y = toY(val);
-          if (k === 1) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = teal;
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-
-        for (let k = 1; k <= 8; k++) {
-          const val = k * k + c;
-          const x = toX(k), y = toY(val);
-          const sel = k === n;
-          ctx.beginPath();
-          ctx.arc(x, y, sel ? 8 : 5, 0, Math.PI * 2);
-          ctx.fillStyle = sel ? coral : teal;
-          ctx.fill();
-
-          ctx.fillStyle = sel ? coral : ink;
-          ctx.font = '700 11px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(String(val), x, y - 11);
-          ctx.fillStyle = muted;
-          ctx.fillText(`n=${k}`, x, h - 12);
-        }
-
-        const curVal = n * n + c;
-        labReadout.innerHTML = `Rule: <strong>t<sub>n</sub> = n² + ${c}</strong> → at <strong>n = ${n}</strong>, <strong>t<sub>${n}</sub> = ${n}² + ${c} = ${curVal}</strong>.`;
-      }
-
-      [nSlider, cSlider].forEach(el => el.addEventListener('input', drawLab));
-      window.addEventListener('resize', drawLab);
-
-      document.getElementById('checkAnsBtn').addEventListener('click', () => {
-        const v = Number(document.getElementById('ansInput').value.trim());
-        const fb = document.getElementById('ansFeedback');
-        if (v === 28) {
-          fb.className = 'feedback ok';
-          fb.textContent = 'Correct! t₅ = 28 (since 19 + 9 = 28, or 5² + 3 = 28).';
-        } else {
-          fb.className = 'feedback err';
-          fb.textContent = 'Not quite—t₄ is 19 and the next gap is +9, giving t₅ = 28.';
-        }
-      });
-
-      syncMotion();
-      drawTrack();
-      drawLab();
-
-      window.addEventListener('load', () => {
-        if (window.renderMathInElement) {
-          renderMathInElement(document.body, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false }
-            ],
-            throwOnError: false
-          });
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+          <div class="ctrl-box">
+            <div class="field">
+              <label for="selL1_1">Pattern mode</label>
+              <select id="selL1_1">
+                <option value="quad">tₙ = n² + 3 (4, 7, 12, 19, 28, …)</option>
+                <option value="vf">Virahānka–Fibonacci (1, 2, 3, 5, 8, 13, …)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for
