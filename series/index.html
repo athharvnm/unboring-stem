@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Are You Series? — Sequences, Progressions &amp; Series 2D/3D Lab</title>
-  <meta name="description" content="Are You Series? Interactive 2D and 3D lab covering sequences, arithmetic and geometric progressions, series, means, and special sums." />
+  <title>Are You Series? — Final Interactive 2D &amp; 3D Lab</title>
+  <meta name="description" content="Are You Series? Complete interactive 2D and 3D lab for sequences, arithmetic and geometric progressions, series, means, and special sums." />
   <meta name="theme-color" content="#FFF8F0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script type="importmap">
     {
       "imports": {
@@ -140,7 +140,7 @@
       color: #fff;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 1rem;
       display: grid;
       place-items: center;
       box-shadow: 0 6px 16px var(--coral-soft);
@@ -200,6 +200,23 @@
       max-width: 1140px;
       margin: 0 auto;
       padding: 22px 18px 80px;
+    }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .preview-frame {
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
     }
 
     .tabs {
@@ -379,7 +396,7 @@
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; }
     .field input[type="range"] { width: 100%; accent-color: var(--coral); cursor: pointer; }
-    .field select, .field input[type="number"] {
+    .field select, .field input[type="number"], .field input[type="text"] {
       min-height: 40px;
       padding: 6px 10px;
       border-radius: 9px;
@@ -479,7 +496,7 @@
         <div class="brand-badge">Σ</div>
         <div>
           <span class="brand-name">Are You Series?</span>
-          <span class="brand-sub">Sequences, Progressions &amp; Series · 2D &amp; 3D Lab</span>
+          <span class="brand-sub">Final Interactive 2D &amp; 3D Lab · Sequences, Progressions &amp; Series</span>
         </div>
       </div>
       <div class="row-btns">
@@ -492,6 +509,25 @@
   </header>
 
   <main class="wrap">
+    <!-- Live Preview Box -->
+    <section class="preview-card" aria-label="Live preview sandbox">
+      <div class="card-head" style="margin-bottom:4px;">
+        <h2>Live Preview Sandbox</h2>
+        <span class="tag">Instant Render</span>
+      </div>
+      <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+        Edit any comma-separated sequence (default <code>4, 7, 12, 19, 28</code>) and target index $k$ (default <code>4</code>) to preview $t_k$ and step gaps live.
+      </p>
+      <div class="preview-frame">
+        <div class="row-btns">
+          <input type="text" id="prevSeqInp" class="try-inp" value="4, 7, 12, 19, 28" aria-label="Preview sequence values" />
+          <input type="number" id="prevKInp" class="try-inp" style="max-width:95px;" min="1" max="20" value="4" aria-label="Target index k" />
+          <button type="button" class="btn primary" id="prevRunBtn">Render Preview</button>
+        </div>
+        <div id="prevOutput" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:0.92rem;"></div>
+      </div>
+    </section>
+
     <!-- Spotlight on 4, 7, 12, 19, 28, ... -->
     <section class="card" id="spotlight-4-7-12-19-28">
       <div class="card-head">
@@ -1067,6 +1103,28 @@
         window.dispatchEvent(new Event('resize'));
       });
     });
+
+    /* Live Preview Sandbox */
+    const prevSeqInp = document.getElementById('prevSeqInp');
+    const prevKInp = document.getElementById('prevKInp');
+    const prevOutput = document.getElementById('prevOutput');
+    function runPreview() {
+      const nums = prevSeqInp.value.split(',').map(s => Number(s.trim())).filter(n => Number.isFinite(n));
+      const k = Math.max(1, Number(prevKInp.value) || 1);
+      if (!nums.length) {
+        prevOutput.textContent = 'Enter at least one valid number.';
+        return;
+      }
+      const gaps = [];
+      for (let i = 1; i < nums.length; i++) {
+        const diff = nums[i] - nums[i - 1];
+        gaps.push((diff >= 0 ? '+' : '') + diff);
+      }
+      const targetVal = k <= nums.length ? String(nums[k - 1]) : 'out of given list';
+      prevOutput.innerHTML = `Terms: [${nums.join(', ')}] · Gaps: [${gaps.join(', ') || 'none'}] · <strong>t<sub>${k}</sub> = ${targetVal}</strong>`;
+    }
+    document.getElementById('prevRunBtn').addEventListener('click', runPreview);
+    runPreview();
 
     /* Spotlight 4, 7, 12, 19, 28, ... */
     const spotVals = [4, 7, 12, 19, 28];
