@@ -1,117 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Are You Series? — Sequences, Progressions &amp; Series | Unboring STEM</title>
-  <meta name="description" content="Interactive visual lab on sequences, arithmetic and geometric progressions, series, means, fractals, and special sums." />
-  <meta name="theme-color" content="#FAF8F5" />
-  <link rel="canonical" href="https://unboringstem.pages.dev/series" />
-
-  <!-- SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E8482A'/%3E%3Cstop offset='100%25' stop-color='%232B59FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M43 16H21l11 16-11 16h22' fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='47' cy='32' r='4' fill='%23FFD166'/%3E%3C/svg%3E" />
-
-  <!-- Open Graph & Social Metadata -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Unboring STEM" />
-  <meta property="og:title" content="Are You Series? — Sequences, Progressions &amp; Series" />
-  <meta property="og:description" content="Interactive visual module on sequences, arithmetic and geometric progressions, series, means, and special sums." />
-  <meta property="og:url" content="https://unboringstem.pages.dev/series" />
-  <meta property="og:image" content="https://unboringstem.pages.dev/series/social.png" />
-  <meta property="og:image:alt" content="Are You Series? visual lab preview for sequences, progressions, and series" />
-
-  <!-- Twitter Card Metadata -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Are You Series? — Sequences, Progressions &amp; Series" />
-  <meta name="twitter:description" content="Interactive visual module on sequences, arithmetic and geometric progressions, series, and special sums." />
-  <meta name="twitter:image" content="https://unboringstem.pages.dev/series/social.png" />
-
+  <title>Sequences, Progressions &amp; Series — Interactive Math Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --surface-2: #F2EEE8;
-      --ink: #141824;
-      --muted: #555D73;
-      --border: #E2DCD2;
-      --coral: #E8482A;
-      --coral-soft: rgba(232, 72, 42, 0.12);
-      --cobalt: #2B59FF;
-      --cobalt-soft: rgba(43, 89, 255, 0.12);
-      --emerald: #0E8A5F;
-      --emerald-soft: rgba(14, 138, 95, 0.12);
-      --amber: #C97A00;
-      --amber-soft: rgba(201, 122, 0, 0.14);
-      --crimson: #C92A3E;
-      --crimson-soft: rgba(201, 42, 62, 0.12);
-      --shadow: 0 8px 24px rgba(20, 24, 36, 0.06);
-      --radius: 16px;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --c-a: #2563eb;       /* First term a — Blue */
+      --c-a-soft: rgba(37, 99, 235, 0.12);
+      --c-dr: #d97706;      /* d or r — Amber */
+      --c-dr-soft: rgba(217, 119, 6, 0.14);
+      --c-nth: #059669;     /* nth term — Emerald */
+      --c-nth-soft: rgba(5, 150, 105, 0.14);
+      --c-accent: #4f46e5;
+      --c-danger: #dc2626;
+      --radius: 14px;
+      --sidebar-w: 292px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --border: #273549;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --c-a: #60a5fa;
+      --c-a-soft: rgba(96, 165, 250, 0.16);
+      --c-dr: #fbbf24;
+      --c-dr-soft: rgba(251, 191, 36, 0.16);
+      --c-nth: #34d399;
+      --c-nth-soft: rgba(52, 211, 153, 0.16);
+      --c-accent: #818cf8;
+      --c-danger: #f87171;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; }
+    h1, h2, h3, .brand-title { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 8% 4%, var(--coral-soft), transparent 34%),
-        radial-gradient(circle at 92% 8%, var(--cobalt-soft), transparent 34%),
-        var(--bg);
+    /* Color-coded variable helpers */
+    .var-a { color: var(--c-a); font-weight: 700; }
+    .var-dr { color: var(--c-dr); font-weight: 700; }
+    .var-nth { color: var(--c-nth); font-weight: 700; }
+
+    /* App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      min-height: 100vh;
+      transition: grid-template-columns 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app-shell.collapsed { grid-template-columns: 0px 1fr; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 30;
+    }
+    .sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); }
+
+    .nav-scroll {
+      overflow-y: auto;
+      padding: 10px 10px 24px;
+      flex: 1;
+    }
+    .mod-group { margin-bottom: 12px; }
+    .mod-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 6px 10px 4px;
+    }
+    .sub-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
-      font-variant-numeric: tabular-nums;
+      padding: 8px 10px;
+      border-radius: 9px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-
-    h1, h2, h3, .brand-name {
-      font-family: 'Space Grotesk', 'Inter', sans-serif;
-      letter-spacing: -0.02em;
+    .sub-btn:hover { background: var(--surface-2); }
+    .sub-btn.active {
+      background: var(--c-a-soft);
+      border-color: var(--c-a);
+      color: var(--ink);
+      font-weight: 600;
     }
-
-    .katex-display {
-      margin: 0.35em 0 !important;
-      text-align: left !important;
-    }
-
-    @keyframes floatStep {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .math-fallback {
+    .sub-num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9em;
-      padding: 1px 6px;
+      font-size: 0.72rem;
+      min-width: 22px;
+      height: 22px;
       border-radius: 6px;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--muted);
     }
+    .sub-btn.active .sub-num { background: var(--c-a); color: #fff; font-weight: 700; }
 
+    /* Main Stage */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      backdrop-filter: blur(12px);
-      background: rgba(250, 248, 245, 0.92);
+      z-index: 20;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      max-width: 1140px;
-      margin: 0 auto;
       padding: 10px 18px;
       display: flex;
       align-items: center;
@@ -119,1372 +159,792 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
-    .brand {
+    .legend {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .brand-name {
-      font-size: 1.32rem;
-      font-weight: 700;
-      line-height: 1.1;
-      display: block;
-      color: var(--ink);
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .row-btns {
-      display: flex;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      align-items: center;
+      font-size: 0.78rem;
     }
+    .legend-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
     .btn {
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: 10px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       font-family: 'Inter', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
+    .btn:hover { transform: translateY(-1px); border-color: var(--c-accent); }
+    .btn.primary { background: var(--c-accent); color: #fff; border-color: transparent; }
+    .btn.active-toggle { background: var(--c-nth-soft); border-color: var(--c-nth); color: var(--c-nth); }
 
-    .btn:hover { transform: translateY(-1px); border-color: var(--cobalt); }
-    .btn.primary { background: var(--cobalt); color: #FFFFFF; border-color: transparent; font-weight: 700; }
-
-    .prog-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--coral);
-    }
-
-    .wrap {
-      max-width: 1140px;
+    .stage-container {
+      max-width: 1120px;
+      width: 100%;
       margin: 0 auto;
-      padding: 18px 18px 80px;
-    }
-
-    .breadcrumb {
+      padding: 18px 20px 64px;
       display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 16px;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .breadcrumb a {
-      color: var(--cobalt);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .breadcrumb a:hover { text-decoration: underline; }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    @media (max-width: 720px) { .tabs { grid-template-columns: 1fr; } }
-
-    .tab {
-      min-height: 58px;
-      padding: 14px 16px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: 'Inter', sans-serif;
-      text-align: left;
-      cursor: pointer;
+    .sub-header {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      box-shadow: var(--shadow);
+      gap: 12px;
+      flex-wrap: wrap;
     }
+    .sub-header h1 { margin: 2px 0 4px; font-size: clamp(1.3rem, 2.3vw, 1.7rem); }
+    .sub-header p { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 72ch; }
 
-    .tab[aria-selected="true"] {
-      border-color: var(--coral);
-      background: linear-gradient(135deg, #FFFFFF, #FFF5F2);
-    }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .banner {
+    .canvas-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px 24px;
-      margin-bottom: 22px;
       box-shadow: var(--shadow);
+      padding: 14px;
       position: relative;
       overflow: hidden;
     }
-
-    .banner::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--coral), var(--cobalt), var(--emerald));
-    }
-
-    .banner h1 {
-      font-size: clamp(1.45rem, 2.8vw, 2rem);
-      margin: 0 0 8px;
-      color: var(--ink);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .chip {
-      padding: 6px 12px;
-      border-radius: 9px;
+    .sim-canvas {
+      width: 100%;
+      height: 350px;
+      display: block;
+      border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: var(--ink);
     }
 
-    .card {
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .lower-grid { grid-template-columns: 1fr; } }
+
+    .panel-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-bottom: 22px;
       box-shadow: var(--shadow);
-    }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .card-head h2 {
-      margin: 0;
-      font-size: 1.26rem;
-      color: var(--ink);
-    }
-
-    .tag {
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
-    }
-
-    .tag.coral { background: var(--coral-soft); color: var(--coral); }
-    .tag.emerald { background: var(--emerald-soft); color: var(--emerald); }
-
-    .spotlight-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .seq-tile {
-      min-width: 72px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      text-align: center;
-      cursor: pointer;
-      animation: floatStep 2.8s ease-in-out infinite;
-    }
-
-    .seq-tile.focus {
-      border-color: var(--coral);
-      background: var(--coral-soft);
-    }
-
-    .seq-tile small { display: block; font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 0.72rem; }
-    .seq-tile strong { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; color: var(--ink); }
-    .seq-tile.focus strong { color: var(--coral); }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
-      align-items: start;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 840px) { .split { grid-template-columns: 1fr; } }
-
-    .stage-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .stage-box canvas, .stage-box .scene-mount {
-      display: block;
-      width: 100%;
-      height: 290px;
-      border-radius: 10px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .gp-visual-notes {
-      margin-top: 10px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-
-    .gp-note-box {
-      background: var(--surface-2);
-      border-radius: 8px;
-      padding: 8px 10px;
-      border-left: 3px solid var(--cobalt);
-    }
-
-    .gp-note-box.sum-box { border-left-color: var(--emerald); }
-    .gp-note-box.gm-box { border-left-color: var(--coral); }
-
-    .ctrl-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; }
-    .field input[type="range"] { width: 100%; accent-color: var(--cobalt); cursor: pointer; }
-    .field select, .field input[type="number"] {
-      min-height: 40px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-    }
-
-    .readout {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-    }
-
-    .formula-box {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(201, 122, 0, 0.35);
-      font-size: 0.98rem;
-      overflow-x: auto;
-    }
-
-    .formula-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 8px 16px;
-    }
-
-    .defn-btn {
-      display: inline;
-      padding: 1px 7px;
-      border-radius: 6px;
-      border: 1px solid rgba(43, 89, 255, 0.35);
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
-      font-family: inherit;
-      font-size: 0.95em;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .defn-btn:hover { background: var(--cobalt); color: #FFFFFF; }
-
-    .defn-pop {
-      position: fixed;
-      z-index: 80;
-      width: min(350px, 92vw);
-      background: var(--surface);
-      border: 2px solid var(--cobalt);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      display: none;
-    }
-
-    .defn-pop.open { display: block; }
-
-    .scrim { position: fixed; inset: 0; background: rgba(20, 24, 36, 0.42); z-index: 60; display: none; }
-    .scrim.open { display: block; }
-    .drawer {
-      position: fixed;
-      top: 0; right: 0; bottom: 0;
-      width: min(410px, 94vw);
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      z-index: 70;
-      padding: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transform: translateX(100%);
-      transition: transform 0.25s ease;
     }
-    .drawer.open { transform: translateX(0); }
-    .drawer-list { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .drawer-item { padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+    .panel-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0; }
 
-    .try-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
-    .try-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .try-inp { flex: 1; min-height: 38px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: 'JetBrains Mono', monospace; }
-    .msg { font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: none; font-weight: 600; }
-    .msg.ok { display: block; background: var(--emerald-soft); color: var(--emerald); }
-    .msg.err { display: block; background: var(--crimson-soft); color: var(--crimson); }
+    .math-readout {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      overflow-x: auto;
+    }
+    .live-kv {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+    .kv-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .kv-box small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .kv-box strong { font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; }
 
-    .q-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 8px; }
-    .opt { min-height: 40px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: 'Inter', sans-serif; text-align: left; cursor: pointer; }
-    .opt[aria-pressed="true"] { border-color: var(--cobalt); background: var(--cobalt-soft); font-weight: 700; }
-    .opt.right { border-color: var(--emerald); background: var(--emerald-soft); }
-    .opt.wrong { border-color: var(--crimson); background: var(--crimson-soft); }
+    .ctrl-row { display: flex; flex-direction: column; gap: 4px; }
+    .ctrl-row label { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+    .ctrl-row input[type="range"] { width: 100%; accent-color: var(--c-accent); cursor: pointer; }
+    .ctrl-row select {
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 4px 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 2px solid var(--c-accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: none;
+    }
+    .quiz-card.open { display: block; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 10px; }
+    .quiz-feedback { margin-top: 10px; font-size: 0.86rem; font-weight: 600; padding: 8px 12px; border-radius: 8px; display: none; }
+    .quiz-feedback.ok { display: block; background: var(--c-nth-soft); color: var(--c-nth); }
+    .quiz-feedback.bad { display: block; background: rgba(220, 38, 38, 0.14); color: var(--c-danger); }
+
+    @media (max-width: 820px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .app-shell.collapsed { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: var(--sidebar-w);
+        transform: translateX(0);
+        transition: transform 0.22s ease;
+      }
+      .app-shell.collapsed .sidebar { transform: translateX(-100%); }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <!-- Custom SVG Logo for Are You Series? -->
-        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Are You Series? logo">
-          <defs>
-            <linearGradient id="aysLogoGrad" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#E8482A" />
-              <stop offset="100%" stop-color="#2B59FF" />
-            </linearGradient>
-          </defs>
-          <rect width="42" height="42" rx="11" fill="url(#aysLogoGrad)" />
-          <path d="M27.5 11.5H14.5L22.5 21L14.5 30.5H27.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="31.5" cy="21" r="2.8" fill="#FFD166" />
-        </svg>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="Curriculum modules">
+      <div class="sidebar-header">
         <div>
-          <span class="brand-name">Are You Series?</span>
-          <span class="brand-sub">unboringstem.pages.dev/series · Sequences, Progressions &amp; Series</span>
+          <p class="brand-title">Sequence &amp; Series Studio</p>
+          <span class="brand-sub">5 Modules · 18 Interactive Labs</span>
         </div>
+        <button type="button" class="btn" id="closeSidebarMobile" title="Toggle sidebar">✕</button>
       </div>
-      <div class="row-btns">
-        <span class="prog-pill" id="progText">0 / 10 checked</span>
-        <button type="button" class="btn" id="openGlossary">Definitions</button>
-      </div>
+      <nav class="nav-scroll" id="navList"></nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="toggleSidebar">☰ Modules</button>
+          <div class="legend" aria-label="Variable color key">
+            <span class="legend-chip"><span class="dot" style="background:var(--c-a)"></span><span class="var-a">a</span> First term</span>
+            <span class="legend-chip"><span class="dot" style="background:var(--c-dr)"></span><span class="var-dr">d / r</span> Step / Ratio</span>
+            <span class="legend-chip"><span class="dot" style="background:var(--c-nth)"></span><span class="var-nth">aₙ</span> nth term</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn" id="themeBtn">🌙 Dark Mode</button>
+        </div>
+      </header>
+
+      <main class="stage-container" id="stageMain">
+        <div class="sub-header">
+          <div>
+            <span class="mono" style="font-size:0.78rem;color:var(--c-accent);font-weight:700;" id="modBreadcrumb">MODULE 1 · SUBMODULE 1.1</span>
+            <h1 id="subTitle">Finite vs. Infinite Sequences</h1>
+            <p id="subDesc"></p>
+          </div>
+          <button type="button" class="btn primary" id="quizToggleBtn">⚡ Quick Challenge</button>
+        </div>
+
+        <section class="canvas-card">
+          <canvas id="simCanvas" class="sim-canvas" width="980" height="350"></canvas>
+        </section>
+
+        <section class="quiz-card" id="quizCard" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="color:var(--c-accent);">⚡ Quick Challenge</strong>
+            <button type="button" class="btn" id="closeQuizBtn" style="min-height:30px;padding:0 9px;">Hide</button>
+          </div>
+          <p id="quizPrompt" style="margin:8px 0 0;font-weight:600;"></p>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel-card">
+            <p class="panel-title">Live Mathematical Notation &amp; Telemetry</p>
+            <div class="math-readout" id="mathFormula"></div>
+            <div class="math-readout" id="mathLive"></div>
+            <div class="live-kv" id="kvGrid"></div>
+          </section>
+
+          <section class="panel-card">
+            <p class="panel-title">Interactive Controls</p>
+            <div id="controlsHost" style="display:flex;flex-direction:column;gap:10px;"></div>
+            <div class="action-bar">
+              <button type="button" class="btn primary" id="playBtn">▶ Play</button>
+              <button type="button" class="btn" id="stepBtn">⏭ Step</button>
+              <button type="button" class="btn" id="resetBtn">↺ Reset</button>
+            </div>
+          </section>
+        </div>
+      </main>
     </div>
-  </header>
-
-  <main class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="https://unboringstem.pages.dev">Unboring STEM</a>
-      <span aria-hidden="true">/</span>
-      <span>Series</span>
-    </nav>
-
-    <!-- Opening Beacon Sequence: 4, 7, 12, 19, 28, ... -->
-    <section class="card" id="spotlight-4-7-12-19-28">
-      <div class="card-head">
-        <h2>Four lighthouses blink in order: $4, 7, 12, 19, 28, \dots$ — what is $t_4$?</h2>
-        <span class="tag coral">$t_4 = 19$</span>
-      </div>
-      <p style="margin:0 0 10px;">
-        A lighthouse keeper logs the signal interval at each stop: first $4$, then $7$, then $12$, then $19$. Each ordered position in the log forms a <button type="button" class="defn-btn" data-d="seq">sequence</button>, and each single reading is a <button type="button" class="defn-btn" data-d="term">term</button>. By the fourth stop, $t_1 = 4$, $t_2 = 7$, $t_3 = 12$, and <strong>$t_4 = 19$</strong>.
-      </p>
-      <div class="spotlight-strip" id="spotStrip"></div>
-      <p style="margin:8px 0 0;font-size:0.94rem;">
-        Notice the gaps between stops: $+3, +5, +7, +9$. The jump keeps widening by $+2$, so it is not an <button type="button" class="defn-btn" data-d="ap">arithmetic progression</button>. Instead, an <button type="button" class="defn-btn" data-d="explicit">explicit formula</button> jumps straight to stop $n$: $t_n = n^2 + 3$, giving $t_4 = 4^2 + 3 = \mathbf{19}$.
-      </p>
-    </section>
-
-    <nav class="tabs" role="tablist" aria-label="Concept chapters">
-      <button type="button" class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="p1">
-        <span><strong>Patterns &amp; Steps</strong> · Rules, AP, GP, Fractals &amp; Hanoi</span>
-        <span class="tag" id="b1">0/4</span>
-      </button>
-      <button type="button" class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="p2">
-        <span><strong>Steady Steps (AP)</strong> · Terms, Ends, Sums &amp; Word Problems</span>
-        <span class="tag coral" id="b2">0/3</span>
-      </button>
-      <button type="button" class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="p3">
-        <span><strong>Series &amp; Limits</strong> · GP Sums, Means &amp; Power Sums</span>
-        <span class="tag emerald" id="b3">0/3</span>
-      </button>
-    </nav>
-
-    <!-- STAGE 1: PATTERNS & STEPS -->
-    <section class="panel active" id="p1" role="tabpanel" aria-labelledby="tab1">
-      <div class="banner">
-        <h1>Patterns, Rules, Progressions, Fractals &amp; Towers</h1>
-        <p style="margin:0;color:var(--muted);">
-          Follow how a rule predicts the next beacon or jumps straight to step $n$, how triangles pair into rectangles, how ratios compound, how fractals split, and how sacred discs shift across three pegs.
-        </p>
-        <div class="chips">
-          <span class="chip">$a_n = a + (n-1)d$</span>
-          <span class="chip">$a_n = a r^{n-1}$</span>
-          <span class="chip">$\sum_{k=1}^n k = \frac{n(n+1)}{2}$</span>
-          <span class="chip">$M_n = 2^n - 1$</span>
-        </div>
-      </div>
-
-      <article class="card" id="m-l1-1">
-        <div class="card-head">
-          <h2>1.1 Explicit vs. Recursive Rules &amp; Virahāṅka–Fibonacci</h2>
-          <span class="tag">Rule Trajectory</span>
-        </div>
-        <p style="margin:0;">
-          A <button type="button" class="defn-btn" data-d="recursive">recursive rule</button> links each new reading to prior ones—like the Virahāṅka–Fibonacci rhythm $1, 2, 3, 5, 8, 13, \dots$ where $F_n = F_{n-1} + F_{n-2}$—whereas an explicit formula evaluates slot $n$ directly.
-        </p>
-        <div class="split">
-          <div class="stage-box">
-            <canvas id="cL1_1"></canvas>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="selL1_1">Sequence rule</label>
-              <select id="selL1_1">
-                <option value="quad">Explicit: tₙ = n² + 3 (4, 7, 12, 19, 28, …)</option>
-                <option value="vf">Recursive: Virahāṅka–Fibonacci (1, 2, 3, 5, 8, 13, …)</option>
-                <option value="ap">Constant Step AP: aₙ = 3 + 2(n − 1) (3, 5, 7, 9, …)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="slL1_1">Term position $n$: <span id="vL1_1">4</span></label>
-              <input type="range" id="slL1_1" min="1" max="7" value="4" />
-            </div>
-            <div class="readout" id="roL1_1"></div>
-          </div>
-        </div>
-        <div class="formula-box">$$t_n = n^2 + 3 \qquad\vert\qquad F_1 = 1,\; F_2 = 2,\; F_n = F_{n-1} + F_{n-2}$$</div>
-        <div class="try-row" id="tryL1_1"></div>
-      </article>
-
-      <article class="card" id="m-l1-2">
-        <div class="card-head">
-          <h2>1.2 Triangular Numbers &amp; The Sum of First $n$ Natural Numbers</h2>
-          <span class="tag">Staircase Pairing</span>
-        </div>
-        <p style="margin:0;">
-          Stacking $1, 2, \dots, n$ stones builds a <button type="button" class="defn-btn" data-d="tri">triangular number</button>. Turn an identical twin staircase upside down beside it and watch them lock into an $n \times (n+1)$ rectangle.
-        </p>
-        <div class="split">
-          <div class="stage-box">
-            <canvas id="cL1_2"></canvas>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="slL1_2">Natural numbers $n$: <span id="vL1_2">5</span></label>
-              <input type="range" id="slL1_2" min="2" max="10" value="5" />
-            </div>
-            <div class="readout" id="roL1_2"></div>
-          </div>
-        </div>
-        <div class="formula-box">$$1 + 2 + 3 + \dots + n = \frac{n(n+1)}{2}$$</div>
-        <div class="try-row" id="tryL1_2"></div>
-      </article>
-
-      <article class="card" id="m-l1-3">
-        <div class="card-head">
-          <h2>1.3 Geometric Progression (GP) Compounding Columns, Sums &amp; GM</h2>
-          <span class="tag coral">Compounding Lab</span>
-        </div>
-        <p style="margin:0;">
-          Each column shows $a_k = a \cdot r^{k-1}$ beside a translucent grey reference bar at height $a$ ($r = 1$). Tune $a$, <button type="button" class="defn-btn" data-d="ratio">common ratio</button> $r$, and $n$ to track finite sum $S_n$, infinite limit $S_\infty$ (when $|r| &lt; 1$), and <button type="button" class="defn-btn" data-d="gm">geometric mean</button> ($b = \sqrt{ac}$).
-        </p>
-        <div class="split">
-          <div class="stage-box">
-            <div class="scene-mount" id="gpSceneMount" aria-label="Geometric progression columns with sum and geometric mean readouts"></div>
-            <div class="gp-visual-notes" id="gpVisualNotes"></div>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="slL1_3A">First term $a$: <span id="vL1_3A">2.0</span></label>
-              <input type="range" id="slL1_3A" min="1" max="5" step="0.5" value="2" />
-            </div>
-            <div class="field">
-              <label for="slL1_3R">Common ratio $r$: <span id="vL1_3R">0.5</span></label>
-              <input type="range" id="slL1_3R" min="0.2" max="1.8" step="0.1" value="0.5" />
-            </div>
-            <div class="field">
-              <label for="slL1_3N">Number of terms $n$: <span id="vL1_3N">5</span></label>
-              <input type="range" id="slL1_3N" min="3" max="7" value="5" />
-            </div>
-            <div class="readout" id="roL1_3"></div>
-          </div>
-        </div>
-        <div class="formula-box">
-          $$S_n = \frac{a(r^n - 1)}{r - 1} = \frac{a(1 - r^n)}{1 - r}\;(r \neq 1),\quad S_n = n a\;(r = 1),\quad S_\infty = \frac{a}{1 - r}\;(|r| &lt; 1),\quad b = \sqrt{ac}$$
-        </div>
-        <div class="try-row" id="tryL1_3"></div>
-      </article>
-
-      <article class="card" id="m-l1-4">
-        <div class="card-head">
-          <h2>1.4 Fractals &amp; Moving Discs Across Three Pegs</h2>
-          <span class="tag">Recursive &amp; Ratio Growth</span>
-        </div>
-        <p style="margin:0;">
-          A <button type="button" class="defn-btn" data-d="fractal">fractal</button> triples its shaded triangles at each refinement ($1, 3, 9, 27, \dots = 3^{k-1}$), while shifting a stack of $n$ ordered discs across three pegs without placing a larger disc atop a smaller one takes $M_n = 2M_{n-1} + 1 = 2^n - 1$ moves.
-        </p>
-        <div class="split">
-          <div class="stage-box">
-            <canvas id="cL1_4"></canvas>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="selL1_4">Pattern</label>
-              <select id="selL1_4">
-                <option value="hanoi">Three-Peg Disc Shift (Mₙ = 2ⁿ − 1 moves)</option>
-                <option value="fractal">Sierpiński Fractal (Triangles = 3ᵏ⁻¹)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="slL1_4N">Discs / Stage $n$: <span id="vL1_4N">4</span></label>
-              <input type="range" id="slL1_4N" min="1" max="6" value="4" />
-            </div>
-            <div class="readout" id="roL1_4"></div>
-          </div>
-        </div>
-        <div class="formula-box">$$M_n = 2M_{n-1} + 1 = 2^n - 1 \qquad\vert\qquad \text{Triangles at stage } k = 3^{k-1}$$</div>
-        <div class="try-row" id="tryL1_4"></div>
-      </article>
-
-      <section class="card" id="quiz1">
-        <div class="card-head">
-          <h2>Pattern &amp; Step Check</h2>
-          <div class="row-btns">
-            <span class="tag" id="sc1">Not graded</span>
-            <button type="button" class="btn primary" id="gr1">Grade</button>
-            <button type="button" class="btn" id="re1">New Questions</button>
-          </div>
-        </div>
-        <div id="qb1"></div>
-      </section>
-    </section>
-
-    <!-- STAGE 2: STEADY STEPS (AP) -->
-    <section class="panel" id="p2" role="tabpanel" aria-labelledby="tab2">
-      <div class="banner">
-        <h1>Arithmetic Progressions: Constant Steps, Ends &amp; Totals</h1>
-        <p style="margin:0;color:var(--muted);">
-          When every step adds the exact same quantity $d$, $a, a+d, a+2d, \dots$ traces a straight line—letting you find any term from the start or end, count how many steps lie between two endpoints, pull a single term out of a partial sum, and total seats or savings.
-        </p>
-        <div class="chips">
-          <span class="chip">$d = a_n - a_{n-1}$</span>
-          <span class="chip">$a_n = a + (n-1)d$</span>
-          <span class="chip">From end: $l - (n-1)d$</span>
-          <span class="chip">$n = \frac{l-a}{d} + 1$</span>
-          <span class="chip">$a_n = S_n - S_{n-1}$</span>
-          <span class="chip">$S_n = \frac{n}{2}[2a + (n-1)d] = \frac{n}{2}(a+l)$</span>
-        </div>
-      </div>
-
-      <article class="card" id="m-l2-1">
-        <div class="card-head">
-          <h2>2.1 AP Terms from Start &amp; End, and Counting Steps $n$</h2>
-          <span class="tag coral">Number Line</span>
-        </div>
-        <div class="split">
-          <div class="stage-box">
-            <canvas id="cL2_1"></canvas>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="slL2_1A">First term $a$: <span id="vL2_1A">5</span></label>
-              <input type="range" id="slL2_1A" min="-5" max="20" value="5" />
-            </div>
-            <div class="field">
-              <label for="slL2_1D">Common difference $d = a_n - a_{n-1}$: <span id="vL2_1D">6</span></label>
-              <input type="range" id="slL2_1D" min="-5" max="8" value="6" />
-            </div>
-            <div class="field">
-              <label for="inpL2_1X">Candidate / Endpoint $l$ or $X$</label>
-              <input type="number" id="inpL2_1X" value="53" />
-            </div>
-            <div class="readout" id="roL2_1"></div>
-          </div>
-        </div>
-        <div class="formula-box">
-          <div class="formula-grid">
-            <div><strong>Sequence:</strong> $a,\; a+d,\; a+2d,\; \dots$</div>
-            <div><strong>Common difference:</strong> $d = a_n - a_{n-1} = a_2 - a_1$</div>
-            <div><strong>$n^{\text{th}}$ term:</strong> $a_n = a + (n - 1)d$</div>
-            <div><strong>$n^{\text{th}}$ from end:</strong> $l - (n - 1)d$</div>
-            <div><strong>Number of terms:</strong> $n = \frac{l - a}{d} + 1$</div>
-          </div>
-        </div>
-        <div class="try-row" id="tryL2_1"></div>
-      </article>
-
-      <article class="card" id="m-l2-2">
-        <div class="card-head">
-          <h2>2.2 Sum of First $n$ Terms ($S_n$) &amp; Recovering $a_n = S_n - S_{n-1}$</h2>
-          <span class="tag coral">Pairing &amp; Peeling</span>
-        </div>
-        <div class="split">
-          <div class="stage-box">
-            <canvas id="cL2_2"></canvas>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="slL2_2A">First term $a$: <span id="vL2_2A">2</span></label>
-              <input type="range" id="slL2_2A" min="1" max="10" value="2" />
-            </div>
-            <div class="field">
-              <label for="slL2_2D">Difference $d$: <span id="vL2_2D">3</span></label>
-              <input type="range" id="slL2_2D" min="0" max="6" value="3" />
-            </div>
-            <div class="field">
-              <label for="slL2_2N">Terms $n$: <span id="vL2_2N">6</span></label>
-              <input type="range" id="slL2_2N" min="2" max="10" value="6" />
-            </div>
-            <div class="readout" id="roL2_2"></div>
-          </div>
-        </div>
-        <div class="formula-box">
-          $$S_n = \frac{n}{2}\big[2a + (n-1)d\big] = \frac{n}{2}(a + l) \qquad\vert\qquad a_n = S_n - S_{n-1}\;(n \ge 2),\; a_1 = S_1$$
-        </div>
-        <div class="try-row" id="tryL2_2"></div>
-      </article>
-
-      <article class="card" id="m-l2-3">
-        <div class="card-head">
-          <h2>2.3 Everyday APs &amp; The Three-Term Midpoint</h2>
-          <span class="tag coral">Applied Steps</span>
-        </div>
-        <div class="split">
-          <div class="stage-box">
-            <canvas id="cL2_3"></canvas>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="selL2_3">Scenario</label>
-              <select id="selL2_3">
-                <option value="seats">Hall seating (18, 21, 24, … seats per row)</option>
-                <option value="logs">Timber stack (12, 11, 10, … logs per tier)</option>
-                <option value="savings">Weekly deposit (₹500, ₹650, ₹800, …)</option>
-                <option value="mid">Three-term AP midpoint (a, b, c)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="slL2_3N">Row / Tier / Week / Index $n$: <span id="vL2_3N">6</span></label>
-              <input type="range" id="slL2_3N" min="2" max="10" value="6" />
-            </div>
-            <div class="readout" id="roL2_3"></div>
-          </div>
-        </div>
-        <div class="formula-box">$$a,\; b,\; c \text{ in AP} \iff b - a = c - b \iff b = \frac{a + c}{2}$$</div>
-        <div class="try-row" id="tryL2_3"></div>
-      </article>
-
-      <section class="card" id="quiz2">
-        <div class="card-head">
-          <h2>Steady Step Check</h2>
-          <div class="row-btns">
-            <span class="tag coral" id="sc2">Not graded</span>
-            <button type="button" class="btn primary" id="gr2">Grade</button>
-            <button type="button" class="btn" id="re2">New Questions</button>
-          </div>
-        </div>
-        <div id="qb2"></div>
-      </section>
-    </section>
-
-    <!-- STAGE 3: SERIES & LIMITS -->
-    <section class="panel" id="p3" role="tabpanel" aria-labelledby="tab3">
-      <div class="banner">
-        <h1>Series, Geometric Sums, Means &amp; Special Powers</h1>
-        <p style="margin:0;color:var(--muted);">
-          Turn lists into running totals with <button type="button" class="defn-btn" data-d="sigma">sigma notation</button>, bridge two endpoints with arithmetic or geometric means, see when infinite geometric steps settle to a ceiling, and compare sums of first, second, and third powers.
-        </p>
-        <div class="chips">
-          <span class="chip">$S_n^{\text{GP}} = \frac{a(r^n - 1)}{r - 1}$</span>
-          <span class="chip">$S_\infty = \frac{a}{1-r}\;(|r|&lt;1)$</span>
-          <span class="chip">$\frac{a+b}{2} \ge \sqrt{ab}$</span>
-          <span class="chip">$\sum n = \frac{n(n+1)}{2},\; \sum n^2 = \frac{n(n+1)(2n+1)}{6},\; \sum n^3 = \left(\frac{n(n+1)}{2}\right)^2$</span>
-        </div>
-      </div>
-
-      <article class="card" id="m-l3-1">
-        <div class="card-head">
-          <h2>3.1 Sigma Sums ($\Sigma$), Inserting Arithmetic Means &amp; Finite GP Sum</h2>
-          <span class="tag emerald">Series Builder</span>
-        </div>
-        <div class="split">
-          <div class="stage-box">
-            <canvas id="cL3_1"></canvas>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="selL3_1">Mode</label>
-              <select id="selL3_1">
-                <option value="gp">Finite GP Series (a + ar + … + arⁿ⁻¹)</option>
-                <option value="sigma">Sigma Sum ∑(2k + 1)</option>
-                <option value="am">Insert n Arithmetic Means between a &amp; b</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="slL3_1A">First / Left $a$: <span id="vL3_1A">2</span></label>
-              <input type="range" id="slL3_1A" min="1" max="8" value="2" />
-            </div>
-            <div class="field">
-              <label for="slL3_1B">Ratio $r$ / Right $b$: <span id="vL3_1B">2</span></label>
-              <input type="range" id="slL3_1B" min="0.5" max="3" step="0.5" value="2" />
-            </div>
-            <div class="field">
-              <label for="slL3_1N">Count $n$: <span id="vL3_1N">4</span></label>
-              <input type="range" id="slL3_1N" min="2" max="6" value="4" />
-            </div>
-            <div class="readout" id="roL3_1"></div>
-          </div>
-        </div>
-        <div class="formula-box">$$S_n = \frac{a(r^n - 1)}{r - 1}\;(r \neq 1) \qquad\vert\qquad d_{\text{AM}} = \frac{b - a}{n + 1}$$</div>
-        <div class="try-row" id="tryL3_1"></div>
-      </article>
-
-      <article class="card" id="m-l3-2">
-        <div class="card-head">
-          <h2>3.2 Infinite GP Ceiling ($S_\infty$) &amp; Arithmetic vs. Geometric Mean</h2>
-          <span class="tag emerald">Limits &amp; Semicircle</span>
-        </div>
-        <div class="split">
-          <div class="stage-box">
-            <canvas id="cL3_2"></canvas>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="selL3_2">View</label>
-              <select id="selL3_2">
-                <option value="inf">Infinite GP Partial Sums vs. S∞</option>
-                <option value="amgm">Semicircle Relation: A.M. ≥ G.M. ((a+b)/2 ≥ √(ab))</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="slL3_2A">Value $a$: <span id="vL3_2A">4</span></label>
-              <input type="range" id="slL3_2A" min="1" max="12" value="4" />
-            </div>
-            <div class="field">
-              <label for="slL3_2R">Ratio $r$ / Value $b$: <span id="vL3_2R">0.5</span></label>
-              <input type="range" id="slL3_2R" min="-1.2" max="12" step="0.1" value="0.5" />
-            </div>
-            <div class="readout" id="roL3_2"></div>
-          </div>
-        </div>
-        <div class="formula-box">$$S_\infty = \frac{a}{1 - r}\;(|r| &lt; 1) \qquad\vert\qquad \text{A.M.} = \frac{a+b}{2} \ge \sqrt{ab} = \text{G.M.}\;(a,b &gt; 0)$$</div>
-        <div class="try-row" id="tryL3_2"></div>
-      </article>
-
-      <article class="card" id="m-l3-3">
-        <div class="card-head">
-          <h2>3.3 Special Power Series: $\sum n$, $\sum n^2$ &amp; $\sum n^3$</h2>
-          <span class="tag emerald">Stepped Columns</span>
-        </div>
-        <div class="split">
-          <div class="stage-box">
-            <div class="scene-mount" id="threeL3_3" aria-label="Stepped columns for special power sums"></div>
-          </div>
-          <div class="ctrl-box">
-            <div class="field">
-              <label for="selL3_3">Special series</label>
-              <select id="selL3_3">
-                <option value="k3">Sum of cubes: ∑k³ = [n(n+1)/2]²</option>
-                <option value="k2">Sum of squares: ∑k² = n(n+1)(2n+1)/6</option>
-                <option value="k1">Sum of natural numbers: ∑k = n(n+1)/2</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="slL3_3N">Upper limit $n$: <span id="vL3_3N">4</span></label>
-              <input type="range" id="slL3_3N" min="1" max="6" value="4" />
-            </div>
-            <div class="readout" id="roL3_3"></div>
-          </div>
-        </div>
-        <div class="formula-box">
-          $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}, \qquad \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}, \qquad \sum_{k=1}^{n} k^3 = \left[\frac{n(n+1)}{2}\right]^2$$
-        </div>
-        <div class="try-row" id="tryL3_3"></div>
-      </article>
-
-      <section class="card" id="quiz3">
-        <div class="card-head">
-          <h2>Series &amp; Limit Check</h2>
-          <div class="row-btns">
-            <span class="tag emerald" id="sc3">Not graded</span>
-            <button type="button" class="btn primary" id="gr3">Grade</button>
-            <button type="button" class="btn" id="re3">New Questions</button>
-          </div>
-        </div>
-        <div id="qb3"></div>
-      </section>
-    </section>
-  </main>
-
-  <div class="scrim" id="scrim"></div>
-  <aside class="drawer" id="glossaryDrawer" aria-label="Definitions drawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h2 style="margin:0;color:var(--ink);">Definitions</h2>
-      <button type="button" class="btn" id="closeGlossary">Close</button>
-    </div>
-    <input type="search" id="gSearch" class="try-inp" placeholder="Search term..." />
-    <div class="drawer-list" id="gList"></div>
-  </aside>
-
-  <div class="defn-pop" id="defnPop" role="dialog" aria-live="polite">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <strong id="popTitle" style="color:var(--cobalt);"></strong>
-      <button type="button" id="popX" class="btn" style="min-height:30px;padding:0 8px;">×</button>
-    </div>
-    <p id="popBody" style="margin:6px 0 0;font-size:0.9rem;"></p>
   </div>
 
-  <script type="module">
-    import * as THREE from 'three';
+  <script>
+    const CURRICULUM = [
+      // Module 1
+      { id: '1.1', mod: 'Module 1: Foundations of Sequences', title: 'Finite vs. Infinite Sequences', desc: 'Toggle between a Finite belt (stops at n=8) and an Infinite belt accelerating into a horizon with trailing ellipsis, or drag/click missing tiles in Mystery Gap mode.' },
+      { id: '1.2', mod: 'Module 1: Foundations of Sequences', title: 'Recursive vs. Explicit Rules', desc: 'Compare a Recursive Machine cascading step-by-step from n=1 to target n against an Explicit Teleporter computing a_n = 3n + 2 directly.' },
+      { id: '1.3', mod: 'Module 1: Foundations of Sequences', title: 'Graphical Visualization (Linear vs. Exponential)', desc: 'Plot linear AP bars and trendline aₙ = a + (n−1)d alongside exponential GP bars and curve gₙ = a·r^(n−1) with real-time sliders and Step n.' },
+      // Module 2
+      { id: '2.1', mod: 'Module 2: Arithmetic Progressions (AP)', title: 'Core Components (a, d, l)', desc: 'Build a 2D staircase with base height a and step change d (positive or negative) as a walker crosses ±d brackets to landing l.' },
+      { id: '2.2', mod: 'Module 2: Arithmetic Progressions (AP)', title: 'nth Term Formula (aₙ = a + (n−1)d)', desc: 'Watch a number-line jumper leap from a in (n−1) arcs of size d to land on aₙ.' },
+      { id: '2.3', mod: 'Module 2: Arithmetic Progressions (AP)', title: 'Sum of First n Terms (Sₙ)', desc: 'Gauss block-doubling: clone, rotate 180°, and lock onto the original AP staircase to form an n × (a+l) rectangle, then divide by 2.' },
+      { id: '2.4', mod: 'Module 2: Arithmetic Progressions (AP)', title: 'Real-Life AP Sandbox', desc: 'Explore (1) Auditorium Seating, (2) Taxi Fare Meter, and (3) Asset Depreciation with sliders and a draggable target finder.' },
+      // Module 3
+      { id: '3.1', mod: 'Module 3: Geometric Progressions (GP)', title: 'Core Components (a, r)', desc: 'Pass an initial block of area a through multiplier lenses set to ratio r (−2 to 3), scaling area and flipping vertically when r < 0.' },
+      { id: '3.2', mod: 'Module 3: Geometric Progressions (GP)', title: 'nth Term Formula (aₙ = arⁿ⁻¹)', desc: 'Step through generations n = 1 to 6 as each branch splits by ratio r, building a·r^(n−1).' },
+      { id: '3.3', mod: 'Module 3: Geometric Progressions (GP)', title: 'Finite & Infinite GP Sum (|r| < 1)', desc: 'Slide fractional rectangles ar^(k−1) into a unit frame to watch Sₙ approach a/(1−r) when |r| < 1 or overflow when |r| ≥ 1.' },
+      // Module 4
+      { id: '4.1', mod: 'Module 4: Means & Their Relationship', title: 'Arithmetic Mean (A.M.)', desc: 'Physics seesaw on a number line with weights at a and b: move the fulcrum to balance at (a+b)/2 where (A−a) = (b−A).' },
+      { id: '4.2', mod: 'Module 4: Means & Their Relationship', title: 'Geometric Mean (G.M.)', desc: 'Morph a rectangle of sides a and b (area ab) into an equal-area square of side √(ab).' },
+      { id: '4.3', mod: 'Module 4: Means & Their Relationship', title: 'A.M.–G.M. Inequality (A.M. ≥ G.M.)', desc: 'Semicircle of diameter a+b split at P: compare radius (a+b)/2 against perpendicular chord √(ab).' },
+      // Module 5
+      { id: '5.1', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of First n Natural Numbers (∑n)', desc: 'Interlock an inverted twin dot-triangle with the original to form an n × (n+1) rectangle, proving n(n+1)/2.' },
+      { id: '5.2', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of Squares (∑n²)', desc: 'Assemble three stepped square-pyramid layers into a solid block of volume n(n+1)(2n+1)/6.' },
+      { id: '5.3', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of Cubes (∑n³)', desc: 'Unfold k³ cubes into k square tiles of area k² that fill a grand square of side ∑k = n(n+1)/2.' },
+      { id: '5.4', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Virahāṅka–Fibonacci Sequence', desc: 'Switch between 1- and 2-unit tiling counts and the Golden Spiral built from squares of side Fₙ with quarter-circle arcs.' },
+      { id: '5.5', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Tower of Hanoi & Fractals', desc: 'Play 3-peg disk moves (target 2ⁿ − 1, recurrence Tₙ = 2Tₙ₋₁ + 1) or explore Sierpiński & Koch fractals across depths n = 0..6.' }
+    ];
 
-    function plainFallback(expr) {
-      return expr
-        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')
-        .replace(/\\text\{([^{}]+)\}/g, '$1')
-        .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)')
-        .replace(/\\sum_\{([^{}]+)\}\^\{([^{}]+)\}/g, 'Σ[$1..$2]')
-        .replace(/\\left\[([^{}]+)\\right\]\^2/g, '[$1]²')
-        .replace(/\^\{([^{}]+)\}/g, '^($1)')
-        .replace(/_\{([^{}]+)\}/g, '_$1')
-        .replace(/\\ge/g, '≥')
-        .replace(/\\le/g, '≤')
-        .replace(/\\neq/g, '≠')
-        .replace(/\\implies/g, '⇒')
-        .replace(/\\infty/g, '∞')
-        .replace(/\\cdot/g, '·')
-        .replace(/\\qquad/g, '   ')
-        .replace(/\\vert/g, ' | ')
-        .replace(/[\\{}]/g, '')
-        .trim();
+    const QUIZZES = {
+      '1.1': { q: 'A sequence stops cleanly at n = 8 against a barrier. What kind of sequence is it?', opts: ['Finite sequence', 'Infinite sequence', 'Divergent series'], ans: 0, why: 'A sequence with a last term (n = 8) is finite.' },
+      '1.2': { q: 'For explicit formula aₙ = 3n + 2, what is a₅?', opts: ['17', '15', '12'], ans: 0, why: '3(5) + 2 = 17.' },
+      '1.3': { q: 'Which grows with a constant additive step d?', opts: ['Linear AP: a + (n−1)d', 'Exponential GP: a·rⁿ⁻¹', 'Harmonic mean'], ans: 0, why: 'An AP adds d each step; a GP multiplies by r.' },
+      '2.1': { q: 'If a = 10 and d = −2, what is the 4th term?', opts: ['4', '16', '2'], ans: 0, why: '10 + 3(−2) = 4.' },
+      '2.2': { q: 'Reaching term n from a takes how many jumps of d?', opts: ['n − 1 jumps', 'n jumps', 'n + 1 jumps'], ans: 0, why: 'Start at a (0 jumps); 1st jump reaches a + d, so (n−1) jumps reach a + (n−1)d.' },
+      '2.3': { q: 'Two identical AP staircases of n terms locked together form area:', opts: ['n(a + l)', 'n(a + l)/2', 'a + l'], ans: 0, why: 'Each of the n columns sums to a + l, giving n(a + l); one staircase is half that.' },
+      '2.4': { q: 'In an AP model with base a and step d, the nth step equals:', opts: ['a + (n − 1)d', 'a · dⁿ', '(a + d)/2'], ans: 0, why: 'Every real-life AP follows aₙ = a + (n−1)d.' },
+      '3.1': { q: 'When ratio r is negative in a GP, consecutive terms:', opts: ['Alternate sign', 'Stay strictly positive', 'Become arithmetic'], ans: 0, why: 'Multiplying by a negative r flips sign each step.' },
+      '3.2': { q: 'In aₙ = arⁿ⁻¹, generation n = 4 has how many factors of r?', opts: ['3 factors of r', '4 factors of r', '5 factors of r'], ans: 0, why: 'n − 1 = 3 factors of r multiply a.' },
+      '3.3': { q: 'An infinite GP converges to a/(1 − r) when:', opts: ['|r| < 1', '|r| ≥ 1', 'r = 1'], ans: 0, why: 'Terms shrink toward 0 only when |r| < 1.' },
+      '4.1': { q: 'The arithmetic mean A = (a + b)/2 satisfies:', opts: ['A − a = b − A', 'A² = ab', 'A = 2ab/(a+b)'], ans: 0, why: 'A is equidistant from a and b.' },
+      '4.2': { q: 'A rectangle of sides a and b morphed into an equal-area square has side:', opts: ['√(ab)', '(a + b)/2', 'ab/2'], ans: 0, why: 'Side s satisfies s² = ab, so s = √(ab).' },
+      '4.3': { q: 'In the semicircle proof on diameter a + b, when does A.M. = G.M.?', opts: ['When a = b', 'When a = 0', 'Never'], ans: 0, why: 'The perpendicular chord equals the radius only at the center where a = b.' },
+      '5.1': { q: 'Two inverted triangular grids of size n interlock into:', opts: ['n × (n + 1)', 'n × n', '(n + 1) × (n + 1)'], ans: 0, why: 'Row k has k + (n + 1 − k) = n + 1 dots across n rows.' },
+      '5.2': { q: 'The sum of squares ∑k² from k = 1 to n is:', opts: ['n(n+1)(2n+1)/6', '[n(n+1)/2]²', 'n(n+1)/2'], ans: 0, why: '∑k² = n(n+1)(2n+1)/6.' },
+      '5.3': { q: 'The sum of cubes ∑k³ from k = 1 to n equals:', opts: ['(∑k)² = [n(n+1)/2]²', 'n(n+1)(2n+1)/6', '2ⁿ − 1'], ans: 0, why: '1³ + 2³ + … + n³ = (1 + 2 + … + n)².' },
+      '5.4': { q: 'Tiling a length-n strip with 1- and 2-unit tiles gives counts:', opts: ['1, 2, 3, 5, 8, …', '1, 3, 6, 10, …', '2, 4, 8, 16, …'], ans: 0, why: 'Ways(n) = Ways(n−1) + Ways(n−2).' },
+      '5.5': { q: 'Minimum Tower of Hanoi moves for n disks follows:', opts: ['Tₙ = 2Tₙ₋₁ + 1 = 2ⁿ − 1', 'Tₙ = n² + 1', 'Tₙ = 3n − 2'], ans: 0, why: 'Move n−1 disks (2ⁿ⁻¹−1), move largest (1), move n−1 disks (2ⁿ⁻¹−1) → 2ⁿ − 1.' }
+    };
+
+    const state = {
+      currentId: '1.1',
+      playing: false,
+      animT: 0,
+      // Shared parameters
+      a: 2,
+      d: 3,
+      r: 0.5,
+      n: 5,
+      // 1.1 specific
+      seqMode: 'finite',
+      mysteryMode: false,
+      missingSlot: 3,
+      filledSlot: false,
+      beltOffset: 0,
+      // 1.2 specific
+      dominoStep: 5,
+      // 2.1 specific
+      walkerProgress: 1,
+      // 2.2 specific
+      frogJump: 4,
+      // 2.3 specific
+      gaussRotated: 0,
+      gaussHalf: 0,
+      // 2.4 specific
+      sandboxTab: 'seats',
+      sandboxTarget: 5,
+      // 3.1 specific
+      lensStage: 1,
+      // 3.2 specific
+      cellGen: 4,
+      // 3.3 specific
+      gpTermsAdded: 3,
+      // 4.1 specific
+      seesawA: 2,
+      seesawB: 8,
+      fulcrumX: 5,
+      // 4.2 specific
+      morphT: 0,
+      // 4.3 specific
+      semiA: 3,
+      semiB: 7,
+      // 5.1 specific
+      twinSlide: 0,
+      // 5.2 specific
+      pyrAssemble: 0,
+      // 5.3 specific
+      cubeUnfold: 0,
+      // 5.4 specific
+      fibTab: 'tiling',
+      fibLen: 5,
+      // 5.5 specific
+      hanoiTab: 'hanoi',
+      hanoiDisks: 3,
+      hanoiPegs: [[3, 2, 1], [], []],
+      hanoiMoves: 0,
+      showRecurrence: false,
+      fractalType: 'sierpinski',
+      fractalDepth: 3,
+      fractalZoom: 1,
+      fractalPanX: 0,
+      fractalPanY: 0,
+      draggingCanvas: false,
+      dragStartX: 0,
+      dragStartY: 0
+    };
+
+    const $ = id => document.getElementById(id);
+    const canvas = $('simCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
-    function renderMathIn(root = document.body) {
-      if (!root) return;
-      if (window.renderMathInElement) {
+    function renderLatex(el, tex, display = true) {
+      if (!el) return;
+      if (window.katex) {
         try {
-          window.renderMathInElement(root, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false }
-            ],
-            throwOnError: false,
-            ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-          });
+          window.katex.render(tex, el, { displayMode: display, throwOnError: false });
           return;
         } catch (_) {}
       }
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      const targets = [];
-      let n;
-      while ((n = walker.nextNode())) {
-        const p = n.parentElement;
-        if (!p || p.closest('.katex, script, style, textarea, pre, code')) continue;
-        if (/\$\$[\s\S]+?\$\$|\$[^$\n]+\$/.test(n.nodeValue)) targets.push(n);
-      }
-      targets.forEach(txtNode => {
-        const frag = document.createDocumentFragment();
-        const src = txtNode.nodeValue;
-        const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
-        let last = 0, m;
-        while ((m = re.exec(src)) !== null) {
-          if (m.index > last) frag.appendChild(document.createTextNode(src.slice(last, m.index)));
-          const span = document.createElement('span');
-          span.className = 'math-fallback';
-          span.textContent = plainFallback(m[1] || m[2] || '');
-          frag.appendChild(span);
-          last = re.lastIndex;
-        }
-        if (last < src.length) frag.appendChild(document.createTextNode(src.slice(last)));
-        txtNode.parentNode.replaceChild(frag, txtNode);
+      el.textContent = tex;
+    }
+
+    function buildSidebar() {
+      const groups = new Map();
+      CURRICULUM.forEach(item => {
+        if (!groups.has(item.mod)) groups.set(item.mod, []);
+        groups.get(item.mod).push(item);
       });
-    }
-
-    window.addEventListener('load', () => renderMathIn(document.body));
-    setTimeout(() => renderMathIn(document.body), 450);
-
-    const defs = {
-      seq: 'A sequence is an ordered list of numbers where each position has an index (1st, 2nd, 3rd, …).',
-      term: 'A term (tₙ or aₙ) is a single number at position n in a sequence.',
-      ap: 'An arithmetic progression (AP) adds a constant number d (common difference) to move from one term to the next: a, a+d, a+2d, …',
-      explicit: 'An explicit formula computes tₙ directly from slot number n without needing earlier terms.',
-      recursive: 'A recursive rule builds each new term from earlier terms (such as Fₙ = Fₙ₋₁ + Fₙ₋₂ or Mₙ = 2Mₙ₋₁ + 1).',
-      tri: 'A triangular number Tₙ = 1 + 2 + … + n = n(n+1)/2 is the sum of the first n natural numbers.',
-      gp: 'A geometric progression (GP) multiplies each term by a fixed non-zero common ratio r: a, ar, ar², …',
-      ratio: 'The common ratio r is the constant multiplier between consecutive GP terms (r ≠ 0).',
-      gm: 'For three consecutive GP terms a, b, c, the square of the middle term equals the product of the outer terms: b² = ac (so b = √(ac) for positive terms).',
-      fractal: 'A fractal is a self-similar geometric pattern whose parts repeat at smaller scales, often producing geometric progressions in counts or lengths.',
-      hanoi: 'Moving n discs across three pegs without placing a larger disc on top of a smaller one takes Mₙ = 2ⁿ − 1 moves.',
-      diff: 'The common difference d = aₙ − aₙ₋₁ (or a₂ − a₁) in an AP; it can be positive, negative, or zero.',
-      series: 'A series is the sum of the terms of a sequence: Sₙ = a₁ + a₂ + … + aₙ, with aₙ = Sₙ − Sₙ₋₁.',
-      sigma: 'Sigma notation (∑) writes a sum compactly by stepping an index k from a start value to an end value.',
-      amgm: 'For positive a and b, the arithmetic mean (a+b)/2 is always greater than or equal to the geometric mean √(ab).'
-    };
-
-    const gList = document.getElementById('gList');
-    const gSearch = document.getElementById('gSearch');
-    function renderGlossary(q = '') {
-      const f = q.trim().toLowerCase();
-      gList.innerHTML = Object.entries(defs)
-        .filter(([k, v]) => !f || k.includes(f) || v.toLowerCase().includes(f))
-        .map(([k, v]) => `<div class="drawer-item"><strong style="color:var(--cobalt);">${k}</strong><p style="margin:4px 0 0;font-size:0.88rem;">${v}</p></div>`)
-        .join('');
-    }
-    renderGlossary();
-    gSearch.addEventListener('input', e => renderGlossary(e.target.value));
-
-    const drawer = document.getElementById('glossaryDrawer');
-    const scrim = document.getElementById('scrim');
-    function setDrawer(open) {
-      drawer.classList.toggle('open', open);
-      scrim.classList.toggle('open', open);
-    }
-    document.getElementById('openGlossary').addEventListener('click', () => setDrawer(true));
-    document.getElementById('closeGlossary').addEventListener('click', () => setDrawer(false));
-    scrim.addEventListener('click', () => setDrawer(false));
-
-    const pop = document.getElementById('defnPop');
-    document.querySelectorAll('.defn-btn').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const txt = defs[btn.dataset.d];
-        if (!txt) return;
-        document.getElementById('popTitle').textContent = btn.textContent;
-        document.getElementById('popBody').textContent = txt;
-        pop.classList.add('open');
-        const r = btn.getBoundingClientRect();
-        pop.style.top = Math.min(window.innerHeight - 150, r.bottom + 8) + 'px';
-        pop.style.left = Math.min(window.innerWidth - 365, Math.max(12, r.left)) + 'px';
-      });
-    });
-    document.getElementById('popX').addEventListener('click', () => pop.classList.remove('open'));
-    document.addEventListener('click', e => { if (!pop.contains(e.target)) pop.classList.remove('open'); });
-
-    const checkedSet = new Set();
-    function markChecked(id) {
-      if (!checkedSet.has(id)) {
-        checkedSet.add(id);
-        document.getElementById('progText').textContent = `${checkedSet.size} / 10 checked`;
-        const b1 = ['l1-1', 'l1-2', 'l1-3', 'l1-4'].filter(x => checkedSet.has(x)).length;
-        const b2 = ['l2-1', 'l2-2', 'l2-3'].filter(x => checkedSet.has(x)).length;
-        const b3 = ['l3-1', 'l3-2', 'l3-3'].filter(x => checkedSet.has(x)).length;
-        document.getElementById('b1').textContent = `${b1}/4`;
-        document.getElementById('b2').textContent = `${b2}/3`;
-        document.getElementById('b3').textContent = `${b3}/3`;
-      }
-    }
-
-    document.querySelectorAll('.tab').forEach((tab, idx) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
-        document.querySelectorAll('.panel').forEach((p, pi) => p.classList.toggle('active', pi === idx));
-        window.dispatchEvent(new Event('resize'));
-      });
-    });
-
-    /* Spotlight 4, 7, 12, 19, 28, ... */
-    const spotVals = [4, 7, 12, 19, 28];
-    let spotIdx = 3;
-    const spotStrip = document.getElementById('spotStrip');
-    function drawSpot() {
-      spotStrip.innerHTML = spotVals.map((v, i) =>
-        `<button type="button" class="seq-tile ${i === spotIdx ? 'focus' : ''}" style="animation-delay:${(i * 0.16).toFixed(2)}s" data-i="${i}"><small>t<sub>${i + 1}</sub></small><strong>${v}</strong></button>`
-      ).join('') + `<div class="seq-tile" style="cursor:default;animation-delay:0.8s"><small>next</small><strong>…</strong></div>`;
-      spotStrip.querySelectorAll('.seq-tile[data-i]').forEach(el => {
-        el.addEventListener('click', () => { spotIdx = Number(el.dataset.i); drawSpot(); });
-      });
-    }
-    drawSpot();
-
-    const PAL = {
-      coral: '#E8482A',
-      cobalt: '#2B59FF',
-      emerald: '#0E8A5F',
-      amber: '#C97A00',
-      crimson: '#C92A3E',
-      ink: '#141824',
-      muted: '#555D73'
-    };
-
-    function prep2D(canvas, h = 290) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(260, Math.floor(canvas.getBoundingClientRect().width || 480));
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      const ctx = canvas.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { ctx, w, h };
-    }
-
-    function addTry(elId, modKey, list) {
-      const host = document.getElementById(elId);
-      host.innerHTML = list.map((item, i) => `
-        <div class="try-box">
-          <div style="font-size:0.9rem;font-weight:600;">${item.q}</div>
-          <div style="display:flex;gap:6px;">
-            <input type="number" step="any" class="try-inp" aria-label="Answer ${i + 1}" />
-            <button type="button" class="btn primary check-q">Check</button>
-          </div>
-          <div class="msg" aria-live="polite"></div>
-        </div>`).join('');
-      renderMathIn(host);
-
-      host.querySelectorAll('.try-box').forEach((box, i) => {
-        const inp = box.querySelector('.try-inp');
-        const msg = box.querySelector('.msg');
-        box.querySelector('.check-q').addEventListener('click', () => {
-          const val = Number(inp.value.trim());
-          if (Number.isFinite(val) && Math.abs(val - list[i].a) < 1e-3) {
-            msg.className = 'msg ok';
-            msg.textContent = `Correct! ${list[i].why}`;
-            markChecked(modKey);
-          } else {
-            msg.className = 'msg err';
-            msg.textContent = `Try again. ${list[i].why}`;
-          }
-          renderMathIn(msg);
+      $('navList').innerHTML = '';
+      for (const [modName, items] of groups.entries()) {
+        const g = document.createElement('div');
+        g.className = 'mod-group';
+        g.innerHTML = `<div class="mod-label">${modName}</div>`;
+        items.forEach(sub => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `sub-btn ${sub.id === state.currentId ? 'active' : ''}`;
+          btn.innerHTML = `<span class="sub-num">${sub.id}</span><span>${sub.title}</span>`;
+          btn.addEventListener('click', () => selectSubmodule(sub.id));
+          g.appendChild(btn);
         });
+        $('navList').appendChild(g);
+      }
+    }
+
+    function addSlider(labelHtml, min, max, step, val, onChange) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ctrl-row';
+      const spanId = 'val_' + Math.random().toString(36).slice(2, 8);
+      wrap.innerHTML = `<label><span>${labelHtml}</span><span class="mono" id="${spanId}">${val}</span></label><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" />`;
+      const inp = wrap.querySelector('input');
+      inp.addEventListener('input', () => {
+        const num = Number(inp.value);
+        $(spanId).textContent = num;
+        onChange(num);
+        updateMathPanel();
       });
+      $('controlsHost').appendChild(wrap);
+      return inp;
     }
 
-    const frameDrawers = [];
-    let tPhase = 0;
-
-    function loopAll() {
-      tPhase += 0.032;
-      for (const fn of frameDrawers) fn(tPhase);
-      requestAnimationFrame(loopAll);
+    function addSelect(labelText, options, val, onChange) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ctrl-row';
+      wrap.innerHTML = `<label><span>${labelText}</span></label><select>${options.map(o => `<option value="${o.v}" ${o.v === val ? 'selected' : ''}>${o.l}</option>`).join('')}</select>`;
+      const sel = wrap.querySelector('select');
+      sel.addEventListener('change', () => {
+        onChange(sel.value);
+        updateMathPanel();
+      });
+      $('controlsHost').appendChild(wrap);
+      return sel;
     }
 
-    /* 2D L1.1 */
-    const cL1_1 = document.getElementById('cL1_1');
-    const selL1_1 = document.getElementById('selL1_1');
-    const slL1_1 = document.getElementById('slL1_1');
-    const roL1_1 = document.getElementById('roL1_1');
-
-    function seqVal11(mode, k) {
-      if (mode === 'quad') return k * k + 3;
-      if (mode === 'ap') return 3 + 2 * (k - 1);
-      let a = 1, b = 2;
-      if (k === 1) return 1;
-      for (let i = 3; i <= k; i++) [a, b] = [b, a + b];
+    function addActionBtn(text, onClick) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = text;
+      b.addEventListener('click', () => {
+        onClick(b);
+        updateMathPanel();
+      });
+      $('controlsHost').appendChild(b);
       return b;
     }
 
-    frameDrawers.push(phase => {
-      if (!cL1_1.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL1_1, 290);
-      const mode = selL1_1.value;
-      const n = Number(slL1_1.value);
-      document.getElementById('vL1_1').textContent = n;
-      ctx.clearRect(0, 0, w, h);
-
-      const maxV = Math.max(...Array.from({ length: 7 }, (_, i) => seqVal11(mode, i + 1)));
-      const padL = 40, padR = 24, padT = 28, padB = 34;
-      const toX = k => padL + ((k - 1) / 6) * (w - padL - padR);
-      const toY = v => padT + ((maxV - v) / maxV) * (h - padT - padB);
-
-      ctx.strokeStyle = PAL.muted; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
-
-      for (let k = 1; k <= 7; k++) {
-        const val = seqVal11(mode, k);
-        const x = toX(k), y = toY(val);
-        if (k > 1) {
-          const px = toX(k - 1), py = toY(seqVal11(mode, k - 1));
-          ctx.beginPath();
-          if (mode === 'ap') {
-            ctx.moveTo(px, py); ctx.lineTo(x, y);
-          } else {
-            ctx.moveTo(px, py); ctx.quadraticCurveTo((px + x) / 2, Math.min(py, y) - 20, x, y);
-          }
-          ctx.strokeStyle = PAL.cobalt; ctx.lineWidth = 2; ctx.stroke();
-        }
-        const bob = k === n ? Math.sin(phase * 2.2) * 3.5 : 0;
-        ctx.beginPath(); ctx.arc(x, y + bob, k === n ? 8.5 : 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = k === n ? PAL.coral : PAL.emerald; ctx.fill();
-        ctx.fillStyle = PAL.ink; ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-        ctx.fillText(String(val), x, y + bob - 12);
-        ctx.fillStyle = PAL.muted; ctx.fillText(`n=${k}`, x, h - 12);
-      }
-
-      const activeHop = ((phase * 1.35) % 6) + 1;
-      const hx = toX(activeHop);
-      const hy = toY(seqVal11(mode, Math.min(7, Math.ceil(activeHop))));
-      ctx.beginPath(); ctx.arc(hx, hy, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = PAL.coral; ctx.fill();
-
-      const tagStr = mode === 'ap' ? ' (straight line — constant step d = 2)' : '';
-      roL1_1.innerHTML = `At <strong>n = ${n}</strong>, <strong style="color:var(--coral)">t<sub>${n}</sub> = ${seqVal11(mode, n)}</strong>${tagStr}.`;
-    });
-    [selL1_1, slL1_1].forEach(el => el.addEventListener('input', () => markChecked('l1-1')));
-    addTry('tryL1_1', 'l1-1', [
-      { q: 'In $4, 7, 12, 19, 28, \\dots$, what is $t_4$?', a: 19, why: '4th term is 19 ($4^2 + 3 = 19$).' },
-      { q: 'Next Virahāṅka–Fibonacci reading after $8, 13$?', a: 21, why: '$8 + 13 = 21$.' }
-    ]);
-
-    /* 2D L1.2 Triangular */
-    const cL1_2 = document.getElementById('cL1_2');
-    const slL1_2 = document.getElementById('slL1_2');
-    const roL1_2 = document.getElementById('roL1_2');
-
-    frameDrawers.push(phase => {
-      if (!cL1_2.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL1_2, 290);
-      const n = Number(slL1_2.value);
-      document.getElementById('vL1_2').textContent = n;
-      ctx.clearRect(0, 0, w, h);
-
-      const snap = 0.5 + 0.5 * Math.sin(phase * 1.4);
-      const cols = n + 1, rows = n;
-      const cell = Math.min(24, (w - 70) / cols, (h - 50) / rows);
-      const ox = (w - cols * cell) / 2 + cell / 2;
-      const oy = (h - rows * cell) / 2 + cell / 2;
-      const r = Math.max(4, cell * 0.34);
-
-      for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < cols; col++) {
-          const cx = ox + col * cell, cy = oy + row * cell;
-          if (col <= row) {
-            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = PAL.coral; ctx.fill();
-          } else {
-            ctx.save(); ctx.globalAlpha = 0.25 + 0.75 * snap;
-            ctx.beginPath(); ctx.arc(cx + (1 - snap) * 26, cy - (1 - snap) * 14, r, 0, Math.PI * 2);
-            ctx.fillStyle = PAL.cobalt; ctx.fill(); ctx.restore();
-          }
-        }
-      }
-      const tri = (n * (n + 1)) / 2;
-      roL1_2.innerHTML = `Rectangle $${n} \\times ${n + 1} = ${n * (n + 1)}$ → $T_{${n}} = ${tri}$.`;
-      renderMathIn(roL1_2);
-    });
-    slL1_2.addEventListener('input', () => markChecked('l1-2'));
-    addTry('tryL1_2', 'l1-2', [
-      { q: 'Find the sum of the first $8$ natural numbers $T_8$.', a: 36, why: '$\\frac{8 \\times 9}{2} = 36$.' }
-    ]);
-
-    /* GP Compounding Columns + Visual S_n, S_inf, and GM (b = sqrt(ac)) */
-    const gpMount = document.getElementById('gpSceneMount');
-    const gpNotes = document.getElementById('gpVisualNotes');
-    const slL1_3A = document.getElementById('slL1_3A');
-    const slL1_3R = document.getElementById('slL1_3R');
-    const slL1_3N = document.getElementById('slL1_3N');
-    const roL1_3 = document.getElementById('roL1_3');
-
-    function computeGPStats(a, r, n) {
-      const terms = Array.from({ length: n }, (_, k) => a * Math.pow(r, k));
-      const sn = Math.abs(r - 1) < 1e-6
-        ? n * a
-        : (r > 1 ? (a * (Math.pow(r, n) - 1)) / (r - 1) : (a * (1 - Math.pow(r, n))) / (1 - r));
-      const snFormula = Math.abs(r - 1) < 1e-6
-        ? `S_n = n \\cdot a = ${n} \\times ${a.toFixed(1)}`
-        : (r > 1
-          ? `S_n = \\frac{a(r^n - 1)}{r - 1}`
-          : `S_n = \\frac{a(1 - r^n)}{1 - r}`);
-      const conv = Math.abs(r) < 1;
-      const sInf = conv ? a / (1 - r) : null;
-      const t1 = terms[0], t2 = terms[1], t3 = terms[2];
-      const gm = Math.sqrt(Math.max(0, t1 * t3));
-      return { terms, sn, snFormula, conv, sInf, t1, t2, t3, gm };
+    function resetHanoi() {
+      const k = state.hanoiDisks;
+      state.hanoiPegs = [Array.from({ length: k }, (_, i) => k - i), [], []];
+      state.hanoiMoves = 0;
     }
 
-    function mountGPColumns(container, getData) {
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xf8f9fc);
-      const camera = new THREE.PerspectiveCamera(42, Math.max(1, container.clientWidth) / 290, 0.1, 100);
-      camera.position.set(0, 4.8, 11.2);
-      camera.lookAt(0, 1.4, 0);
+    function buildControlsFor(id) {
+      $('controlsHost').innerHTML = '';
+      switch (id) {
+        case '1.1':
+          addSelect('Sequence Type', [
+            { v: 'finite', l: 'Finite (Barrier at n = 8)' },
+            { v: 'infinite', l: 'Infinite (Vanishing horizon …)' }
+          ], state.seqMode, v => { state.seqMode = v; state.beltOffset = 0; });
+          addSlider('First term <span class="var-a">a</span>', 1, 10, 1, state.a, v => state.a = v);
+          addSlider('Step <span class="var-dr">d</span>', 1, 8, 1, state.d, v => state.d = v);
+          addActionBtn(state.mysteryMode ? 'Mystery Gap: ON (Click missing tile)' : 'Mystery Gap: OFF', b => {
+            state.mysteryMode = !state.mysteryMode;
+            state.filledSlot = false;
+            b.textContent = state.mysteryMode ? 'Mystery Gap: ON' : 'Mystery Gap: OFF';
+            b.classList.toggle('active-toggle', state.mysteryMode);
+          });
+          addActionBtn('Place Missing Tile', () => { state.filledSlot = true; });
+          break;
+        case '1.2':
+          addSlider('Target index <span class="var-nth">n</span>', 1, 7, 1, state.n, v => { state.n = v; state.dominoStep = v; });
+          addActionBtn('Trigger Recursive Dominoes', () => { state.dominoStep = 1; state.playing = true; });
+          break;
+        case '1.3':
+          addSlider('First term <span class="var-a">a</span>', 1, 6, 1, state.a, v => state.a = v);
+          addSlider('AP step <span class="var-dr">d</span>', 1, 6, 1, state.d, v => state.d = v);
+          addSlider('GP ratio <span class="var-dr">r</span>', 0.5, 2.0, 0.1, state.r, v => state.r = v);
+          addSlider('Terms <span class="var-nth">n</span>', 2, 7, 1, state.n, v => state.n = v);
+          break;
+        case '2.1':
+          addSlider('Base <span class="var-a">a</span>', 0, 12, 1, state.a, v => state.a = v);
+          addSlider('Step <span class="var-dr">d</span> (can be negative)', -4, 6, 1, state.d, v => state.d = v);
+          addSlider('Steps <span class="var-nth">n</span>', 2, 8, 1, state.n, v => state.n = v);
+          break;
+        case '2.2':
+          addSlider('Start <span class="var-a">a</span>', 0, 12, 1, state.a, v => state.a = v);
+          addSlider('Jump <span class="var-dr">d</span>', 1, 6, 1, state.d, v => state.d = v);
+          addSlider('Target term <span class="var-nth">n</span>', 1, 8, 1, state.n, v => { state.n = v; state.frogJump = Math.min(state.frogJump, v - 1); });
+          break;
+        case '2.3':
+          addSlider('First term <span class="var-a">a</span>', 1, 6, 1, state.a, v => state.a = v);
+          addSlider('Difference <span class="var-dr">d</span>', 1, 4, 1, state.d, v => state.d = v);
+          addSlider('Terms <span class="var-nth">n</span>', 2, 7, 1, state.n, v => state.n = v);
+          addSlider('Clone & Rotate 180°', 0, 1, 0.02, state.gaussRotated, v => state.gaussRotated = v);
+          addSlider('Divide by 2 (Half)', 0, 1, 0.02, state.gaussHalf, v => state.gaussHalf = v);
+          break;
+        case '2.4':
+          addSelect('Real-Life Scenario', [
+            { v: 'seats', l: '1. Auditorium Seating' },
+            { v: 'taxi', l: '2. Taxi Fare Meter' },
+            { v: 'depr', l: '3. Asset Depreciation' }
+          ], state.sandboxTab, v => state.sandboxTab = v);
+          addSlider('Base <span class="var-a">a</span>', 10, 50, 5, state.a * 5, v => state.a = v / 5);
+          addSlider('Rate <span class="var-dr">d</span>', -10, 20, 2, state.d, v => state.d = v);
+          addSlider('Target <span class="var-nth">n</span>', 1, 10, 1, state.sandboxTarget, v => state.sandboxTarget = v);
+          break;
+        case '3.1':
+          addSlider('Initial area <span class="var-a">a</span>', 1, 5, 1, state.a, v => state.a = v);
+          addSlider('Ratio <span class="var-dr">r</span> (−2 to 3)', -2, 3, 0.5, state.r, v => state.r = v);
+          addSlider('Stages <span class="var-nth">n</span>', 1, 5, 1, state.n, v => state.n = v);
+          break;
+        case '3.2':
+          addSlider('Initial <span class="var-a">a</span>', 1, 4, 1, state.a, v => state.a = v);
+          addSlider('Branch ratio <span class="var-dr">r</span>', 1, 3, 1, Math.round(state.r), v => state.r = v);
+          addSlider('Generation <span class="var-nth">n</span> (1–6)', 1, 6, 1, Math.min(6, state.n), v => { state.n = v; state.cellGen = v; });
+          break;
+        case '3.3':
+          addSlider('First term <span class="var-a">a</span>', 0.1, 0.6, 0.1, Number(Math.min(0.6, Math.max(0.1, state.a * 0.1)).toFixed(1)), v => state.a = v);
+          addSlider('Ratio <span class="var-dr">r</span> (−1.3 to 1.3)', -1.3, 1.3, 0.1, Number(state.r.toFixed(1)), v => state.r = v);
+          addActionBtn('Add Next Term', () => { state.gpTermsAdded = Math.min(8, state.gpTermsAdded + 1); });
+          break;
+        case '4.1':
+          addSlider('Weight A position <span class="var-a">a</span>', 0, 8, 1, state.seesawA, v => state.seesawA = v);
+          addSlider('Weight B position <span class="var-dr">b</span>', 2, 10, 1, state.seesawB, v => state.seesawB = v);
+          addSlider('Fulcrum position', 0, 10, 0.1, state.fulcrumX, v => state.fulcrumX = v);
+          addActionBtn('Snap to A.M. = (a+b)/2', () => { state.fulcrumX = (state.seesawA + state.seesawB) / 2; });
+          break;
+        case '4.2':
+          addSlider('Width <span class="var-a">a</span>', 1, 8, 1, state.a, v => state.a = v);
+          addSlider('Height <span class="var-dr">b</span>', 1, 8, 1, state.d, v => state.d = v);
+          addSlider('Morph to Square', 0, 1, 0.02, state.morphT, v => state.morphT = v);
+          break;
+        case '4.3':
+          addSlider('Segment <span class="var-a">a</span>', 1, 8, 1, state.semiA, v => state.semiA = v);
+          addSlider('Segment <span class="var-dr">b</span>', 1, 8, 1, state.semiB, v => state.semiB = v);
+          break;
+        case '5.1':
+          addSlider('Grid size <span class="var-nth">n</span>', 2, 8, 1, state.n, v => state.n = v);
+          addSlider('Interlock Twin', 0, 1, 0.02, state.twinSlide, v => state.twinSlide = v);
+          break;
+        case '5.2':
+          addSlider('Pyramid layers <span class="var-nth">n</span>', 2, 5, 1, Math.min(5, state.n), v => state.n = v);
+          addSlider('Assemble 3 Pyramids', 0, 1, 0.02, state.pyrAssemble, v => state.pyrAssemble = v);
+          break;
+        case '5.3':
+          addSlider('Cubes up to <span class="var-nth">n</span>', 2, 5, 1, Math.min(5, state.n), v => state.n = v);
+          addSlider('Unfold k³ into k×k Tiles', 0, 1, 0.02, state.cubeUnfold, v => state.cubeUnfold = v);
+          break;
+        case '5.4':
+          addSelect('Fibonacci Mode', [
+            { v: 'tiling', l: '1. 1- & 2-Unit Tiling' },
+            { v: 'spiral', l: '2. Golden Spiral Squares' }
+          ], state.fibTab, v => state.fibTab = v);
+          addSlider('Length / Terms <span class="var-nth">n</span>', 1, 7, 1, state.fibLen, v => state.fibLen = v);
+          break;
+        case '5.5':
+          addSelect('Puzzle / Fractal Tab', [
+            { v: 'hanoi', l: '1. Tower of Hanoi (3 Pegs)' },
+            { v: 'fractal', l: '2. Fractal Explorer (n = 0..6)' }
+          ], state.hanoiTab, v => state.hanoiTab = v);
+          if (state.hanoiTab === 'hanoi') {
+            addSlider('Disks <span class="var-nth">n</span> (2–6)', 2, 6, 1, state.hanoiDisks, v => { state.hanoiDisks = v; resetHanoi(); });
+            addActionBtn(state.showRecurrence ? 'Show Recurrence: ON' : 'Show Recurrence: OFF', b => {
+              state.showRecurrence = !state.showRecurrence;
+              b.textContent = state.showRecurrence ? 'Show Recurrence: ON' : 'Show Recurrence: OFF';
+            });
+          } else {
+            addSelect('Fractal', [
+              { v: 'sierpinski', l: 'Sierpiński Triangle' },
+              { v: 'koch', l: 'Koch Snowflake' }
+            ], state.fractalType, v => state.fractalType = v);
+            addSlider('Depth <span class="var-nth">n</span> (0–6)', 0, 6, 1, state.fractalDepth, v => state.fractalDepth = v);
+            addSlider('Zoom', 0.6, 2.5, 0.1, state.fractalZoom, v => state.fractalZoom = v);
+          }
+          break;
+      }
+    }
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(Math.max(260, container.clientWidth), 290);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
+    function updateMathPanel() {
+      const id = state.currentId;
+      const a = state.a, d = state.d, r = state.r, n = state.n;
+      const nthAP = a + (n - 1) * d;
+      const sumAP = (n / 2) * (2 * a + (n - 1) * d);
+      const nthGP = a * Math.pow(r, n - 1);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 1.45));
-      const dir = new THREE.DirectionalLight(0xffffff, 1.15);
-      dir.position.set(6, 12, 8);
-      scene.add(dir);
+      let formulaTex = `a_n = a + (n-1)d`;
+      let liveTex = `a_1 = ${a},\\; d = ${d},\\; a_{${n}} = ${nthAP}`;
+      let kvs = [
+        { k: 'First term (a)', v: a, c: 'var-a' },
+        { k: 'Step / Ratio', v: (id.startsWith('3.') ? r : d), c: 'var-dr' },
+        { k: 'nth value (aₙ)', v: Number((id.startsWith('3.') ? nthGP : nthAP).toFixed(2)), c: 'var-nth' }
+      ];
 
-      const grid = new THREE.GridHelper(12, 12, 0xcbd2e1, 0xe4e8f0);
-      grid.position.y = -0.02;
-      scene.add(grid);
-
-      const group = new THREE.Group();
-      scene.add(group);
-
-      let gmMarker = null;
-
-      function rebuild() {
-        while (group.children.length) group.remove(group.children[0]);
-        gmMarker = null;
-        const { terms, baseVal, ratio, gm } = getData();
-        const maxMag = Math.max(1, baseVal, gm, ...terms.map(v => Math.abs(v)));
-        const count = terms.length;
-        const stepGap = 1.45;
-        const startX = -((count - 1) * stepGap) / 2;
-
-        // Subtle grey reference column at height a (r = 1 baseline)
-        const refH = Math.max(0.15, (baseVal / maxMag) * 3.8);
-        const refGeo = new THREE.BoxGeometry(0.9, refH, 0.42);
-        const refMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.32 });
-        for (let i = 0; i < count; i++) {
-          const refMesh = new THREE.Mesh(refGeo, refMat);
-          refMesh.position.set(startX + i * stepGap, refH / 2, -0.5);
-          group.add(refMesh);
+      if (id === '1.1') {
+        formulaTex = state.seqMode === 'finite' ? `\\text{Finite: } t_k = a + (k-1)d,\\; 1 \\le k \\le 8` : `\\text{Infinite: } t_1, t_2, t_3, \\dots \\to \\infty`;
+        liveTex = state.mysteryMode && !state.filledSlot ? `\\text{Missing tile at slot } ${state.missingSlot}` : `\\text{Belt offset: } ${state.beltOffset.toFixed(1)}`;
+      } else if (id === '1.2') {
+        formulaTex = `\\text{Recursive: } a_1 = ${a},\\; a_k = a_{k-1} + ${d} \\quad\\Big|\\quad \\text{Explicit: } a_n = 3n + 2`;
+        liveTex = `\\text{Dominos reached: } ${state.dominoStep} \\quad\\Big|\\quad a_{${n}} = ${3 * n + 2}`;
+      } else if (id === '1.3') {
+        formulaTex = `a_n = a + (n-1)d \\quad\\Big|\\quad g_n = a \\cdot r^{n-1}`;
+        liveTex = `a_{${n}} = ${nthAP},\\quad g_{${n}} = ${nthGP.toFixed(2)}`;
+      } else if (id === '2.1') {
+        const last = a + (n - 1) * d;
+        formulaTex = `a_n = a + (n-1)d, \\quad l = a + (n-1)d`;
+        liveTex = `a = ${a},\\; d = ${d},\\; l = ${last}`;
+      } else if (id === '2.2') {
+        formulaTex = `a_n = a + (n-1)d \\quad (\\text{jumps: } n-1)`;
+        liveTex = `\\text{Jumps taken: } ${state.frogJump} / ${Math.max(0, n - 1)} \\implies ${a + state.frogJump * d}`;
+      } else if (id === '2.3') {
+        const l = a + (n - 1) * d;
+        formulaTex = `S_n = \\frac{n}{2}(a + l) = \\frac{n}{2}[2a + (n-1)d]`;
+        liveTex = `2S_{${n}} = ${n}(${a} + ${l}) = ${2 * sumAP} \\implies S_{${n}} = ${sumAP}`;
+      } else if (id === '2.4') {
+        const val = a + (state.sandboxTarget - 1) * d;
+        formulaTex = `x_n = a + (n-1)d, \\quad \\text{Total}_n = \\frac{n}{2}(a + x_n)`;
+        liveTex = `\\text{At } n = ${state.sandboxTarget}:\\; x_{${state.sandboxTarget}} = ${val}`;
+      } else if (id === '3.1') {
+        formulaTex = `\\text{Area}_k = a \\cdot r^{k-1}`;
+        liveTex = `a = ${a},\\; r = ${r},\\; \\text{Area}_{${n}} = ${(a * Math.pow(r, n - 1)).toFixed(2)}`;
+      } else if (id === '3.2') {
+        formulaTex = `a_n = a \\cdot r^{n-1} \\quad (n-1 \\text{ factors of } r)`;
+        liveTex = `\\text{Gen } ${state.cellGen}:\\; ${a} \\times ${r}^{${state.cellGen - 1}} = ${(a * Math.pow(r, state.cellGen - 1)).toFixed(0)}`;
+      } else if (id === '3.3') {
+        const conv = Math.abs(r) < 1;
+        let sPartial = 0;
+        for (let i = 0; i < state.gpTermsAdded; i++) sPartial += a * Math.pow(r, i);
+        formulaTex = `S_n = \\frac{a(1 - r^n)}{1 - r}, \\quad S_\\infty = \\frac{a}{1 - r}\\;(|r| < 1)`;
+        liveTex = `S_{${state.gpTermsAdded}} = ${sPartial.toFixed(3)}` + (conv ? `,\\quad S_\\infty = ${(a / (1 - r)).toFixed(3)}` : `,\\quad \\text{Diverges (}|r|\\ge 1\\text{)}`);
+      } else if (id === '4.1') {
+        const am = (state.seesawA + state.seesawB) / 2;
+        formulaTex = `\\text{A.M.} = \\frac{a + b}{2}, \\quad (A - a) = (b - A)`;
+        liveTex = `a = ${state.seesawA},\\; b = ${state.seesawB},\\; \\text{A.M.} = ${am},\\; \\text{Fulcrum} = ${state.fulcrumX.toFixed(1)}`;
+      } else if (id === '4.2') {
+        const gm = Math.sqrt(Math.max(0, a * d));
+        formulaTex = `\\text{Area} = a \\cdot b = s^2 \\implies \\text{G.M.} = \\sqrt{ab}`;
+        liveTex = `a = ${a},\\; b = ${d},\\; \\text{G.M.} = ${gm.toFixed(2)}`;
+      } else if (id === '4.3') {
+        const am = (state.semiA + state.semiB) / 2;
+        const gm = Math.sqrt(state.semiA * state.semiB);
+        formulaTex = `\\frac{a+b}{2} \\ge \\sqrt{ab} \\quad (\\text{equality iff } a = b)`;
+        liveTex = `\\text{A.M.} = ${am.toFixed(2)} \\ge \\text{G.M.} = ${gm.toFixed(2)}`;
+      } else if (id === '5.1') {
+        const tri = (n * (n + 1)) / 2;
+        formulaTex = `\\sum_{k=1}^{n} k = 1 + 2 + \\dots + n = \\frac{n(n+1)}{2}`;
+        liveTex = `n = ${n} \\implies \\sum k = ${tri},\\; \\text{Twin rect} = ${n} \\times ${n + 1}`;
+      } else if (id === '5.2') {
+        const sqSum = (n * (n + 1) * (2 * n + 1)) / 6;
+        formulaTex = `\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}`;
+        liveTex = `n = ${n} \\implies \\sum k^2 = ${sqSum}`;
+      } else if (id === '5.3') {
+        const s = (n * (n + 1)) / 2;
+        formulaTex = `\\sum_{k=1}^{n} k^3 = \\left(\\sum_{k=1}^{n} k\\right)^2 = \\left[\\frac{n(n+1)}{2}\\right]^2`;
+        liveTex = `n = ${n} \\implies \\sum k^3 = ${s * s} = ${s}^2`;
+      } else if (id === '5.4') {
+        let fPrev = 0, fCur = 1;
+        const seq = [];
+        for (let i = 1; i <= state.fibLen; i++) { seq.push(fCur); [fPrev, fCur] = [fCur, fPrev + fCur]; }
+        formulaTex = `F_1 = 1,\\; F_2 = 2,\\; F_n = F_{n-1} + F_{n-2}`;
+        liveTex = `\\text{Terms: } ${seq.join(', ')}`;
+      } else if (id === '5.5') {
+        if (state.hanoiTab === 'hanoi') {
+          const target = Math.pow(2, state.hanoiDisks) - 1;
+          formulaTex = `T_n = 2T_{n-1} + 1 = 2^n - 1`;
+          liveTex = `\\text{Moves: } ${state.hanoiMoves} \\;\\vert\\; \\text{Min } (2^{${state.hanoiDisks}}-1) = ${target}`;
+        } else {
+          formulaTex = state.fractalType === 'sierpinski' ? `\\text{Triangles}_n = 3^n` : `\\text{Sides}_n = 3 \\cdot 4^n`;
+          liveTex = `\\text{Depth } n = ${state.fractalDepth},\\; \\text{Zoom } ${state.fractalZoom.toFixed(1)}\\times`;
         }
+      }
 
-        // GP term bars t_k = a * r^(k-1)
-        terms.forEach((val, i) => {
-          const hVal = Math.max(0.16, (Math.abs(val) / maxMag) * 3.8);
-          const colHex = ratio > 1.001 ? 0x2b59ff : (ratio < 0.999 ? 0x0e8a5f : 0xc97a00);
-          const geo = new THREE.BoxGeometry(0.92, hVal, 0.72);
-          const mat = new THREE.MeshStandardMaterial({ color: colHex, roughness: 0.3, metalness: 0.08 });
-          const mesh = new THREE.Mesh(geo, mat);
-          mesh.position.set(startX + i * stepGap, hVal / 2, 0.2);
-          group.add(mesh);
+      renderLatex($('mathFormula'), formulaTex, true);
+      renderLatex($('mathLive'), liveTex, true);
+      $('kvGrid').innerHTML = kvs.map(x => `<div class="kv-box"><small>${x.k}</small><strong class="${x.c}">${x.v}</strong></div>`).join('');
+    }
+
+    function setupQuiz(id) {
+      const q = QUIZZES[id];
+      if (!q) return;
+      $('quizPrompt').textContent = q.q;
+      $('quizFeedback').className = 'quiz-feedback';
+      $('quizFeedback').textContent = '';
+      $('quizOpts').innerHTML = '';
+      q.opts.forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn';
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          const fb = $('quizFeedback');
+          if (idx === q.ans) {
+            fb.className = 'quiz-feedback ok';
+            fb.textContent = '✓ Correct! ' + q.why;
+          } else {
+            fb.className = 'quiz-feedback bad';
+            fb.textContent = 'Not quite — ' + q.why;
+          }
         });
-
-        // Coral sphere at middle term (index 1) showing GM = sqrt(t1 * t3)
-        if (count >= 3) {
-          const gmH = Math.max(0.16, (gm / maxMag) * 3.8);
-          const sph = new THREE.Mesh(
-            new THREE.SphereGeometry(0.24, 20, 20),
-            new THREE.MeshStandardMaterial({ color: 0xe8482a, roughness: 0.25 })
-          );
-          sph.position.set(startX + stepGap, gmH + 0.22, 0.25);
-          group.add(sph);
-          gmMarker = sph;
-        }
-      }
-      rebuild();
-
-      function tick() {
-        requestAnimationFrame(tick);
-        group.rotation.y = Math.sin(tPhase * 0.45) * 0.28;
-        if (gmMarker) {
-          gmMarker.position.y += Math.sin(tPhase * 3) * 0.0025;
-        }
-        renderer.render(scene, camera);
-      }
-      tick();
-
-      window.addEventListener('resize', () => {
-        const w = Math.max(260, container.clientWidth);
-        camera.aspect = w / 290;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, 290);
+        $('quizOpts').appendChild(b);
       });
-
-      return rebuild;
     }
 
-    const rebuild13 = mountGPColumns(gpMount, () => {
-      const a = Number(slL1_3A.value);
-      const r = Number(slL1_3R.value);
-      const n = Number(slL1_3N.value);
-      document.getElementById('vL1_3A').textContent = a.toFixed(1);
-      document.getElementById('vL1_3R').textContent = r.toFixed(1);
-      document.getElementById('vL1_3N').textContent = n;
+    function selectSubmodule(id) {
+      state.currentId = id;
+      state.playing = false;
+      $('playBtn').textContent = '▶ Play';
+      const meta = CURRICULUM.find(x => x.id === id);
+      $('modBreadcrumb').textContent = `${meta.mod.toUpperCase()} · SUBMODULE ${meta.id}`;
+      $('subTitle').textContent = meta.title;
+      $('subDesc').textContent = meta.desc;
+      buildSidebar();
+      buildControlsFor(id);
+      updateMathPanel();
+      setupQuiz(id);
+    }
 
-      const st = computeGPStats(a, r, n);
-      const sumBarPct = Math.min(100, Math.round((st.sn / Math.max(1, (st.sInf || st.sn) * 1.15)) * 100));
-      const infLine = st.conv
-        ? `<div>$S_\infty = \\frac{${a.toFixed(1)}}{1 - ${r.toFixed(1)}} = <strong>${st.sInf.toFixed(2)}</strong>$ ($|r| &lt; 1$)</div>`
-        : `<div>$S_\infty$ does not converge ($|r| \\ge 1$)</div>`;
+    function stepSimulation() {
+      const id = state.currentId;
+      if (id === '1.1') {
+        state.beltOffset += 1;
+      } else if (id === '1.2') {
+        state.dominoStep = state.dominoStep < state.n ? state.dominoStep + 1 : 1;
+      } else if (id === '1.3') {
+        state.n = state.n < 7 ? state.n + 1 : 2;
+        buildControlsFor(id);
+      } else if (id === '2.1') {
+        state.walkerProgress = state.walkerProgress < state.n - 1 ? state.walkerProgress + 1 : 0;
+      } else if (id === '2.2') {
+        const maxJ = Math.max(0, state.n - 1);
+        state.frogJump = state.frogJump < maxJ ? state.frogJump + 1 : 0;
+      } else if (id === '2.3') {
+        if (state.gaussRotated < 1) state.gaussRotated = Math.min(1, state.gaussRotated + 0.25);
+        else state.gaussHalf = Math.min(1, state.gaussHalf + 0.25);
+      } else if (id === '2.4') {
+        state.sandboxTarget = state.sandboxTarget < 10 ? state.sandboxTarget + 1 : 1;
+      } else if (id === '3.1') {
+        state.n = state.n < 5 ? state.n + 1 : 1;
+        buildControlsFor(id);
+      } else if (id === '3.2') {
+        state.cellGen = state.cellGen < 6 ? state.cellGen + 1 : 1;
+      } else if (id === '3.3') {
+        state.gpTermsAdded = state.gpTermsAdded < 8 ? state.gpTermsAdded + 1 : 1;
+      } else if (id === '4.1') {
+        state.fulcrumX = (state.seesawA + state.seesawB) / 2;
+      } else if (id === '4.2') {
+        state.morphT = state.morphT < 1 ? Math.min(1, state.morphT + 0.25) : 0;
+      } else if (id === '4.3') {
+        state.semiA = (state.semiA % 8) + 1;
+      } else if (id === '5.1') {
+        state.twinSlide = state.twinSlide < 1 ? Math.min(1, state.twinSlide + 0.25) : 0;
+      } else if (id === '5.2') {
+        state.pyrAssemble = state.pyrAssemble < 1 ? Math.min(1, state.pyrAssemble + 0.25) : 0;
+      } else if (id === '5.3') {
+        state.cubeUnfold = state.cubeUnfold < 1 ? Math.min(1, state.cubeUnfold + 0.25) : 0;
+      } else if (id === '5.4') {
+        state.fibLen = state.fibLen < 7 ? state.fibLen + 1 : 1;
+      } else if (id === '5.5' && state.hanoiTab === 'fractal') {
+        state.fractalDepth = (state.fractalDepth + 1) % 7;
+      }
+      updateMathPanel();
+    }
 
-      gpNotes.innerHTML = `
-        <div class="gp-note-box sum-box">
-          <div><strong>Finite Sum ($S_{${n}}$):</strong> <strong>${st.sn.toFixed(2)}</strong></div>
-          <div style="font-size:0.8rem;color:var(--muted);">$${st.snFormula}$</div>
-          <div style="margin-top:6px;height:7px;background:#E2DCD2;border-radius:999px;overflow:hidden;">
-            <div style="width:${sumBarPct}%;height:100%;background:#0E8A5F;transition:width 0.25s ease;"></div>
-          </div>
-          <div style="margin-top:6px;font-size:0.82rem;">${infLine}</div>
-        </div>
-        <div class="gp-note-box gm-box">
-          <div><strong>Geometric Mean ($t_2 = \\sqrt{t_1 t_3}$):</strong></div>
-          <div style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">
-            t₁=${st.t1.toFixed(2)}, t₂=${st.t2.toFixed(2)}, t₃=${st.t3.toFixed(2)}
-          </div>
-          <div style="margin-top:4px;font-size:0.83rem;">
-            $\\sqrt{t_1 t_3} = \\sqrt{${(st.t1 * st.t3).toFixed(2)}} = <strong>${st.gm.toFixed(2)}</strong>$ ($t_2^2 = ${(st.t2 * st.t2).toFixed(2)}$)
-          </div>
-        </div>
-      `;
+    function resetCurrent() {
+      state.playing = false;
+      $('playBtn').textContent = '▶ Play';
+      state.beltOffset = 0;
+      state.filledSlot = false;
+      state.walkerProgress = 0;
+      state.frogJump = 0;
+      state.gaussRotated = 0;
+      state.gaussHalf = 0;
+      state.morphT = 0;
+      state.twinSlide = 0;
+      state.pyrAssemble = 0;
+      state.cubeUnfold = 0;
+      state.gpTermsAdded = 3;
+      state.fractalZoom = 1;
+      state.fractalPanX = 0;
+      state.fractalPanY = 0;
+      resetHanoi();
+      buildControlsFor(state.currentId);
+      updateMathPanel();
+    }
 
-      roL1_3.innerHTML = `Terms: ${st.terms.map((v, i) => `a<sub>${i + 1}</sub>=${Number(v.toFixed(2))}`).join(', ')}<br>Finite sum <strong>S<sub>${n}</sub> = ${st.sn.toFixed(2)}</strong>${st.conv ? ` · Limit <strong>S<sub>∞</sub> = ${st.sInf.toFixed(2)}</strong>` : ''}.`;
-      renderMathIn(gpNotes);
-      renderMathIn(roL1_3);
-      return { terms: st.terms, baseVal: a, ratio: r, gm: st.gm };
-    });
-    [slL1_3A, slL1_3R, slL1_3N].forEach(el => el.addEventListener('input', () => { markChecked('l1-3'); rebuild13(); }));
-    addTry('tryL1_3', 'l1-3', [
-      { q: 'Sum of first $3$ terms of GP with $a = 2, r = 3$?', a: 26, why: '$2(3^3 - 1)/(3 - 1) = 26$.' },
-      { q: 'If $t_1 = 4$ and $t_3 = 9$ in a positive GP, what is $t_2$?', a: 6, why: '$t_2 = \\sqrt{4 \\times 9} = 6$.' }
-    ]);
-
-    /* 2D L1.4: Fractals & Three-Peg Disc Shift */
-    const cL1_4 = document.getElementById('cL1_4');
-    const selL1_4 = document.getElementById('selL1_4');
-    const slL1_4N = document.getElementById('slL1_4N');
-    const roL1_4 = document.getElementById('roL1_4');
-
-    function drawSierpinski(ctx, ax, ay, bx, by, cx, cy, depth) {
+    function drawSierpinskiCanvas(ax, ay, bx, by, cx, cy, depth, col) {
       if (depth === 0) {
+        ctx.fillStyle = col;
         ctx.beginPath();
         ctx.moveTo(ax, ay);
         ctx.lineTo(bx, by);
@@ -1496,470 +956,576 @@
       const abx = (ax + bx) / 2, aby = (ay + by) / 2;
       const bcx = (bx + cx) / 2, bcy = (by + cy) / 2;
       const cax = (cx + ax) / 2, cay = (cy + ay) / 2;
-      drawSierpinski(ctx, ax, ay, abx, aby, cax, cay, depth - 1);
-      drawSierpinski(ctx, abx, aby, bx, by, bcx, bcy, depth - 1);
-      drawSierpinski(ctx, cax, cay, bcx, bcy, cx, cy, depth - 1);
+      drawSierpinskiCanvas(ax, ay, abx, aby, cax, cay, depth - 1, col);
+      drawSierpinskiCanvas(abx, aby, bx, by, bcx, bcy, depth - 1, col);
+      drawSierpinskiCanvas(cax, cay, bcx, bcy, cx, cy, depth - 1, col);
     }
 
-    frameDrawers.push(phase => {
-      if (!cL1_4.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL1_4, 290);
-      const mode = selL1_4.value;
-      const n = Number(slL1_4N.value);
-      document.getElementById('vL1_4N').textContent = n;
-      ctx.clearRect(0, 0, w, h);
+    function kochPoints(ax, ay, bx, by, depth) {
+      if (depth === 0) return [[ax, ay], [bx, by]];
+      const dx = (bx - ax) / 3, dy = (by - ay) / 3;
+      const p1 = [ax, ay];
+      const p2 = [ax + dx, ay + dy];
+      const p4 = [ax + 2 * dx, ay + 2 * dy];
+      const ang = -Math.PI / 3;
+      const p3 = [
+        p2[0] + dx * Math.cos(ang) - dy * Math.sin(ang),
+        p2[1] + dx * Math.sin(ang) + dy * Math.cos(ang)
+      ];
+      return [
+        ...kochPoints(p1[0], p1[1], p2[0], p2[1], depth - 1).slice(0, -1),
+        ...kochPoints(p2[0], p2[1], p3[0], p3[1], depth - 1).slice(0, -1),
+        ...kochPoints(p3[0], p3[1], p4[0], p4[1], depth - 1).slice(0, -1),
+        ...kochPoints(p4[0], p4[1], bx, by, depth - 1)
+      ];
+    }
 
-      if (mode === 'hanoi') {
-        const pegX = [w * 0.22, w * 0.5, w * 0.78];
-        const baseY = h - 38;
-        ctx.strokeStyle = PAL.muted;
+    function renderFrame(dt) {
+      if (state.playing) {
+        state.animT += dt;
+        if (state.currentId === '1.1') {
+          state.beltOffset += dt * (state.seqMode === 'infinite' ? 2.4 : 0.9);
+        } else if (state.currentId === '1.2' && state.animT % 0.65 < dt) {
+          if (state.dominoStep < state.n) state.dominoStep++;
+          else state.playing = false;
+        } else if (state.currentId === '2.1') {
+          state.walkerProgress = (state.walkerProgress + dt * 1.1) % Math.max(1, state.n - 1);
+        } else if (state.currentId === '2.2' && state.animT % 0.7 < dt) {
+          const maxJ = Math.max(1, state.n - 1);
+          state.frogJump = (state.frogJump + 1) % (maxJ + 1);
+        } else if (state.currentId === '2.3') {
+          if (state.gaussRotated < 1) state.gaussRotated = Math.min(1, state.gaussRotated + dt * 0.7);
+          else state.gaussHalf = Math.min(1, state.gaussHalf + dt * 0.7);
+        } else if (state.currentId === '4.2') {
+          state.morphT = (0.5 + 0.5 * Math.sin(state.animT * 1.8));
+        } else if (state.currentId === '5.1') {
+          state.twinSlide = (0.5 + 0.5 * Math.sin(state.animT * 1.6));
+        } else if (state.currentId === '5.2') {
+          state.pyrAssemble = (0.5 + 0.5 * Math.sin(state.animT * 1.6));
+        } else if (state.currentId === '5.3') {
+          state.cubeUnfold = (0.5 + 0.5 * Math.sin(state.animT * 1.6));
+        }
+      }
+
+      const w = canvas.width, h = canvas.height;
+      const cA = cssVar('--c-a');
+      const cDR = cssVar('--c-dr');
+      const cNTH = cssVar('--c-nth');
+      const cInk = cssVar('--ink');
+      const cMuted = cssVar('--muted');
+      const cSurf = cssVar('--surface');
+      const cBorder = cssVar('--border');
+
+      ctx.clearRect(0, 0, w, h);
+      const id = state.currentId;
+      const a = state.a, d = state.d, r = state.r, n = state.n;
+
+      if (id === '1.1') {
+        const isInf = state.seqMode === 'infinite';
+        const beltY = 165;
+        ctx.fillStyle = cBorder;
+        ctx.fillRect(40, beltY + 34, w - 80, 8);
+
+        const maxSlots = isInf ? 9 : 8;
+        const tileW = 84;
+        for (let i = 0; i < maxSlots; i++) {
+          const idx = i + 1;
+          const val = a + (idx - 1) * d;
+          const x = 60 + i * (tileW + 12) - (isInf ? (state.beltOffset % (tileW + 12)) : 0);
+          if (x > w - 110 && isInf) continue;
+
+          const isMissing = state.mysteryMode && !state.filledSlot && idx === state.missingSlot;
+          ctx.fillStyle = isMissing ? 'transparent' : (idx === 1 ? cA : (idx === maxSlots && !isInf ? cNTH : cSurf));
+          ctx.strokeStyle = isMissing ? cDR : cBorder;
+          ctx.lineWidth = isMissing ? 2.5 : 1.5;
+          if (isMissing) ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.roundRect(x, beltY - 30, tileW, 60, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = isMissing ? cDR : (idx === 1 || (idx === maxSlots && !isInf) ? '#fff' : cInk);
+          ctx.font = '700 18px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(isMissing ? '?' : String(val), x + tileW / 2, beltY + 6);
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.fillStyle = isMissing ? cDR : cMuted;
+          ctx.fillText(`n=${idx}`, x + tileW / 2, beltY - 38);
+        }
+
+        if (!isInf) {
+          const bx = 60 + 8 * (tileW + 12) - 4;
+          ctx.fillStyle = cDR;
+          ctx.fillRect(bx, beltY - 54, 6, 98);
+          ctx.font = '700 12px Inter, sans-serif';
+          ctx.fillText('BARRIER n=8', bx + 3, beltY - 62);
+        } else {
+          ctx.fillStyle = cDR;
+          ctx.font = '700 22px "JetBrains Mono", monospace';
+          ctx.fillText('… ∞', w - 65, beltY + 8);
+        }
+      } else if (id === '1.2') {
+        // Recursive domino chain vs Explicit teleporter
+        const halfW = w / 2 - 20;
+        ctx.strokeStyle = cBorder;
+        ctx.strokeRect(12, 14, halfW, h - 28);
+        ctx.strokeRect(w / 2 + 8, 14, halfW, h - 28);
+
+        ctx.fillStyle = cInk;
+        ctx.font = '700 14px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Recursive Chain (aₙ = aₙ₋₁ + d)', 26, 38);
+        ctx.fillText(`Explicit Formula (aₙ = 3n + 2) → n = ${n}`, w / 2 + 22, 38);
+
+        for (let k = 1; k <= n; k++) {
+          const active = k <= state.dominoStep;
+          const x = 32 + (k - 1) * ((halfW - 40) / Math.max(1, n - 1));
+          const y = 240;
+          ctx.save();
+          ctx.translate(x, y);
+          if (active) ctx.rotate(0.28);
+          ctx.fillStyle = k === 1 ? cA : (k === n ? cNTH : cDR);
+          ctx.fillRect(-10, -70, 20, 70);
+          ctx.restore();
+          ctx.fillStyle = cInk;
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(a + (k - 1) * d), x, 265);
+        }
+
+        // Explicit direct beam
+        const srcX = w / 2 + 70, srcY = 160;
+        const dstX = w - 90, dstY = 160;
+        ctx.strokeStyle = cNTH;
         ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.moveTo(w * 0.1, baseY);
-        ctx.lineTo(w * 0.9, baseY);
+        ctx.moveTo(srcX, srcY);
+        ctx.lineTo(dstX, dstY);
+        ctx.stroke();
+        ctx.fillStyle = cNTH;
+        ctx.beginPath();
+        ctx.roundRect(dstX - 45, dstY - 34, 96, 68, 12);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(3 * n + 2), dstX + 3, dstY + 8);
+      } else if (id === '1.3') {
+        const padL = 55, padB = 45, padT = 30;
+        const plotW = w - padL - 30, plotH = h - padT - padB;
+        const apVals = Array.from({ length: n }, (_, i) => a + i * d);
+        const gpVals = Array.from({ length: n }, (_, i) => a * Math.pow(r, i));
+        const maxY = Math.max(10, ...apVals, ...gpVals);
+
+        ctx.strokeStyle = cBorder;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT);
+        ctx.lineTo(padL, h - padB);
+        ctx.lineTo(w - 20, h - padB);
         ctx.stroke();
 
-        pegX.forEach((px, idx) => {
+        const stepX = plotW / n;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const cx = padL + (i + 0.5) * stepX;
+          const hAP = (apVals[i] / maxY) * plotH;
+          const hGP = (gpVals[i] / maxY) * plotH;
+          ctx.fillStyle = cA;
+          ctx.fillRect(cx - 22, h - padB - hAP, 18, hAP);
+          ctx.fillStyle = cDR;
+          ctx.fillRect(cx + 2, h - padB - hGP, 18, hGP);
+
+          const py = h - padB - hGP;
+          if (i === 0) ctx.moveTo(cx + 11, py);
+          else ctx.lineTo(cx + 11, py);
+        }
+        ctx.strokeStyle = cNTH;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      } else if (id === '2.1') {
+        const baseY = h - 55;
+        let curY = baseY - 24 - a * 10;
+        const stepW = Math.min(95, (w - 140) / n);
+        for (let i = 0; i < n; i++) {
+          const sx = 65 + i * stepW;
+          const termVal = a + i * d;
+          const nextY = baseY - 24 - termVal * 10;
+          ctx.fillStyle = i === 0 ? cA : (i === n - 1 ? cNTH : cDR);
+          ctx.fillRect(sx, nextY, stepW - 6, baseY - nextY);
+          ctx.fillStyle = cInk;
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(termVal), sx + (stepW - 6) / 2, nextY - 8);
+          if (i > 0) {
+            ctx.fillStyle = cDR;
+            ctx.fillText(`${d >= 0 ? '+' : ''}${d}`, sx - 3, (curY + nextY) / 2);
+          }
+          curY = nextY;
+        }
+      } else if (id === '2.2') {
+        const lineY = 200;
+        ctx.strokeStyle = cInk;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(50, lineY);
+        ctx.lineTo(w - 50, lineY);
+        ctx.stroke();
+
+        const jumps = Math.max(1, n - 1);
+        const span = (w - 120) / jumps;
+        for (let k = 0; k <= jumps; k++) {
+          const px = 60 + k * span;
+          const val = a + k * d;
+          ctx.fillStyle = k === 0 ? cA : (k === n - 1 ? cNTH : cInk);
           ctx.beginPath();
-          ctx.moveTo(px, baseY);
-          ctx.lineTo(px, 62);
-          ctx.stroke();
-          ctx.fillStyle = PAL.muted;
+          ctx.arc(px, lineY, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(val), px, lineY + 22);
+
+          if (k < state.frogJump) {
+            ctx.strokeStyle = cDR;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(px + span / 2, lineY, span / 2, Math.PI, 0);
+            ctx.stroke();
+          }
+        }
+      } else if (id === '2.3') {
+        const colW = 34, gap = 8, baseY = h - 45;
+        const startX = 70;
+        for (let i = 0; i < n; i++) {
+          const val = a + i * d;
+          const bh = val * 18;
+          ctx.fillStyle = cA;
+          ctx.fillRect(startX + i * (colW + gap), baseY - bh, colW, bh);
+        }
+        if (state.gaussRotated > 0) {
+          ctx.save();
+          ctx.globalAlpha = state.gaussRotated;
+          const topRef = baseY - (a + (n - 1) * d) * 18 - 10;
+          for (let i = 0; i < n; i++) {
+            const revVal = a + (n - 1 - i) * d;
+            const bh = revVal * 18;
+            ctx.fillStyle = cDR;
+            ctx.fillRect(startX + i * (colW + gap), topRef + (1 - state.gaussRotated) * 60, colW, bh);
+          }
+          ctx.restore();
+        }
+        if (state.gaussHalf > 0) {
+          ctx.fillStyle = cNTH;
+          ctx.fillRect(startX + n * (colW + gap) + 30, baseY - 120, 180 * state.gaussHalf, 120);
+          ctx.fillStyle = '#fff';
+          ctx.font = '700 13px Inter, sans-serif';
+          ctx.fillText('Sₙ = (n/2)(a + l)', startX + n * (colW + gap) + 38, baseY - 56);
+        }
+      } else if (id === '2.4') {
+        const baseY = h - 45;
+        const barW = Math.min(64, (w - 120) / 10);
+        for (let i = 1; i <= 10; i++) {
+          const val = Math.max(2, a + (i - 1) * d);
+          const bh = val * 4;
+          const isT = i === state.sandboxTarget;
+          ctx.fillStyle = isT ? cNTH : cA;
+          ctx.fillRect(60 + (i - 1) * (barW + 8), baseY - bh, barW, bh);
+          ctx.fillStyle = cInk;
           ctx.font = '700 11px "JetBrains Mono", monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(['Peg A', 'Peg B', 'Peg C'][idx], px, baseY + 18);
-        });
-
-        const totalMoves = Math.pow(2, n) - 1;
-        const discColors = [PAL.coral, PAL.cobalt, PAL.emerald, PAL.amber, PAL.crimson, '#475569'];
-        const discH = 18;
-        const topHover = Math.sin(phase * 2.5) * 6;
-
-        for (let i = 0; i < n; i++) {
-          const discSize = n - i;
-          const dw = 34 + discSize * 18;
-          const isTop = i === n - 1;
-          const dx = isTop ? pegX[0] + (pegX[2] - pegX[0]) * (0.5 + 0.5 * Math.sin(phase * 1.1)) : pegX[0];
-          const dy = baseY - (i + 1) * (discH + 3) + (isTop ? -14 + topHover : 0);
-          ctx.fillStyle = discColors[i % discColors.length];
-          ctx.beginPath();
-          ctx.roundRect(dx - dw / 2, dy, dw, discH, 6);
-          ctx.fill();
+          ctx.fillText(String(val), 60 + (i - 1) * (barW + 8) + barW / 2, baseY - bh - 6);
+          ctx.fillStyle = cMuted;
+          ctx.fillText(`n=${i}`, 60 + (i - 1) * (barW + 8) + barW / 2, baseY + 16);
         }
-        roL1_4.innerHTML = `With <strong>${n} discs</strong>, minimum moves $M_{${n}} = 2^{${n}} - 1 = <strong>${totalMoves}</strong>$.`;
-      } else {
-        const depth = Math.min(5, n - 1);
-        const side = Math.min(w * 0.72, h * 0.86);
-        const cx = w / 2, topY = 24;
-        const triH = side * Math.sqrt(3) / 2;
-        ctx.fillStyle = PAL.cobalt;
-        drawSierpinski(ctx, cx, topY, cx - side / 2, topY + triH, cx + side / 2, topY + triH, depth);
-        const triCount = Math.pow(3, n - 1);
-        roL1_4.innerHTML = `Stage <strong>k = ${n}</strong> has $3^{${n - 1}} = <strong>${triCount}</strong>$ shaded triangles (ratio $r = 3$).`;
-      }
-      renderMathIn(roL1_4);
-    });
-    [selL1_4, slL1_4N].forEach(el => el.addEventListener('input', () => markChecked('l1-4')));
-    addTry('tryL1_4', 'l1-4', [
-      { q: 'Minimum moves to shift $n = 5$ discs across three pegs?', a: 31, why: '$2^5 - 1 = 31$.' },
-      { q: 'Shaded triangles at stage $k = 4$ of the fractal?', a: 27, why: '$3^{4-1} = 3^3 = 27$.' }
-    ]);
-
-    /* 2D L2.1 */
-    const cL2_1 = document.getElementById('cL2_1');
-    const slL2_1A = document.getElementById('slL2_1A');
-    const slL2_1D = document.getElementById('slL2_1D');
-    const inpL2_1X = document.getElementById('inpL2_1X');
-    const roL2_1 = document.getElementById('roL2_1');
-
-    frameDrawers.push(phase => {
-      if (!cL2_1.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL2_1, 290);
-      const a = Number(slL2_1A.value), d = Number(slL2_1D.value), X = Number(inpL2_1X.value);
-      document.getElementById('vL2_1A').textContent = a;
-      document.getElementById('vL2_1D').textContent = d;
-      ctx.clearRect(0, 0, w, h);
-
-      const terms = Array.from({ length: 10 }, (_, i) => a + i * d);
-      const minV = Math.min(-10, ...terms, X), maxV = Math.max(20, ...terms, X);
-      const pad = 34, y = 145;
-      const toX = v => pad + ((v - minV) / Math.max(1, maxV - minV)) * (w - pad * 2);
-
-      ctx.strokeStyle = PAL.muted; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
-
-      terms.forEach((v, idx) => {
-        const px = toX(v);
-        ctx.beginPath(); ctx.arc(px, y, idx === 0 ? 7 : 5, 0, Math.PI * 2);
-        ctx.fillStyle = idx === 0 ? PAL.amber : PAL.cobalt; ctx.fill();
-        ctx.fillStyle = PAL.ink; ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-        ctx.fillText(String(v), px, y + (idx % 2 === 0 ? 18 : -12));
-      });
-
-      const nPos = d !== 0 ? (X - a) / d + 1 : (X === a ? 1 : NaN);
-      const isMember = Number.isInteger(nPos) && nPos >= 1;
-      if (Number.isFinite(X)) {
-        const tx = toX(X);
-        ctx.beginPath(); ctx.arc(tx, y, 8 + Math.sin(phase * 3) * 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = isMember ? PAL.emerald : PAL.crimson; ctx.fill();
-      }
-      const l = terms[terms.length - 1];
-      roL2_1.innerHTML = `Sequence: ${terms.slice(0, 4).join(', ')}, … · $X=${X}$: ${isMember ? `<strong>$n = \\frac{${X}-${a}}{${d}}+1 = ${nPos}$</strong>` : 'Not in AP'}. 3rd from end ($l=${l}$): $l - (3-1)d = <strong>${l - 2 * d}</strong>$.`;
-      renderMathIn(roL2_1);
-    });
-    [slL2_1A, slL2_1D, inpL2_1X].forEach(el => el.addEventListener('input', () => markChecked('l2-1')));
-    addTry('tryL2_1', 'l2-1', [
-      { q: 'In AP $5, 11, 17, \\dots, 53$, find number of terms $n = \\frac{l-a}{d}+1$.', a: 9, why: '$(53 - 5)/6 + 1 = 9$.' },
-      { q: 'Find $4^{\\text{th}}$ term from the end of $5, 11, 17, \\dots, 53$.', a: 35, why: '$53 - (4 - 1)\\times 6 = 35$.' }
-    ]);
-
-    /* 2D L2.2 */
-    const cL2_2 = document.getElementById('cL2_2');
-    const slL2_2A = document.getElementById('slL2_2A');
-    const slL2_2D = document.getElementById('slL2_2D');
-    const slL2_2N = document.getElementById('slL2_2N');
-    const roL2_2 = document.getElementById('roL2_2');
-
-    frameDrawers.push(phase => {
-      if (!cL2_2.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL2_2, 290);
-      const a = Number(slL2_2A.value), d = Number(slL2_2D.value), n = Number(slL2_2N.value);
-      document.getElementById('vL2_2A').textContent = a;
-      document.getElementById('vL2_2D').textContent = d;
-      document.getElementById('vL2_2N').textContent = n;
-      ctx.clearRect(0, 0, w, h);
-
-      const l = a + (n - 1) * d, tot = a + l;
-      const padL = 32, padR = 20, padT = 26, padB = 30;
-      const rw = w - padL - padR, rh = h - padT - padB, colW = rw / n;
-      const wave = 0.9 + 0.1 * Math.sin(phase * 2);
-
-      for (let i = 0; i < n; i++) {
-        const f = a + i * d, rev = l - i * d;
-        const fh = (f / tot) * rh * wave, vh = (rev / tot) * rh * wave;
-        const x = padL + i * colW + 3, bw = colW - 6;
-        ctx.fillStyle = PAL.coral; ctx.fillRect(x, padT + rh - fh, bw, fh);
-        ctx.fillStyle = PAL.cobalt; ctx.fillRect(x, padT, bw, vh);
-        ctx.fillStyle = PAL.ink; ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-        ctx.fillText(`${f}+${rev}=${tot}`, x + bw / 2, padT + rh + 14);
-      }
-      const sn = (n * tot) / 2;
-      const snPrev = ((n - 1) * (2 * a + (n - 2) * d)) / 2;
-      roL2_2.innerHTML = `$S_{${n}} = \\frac{${n}}{2}(${a} + ${l}) = <strong>${sn}</strong>$ · Check $a_{${n}} = S_{${n}} - S_{${n - 1}} = ${sn} - ${snPrev} = <strong>${sn - snPrev}</strong>$.`;
-      renderMathIn(roL2_2);
-    });
-    [slL2_2A, slL2_2D, slL2_2N].forEach(el => el.addEventListener('input', () => markChecked('l2-2')));
-    addTry('tryL2_2', 'l2-2', [
-      { q: 'Find $S_{10}$ for AP $2, 5, 8, \\dots$', a: 155, why: '$\\frac{10}{2}[4 + 27] = 155$.' },
-      { q: 'If $S_n = 3n^2 + n$, find $a_3 = S_3 - S_2$.', a: 16, why: '$S_3 = 30,\\; S_2 = 14 \\implies a_3 = 16$.' }
-    ]);
-
-    /* 2D L2.3 */
-    const cL2_3 = document.getElementById('cL2_3');
-    const selL2_3 = document.getElementById('selL2_3');
-    const slL2_3N = document.getElementById('slL2_3N');
-    const roL2_3 = document.getElementById('roL2_3');
-
-    frameDrawers.push(phase => {
-      if (!cL2_3.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL2_3, 290);
-      const mode = selL2_3.value, n = Number(slL2_3N.value);
-      document.getElementById('vL2_3N').textContent = n;
-      ctx.clearRect(0, 0, w, h);
-
-      if (mode === 'mid') {
-        const a = 4, c = 4 + 2 * n, b = (a + c) / 2;
-        const pad = 40, y = 145;
-        const toX = v => pad + ((v - 0) / 30) * (w - pad * 2);
-        ctx.strokeStyle = PAL.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
-        [[a, `a=${a}`, PAL.coral], [b, `b=${b}`, PAL.cobalt], [c, `c=${c}`, PAL.emerald]].forEach(([v, lbl, col]) => {
-          const px = toX(v);
-          ctx.beginPath(); ctx.arc(px, y + Math.sin(phase * 2) * 2, 8, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
-          ctx.fillStyle = PAL.ink; ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(lbl, px, y + 24);
-        });
-        roL2_3.innerHTML = `Midpoint $b = \\frac{${a} + ${c}}{2} = <strong>${b}</strong>$.`;
-      } else {
-        const cfg = mode === 'seats'
-          ? { a: 18, d: 3, unit: 'seats', col: PAL.cobalt }
-          : (mode === 'logs'
-            ? { a: 12, d: -1, unit: 'logs', col: PAL.amber }
-            : { a: 500, d: 150, unit: '₹', col: PAL.emerald });
-        const maxV = Math.max(...Array.from({ length: n }, (_, i) => cfg.a + i * cfg.d));
-        const padL = 32, padR = 20, padT = 26, padB = 28, slot = (w - padL - padR) / n;
-        for (let i = 0; i < n; i++) {
-          const val = cfg.a + i * cfg.d, bh = (val / maxV) * (h - padT - padB) * (0.9 + 0.1 * Math.sin(phase * 2 + i * 0.5));
-          ctx.fillStyle = cfg.col;
-          ctx.fillRect(padL + i * slot + 4, h - padB - bh, slot - 8, bh);
+      } else if (id === '3.1') {
+        const cy = h / 2;
+        for (let k = 0; k < n; k++) {
+          const areaVal = a * Math.pow(r, k);
+          const side = Math.min(95, Math.max(14, Math.sqrt(Math.abs(areaVal)) * 24));
+          const flip = areaVal < 0 ? -1 : 1;
+          const cx = 110 + k * 145;
+          ctx.fillStyle = k === 0 ? cA : (areaVal < 0 ? cDR : cNTH);
+          ctx.fillRect(cx - side / 2, cy - (flip > 0 ? side : 0), side, side);
+          ctx.fillStyle = cInk;
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${areaVal.toFixed(1)}`, cx, cy + 22);
         }
-        const tn = cfg.a + (n - 1) * cfg.d, sn = (n / 2) * (2 * cfg.a + (n - 1) * cfg.d);
-        roL2_3.innerHTML = `Step ${n}: <strong>${tn} ${cfg.unit}</strong> · Total across ${n} steps: <strong>${sn} ${cfg.unit}</strong>.`;
-      }
-      renderMathIn(roL2_3);
-    });
-    [selL2_3, slL2_3N].forEach(el => el.addEventListener('input', () => markChecked('l2-3')));
-    addTry('tryL2_3', 'l2-3', [
-      { q: 'If $6, b, 22$ form an AP, find $b$.', a: 14, why: '$(6 + 22)/2 = 14$.' }
-    ]);
-
-    /* 2D L3.1 */
-    const cL3_1 = document.getElementById('cL3_1');
-    const selL3_1 = document.getElementById('selL3_1');
-    const slL3_1A = document.getElementById('slL3_1A');
-    const slL3_1B = document.getElementById('slL3_1B');
-    const slL3_1N = document.getElementById('slL3_1N');
-    const roL3_1 = document.getElementById('roL3_1');
-
-    frameDrawers.push(phase => {
-      if (!cL3_1.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL3_1, 290);
-      const mode = selL3_1.value, a = Number(slL3_1A.value), bOrR = Number(slL3_1B.value), n = Number(slL3_1N.value);
-      document.getElementById('vL3_1A').textContent = a;
-      document.getElementById('vL3_1B').textContent = bOrR;
-      document.getElementById('vL3_1N').textContent = n;
-      ctx.clearRect(0, 0, w, h);
-
-      let vals = [], summary = '';
-      if (mode === 'gp') {
-        vals = Array.from({ length: n }, (_, i) => a * Math.pow(bOrR, i));
-        const s = bOrR === 1 ? n * a : (a * (Math.pow(bOrR, n) - 1)) / (bOrR - 1);
-        summary = `$S_{${n}} = <strong>${Number(s.toFixed(2))}</strong>$`;
-      } else if (mode === 'sigma') {
-        vals = Array.from({ length: n }, (_, i) => 2 * (i + 1) + 1);
-        summary = `$\\sum_{k=1}^{${n}} (2k+1) = <strong>${vals.reduce((x, y) => x + y, 0)}</strong>$`;
-      } else {
-        const b = Math.max(a + 4, bOrR * 6), d = (b - a) / (n + 1);
-        vals = Array.from({ length: n }, (_, i) => a + (i + 1) * d);
-        summary = `Gap $d = ${d.toFixed(2)}$ · Means: ${vals.map(v => v.toFixed(1)).join(', ')}`;
-      }
-
-      const maxV = Math.max(1, ...vals.map(v => Math.abs(v)));
-      const padL = 32, padR = 20, padT = 28, padB = 30, slot = (w - padL - padR) / n;
-      vals.forEach((v, i) => {
-        const bh = (Math.abs(v) / maxV) * (h - padT - padB) * (0.9 + 0.1 * Math.sin(phase * 2 + i));
-        const x = padL + i * slot + 4, bw = slot - 8;
-        ctx.fillStyle = mode === 'gp' ? PAL.cobalt : (mode === 'sigma' ? PAL.emerald : PAL.coral);
-        ctx.fillRect(x, h - padB - bh, bw, bh);
-        ctx.fillStyle = PAL.ink; ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-        ctx.fillText(String(Number(v.toFixed(1))), x + bw / 2, h - padB - bh - 5);
-      });
-      roL3_1.innerHTML = summary;
-      renderMathIn(roL3_1);
-    });
-    [selL3_1, slL3_1A, slL3_1B, slL3_1N].forEach(el => el.addEventListener('input', () => markChecked('l3-1')));
-    addTry('tryL3_1', 'l3-1', [
-      { q: 'Sum of first $4$ terms of GP $2, 6, 18, \\dots$?', a: 80, why: '$2(3^4 - 1)/(3 - 1) = 80$.' }
-    ]);
-
-    /* 2D L3.2 */
-    const cL3_2 = document.getElementById('cL3_2');
-    const selL3_2 = document.getElementById('selL3_2');
-    const slL3_2A = document.getElementById('slL3_2A');
-    const slL3_2R = document.getElementById('slL3_2R');
-    const roL3_2 = document.getElementById('roL3_2');
-
-    frameDrawers.push(phase => {
-      if (!cL3_2.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL3_2, 290);
-      const a = Number(slL3_2A.value), rawR = Number(slL3_2R.value);
-      document.getElementById('vL3_2A').textContent = a;
-      document.getElementById('vL3_2R').textContent = rawR.toFixed(1);
-      ctx.clearRect(0, 0, w, h);
-
-      if (selL3_2.value === 'inf') {
-        const r = Math.max(-1.2, Math.min(1.2, rawR));
-        const conv = Math.abs(r) < 1;
-        const partials = []; let cur = 0;
-        for (let k = 1; k <= 7; k++) { cur += a * Math.pow(r, k - 1); partials.push(cur); }
-        const lim = conv ? a / (1 - r) : null;
-        const allY = [...partials, 0, ...(lim !== null ? [lim] : [])];
-        const minY = Math.min(...allY) - 1, maxY = Math.max(...allY) + 1;
-        const padL = 42, padR = 20, padT = 26, padB = 28;
-        const toX = i => padL + (i / 6) * (w - padL - padR);
-        const toY = v => padT + ((maxY - v) / (maxY - minY)) * (h - padT - padB);
-
-        if (conv) {
-          const ly = toY(lim);
-          ctx.setLineDash([5, 4]); ctx.strokeStyle = PAL.amber; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(padL, ly); ctx.lineTo(w - padR, ly); ctx.stroke(); ctx.setLineDash([]);
+      } else if (id === '3.2') {
+        const cols = state.cellGen;
+        const stepX = (w - 120) / cols;
+        for (let g = 0; g < cols; g++) {
+          const count = Math.min(16, Math.pow(Math.max(1, Math.round(r)), g));
+          const x = 70 + g * stepX;
+          for (let b = 0; b < count; b++) {
+            const y = 40 + ((b + 0.5) * (h - 80)) / count;
+            ctx.fillStyle = g === cols - 1 ? cNTH : (g === 0 ? cA : cDR);
+            ctx.beginPath();
+            ctx.arc(x, y, 6, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
+      } else if (id === '3.3') {
+        const boxSize = 230, bx = 70, by = 55;
+        ctx.strokeStyle = cInk;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, boxSize, boxSize);
+        let accX = bx;
+        for (let i = 0; i < state.gpTermsAdded; i++) {
+          const term = a * Math.pow(r, i);
+          const segW = Math.min(boxSize * 1.4, Math.max(6, Math.abs(term) * boxSize));
+          ctx.fillStyle = i === 0 ? cA : (term >= 0 ? cNTH : cDR);
+          ctx.fillRect(accX, by + 10, segW, boxSize - 20);
+          accX += segW;
+        }
+      } else if (id === '4.1') {
+        const yBase = 215;
+        const scale = (w - 160) / 10;
+        const fX = 80 + state.fulcrumX * scale;
+        const aX = 80 + state.seesawA * scale;
+        const bX = 80 + state.seesawB * scale;
+        const am = (state.seesawA + state.seesawB) / 2;
+        const tilt = Math.max(-0.25, Math.min(0.25, (am - state.fulcrumX) * 0.05));
+
+        ctx.save();
+        ctx.translate(fX, yBase - 14);
+        ctx.rotate(tilt);
+        ctx.strokeStyle = cInk;
+        ctx.lineWidth = 5;
         ctx.beginPath();
-        partials.forEach((v, i) => { const x = toX(i), y = toY(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
-        ctx.strokeStyle = conv ? PAL.cobalt : PAL.crimson; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.moveTo(aX - fX, 0);
+        ctx.lineTo(bX - fX, 0);
+        ctx.stroke();
 
-        const dotPos = (phase * 1.2) % 6;
-        const idx0 = Math.floor(dotPos), idx1 = Math.min(6, idx0 + 1), frac = dotPos - idx0;
-        const dx = toX(idx0) + (toX(idx1) - toX(idx0)) * frac;
-        const dy = toY(partials[idx0]) + (toY(partials[idx1]) - toY(partials[idx0])) * frac;
-        ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI * 2); ctx.fillStyle = PAL.emerald; ctx.fill();
+        ctx.fillStyle = cA;
+        ctx.beginPath(); ctx.arc(aX - fX, -12, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = cDR;
+        ctx.beginPath(); ctx.arc(bX - fX, -12, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
 
-        roL3_2.innerHTML = conv
-          ? `Settles ($|r| &lt; 1$): $S_\\infty = \\frac{${a}}{1 - ${r.toFixed(1)}} = <strong>${lim.toFixed(2)}</strong>$.`
-          : `Unbounded ($|r| \\ge 1$): no finite infinite sum.`;
-      } else {
-        const b = Math.max(1, rawR);
-        const am = (a + b) / 2, gm = Math.sqrt(a * b), diam = a + b;
-        const R = Math.min(w * 0.36, h - 70), cx = w / 2, by = h - 38;
-        const sx = cx - R + (a / diam) * (2 * R), gh = (gm / am) * R * (0.92 + 0.08 * Math.sin(phase * 2));
-        ctx.beginPath(); ctx.arc(cx, by, R, Math.PI, 0); ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2; ctx.stroke();
-        ctx.strokeStyle = PAL.coral; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, by); ctx.lineTo(cx, by - R); ctx.stroke();
-        ctx.strokeStyle = PAL.cobalt; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx, by); ctx.lineTo(sx, by - gh); ctx.stroke();
-        roL3_2.innerHTML = `Radius (A.M.) = <strong>${am.toFixed(2)}</strong> $\\ge$ Altitude (G.M.) = <strong>${gm.toFixed(2)}</strong>.`;
-      }
-      renderMathIn(roL3_2);
-    });
-    [selL3_2, slL3_2A, slL3_2R].forEach(el => el.addEventListener('input', () => markChecked('l3-2')));
-    addTry('tryL3_2', 'l3-2', [
-      { q: 'Infinite sum of $6 + 3 + 1.5 + \\dots$?', a: 12, why: '$6 / (1 - 0.5) = 12$.' }
-    ]);
+        ctx.fillStyle = cNTH;
+        ctx.beginPath();
+        ctx.moveTo(fX, yBase - 14);
+        ctx.lineTo(fX - 14, yBase + 14);
+        ctx.lineTo(fX + 14, yBase + 14);
+        ctx.closePath();
+        ctx.fill();
+      } else if (id === '4.2') {
+        const gm = Math.sqrt(Math.max(0.2, a * d));
+        const curW = a + (gm - a) * state.morphT;
+        const curH = d + (gm - d) * state.morphT;
+        const s = 24;
+        ctx.fillStyle = cNTH;
+        ctx.fillRect(w / 2 - (curW * s) / 2, h / 2 - (curH * s) / 2, curW * s, curH * s);
+      } else if (id === '4.3') {
+        const sa = state.semiA, sb = state.semiB;
+        const radVal = (sa + sb) / 2;
+        const chordVal = Math.sqrt(sa * sb);
+        const R = 115;
+        const cx = w / 2, cy = h - 55;
+        ctx.strokeStyle = cInk;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, Math.PI, 0);
+        ctx.lineTo(cx - R, cy);
+        ctx.stroke();
 
-    /* L3.3 Special Series */
-    const selL3_3 = document.getElementById('selL3_3');
-    const slL3_3N = document.getElementById('slL3_3N');
-    const roL3_3 = document.getElementById('roL3_3');
+        const px = cx - R + (sa / (sa + sb)) * (2 * R);
+        const py = cy - Math.sqrt(Math.max(0, R * R - Math.pow(px - cx, 2)));
 
-    function mountPowerBlocks(container, getHeights) {
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xf8f9fc);
-      const camera = new THREE.PerspectiveCamera(44, Math.max(1, container.clientWidth) / 290, 0.1, 100);
-      camera.position.set(0, 5.2, 11);
-      camera.lookAt(0, 1.4, 0);
+        ctx.strokeStyle = cA;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - R); ctx.stroke();
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(Math.max(260, container.clientWidth), 290);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
+        ctx.strokeStyle = cNTH;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
 
-      scene.add(new THREE.AmbientLight(0xffffff, 1.35));
-      const dir = new THREE.DirectionalLight(0xffffff, 1.2);
-      dir.position.set(5, 10, 7);
-      scene.add(dir);
-
-      const grid = new THREE.GridHelper(12, 12, 0xcbd2e1, 0xe4e8f0);
-      grid.position.y = -0.02;
-      scene.add(grid);
-
-      const group = new THREE.Group();
-      scene.add(group);
-
-      function rebuild() {
-        while (group.children.length) group.remove(group.children[0]);
-        const items = getHeights();
-        items.forEach((it, i) => {
-          const hVal = Math.max(0.2, Math.min(5.2, it.h));
-          const geo = new THREE.BoxGeometry(0.68, hVal, 0.68);
-          const mat = new THREE.MeshStandardMaterial({ color: it.color, roughness: 0.32, metalness: 0.1 });
-          const mesh = new THREE.Mesh(geo, mat);
-          mesh.position.set((i - (items.length - 1) / 2) * 1.25, hVal / 2, 0);
-          group.add(mesh);
+        ctx.fillStyle = cInk;
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillText(`AM=${radVal.toFixed(1)}`, cx + 42, cy - R / 2);
+        ctx.fillText(`GM=${chordVal.toFixed(1)}`, px + 36, (cy + py) / 2);
+      } else if (id === '5.1') {
+        const size = 24, ox = 110, oy = 65;
+        for (let rIdx = 0; rIdx < n; rIdx++) {
+          for (let cIdx = 0; cIdx <= rIdx; cIdx++) {
+            ctx.fillStyle = cA;
+            ctx.beginPath(); ctx.arc(ox + cIdx * size, oy + rIdx * size, 7, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        const shiftX = (1 - state.twinSlide) * 140;
+        for (let rIdx = 0; rIdx < n; rIdx++) {
+          for (let cIdx = rIdx + 1; cIdx <= n; cIdx++) {
+            ctx.fillStyle = cDR;
+            ctx.beginPath(); ctx.arc(ox + shiftX + cIdx * size, oy + rIdx * size, 7, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      } else if (id === '5.2') {
+        const baseY = h - 55;
+        const spread = (1 - state.pyrAssemble) * 90;
+        const offsets = [-spread, 0, spread];
+        const cols = [cA, cDR, cNTH];
+        offsets.forEach((dx, idx) => {
+          for (let k = 1; k <= n; k++) {
+            const bh = k * 14;
+            ctx.fillStyle = cols[idx];
+            ctx.fillRect(140 + dx + (k - 1) * 28, baseY - bh, 24, bh);
+          }
         });
+      } else if (id === '5.3') {
+        const sSum = (n * (n + 1)) / 2;
+        const scale = Math.min(22, 220 / Math.max(1, sSum));
+        const ox = 85, oy = 55;
+        ctx.strokeStyle = cInk;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(ox, oy, sSum * scale, sSum * scale);
+        let curOff = 0;
+        for (let k = 1; k <= n; k++) {
+          const tilePx = k * scale;
+          const fly = (1 - state.cubeUnfold) * 70;
+          ctx.fillStyle = k % 2 === 1 ? cA : cDR;
+          ctx.fillRect(ox + curOff * scale + fly, oy + curOff * scale - fly, tilePx, tilePx);
+          curOff += k;
+        }
+      } else if (id === '5.4') {
+        const fibs = [1, 2];
+        while (fibs.length < Math.max(2, state.fibLen)) fibs.push(fibs[fibs.length - 1] + fibs[fibs.length - 2]);
+        if (state.fibTab === 'tiling') {
+          let x = 60, y = 140;
+          for (let i = 0; i < state.fibLen; i++) {
+            const fVal = fibs[i];
+            ctx.fillStyle = i % 2 === 0 ? cA : cDR;
+            ctx.beginPath();
+            ctx.roundRect(x, y, fVal * 26, 44, 8);
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.font = '700 13px "JetBrains Mono", monospace';
+            ctx.fillText(`F=${fVal}`, x + (fVal * 26) / 2, y + 27);
+            x += fVal * 26 + 10;
+          }
+        } else {
+          let x = w / 2 - 40, y = h / 2 - 20;
+          const s = 12;
+          for (let i = 0; i < Math.min(6, state.fibLen); i++) {
+            const side = fibs[i] * s;
+            ctx.strokeStyle = i % 2 === 0 ? cA : cDR;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, side, side);
+            ctx.strokeStyle = cNTH;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(x + side, y + side, side, Math.PI, Math.PI * 1.5);
+            ctx.stroke();
+            x += side;
+          }
+        }
+      } else if (id === '5.5') {
+        if (state.hanoiTab === 'hanoi') {
+          const pegXs = [w * 0.24, w * 0.5, w * 0.76];
+          const baseY = h - 50;
+          ctx.fillStyle = cBorder;
+          ctx.fillRect(80, baseY, w - 160, 8);
+          pegXs.forEach((px, pIdx) => {
+            ctx.fillStyle = cMuted;
+            ctx.fillRect(px - 3, baseY - 160, 6, 160);
+            const stack = state.hanoiPegs[pIdx];
+            stack.forEach((diskSize, dIdx) => {
+              const dw = 36 + diskSize * 22;
+              ctx.fillStyle = diskSize % 2 === 1 ? cA : cDR;
+              ctx.beginPath();
+              ctx.roundRect(px - dw / 2, baseY - (dIdx + 1) * 22, dw, 18, 6);
+              ctx.fill();
+            });
+          });
+        } else {
+          ctx.save();
+          ctx.translate(w / 2 + state.fractalPanX, h / 2 + state.fractalPanY);
+          ctx.scale(state.fractalZoom, state.fractalZoom);
+          if (state.fractalType === 'sierpinski') {
+            drawSierpinskiCanvas(0, -120, -135, 110, 135, 110, Math.min(5, state.fractalDepth), cA);
+          } else {
+            const pts = kochPoints(-140, 55, 140, 55, Math.min(5, state.fractalDepth));
+            ctx.strokeStyle = cNTH;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            pts.forEach(([px, py], idx) => idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py));
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
       }
-      rebuild();
-
-      function tick() {
-        requestAnimationFrame(tick);
-        group.rotation.y += 0.009;
-        renderer.render(scene, camera);
-      }
-      tick();
-
-      window.addEventListener('resize', () => {
-        const w = Math.max(260, container.clientWidth);
-        camera.aspect = w / 290;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, 290);
-      });
-
-      return rebuild;
     }
 
-    const rebuild33 = mountPowerBlocks(document.getElementById('threeL3_3'), () => {
-      const mode = selL3_3.value, n = Number(slL3_3N.value);
-      document.getElementById('vL3_3N').textContent = n;
-      const terms = Array.from({ length: n }, (_, i) => {
-        const k = i + 1;
-        return mode === 'k3' ? k * k * k : (mode === 'k2' ? k * k : k);
-      });
-      const maxT = Math.max(1, ...terms);
-      const total = mode === 'k3'
-        ? Math.pow((n * (n + 1)) / 2, 2)
-        : (mode === 'k2' ? (n * (n + 1) * (2 * n + 1)) / 6 : (n * (n + 1)) / 2);
-      roL3_3.innerHTML = mode === 'k3'
-        ? `$\\sum_{k=1}^{${n}} k^3 = <strong>${total}</strong>$`
-        : (mode === 'k2'
-          ? `$\\sum_{k=1}^{${n}} k^2 = <strong>${total}</strong>$`
-          : `$\\sum_{k=1}^{${n}} k = <strong>${total}</strong>$`);
-      renderMathIn(roL3_3);
-      const pal = [0x2b59ff, 0xe8482a, 0x0e8a5f, 0xc97a00, 0xc92a3e, 0x475569];
-      return terms.map((v, i) => ({ h: (v / maxT) * 4.2, color: pal[i % pal.length] }));
-    });
-    [selL3_3, slL3_3N].forEach(el => el.addEventListener('input', () => { markChecked('l3-3'); rebuild33(); }));
-    addTry('tryL3_3', 'l3-3', [
-      { q: 'Evaluate $1^2 + 2^2 + 3^2 + 4^2$.', a: 30, why: '$\\frac{4 \\times 5 \\times 9}{6} = 30$.' },
-      { q: 'Evaluate $1^3 + 2^3 + 3^3 + 4^3$.', a: 100, why: '$(10)^2 = 100$.' }
-    ]);
-
-    /* Quizzes */
-    const quizBanks = {
-      1: [
-        { q: 'In $4, 7, 12, 19, 28, \\dots$, what is $t_4$?', opts: ['19', '16', '28', '12'], ans: 0 },
-        { q: 'Minimum moves for $n = 4$ discs across three pegs is:', opts: ['15', '16', '8', '31'], ans: 0 }
-      ],
-      2: [
-        { q: 'How many terms are in the AP $7, 11, 15, \\dots, 43$?', opts: ['10', '9', '11', '8'], ans: 0 },
-        { q: 'If $S_n = 2n^2 + 3n$, what is the $4^{\\text{th}}$ term $a_4 = S_4 - S_3$?', opts: ['17', '44', '27', '15'], ans: 0 }
-      ],
-      3: [
-        { q: 'Infinite GP $8 + 4 + 2 + \\dots$ settles to:', opts: ['16', '12', '8', 'No limit'], ans: 0 },
-        { q: 'For three GP terms $a, b, c$, what is $b$?', opts: ['$\\sqrt{ac}$', '$(a+c)/2$', '$ac$', '$c - a$'], ans: 0 }
-      ]
-    };
-
-    function renderQuiz(lvl) {
-      const host = document.getElementById(`qb${lvl}`);
-      host.innerHTML = quizBanks[lvl].map((item, qi) => `
-        <div class="q-item" data-q="${qi}">
-          <div style="font-weight:700;">Q${qi + 1}. ${item.q}</div>
-          <div class="opts">
-            ${item.opts.map((o, oi) => `<button type="button" class="opt" data-oi="${oi}" aria-pressed="false">${o}</button>`).join('')}
-          </div>
-        </div>`).join('');
-      renderMathIn(host);
-
-      host.querySelectorAll('.opt').forEach(btn => {
-        btn.addEventListener('click', () => {
-          btn.parentElement.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-        });
-      });
+    let lastTime = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      renderFrame(dt);
+      requestAnimationFrame(tick);
     }
 
-    function gradeQuiz(lvl) {
-      const host = document.getElementById(`qb${lvl}`);
-      let score = 0;
-      quizBanks[lvl].forEach((item, qi) => {
-        const card = host.querySelector(`.q-item[data-q="${qi}"]`);
-        const picked = card.querySelector('.opt[aria-pressed="true"]');
-        const pickIdx = picked ? Number(picked.dataset.oi) : -1;
-        if (pickIdx === item.ans) score++;
-        card.querySelectorAll('.opt').forEach((b, oi) => {
-          b.classList.remove('right', 'wrong');
-          if (oi === item.ans) b.classList.add('right');
-          else if (oi === pickIdx) b.classList.add('wrong');
-        });
-      });
-      document.getElementById(`sc${lvl}`).textContent = `Score: ${score}/${quizBanks[lvl].length}`;
-    }
+    // UI wiring
+    $('toggleSidebar').addEventListener('click', () => $('appShell').classList.toggle('collapsed'));
+    $('closeSidebarMobile').addEventListener('click', () => $('appShell').classList.toggle('collapsed'));
+    $('themeBtn').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      $('themeBtn').textContent = next === 'dark' ? '☀ Light Mode' : '🌙 Dark Mode';
+    });
+    $('playBtn').addEventListener('click', () => {
+      state.playing = !state.playing;
+      $('playBtn').textContent = state.playing ? '⏸ Pause' : '▶ Play';
+    });
+    $('stepBtn').addEventListener('click', stepSimulation);
+    $('resetBtn').addEventListener('click', resetCurrent);
+    $('quizToggleBtn').addEventListener('click', () => $('quizCard').classList.toggle('open'));
+    $('closeQuizBtn').addEventListener('click', () => $('quizCard').classList.remove('open'));
 
-    [1, 2, 3].forEach(lvl => {
-      renderQuiz(lvl);
-      document.getElementById(`gr${lvl}`).addEventListener('click', () => gradeQuiz(lvl));
-      document.getElementById(`re${lvl}`).addEventListener('click', () => {
-        renderQuiz(lvl);
-        document.getElementById(`sc${lvl}`).textContent = 'Not graded';
-      });
+    canvas.addEventListener('click', e => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      if (state.currentId === '1.1' && state.mysteryMode && !state.filledSlot) {
+        state.filledSlot = true;
+        updateMathPanel();
+      } else if (state.currentId === '5.5' && state.hanoiTab === 'hanoi') {
+        const pegXs = [canvas.width * 0.24, canvas.width * 0.5, canvas.width * 0.76];
+        const clickedPeg = pegXs.findIndex(px => Math.abs(x - px) < 90);
+        if (clickedPeg !== -1) {
+          const fromPeg = state.hanoiPegs.findIndex((st, idx) => idx !== clickedPeg && st.length > 0);
+          if (fromPeg !== -1) {
+            const disk = state.hanoiPegs[fromPeg][state.hanoiPegs[fromPeg].length - 1];
+            const destTop = state.hanoiPegs[clickedPeg][state.hanoiPegs[clickedPeg].length - 1];
+            if (!destTop || disk < destTop) {
+              state.hanoiPegs[clickedPeg].push(state.hanoiPegs[fromPeg].pop());
+              state.hanoiMoves++;
+              updateMathPanel();
+            }
+          }
+        }
+      }
     });
 
-    loopAll();
+    canvas.addEventListener('pointerdown', e => {
+      state.draggingCanvas = true;
+      state.dragStartX = e.clientX;
+      state.dragStartY = e.clientY;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!state.draggingCanvas) return;
+      if (state.currentId === '5.5' && state.hanoiTab === 'fractal') {
+        state.fractalPanX += e.clientX - state.dragStartX;
+        state.fractalPanY += e.clientY - state.dragStartY;
+      }
+      state.dragStartX = e.clientX;
+      state.dragStartY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { state.draggingCanvas = false; });
+
+    resetHanoi();
+    buildSidebar();
+    selectSubmodule('1.1');
+    requestAnimationFrame(tick);
   </script>
 </body>
 </html>
