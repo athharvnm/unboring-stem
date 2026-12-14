@@ -484,7 +484,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif}
       '3.3': { q: 'An infinite GP converges to a/(1 − r) when:', opts: ['|r| < 1', '|r| ≥ 1', 'r = 1'], ans: 0, why: 'Terms shrink toward 0 only when |r| < 1.' },
       '4.1': { q: 'The arithmetic mean A = (a + b)/2 satisfies:', opts: ['A − a = b − A', 'A² = ab', 'A = 2ab/(a+b)'], ans: 0, why: 'A is equidistant from a and b.' },
       '4.2': { q: 'A rectangle of sides a and b morphed into an equal-area square has side:', opts: ['√(ab)', '(a + b)/2', 'ab/2'], ans: 0, why: 'Side s satisfies s² = ab, so s = √(ab).' },
-      '4.3': { q: 'In the semicircle proof on diameter a + b, when does A.M. = G.M.?', opts: ['When a = b', 'When a = 0', 'Never'], ans: 0, why: 'The perpendicular chord equals the radius only at the center where a = b.' },
+      '4.3': { q: 'For two fields with the same length of fence, when does A.M. = G.M.?', opts: ['When a = b', 'When a = 0', 'Never'], ans: 0, why: 'The perpendicular chord equals the radius only at the center where a = b.' },
       '5.1': { q: 'Two inverted triangular grids of size n interlock into:', opts: ['n × (n + 1)', 'n × n', '(n + 1) × (n + 1)'], ans: 0, why: 'Row k has k + (n + 1 − k) = n + 1 dots across n rows.' },
       '5.2': { q: 'The sum of squares ∑k² from k = 1 to n is:', opts: ['n(n+1)(2n+1)/6', '[n(n+1)/2]²', 'n(n+1)/2'], ans: 0, why: '∑k² = n(n+1)(2n+1)/6.' },
       '5.3': { q: 'The sum of cubes ∑k³ from k = 1 to n equals:', opts: ['(∑k)² = [n(n+1)/2]²', 'n(n+1)(2n+1)/6', '2ⁿ − 1'], ans: 0, why: '1³ + 2³ + … + n³ = (1 + 2 + … + n)².' },
@@ -559,7 +559,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif}
       dragStartY: 0
     };
 
-    const DEFAULTS={'1.1':{a:2,d:3},'1.2':{a:5,d:3,n:5,dominoStep:5},'1.3':{a:2,d:3,r:1.5,n:5},'2.1':{a:2,d:3,n:5,walkerProgress:0},'2.2':{a:2,d:3,n:5,frogJump:0},'2.3':{a:2,d:3,n:5,gaussRotated:0,gaussHalf:0},'2.4':{a:20,d:4,sandboxTab:'seats',sandboxTarget:5},'3.1':{a:2,r:2,n:5},'3.2':{a:1,r:2,n:4,cellGen:4},'3.3':{a:.5,r:.5,gpTermsAdded:3},'4.1':{seesawA:2,seesawB:8,fulcrumX:5},'4.2':{a:2,d:8,morphT:0},'4.3':{semiA:3,semiB:7},'5.1':{n:5,twinSlide:0},'5.2':{n:4,pyrAssemble:0},'5.3':{n:4,cubeUnfold:0},'5.4':{fibTab:'tiling',fibLen:5},'5.5':{}};
+    const DEFAULTS={'1.1':{a:2,d:3},'1.2':{a:5,d:3,n:5,dominoStep:5},'1.3':{a:2,d:3,r:1.5,n:5},'2.1':{a:2,d:3,n:5,walkerProgress:0},'2.2':{a:2,d:3,n:5,frogJump:0},'2.3':{a:2,d:3,n:5,gaussRotated:0,gaussHalf:0},'2.4':{a:20,d:4,sandboxTab:'seats',sandboxTarget:5},'3.1':{a:2,r:2,n:5},'3.2':{a:1,r:2,n:4,cellGen:4},'3.3':{a:.5,r:.5,gpTermsAdded:3},'4.1':{seesawA:2,seesawB:8,fulcrumX:5},'4.2':{a:2,d:8,morphT:0},'4.3':{semiA:3,semiB:7},'5.1':{n:5,twinSlide:0},'5.2':{n:4,pyrAssemble:0},'5.3':{n:4,cubeUnfold:0},'5.4':{fibTab:'seq',fibLen:6},'5.5':{hanoiDisks:6,hanoiTab:'hanoi'}};
     const $ = id => document.getElementById(id);
     const canvas = $('simCanvas');
     const ctx = canvas.getContext('2d');
@@ -746,8 +746,9 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif}
           break;
         case '5.4':
           addSelect('Fibonacci Mode', [
-            { v: 'tiling', l: '1. 1- & 2-Unit Tiling' },
-            { v: 'spiral', l: '2. Golden Spiral Squares' }
+            { v: 'seq', l: '1. Meet the sequence' },
+            { v: 'tiling', l: '2. Why: poetry rhythms' },
+            { v: 'spiral', l: '3. Picture: a spiral of squares' }
           ], state.fibTab, v => state.fibTab = v);
           addSlider('Length / Terms <span class="var-nth">n</span>', 1, 7, 1, state.fibLen, v => state.fibLen = v);
           break;
@@ -1763,5 +1764,137 @@ selectSubmodule(state.currentId);})();
 </script>
 <style>.app-shell.collapsed .sidebar{inset:auto;left:50%;transform:translateX(-50%);bottom:84px;width:min(720px,94vw);max-height:68vh;height:auto;overflow:auto;border:1px solid var(--border);border-radius:22px;box-shadow:0 24px 60px -16px #171d4599;padding:8px 18px 18px;animation:none}
 #closeSidebarMobile{display:none}.deck .btn{color:var(--ink)}.deck .btn.primary{color:var(--bg)}.deck .btn:disabled{opacity:.35}</style>
+<script>
+(()=>{const MINE=['5.2','5.3','5.4'];let t=0,key='';
+const cl=v=>Math.max(0,Math.min(1,v)),E=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,p)=>a+(b-a)*p;
+const COL=['#3d4ed0','#e08a12','#0c9a6c','#c2455a','#7a4fd0'];
+const box=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h);ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.strokeRect(x,y,w,h)};
+const words=n=>n<0?[]:n===0?['']:[...words(n-1).map(w=>w+'1'),...words(n-2).map(w=>w+'2')];
+const scenes={
+'5.2'(c){const n=state.n,T=n*(n+1)/2,u=Math.min(26,270/T),v=Math.min(15,62/n),X0=690-(2*n+1)*u/2+60,Y0=20;
+ const src=(copy,k)=>[30+(k*(k-1)/2)*v+(k-1)*12,30+copy*92+(n-k)*v];
+ for(let copy=0;copy<3;copy++){if(t<copy*.5)continue;for(let k=1;k<=n;k++){const[sx,sy]=src(copy,k),top=k*(k-1)/2;
+  for(let y=0;y<k;y++)for(let x=0;x<k;x++){let tx=x,ty=top+y,p,col=COL[copy];
+   if(copy<2){p=E((t-2-copy*1.5-k*.15));if(copy)tx=2*n+1-k+x}
+   else{const j=Math.max(x,y)+1,idx=y===j-1?x:2*j-2-y,K=n-j+1;p=E(t-5.5-(j-1)*.7);tx=K+idx;ty=K*(K-1)/2+(k-j);col=['#0c9a6c','#5cc9a3'][j%2]}
+   box(mix(sx+x*v,X0+tx*u,p),mix(sy+y*v,Y0+ty*u,p),mix(v,u,p),mix(v,u,p),col)}}}
+ const msg=t<2?`Take three copies of the squares 1² to ${n}²`:t<5.5?'Copies 1 and 2 stack up on the left and the right':t<6+n*.7?'Peel copy 3 into L-shaped strips (1, 3, 5, …) and lay them flat in the gap':`A full rectangle: 3 × sum = (2×${n}+1) × ${T} = ${(2*n+1)*T}, so sum = ${(2*n+1)*T/3}`;
+ c.txt(msg,c.w/2,338,t>6+n*.7?c.cNTH:c.cInk);if(t>6+n*.7){c.txt(`width ${2*n+1}`,X0+(n+.5)*u,14);c.txt(`height ${T}`,X0+(2*n+1)*u+45,Y0+T*u/2)}},
+'5.3'(c){const n=state.n,S=n*(n+1)/2,cell=270/S,u=Math.min(17,200/S+4),x0=c.w/2-135,Y=25;let cx=50,now=0;
+ for(let k=1;k<=n;k++){const P=k*(k-1)/2,full=[],half=[];
+  for(const side of[0,1])for(let a=0;a<P;a+=k){const len=Math.min(k,P-a);(len<k?half:full).push(side?[P,a,k,len]:[a,P,len,k])}
+  full.push([P,P,k,k]);const cells=[...full,...half],m=E((t-1-(k-1)*1.6)/1.3),col=COL[(k-1)%5],ox=cx+k*u*.87;cx+=k*u*1.74+14;if(m>0)now=k;
+  let used=0;cells.forEach(([x,y,w,h])=>{const fr=w*h/(k*k),lay=Math.floor(used+1e-9),o=used-lay;used+=fr;
+   const Q=(a,b,z)=>[(m<1?ox*(k*u*1.74<280?.55:.55):0)+(a-b)*u*.87*.7,210+(a+b)*u*.35-z*u*.7];
+   const src=[Q(o*k,0,k-lay),Q((o+fr)*k,0,k-lay),Q((o+fr)*k,k,k-lay),Q(o*k,k,k-lay)],X=x0+x*cell,y2=Y+(S-y-h)*cell,dst=[[X,y2],[X+w*cell,y2],[X+w*cell,y2+h*cell],[X,y2+h*cell]];
+   ctx.fillStyle=col;ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();src.forEach((q,i)=>{const px=mix(q[0],dst[i][0],m),py=mix(q[1],dst[i][1],m);i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.closePath();ctx.fill();ctx.stroke()});
+  if(m===0)c.txt(`${k}³`,ox*.55,265)}
+ c.txt(!now?'Each cube, k³, is a stack of k flat k × k squares':`Band ${now} wraps the corner: ${now} squares of ${now} × ${now} = ${now}³`,c.w/2,320);
+ if(t>1+n*1.6)c.txt(`1³ + … + ${n}³ fills a ${S} × ${S} square = (1 + … + ${n})²`,c.w/2,342,c.cNTH)},
+'5.4'(c){const n=state.fibLen;
+ if(state.fibTab==='seq'){const F=[1,1];while(F.length<n)F.push(F.at(-1)+F.at(-2));
+  c.txt('Start with 1, 1. Every next number is the sum of the two before it.',c.w/2,34);
+  for(let i=0;i<n;i++){const q=t-i*1.3;if(q<0)break;const x=70+i*130,p=E(q/.9);
+   if(i>1&&p<1)for(const j of[i-2,i-1]){box(mix(70+j*130,x,p)-35,150-Math.sin(Math.PI*p)*60,70,55,COL[j===i-1?1:0]);c.txt(F[j],mix(70+j*130,x,p),183-Math.sin(Math.PI*p)*60,'#fff')}
+   else{box(x-35,150,70,55,COL[2]);c.txt(F[i],x,183,'#fff');if(i>1)c.txt(`${F[i-2]} + ${F[i-1]}`,x,232,c.cMuted)}}
+  c.txt('Tap the picture to get the next number',c.w/2,320,c.cMuted);return}
+ const L=words(n-1),R=words(n-2),u=Math.min(34,230/n),rh=Math.min(22,220/L.length);
+ c.txt(`A short syllable lasts 1 beat, a long one 2. How many rhythms last ${n} beat${n>1?'s':''}?`,c.w/2,24);
+ [[L,'1',110,`${L.length}: every ${n-1}-beat rhythm + a short`],[R,'2',590,`${R.length}: every ${n-2}-beat rhythm + a long`]].forEach(([g,end,x,title],side)=>{if(t<side*2.5)return;c.txt(n<2&&side?'0: no room for a long':title,x+120,58,COL[side]);
+  g.forEach((w,i)=>{if(t<side*2.5+i*.12)return;let px=x;const y=72+i*rh;[...w].forEach(k=>{box(px,y,k*u-2,rh-3,k==='1'?'#8d9bff':'#f4bd6a');px+=k*u});
+   const p=E(t-side*2.5-1.2);box(px+(1-p)*70,y,end*u-2,rh-3,COL[side])})});
+ if(t>5)c.txt(`${L.length} + ${R.length} = ${L.length+R.length} rhythms. The same “add the last two” rule!`,c.w/2,335,c.cNTH)}};
+const prev=window.GROW;window.GROW=(id,dt,c)=>{if(!MINE.includes(id)||(id==='5.4'&&state.fibTab==='spiral'))return prev(id,dt,c);
+ const k=[id,state.n,state.fibTab,id==='5.4'&&state.fibTab==='tiling'?state.fibLen:0].join();if(k!==key){key=k;t=0}t+=dt;canvas.style.clipPath='';canvas.style.minWidth='';scenes[id](c);return true};
+canvas.addEventListener('pointerdown',()=>{if(state.currentId!=='5.4'||state.fibTab==='spiral')return;const more=state.fibLen<7;state.fibLen=more?state.fibLen+1:1;if(!more)t=0;buildControlsFor('5.4');updateMathPanel()});
+document.addEventListener('click',e=>{if(e.target.id==='playBtn'&&MINE.includes(state.currentId))t=0},true);
+const why=document.createElement('p');why.className='why';$('story').after(why);
+const WHY={'5.2':'Why it is here: a special series with a neat closed formula. The proof turns adding into measuring a rectangle.',
+'5.3':'Why it is here: a special series that turns out to be the square of the one in lesson 5.1.',
+'5.4':'Why it is in this chapter: it is a recursive sequence. It is neither an AP (no fixed difference) nor a GP (no fixed ratio). Each term needs the two before it: Fₙ = Fₙ₋₁ + Fₙ₋₂. Indian scholars of verse, Virahāṅka among them, found it by counting rhythms, centuries before Fibonacci.',
+'5.5':'Why it is in this chapter: it is a recursive puzzle. To move n discs, move n − 1 aside, move the biggest, then move n − 1 back on top. So Tₙ = 2Tₙ₋₁ + 1, giving 1, 3, 7, 15, 31, 63: each one less than a doubling GP. Six discs need at least 63 moves.'};
+STORY['5.2']='Three copies of the same squares lock together into one rectangle. Measure it and the formula is yours.';
+STORY['5.3']='Open up each cube into flat squares and wrap them around a corner, one L-shaped band at a time.';
+STORY['5.4']='A poet has short and long syllables. How many different rhythms fit in a line? First, meet the numbers that answer it.';
+const sl=selectSubmodule;selectSubmodule=id=>{key='';sl(id);if(id==='5.5'){resetHanoi();updateMathPanel()}why.textContent=WHY[id]||''};
+selectSubmodule(state.currentId);})();
+</script>
+<style>.why{margin:0 0 10px;padding:10px 14px;border-left:4px solid var(--gold);background:var(--surface);max-width:90ch}.why:empty{display:none}</style>
+<script>
+(()=>{const MINE=['5.1','5.2','5.3'],COL=['#3d4ed0','#e08a12','#0c9a6c','#c2455a','#7a4fd0','#0891b2','#be5b9e','#6b8e23','#8a5a2e','#555c80'];
+const cl=v=>Math.max(0,Math.min(1,v)),E=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,p)=>a+(b-a)*p,Tn=n=>n*(n+1)/2,list=(n,f)=>Array.from({length:n},(_,i)=>f(i+1));
+// geometry, also used to check the proofs
+const squares=n=>{const out=[];for(let copy=0;copy<3;copy++)for(let k=1;k<=n;k++)for(let y=0;y<k;y++)for(let x=0;x<k;x++){let tx=x,ty=Tn(k-1)+y,j=0;
+ if(copy===1)tx=2*n+1-k+x;if(copy===2){j=Math.max(x,y)+1;const K=n-j+1;tx=K+(y===j-1?x:2*j-2-y);ty=Tn(K-1)+(k-j)}out.push({copy,k,x,y,j,tx,ty})}return out};
+const cubes=n=>{const out=[];for(let k=1;k<=n;k++){const P=Tn(k-1),full=[],half=[];for(const side of[0,1])for(let a=0;a<P;a+=k){const len=Math.min(k,P-a);(len<k?half:full).push(side?[P,a,k,len]:[a,P,len,k])}
+ full.push([P,P,k,k]);let used=0;[...full,...half].forEach(([X,Y,w,h])=>{const layer=Math.floor(used+1e-9),o=Math.round((used-layer)*k);used+=w*h/(k*k);
+ for(let i=0;i<w;i++)for(let j=0;j<h;j++)out.push({k,layer,sx:o+(w<=h?i:j),sy:w<=h?j:i,dx:X+i,dy:Y+j})})}return out};
+window.PROOF={squares,cubes};
+const CAP={
+'5.1':n=>[`We want 1 + 2 + … + ${n}. Draw it as a staircase: row k has k dots.`,`Make a second staircase with exactly the same number of dots.`,`Turn the copy upside down and slide it into the first.`,`Every row now has ${n+1} dots: what one row lacks, the other supplies.`,`${n} rows × ${n+1} dots = ${n*(n+1)} dots.`,`We used two staircases, so halve it: ${n*(n+1)} ÷ 2 = ${Tn(n)}. In general, n(n + 1) / 2.`],
+'5.2':n=>{const S=list(n,k=>k*k).reduce((a,b)=>a+b);return[`Here are the squares ${list(n,k=>k+'²').join(', ')}. We want their total.`,`Take three identical sets. If we can measure all three, we divide by 3.`,`Set 1 stacks on the left, smallest on top.`,`Set 2 stacks on the right, as a mirror image. A gap is left in the middle.`,`Peel set 3 into L-shaped strips of 1, 3, 5, … tiles.`,`Lay each strip flat. They fill the gap exactly: no holes, no overlaps.`,`The rectangle is ${2*n+1} wide and 1 + 2 + … + ${n} = ${Tn(n)} tall.`,`3 × sum = ${2*n+1} × ${Tn(n)} = ${3*S}, so sum = ${S}. In general, n(n + 1)(2n + 1) / 6.`]},
+'5.3':n=>{const S=Tn(n);return[`Solid cubes: ${list(n,k=>k+'³').join(' + ')}. Drag the picture to turn them.`,`Slice the cube of side k into k flat slabs, each k × k.`,...list(n,k=>k===1?`The 1 × 1 slab starts a square in the corner.`:`Wrap the ${k} slabs of size ${k} × ${k} around it in an L shape.${k%2?'':' One slab is cut in half to fit both ends.'}`),`Look straight down: one perfect square, with no gaps.`,`Its side is 1 + 2 + … + ${n} = ${S}. So the sum of cubes = ${S}² = ${S*S}.`]}};
+let T=0,stop=99,play=true,key='',yaw=0,fit=null,drag=null,shown=-1;
+const pl=document.createElement('div');pl.className='player';pl.innerHTML='<button type="button" class="btn" aria-label="Previous step">‹ Step</button><button type="button" class="btn primary">Pause</button><button type="button" class="btn" aria-label="Next step">Step ›</button><input type="range" min="0" step="0.01" aria-label="Scrub through the proof">';
+const cap=document.createElement('p');cap.className='cap';cap.setAttribute('aria-live','polite');const card=canvas.closest('.canvas-card');card.before(cap);card.after(pl);
+const[bk,pp,fw,scrub]=pl.children;let N=1;
+bk.onclick=()=>{T=Math.max(0,Math.ceil(T)-2);stop=T+1;play=true};fw.onclick=()=>{if(T>=N-.01)return;T=Math.floor(T+.3);stop=Math.min(N,T+1);play=true};
+pp.onclick=()=>{if(T>=N){T=0;play=true}else play=!play;stop=99};scrub.oninput=()=>{T=+scrub.value;play=false};
+const dot=(x,y,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
+const tag=(t,x,y,col)=>{ctx.font='700 17px Figtree,sans-serif';ctx.textAlign='center';const w=ctx.measureText(t).width+14;ctx.fillStyle='#171d45e6';ctx.beginPath();ctx.roundRect(x-w/2,y-18,w,26,8);ctx.fill();ctx.fillStyle=col||'#fff';ctx.fillText(t,x,y)};
+const draw={
+'5.1'(n){const d=Math.min(40,330/(n+1)),x0=250,y0=(440-(n-1)*d)/2,h=(n-1)/2,m=E((T-2)/.8),sx=mix(x0+(n+4)*d,x0+(n+1)/2*d,m);
+ for(let r=0;r<n;r++)for(let c=0;c<=r;c++){if(T*n>r)dot(x0+c*d,y0+r*d,d*.36,COL[0]);
+  const a=E((T-1)/.7);if(a){const rx=(c-h)*d,ry=(r-h)*d,q=Math.PI*m;ctx.globalAlpha=a;dot(sx+rx*Math.cos(q)-ry*Math.sin(q),y0+h*d+rx*Math.sin(q)+ry*Math.cos(q),d*.36,COL[1]);ctx.globalAlpha=1}}
+ if(T<1)for(let r=0;r<n;r++)if(T*n>r)tag(r+1,x0-d*1.2,y0+r*d+6);
+ if(T>=3)for(let r=0;r<n;r++)if((T-3)*n*1.4>r)tag(`${r+1} + ${n-r} = ${n+1}`,x0+(n+3)*d+30,y0+r*d+6);
+ if(T>=4){ctx.strokeStyle='#0c9a6c';ctx.lineWidth=4;ctx.strokeRect(x0-d/2,y0-d/2,(n+1)*d,n*d);tag(`${n+1} across`,x0+n*d/2,y0-d/2-8);tag(`${n} down`,x0-d*1.5,y0+h*d)}
+ if(T>=5){ctx.globalAlpha=.75*E((T-5)/.6);ctx.fillStyle='#8890b0';for(let r=0;r<n;r++)for(let c=r+1;c<=n;c++)dot(x0+c*d,y0+r*d,d*.4,'#8890b0');ctx.globalAlpha=1;tag(`one staircase = ${Tn(n)}`,x0+n*d/2,y0+n*d+16,'#8ee6a8')}},
+'5.2'(n){const u=Math.min(27,370/Tn(n)),v=Math.min(19,80/n),X0=490-(2*n+1)*u/2,Y0=34;
+ for(const q of squares(n)){const a=q.copy?E((T-1-(q.copy-1)*.25)/.5):E(T*n-q.k+1);if(!a)continue;
+  const sx=170+(q.k*(q.k-1)/2)*v+(q.k-1)*14+q.x*v,sy=60+q.copy*125+(n-q.k+q.y)*v;
+  const p=q.copy<2?E((T-2-q.copy)/.9):E((T-5-(q.j-1)/n*.4)/.6),peel=q.copy===2?E((T-4)/.7):0;
+  const x=mix(sx+peel*(q.j-1)*3,X0+q.tx*u,p),y=mix(sy+peel*(q.j-1)*3,Y0+q.ty*u,p),z=mix(v,u,p);
+  ctx.globalAlpha=a;ctx.fillStyle=q.copy===2&&peel>.3?(q.j%2?'#0c9a6c':'#6fd3ae'):COL[q.copy];ctx.fillRect(x,y,z-1,z-1);ctx.globalAlpha=1}
+ if(T<1)list(n,k=>{if(T*n>k-1)tag(`${k}² = ${k*k}`,170+Tn(k-1)*v+(k-1)*14+k*v/2,60+n*v+24)});
+ if(T>=6){tag(`width ${n} + 1 + ${n} = ${2*n+1}`,490,24);tag(`height ${Tn(n)}`,X0+(2*n+1)*u+70,Y0+Tn(n)*u/2)}},
+'5.3'(n){const S=Tn(n),tilt=E((T-2-n)/.9),th=(Math.PI/4+yaw)*(1-tilt),ph=mix(.62,Math.PI/2,tilt),C=Math.cos(th),Q=Math.sin(th),sp=Math.sin(ph),cp=Math.cos(ph);
+ const P=(x,y,z)=>[x*C-y*Q,(x*Q+y*C)*sp-z*cp];
+ const base=[];let d=0;for(let k=1;k<=n;k++){d+=k*.75;base[k]=d;d+=k*.75+1.2}
+ const slice=E((T-1)/.8);
+ const items=cubes(n).map(q=>{const t=base[q.k]-d/2,bx=t*.707-q.k/2-4,by=-t*.707-q.k/2-4,m=E((T-2-(q.k-1)-q.layer/q.k*.3)/.6);
+  const x=mix(bx+q.sx,q.dx,m),y=mix(by+q.sy,q.dy,m),z=mix(q.layer*(1+slice*.9),0,m)+Math.sin(Math.PI*m)*5;
+  return{x,y,z,k:q.k,depth:((x+.5)*Q+(y+.5)*C)*cp+(z+.5)*sp}}).sort((a,b)=>a.depth-b.depth);
+ let lo=[1e9,1e9],hi=[-1e9,-1e9];for(const c of items)for(const[a,b,e]of[[0,0,0],[1,1,1],[1,0,0],[0,1,1],[1,0,1],[0,1,0]]){const p=P(c.x+a,c.y+b,c.z+e);for(const i of[0,1]){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i])}}
+ const want=[Math.min(900/(hi[0]-lo[0]),350/(hi[1]-lo[1]),36),(lo[0]+hi[0])/2,(lo[1]+hi[1])/2];fit=fit?fit.map((v,i)=>mix(v,want[i],.12)):want;
+ const[z,mx,my]=fit,at=(x,y,e)=>{const p=P(x,y,e);return[490+(p[0]-mx)*z,220+(p[1]-my)*z]};
+ const face=(pts,col,shade)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=col;ctx.fill();if(shade){ctx.fillStyle=`rgba(0,0,0,${shade})`;ctx.fill()}ctx.strokeStyle='#ffffffb0';ctx.lineWidth=.8;ctx.stroke()};
+ for(const c of items){const{x,y,z:e}=c,col=COL[(c.k-1)%10],V=(a,b,f)=>at(x+a,y+b,e+f);
+  if(Q>0)face([V(1,0,0),V(1,1,0),V(1,1,1),V(1,0,1)],col,.32);else if(Q<0)face([V(0,0,0),V(0,1,0),V(0,1,1),V(0,0,1)],col,.32);
+  face([V(0,1,0),V(1,1,0),V(1,1,1),V(0,1,1)],col,.15);face([V(0,0,1),V(1,0,1),V(1,1,1),V(0,1,1)],col,0)}
+ if(T<2)list(n,k=>{const t=base[k]-d/2,p=at(t*.707-4,-t*.707-4,0);tag(`${k}³ = ${k**3}`,p[0],Math.min(430,p[1]+k*z*.6+26))});
+ if(tilt===1){const g={};for(const q of cubes(n)){const P0=Tn(q.k-1),id=[q.k,q.layer,q.dx>=P0,q.dy>=P0],b=g[id]||(g[id]=[1e9,1e9,0,0]);g[id]=[Math.min(b[0],q.dx),Math.min(b[1],q.dy),Math.max(b[2],q.dx+1),Math.max(b[3],q.dy+1)]}
+ for(const[x,y,X,Y]of Object.values(g)){const a=at(x,y,1),b=at(X,Y,1);ctx.strokeStyle='#171d45';ctx.lineWidth=2.5;ctx.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}
+ list(n,k=>{const c=Tn(k-1)+k/2,p=at(c,c,1);tag(k+'³',p[0],p[1]+6)});const a=at(S/2,0,1),b=at(0,S/2,1);tag(`side ${S}`,a[0],Math.max(22,a[1]-8));tag(`side ${S}`,b[0]-46,b[1])}}};
+canvas.addEventListener('pointerdown',e=>{if(state.currentId==='5.3')drag=[e.clientX,yaw]});
+addEventListener('pointermove',e=>{if(drag)yaw=Math.max(-.6,Math.min(.6,drag[1]+(e.clientX-drag[0])*.006))});
+addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+const prev=window.GROW;window.GROW=(id,dt,c)=>{const on=MINE.includes(id),h=on?440:350;
+ if(canvas.height!==h){canvas.height=h;canvas.style.aspectRatio='980/'+h}
+ cap.hidden=pl.hidden=!on;if(!on)return prev(id,dt,c);
+ canvas.style.minWidth='0';canvas.style.clipPath='';canvas.style.touchAction=id==='5.3'?'pan-y':'';ctx.clearRect(0,0,canvas.width,h);
+ const n=state.n,caps=CAP[id](n),k=id+n;N=caps.length;if(k!==key){key=k;T=0;stop=99;play=true;fit=null;yaw=0;shown=-1;scrub.max=N}
+ if(play){T=Math.min(N,stop,T+dt/3.4);if(T>=Math.min(N,stop))play=false}
+ pp.textContent=play?'Pause':T>=N?'Replay':'Play';if(document.activeElement!==scrub)scrub.value=T;
+ const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T));if(i!==shown){shown=i;cap.textContent=`${i+1}/${N}  ${caps[i]}`;cap.style.animation='none';void cap.offsetWidth;cap.style.animation=''}
+ draw[id](n);return true};
+const sl=selectSubmodule;selectSubmodule=id=>{key='';sl(id);
+ const first=document.querySelector('.kv-box');if(first)first.parentElement.style.display=['1.2','2.1','2.2','2.3','2.4','3.1','3.2'].includes(id)?'':'none';
+ if(MINE.includes(id)){state.playing=false;$('playBtn').style.display=$('stepBtn').style.display='none';
+ document.querySelectorAll('#controlsHost input[type=range]').forEach((r,i)=>{if(i)r.parentElement.style.display='none'})}else $('playBtn').style.display=''};
+selectSubmodule(state.currentId);})();
+</script>
+<style>.cap{margin:0 0 8px;padding:12px 16px;min-height:3.6em;border-radius:14px;background:#171d45;color:#fff;font:600 1.08rem/1.45 Figtree,sans-serif;animation:say .45s ease}@keyframes say{from{opacity:0;transform:translateY(8px)}}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.player input{flex:1 1 180px;accent-color:var(--c-accent)}[hidden]{display:none!important}</style>
 </body>
 </html>
