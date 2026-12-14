@@ -3,12 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Are You Series? — 3Blue1Brown Edition</title>
-  <meta name="description" content="Are You Series? 3Blue1Brown-inspired interactive 2D and 3D lab for sequences, arithmetic and geometric progressions, series, means, and special sums." />
-  <meta name="theme-color" content="#131722" />
+  <title>Are You Series? — Sequences, Progressions &amp; Series | Unboring STEM</title>
+  <meta name="description" content="Interactive 2D and 3D lab on sequences, arithmetic and geometric progressions, series, means, and special sums." />
+  <meta name="theme-color" content="#FAF8F5" />
+  <link rel="canonical" href="https://unboringstem.pages.dev/series" />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E8482A'/%3E%3Cstop offset='100%25' stop-color='%232B59FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M43 16H21l11 16-11 16h22' fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='47' cy='32' r='4' fill='%23FFD166'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph & Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Unboring STEM" />
+  <meta property="og:title" content="Are You Series? — Sequences, Progressions &amp; Series" />
+  <meta property="og:description" content="Explore sequences like 4, 7, 12, 19, 28, ... (t₄ = 19), arithmetic &amp; geometric progressions, series, and 3D compounding models." />
+  <meta property="og:url" content="https://unboringstem.pages.dev/series" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/series/social.png" />
+  <meta property="og:image:alt" content="Are You Series? visual lab preview for sequences, progressions, and series" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Are You Series? — Sequences, Progressions &amp; Series" />
+  <meta name="twitter:description" content="Interactive visual module on sequences, arithmetic &amp; geometric progressions, series, and special sums." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/series/social.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -21,23 +41,23 @@
   </script>
   <style>
     :root {
-      --bg: #131722;
-      --surface: #1A2130;
-      --surface-2: #222B3E;
-      --ink: #F2F6FA;
-      --muted: #9FB0C7;
-      --border: #313E58;
-      --blue3b1b: #58C4DD;
-      --blue-soft: rgba(88, 196, 221, 0.16);
-      --gold3b1b: #F7D038;
-      --gold-soft: rgba(247, 208, 56, 0.16);
-      --teal3b1b: #29ABCA;
-      --teal-soft: rgba(41, 171, 202, 0.16);
-      --green3b1b: #83C167;
-      --green-soft: rgba(131, 193, 103, 0.18);
-      --red3b1b: #FC6255;
-      --red-soft: rgba(252, 98, 85, 0.18);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-2: #F2EEE8;
+      --ink: #141824;
+      --muted: #555D73;
+      --border: #E2DCD2;
+      --coral: #E8482A;
+      --coral-soft: rgba(232, 72, 42, 0.12);
+      --cobalt: #2B59FF;
+      --cobalt-soft: rgba(43, 89, 255, 0.12);
+      --emerald: #0E8A5F;
+      --emerald-soft: rgba(14, 138, 95, 0.12);
+      --amber: #C97A00;
+      --amber-soft: rgba(201, 122, 0, 0.14);
+      --crimson: #C92A3E;
+      --crimson-soft: rgba(201, 42, 62, 0.12);
+      --shadow: 0 8px 24px rgba(20, 24, 36, 0.06);
       --radius: 16px;
     }
 
@@ -47,23 +67,18 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 12% 6%, var(--blue-soft), transparent 36%),
-        radial-gradient(circle at 88% 10%, var(--gold-soft), transparent 34%),
+        radial-gradient(circle at 8% 4%, var(--coral-soft), transparent 34%),
+        radial-gradient(circle at 92% 8%, var(--cobalt-soft), transparent 34%),
         var(--bg);
       color: var(--ink);
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       line-height: 1.65;
       font-variant-numeric: tabular-nums;
     }
 
-    @keyframes floatTile {
+    @keyframes floatStep {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(247, 208, 56, 0.45); }
-      50% { box-shadow: 0 0 0 8px rgba(247, 208, 56, 0); }
+      50% { transform: translateY(-4px); }
     }
 
     .math-fallback {
@@ -71,8 +86,8 @@
       font-size: 0.92em;
       padding: 1px 6px;
       border-radius: 6px;
-      background: rgba(88, 196, 221, 0.14);
-      color: var(--blue3b1b);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
     }
 
     .topbar {
@@ -80,7 +95,7 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(12px);
-      background: rgba(19, 23, 34, 0.9);
+      background: rgba(250, 248, 245, 0.92);
       border-bottom: 1px solid var(--border);
     }
 
@@ -101,26 +116,13 @@
       gap: 12px;
     }
 
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--blue3b1b), var(--teal3b1b));
-      color: #0E131D;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 1.1rem;
-      display: grid;
-      place-items: center;
-      animation: pulseGlow 2.4s infinite;
-    }
-
     .brand-name {
-      font-size: 1.25rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.32rem;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.1;
       display: block;
-      color: var(--blue3b1b);
+      color: var(--ink);
     }
 
     .brand-sub {
@@ -140,7 +142,7 @@
       padding: 0 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.86rem;
@@ -152,9 +154,9 @@
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
-    .btn:hover { transform: translateY(-1px); border-color: var(--blue3b1b); }
-    .btn.primary { background: var(--blue3b1b); color: #0D121B; border-color: transparent; font-weight: 700; }
-    .btn.live-badge { background: var(--green-soft); border-color: var(--green3b1b); color: var(--green3b1b); cursor: default; }
+    .btn:hover { transform: translateY(-1px); border-color: var(--cobalt); }
+    .btn.primary { background: var(--cobalt); color: #FFFFFF; border-color: transparent; font-weight: 700; }
+    .btn.anim-pill { background: var(--emerald-soft); border-color: rgba(14, 138, 95, 0.35); color: var(--emerald); cursor: default; }
 
     .prog-pill {
       padding: 6px 12px;
@@ -163,14 +165,32 @@
       border: 1px solid var(--border);
       font-size: 0.84rem;
       font-weight: 700;
-      color: var(--gold3b1b);
+      color: var(--coral);
     }
 
     .wrap {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 22px 18px 80px;
+      padding: 18px 18px 80px;
     }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a {
+      color: var(--cobalt);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
 
     .tabs {
       display: grid;
@@ -194,13 +214,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      box-shadow: var(--shadow);
     }
 
     .tab[aria-selected="true"] {
-      border-color: var(--blue3b1b);
-      background: linear-gradient(135deg, var(--surface), var(--surface-2));
-      box-shadow: var(--shadow);
+      border-color: var(--coral);
+      background: linear-gradient(135deg, #FFFFFF, #FFF5F2);
     }
 
     .panel { display: none; }
@@ -221,11 +240,12 @@
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue3b1b), var(--gold3b1b), var(--green3b1b));
+      height: 4px;
+      background: linear-gradient(90deg, var(--coral), var(--cobalt), var(--emerald));
     }
 
     .banner h1 {
+      font-family: 'Fraunces', Georgia, serif;
       font-size: clamp(1.45rem, 2.8vw, 2rem);
       margin: 0 0 8px;
       color: var(--ink);
@@ -244,7 +264,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       font-size: 0.9rem;
-      color: var(--gold3b1b);
+      color: var(--ink);
     }
 
     .card {
@@ -266,9 +286,10 @@
     }
 
     .card-head h2 {
+      font-family: 'Fraunces', Georgia, serif;
       margin: 0;
       font-size: 1.28rem;
-      color: var(--blue3b1b);
+      color: var(--ink);
     }
 
     .tag {
@@ -278,12 +299,12 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      background: var(--blue-soft);
-      color: var(--blue3b1b);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
     }
 
-    .tag.gold { background: var(--gold-soft); color: var(--gold3b1b); }
-    .tag.green { background: var(--green-soft); color: var(--green3b1b); }
+    .tag.coral { background: var(--coral-soft); color: var(--coral); }
+    .tag.emerald { background: var(--emerald-soft); color: var(--emerald); }
 
     .spotlight-strip {
       display: flex;
@@ -297,21 +318,20 @@
       padding: 8px 10px;
       border-radius: 12px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       text-align: center;
       cursor: pointer;
-      animation: floatTile 2.8s ease-in-out infinite;
+      animation: floatStep 2.6s ease-in-out infinite;
     }
 
     .seq-tile.focus {
-      border-color: var(--gold3b1b);
-      background: var(--gold-soft);
-      animation: floatTile 2s ease-in-out infinite, pulseGlow 2s infinite;
+      border-color: var(--coral);
+      background: var(--coral-soft);
     }
 
     .seq-tile small { display: block; font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 0.72rem; }
     .seq-tile strong { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; color: var(--ink); }
-    .seq-tile.focus strong { color: var(--gold3b1b); }
+    .seq-tile.focus strong { color: var(--coral); }
 
     .split {
       display: grid;
@@ -333,9 +353,9 @@
     .stage-box canvas, .stage-box .three-mount {
       display: block;
       width: 100%;
-      height: 270px;
+      height: 280px;
       border-radius: 10px;
-      background: #0F1420;
+      background: #FFFFFF;
       border: 1px solid var(--border);
       overflow: hidden;
     }
@@ -352,8 +372,8 @@
 
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; }
-    .field input[type="range"] { width: 100%; accent-color: var(--blue3b1b); cursor: pointer; }
-    .field select, .field input[type="number"], .field input[type="text"] {
+    .field input[type="range"] { width: 100%; accent-color: var(--cobalt); cursor: pointer; }
+    .field select, .field input[type="number"] {
       min-height: 40px;
       padding: 6px 10px;
       border-radius: 9px;
@@ -376,8 +396,8 @@
       margin-top: 14px;
       padding: 12px 16px;
       border-radius: 12px;
-      background: rgba(88, 196, 221, 0.08);
-      border: 1px solid rgba(88, 196, 221, 0.35);
+      background: var(--amber-soft);
+      border: 1px solid rgba(201, 122, 0, 0.35);
       font-size: 1.05rem;
       overflow-x: auto;
     }
@@ -386,23 +406,23 @@
       display: inline;
       padding: 1px 7px;
       border-radius: 6px;
-      border: 1px solid rgba(88, 196, 221, 0.45);
-      background: var(--blue-soft);
-      color: var(--blue3b1b);
+      border: 1px solid rgba(43, 89, 255, 0.35);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
       font-family: inherit;
       font-size: 0.95em;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .defn-btn:hover { background: var(--blue3b1b); color: #0D121B; }
+    .defn-btn:hover { background: var(--cobalt); color: #FFFFFF; }
 
     .defn-pop {
       position: fixed;
       z-index: 80;
       width: min(350px, 92vw);
       background: var(--surface);
-      border: 2px solid var(--blue3b1b);
+      border: 2px solid var(--cobalt);
       border-radius: 14px;
       padding: 14px;
       box-shadow: var(--shadow);
@@ -411,7 +431,7 @@
 
     .defn-pop.open { display: block; }
 
-    .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 60; display: none; }
+    .scrim { position: fixed; inset: 0; background: rgba(20, 24, 36, 0.42); z-index: 60; display: none; }
     .scrim.open { display: block; }
     .drawer {
       position: fixed;
@@ -435,41 +455,58 @@
     .try-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .try-inp { flex: 1; min-height: 38px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: 'JetBrains Mono', monospace; }
     .msg { font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: none; font-weight: 600; }
-    .msg.ok { display: block; background: var(--green-soft); color: var(--green3b1b); }
-    .msg.err { display: block; background: var(--red-soft); color: var(--red3b1b); }
+    .msg.ok { display: block; background: var(--emerald-soft); color: var(--emerald); }
+    .msg.err { display: block; background: var(--crimson-soft); color: var(--crimson); }
 
     .q-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
     .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 8px; }
     .opt { min-height: 40px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
-    .opt[aria-pressed="true"] { border-color: var(--blue3b1b); background: var(--blue-soft); font-weight: 700; }
-    .opt.right { border-color: var(--green3b1b); background: var(--green-soft); }
-    .opt.wrong { border-color: var(--red3b1b); background: var(--red-soft); }
+    .opt[aria-pressed="true"] { border-color: var(--cobalt); background: var(--cobalt-soft); font-weight: 700; }
+    .opt.right { border-color: var(--emerald); background: var(--emerald-soft); }
+    .opt.wrong { border-color: var(--crimson); background: var(--crimson-soft); }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-badge">3b1b</div>
+        <!-- Custom SVG Logo for Are You Series? -->
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Are You Series? logo">
+          <defs>
+            <linearGradient id="aysLogoGrad" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E8482A" />
+              <stop offset="100%" stop-color="#2B59FF" />
+            </linearGradient>
+          </defs>
+          <rect width="42" height="42" rx="11" fill="url(#aysLogoGrad)" />
+          <path d="M27.5 11.5H14.5L22.5 21L14.5 30.5H27.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="31.5" cy="21" r="2.8" fill="#FFD166" />
+        </svg>
         <div>
           <span class="brand-name">Are You Series?</span>
-          <span class="brand-sub">3Blue1Brown Palette · Continuous 2D &amp; 3D Animations Always Active</span>
+          <span class="brand-sub">unboringstem.pages.dev/series · Sequences, Progressions &amp; Series</span>
         </div>
       </div>
       <div class="row-btns">
         <span class="prog-pill" id="progText">0 / 9 checked</span>
-        <span class="btn live-badge" aria-label="Animations always active">Animations: Always On</span>
+        <span class="btn anim-pill">Animations: Always On</span>
         <button type="button" class="btn" id="openGlossary">Definitions</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://unboringstem.pages.dev">Unboring STEM</a>
+      <span aria-hidden="true">/</span>
+      <span>Series</span>
+    </nav>
+
     <!-- Spotlight on 4, 7, 12, 19, 28, ... -->
     <section class="card" id="spotlight-4-7-12-19-28">
       <div class="card-head">
         <h2>In $4, 7, 12, 19, 28, \dots$, what is $t_4$?</h2>
-        <span class="tag gold">Answer: $t_4 = 19$</span>
+        <span class="tag coral">Answer: $t_4 = 19$</span>
       </div>
       <p style="margin:0 0 10px;">
         A <button type="button" class="defn-btn" data-d="seq">sequence</button> is an ordered list of numbers where each position has an index: $t_1$ is first, $t_2$ is second, $t_3$ is third, and $t_4$ is fourth. Each single entry in that list is a <button type="button" class="defn-btn" data-d="term">term</button>. Counting along gives $t_1 = 4$, $t_2 = 7$, $t_3 = 12$, and <strong>$t_4 = 19$</strong>.
@@ -487,11 +524,11 @@
       </button>
       <button type="button" class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="p2">
         <span><strong>Level 2</strong> · Arithmetic Progressions</span>
-        <span class="tag gold" id="b2">0/3</span>
+        <span class="tag coral" id="b2">0/3</span>
       </button>
       <button type="button" class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="p3">
         <span><strong>Level 3</strong> · Series, GPs &amp; Means</span>
-        <span class="tag green" id="b3">0/3</span>
+        <span class="tag emerald" id="b3">0/3</span>
       </button>
     </nav>
 
@@ -500,7 +537,7 @@
       <div class="banner">
         <h1>Level 1 · Foundations, Rules, Triangular Numbers &amp; 3D GPs</h1>
         <p style="margin:0;color:var(--muted);">
-          Spot how slot position $n$ and step rules work, flip dot triangles into rectangles, and inspect 3D geometric growth.
+          Spot how slot position $n$ and step rules work, flip dot triangles into rectangles, and see how a geometric progression multiplies step-by-step in 3D.
         </p>
         <div class="chips">
           <span class="chip">$t_n = n^2 + 3$</span>
@@ -513,7 +550,7 @@
       <article class="card" id="m-l1-1">
         <div class="card-head">
           <h2>1.1 Sequences, Explicit vs. Recursive Rules &amp; Virahānka–Fibonacci</h2>
-          <span class="tag">2D Animated Lab</span>
+          <span class="tag">2D Rule Lab</span>
         </div>
         <p style="margin:0;">
           A <button type="button" class="defn-btn" data-d="recursive">recursive rule</button> builds later terms from earlier ones (such as Virahānka–Fibonacci $1, 2, 3, 5, 8, 13, \dots$ where $F_n = F_{n-1} + F_{n-2}$), while an explicit formula computes $t_n$ straight from $n$.
@@ -544,10 +581,10 @@
       <article class="card" id="m-l1-2">
         <div class="card-head">
           <h2>1.2 Triangular Numbers &amp; Dot Staircase Proof</h2>
-          <span class="tag">2D Animated Proof</span>
+          <span class="tag">2D Shape Proof</span>
         </div>
         <p style="margin:0;">
-          A <button type="button" class="defn-btn" data-d="tri">triangular number</button> $T_n = 1 + 2 + \dots + n$ counts dots in a staircase. Rotating a twin staircase $180^\circ$ continuously forms an $n \times (n+1)$ rectangle.
+          A <button type="button" class="defn-btn" data-d="tri">triangular number</button> $T_n = 1 + 2 + \dots + n$ counts dots in a staircase. Rotating a twin staircase $180^\circ$ forms an $n \times (n+1)$ rectangle.
         </p>
         <div class="split">
           <div class="stage-box">
@@ -567,29 +604,33 @@
 
       <article class="card" id="m-l1-3">
         <div class="card-head">
-          <h2>1.3 3D AP vs. GP Towers</h2>
-          <span class="tag gold">Three.js 3D</span>
+          <h2>1.3 3D Geometric Progression (GP) Compounding Staircase</h2>
+          <span class="tag coral">Three.js 3D</span>
         </div>
         <p style="margin:0;">
-          A <button type="button" class="defn-btn" data-d="gp">geometric progression</button> multiplies each term by a constant non-zero <button type="button" class="defn-btn" data-d="ratio">common ratio</button> $r$, curving upward past a steady-step AP in 3D space.
+          Each step $k = 1, 2, \dots, n$ along the 3D staircase shows $t_k = a \cdot r^{k-1}$: starting at height $a$ and multiplying by the <button type="button" class="defn-btn" data-d="ratio">common ratio</button> $r$ on every step, compared against a steady $r = 1$ reference floor.
         </p>
         <div class="split">
           <div class="stage-box">
-            <div class="three-mount" id="threeL1_3" aria-label="3D visualization of AP and GP columns"></div>
+            <div class="three-mount" id="threeL1_3" aria-label="3D geometric progression compounding staircase"></div>
           </div>
           <div class="ctrl-box">
             <div class="field">
-              <label for="slL1_3R">GP ratio $r$: <span id="vL1_3R">1.5</span></label>
-              <input type="range" id="slL1_3R" min="0.6" max="2.0" step="0.1" value="1.5" />
+              <label for="slL1_3A">Start term $a$: <span id="vL1_3A">2</span></label>
+              <input type="range" id="slL1_3A" min="1" max="5" step="0.5" value="2" />
             </div>
             <div class="field">
-              <label for="slL1_3N">Terms $n$: <span id="vL1_3N">6</span></label>
-              <input type="range" id="slL1_3N" min="3" max="8" value="6" />
+              <label for="slL1_3R">Common ratio $r$: <span id="vL1_3R">1.5</span></label>
+              <input type="range" id="slL1_3R" min="0.5" max="2.0" step="0.1" value="1.5" />
+            </div>
+            <div class="field">
+              <label for="slL1_3N">Number of terms $n$: <span id="vL1_3N">6</span></label>
+              <input type="range" id="slL1_3N" min="3" max="7" value="6" />
             </div>
             <div class="readout" id="roL1_3"></div>
           </div>
         </div>
-        <div class="formula-box">$$t_n^{\text{AP}} = a + (n-1)d \qquad\vert\qquad t_n^{\text{GP}} = a\,r^{n-1}$$</div>
+        <div class="formula-box">$$t_1 = a,\quad t_2 = a r,\quad t_3 = a r^2,\quad \dots,\quad t_n = a r^{n-1}$$</div>
         <div class="try-row" id="tryL1_3"></div>
       </article>
 
@@ -624,7 +665,7 @@
       <article class="card" id="m-l2-1">
         <div class="card-head">
           <h2>2.1 AP General Form, Membership &amp; Counting from the End</h2>
-          <span class="tag gold">2D Animated Line</span>
+          <span class="tag coral">2D Number Line</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -653,7 +694,7 @@
       <article class="card" id="m-l2-2">
         <div class="card-head">
           <h2>2.2 Sum of First $n$ Terms ($S_n$) &amp; Forward–Reverse Pairing</h2>
-          <span class="tag gold">2D Sum Lab</span>
+          <span class="tag coral">2D Sum Lab</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -682,7 +723,7 @@
       <article class="card" id="m-l2-3">
         <div class="card-head">
           <h2>2.3 Real-World APs &amp; Three-Term Midpoint Rule</h2>
-          <span class="tag gold">2D Scene</span>
+          <span class="tag coral">2D Scene</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -706,13 +747,13 @@
         </div>
         <div class="formula-box">$$a,\; b,\; c \text{ in AP} \iff b = \frac{a + c}{2}$$</div>
         <div class="try-row" id="tryL2_3"></div>
-      </article>
+      </section>
 
       <section class="card" id="quiz2">
         <div class="card-head">
           <h2>Level 2 Quiz</h2>
           <div class="row-btns">
-            <span class="tag gold" id="sc2">Not graded</span>
+            <span class="tag coral" id="sc2">Not graded</span>
             <button type="button" class="btn primary" id="gr2">Grade Quiz</button>
             <button type="button" class="btn" id="re2">New Questions</button>
           </div>
@@ -739,7 +780,7 @@
       <article class="card" id="m-l3-1">
         <div class="card-head">
           <h2>3.1 Sigma Notation ($\Sigma$), Arithmetic Means &amp; Finite GP Sum</h2>
-          <span class="tag green">2D Series Lab</span>
+          <span class="tag emerald">2D Series Lab</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -776,7 +817,7 @@
       <article class="card" id="m-l3-2">
         <div class="card-head">
           <h2>3.2 Infinite GP ($S_\infty$), Convergence &amp; AM–GM Semicircle</h2>
-          <span class="tag green">2D Limit &amp; Geometry</span>
+          <span class="tag emerald">2D Limit &amp; Geometry</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -808,7 +849,7 @@
       <article class="card" id="m-l3-3">
         <div class="card-head">
           <h2>3.3 3D Special Series: $\sum k^2$ &amp; $\sum k^3$</h2>
-          <span class="tag green">Three.js 3D</span>
+          <span class="tag emerald">Three.js 3D</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -837,7 +878,7 @@
         <div class="card-head">
           <h2>Level 3 Quiz</h2>
           <div class="row-btns">
-            <span class="tag green" id="sc3">Not graded</span>
+            <span class="tag emerald" id="sc3">Not graded</span>
             <button type="button" class="btn primary" id="gr3">Grade Quiz</button>
             <button type="button" class="btn" id="re3">New Questions</button>
           </div>
@@ -850,7 +891,7 @@
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="glossaryDrawer" aria-label="Definitions drawer">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h2 style="margin:0;color:var(--blue3b1b);">Definitions</h2>
+      <h2 style="font-family:'Fraunces',Georgia,serif;margin:0;color:var(--ink);">Definitions</h2>
       <button type="button" class="btn" id="closeGlossary">Close</button>
     </div>
     <input type="search" id="gSearch" class="try-inp" placeholder="Search term..." />
@@ -859,7 +900,7 @@
 
   <div class="defn-pop" id="defnPop" role="dialog" aria-live="polite">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <strong id="popTitle" style="color:var(--blue3b1b);"></strong>
+      <strong id="popTitle" style="color:var(--cobalt);"></strong>
       <button type="button" id="popX" class="btn" style="min-height:30px;padding:0 8px;">×</button>
     </div>
     <p id="popBody" style="margin:6px 0 0;font-size:0.9rem;"></p>
@@ -954,7 +995,7 @@
       const f = q.trim().toLowerCase();
       gList.innerHTML = Object.entries(defs)
         .filter(([k, v]) => !f || k.includes(f) || v.toLowerCase().includes(f))
-        .map(([k, v]) => `<div class="drawer-item"><strong style="color:var(--blue3b1b);">${k.toUpperCase()}</strong><p style="margin:4px 0 0;font-size:0.88rem;">${v}</p></div>`)
+        .map(([k, v]) => `<div class="drawer-item"><strong style="color:var(--cobalt);">${k.toUpperCase()}</strong><p style="margin:4px 0 0;font-size:0.88rem;">${v}</p></div>`)
         .join('');
     }
     renderGlossary();
@@ -1015,25 +1056,25 @@
     const spotStrip = document.getElementById('spotStrip');
     function drawSpot() {
       spotStrip.innerHTML = spotVals.map((v, i) =>
-        `<button type="button" class="seq-tile ${i === spotIdx ? 'focus' : ''}" style="animation-delay:${(i * 0.18).toFixed(2)}s" data-i="${i}"><small>t<sub>${i + 1}</sub></small><strong>${v}</strong></button>`
-      ).join('') + `<div class="seq-tile" style="cursor:default;animation-delay:0.9s"><small>next</small><strong>…</strong></div>`;
+        `<button type="button" class="seq-tile ${i === spotIdx ? 'focus' : ''}" style="animation-delay:${(i * 0.16).toFixed(2)}s" data-i="${i}"><small>t<sub>${i + 1}</sub></small><strong>${v}</strong></button>`
+      ).join('') + `<div class="seq-tile" style="cursor:default;animation-delay:0.8s"><small>next</small><strong>…</strong></div>`;
       spotStrip.querySelectorAll('.seq-tile[data-i]').forEach(el => {
         el.addEventListener('click', () => { spotIdx = Number(el.dataset.i); drawSpot(); });
       });
     }
     drawSpot();
 
-    const P3B1B = {
-      blue: '#58C4DD',
-      teal: '#29ABCA',
-      gold: '#F7D038',
-      green: '#83C167',
-      red: '#FC6255',
-      ink: '#F2F6FA',
-      muted: '#9FB0C7'
+    const PAL = {
+      coral: '#E8482A',
+      cobalt: '#2B59FF',
+      emerald: '#0E8A5F',
+      amber: '#C97A00',
+      crimson: '#C92A3E',
+      ink: '#141824',
+      muted: '#555D73'
     };
 
-    function prep2D(canvas, h = 270) {
+    function prep2D(canvas, h = 280) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(260, Math.floor(canvas.getBoundingClientRect().width || 480));
       canvas.width = w * dpr;
@@ -1074,7 +1115,6 @@
       });
     }
 
-    /* Always-on animated loop controller */
     const frameDrawers = [];
     let tPhase = 0;
 
@@ -1100,7 +1140,7 @@
 
     frameDrawers.push(phase => {
       if (!cL1_1.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL1_1, 270);
+      const { ctx, w, h } = prep2D(cL1_1, 280);
       const mode = selL1_1.value;
       const n = Number(slL1_1.value);
       document.getElementById('vL1_1').textContent = n;
@@ -1111,7 +1151,7 @@
       const toX = k => padL + ((k - 1) / 6) * (w - padL - padR);
       const toY = v => padT + ((maxV - v) / maxV) * (h - padT - padB);
 
-      ctx.strokeStyle = P3B1B.muted; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = PAL.muted; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
 
       for (let k = 1; k <= 7; k++) {
@@ -1120,23 +1160,23 @@
         if (k > 1) {
           const px = toX(k - 1), py = toY(seqVal11(mode, k - 1));
           ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo((px + x) / 2, Math.min(py, y) - 20, x, y);
-          ctx.strokeStyle = P3B1B.teal; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = PAL.cobalt; ctx.lineWidth = 2; ctx.stroke();
         }
         const bob = k === n ? Math.sin(phase * 2) * 3.5 : 0;
         ctx.beginPath(); ctx.arc(x, y + bob, k === n ? 8.5 : 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = k === n ? P3B1B.gold : P3B1B.blue; ctx.fill();
-        ctx.fillStyle = P3B1B.ink; ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = k === n ? PAL.coral : PAL.emerald; ctx.fill();
+        ctx.fillStyle = PAL.ink; ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
         ctx.fillText(String(val), x, y + bob - 12);
-        ctx.fillStyle = P3B1B.muted; ctx.fillText(`n=${k}`, x, h - 12);
+        ctx.fillStyle = PAL.muted; ctx.fillText(`n=${k}`, x, h - 12);
       }
 
       const activeHop = ((phase * 1.4) % 6) + 1;
       const hx = toX(activeHop);
       const hy = toY(seqVal11(mode, Math.min(7, Math.ceil(activeHop))));
       ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2);
-      ctx.fillStyle = P3B1B.green; ctx.fill();
+      ctx.fillStyle = PAL.coral; ctx.fill();
 
-      roL1_1.innerHTML = `At <strong>n = ${n}</strong>, <strong style="color:var(--gold3b1b)">t<sub>${n}</sub> = ${seqVal11(mode, n)}</strong>.`;
+      roL1_1.innerHTML = `At <strong>n = ${n}</strong>, <strong style="color:var(--coral)">t<sub>${n}</sub> = ${seqVal11(mode, n)}</strong>.`;
     });
     [selL1_1, slL1_1].forEach(el => el.addEventListener('input', () => markChecked('l1-1')));
     addTry('tryL1_1', 'l1-1', [
@@ -1144,14 +1184,14 @@
       { q: 'Next Virahānka–Fibonacci number after $8, 13$?', a: 21, why: '$8 + 13 = 21$.' }
     ]);
 
-    /* 2D L1.2 Triangular — continuous oscillation between triangle and rectangle */
+    /* 2D L1.2 Triangular */
     const cL1_2 = document.getElementById('cL1_2');
     const slL1_2 = document.getElementById('slL1_2');
     const roL1_2 = document.getElementById('roL1_2');
 
     frameDrawers.push(phase => {
       if (!cL1_2.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL1_2, 270);
+      const { ctx, w, h } = prep2D(cL1_2, 280);
       const n = Number(slL1_2.value);
       document.getElementById('vL1_2').textContent = n;
       ctx.clearRect(0, 0, w, h);
@@ -1167,11 +1207,11 @@
         for (let col = 0; col < cols; col++) {
           const cx = ox + col * cell, cy = oy + row * cell;
           if (col <= row) {
-            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = P3B1B.blue; ctx.fill();
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = PAL.coral; ctx.fill();
           } else {
             ctx.save(); ctx.globalAlpha = 0.25 + 0.75 * snap;
             ctx.beginPath(); ctx.arc(cx + (1 - snap) * 26, cy - (1 - snap) * 14, r, 0, Math.PI * 2);
-            ctx.fillStyle = P3B1B.gold; ctx.fill(); ctx.restore();
+            ctx.fillStyle = PAL.cobalt; ctx.fill(); ctx.restore();
           }
         }
       }
@@ -1184,79 +1224,118 @@
       { q: 'Find triangular number $T_8$.', a: 36, why: '$\\frac{8 \\times 9}{2} = 36$.' }
     ]);
 
-    /* 3D Tower Helper — always spinning */
-    function mount3DTowers(container, getHeights) {
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(44, Math.max(1, container.clientWidth) / 270, 0.1, 100);
-      camera.position.set(0, 5.5, 11);
-      camera.lookAt(0, 1.4, 0);
+    /* 3D L1.3: Clear GP Compounding Staircase (t_k = a * r^(k-1)) with r = 1 baseline */
+    const three13Mount = document.getElementById('threeL1_3');
+    const slL1_3A = document.getElementById('slL1_3A');
+    const slL1_3R = document.getElementById('slL1_3R');
+    const slL1_3N = document.getElementById('slL1_3N');
+    const roL1_3 = document.getElementById('roL1_3');
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(Math.max(260, container.clientWidth), 270);
+    function mount3DGPStaircase(container, getData) {
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf8f9fc);
+      const camera = new THREE.PerspectiveCamera(42, Math.max(1, container.clientWidth) / 280, 0.1, 100);
+      camera.position.set(0, 5.2, 11.5);
+      camera.lookAt(0, 1.5, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(Math.max(260, container.clientWidth), 280);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 1.25));
-      const dir = new THREE.DirectionalLight(0x58c4dd, 1.35);
-      dir.position.set(5, 10, 7);
+      scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+      const dir = new THREE.DirectionalLight(0xffffff, 1.2);
+      dir.position.set(6, 12, 8);
       scene.add(dir);
+
+      const grid = new THREE.GridHelper(12, 12, 0xcbd2e1, 0xe4e8f0);
+      grid.position.y = -0.02;
+      scene.add(grid);
 
       const group = new THREE.Group();
       scene.add(group);
 
       function rebuild() {
         while (group.children.length) group.remove(group.children[0]);
-        const items = getHeights();
-        items.forEach((it, i) => {
-          const hVal = Math.max(0.2, Math.min(5.5, it.h));
-          const geo = new THREE.BoxGeometry(0.62, hVal, 0.62);
-          const mat = new THREE.MeshStandardMaterial({ color: it.color, roughness: 0.32, metalness: 0.15 });
+        const { terms, baseVal, ratio } = getData();
+        const maxMag = Math.max(1, baseVal, ...terms.map(v => Math.abs(v)));
+        const count = terms.length;
+        const stepGap = 1.45;
+        const startX = -((count - 1) * stepGap) / 2;
+
+        // Reference slab for r = 1 (height = a) in subtle translucent slate
+        const refH = Math.max(0.15, (baseVal / maxMag) * 3.8);
+        const refGeo = new THREE.BoxGeometry(0.95, refH, 0.45);
+        const refMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.35 });
+        for (let i = 0; i < count; i++) {
+          const refMesh = new THREE.Mesh(refGeo, refMat);
+          refMesh.position.set(startX + i * stepGap, refH / 2, -0.55);
+          group.add(refMesh);
+        }
+
+        // GP step columns for t_k = a * r^(k-1)
+        terms.forEach((val, i) => {
+          const hVal = Math.max(0.16, (Math.abs(val) / maxMag) * 3.8);
+          const colHex = ratio > 1.001 ? 0x2b59ff : (ratio < 0.999 ? 0xe8482a : 0x0e8a5f);
+          const geo = new THREE.BoxGeometry(0.95, hVal, 0.72);
+          const mat = new THREE.MeshStandardMaterial({ color: colHex, roughness: 0.3, metalness: 0.08 });
           const mesh = new THREE.Mesh(geo, mat);
-          mesh.position.set((i - (items.length - 1) / 2) * 1.15, hVal / 2, it.z || 0);
+          mesh.position.set(startX + i * stepGap, hVal / 2, 0.25);
           group.add(mesh);
+
+          // Connector riser showing multiplication from previous term
+          if (i > 0) {
+            const prevH = Math.max(0.16, (Math.abs(terms[i - 1]) / maxMag) * 3.8);
+            const riserH = Math.abs(hVal - prevH);
+            if (riserH > 0.05) {
+              const rGeo = new THREE.BoxGeometry(0.18, riserH, 0.18);
+              const rMat = new THREE.MeshStandardMaterial({ color: 0xc97a00 });
+              const rMesh = new THREE.Mesh(rGeo, rMat);
+              rMesh.position.set(startX + (i - 0.5) * stepGap, Math.min(hVal, prevH) + riserH / 2, 0.25);
+              group.add(rMesh);
+            }
+          }
         });
       }
       rebuild();
 
       function tick() {
         requestAnimationFrame(tick);
-        group.rotation.y += 0.01;
+        group.rotation.y = Math.sin(tPhase * 0.45) * 0.32;
         renderer.render(scene, camera);
       }
       tick();
 
       window.addEventListener('resize', () => {
         const w = Math.max(260, container.clientWidth);
-        camera.aspect = w / 270;
+        camera.aspect = w / 280;
         camera.updateProjectionMatrix();
-        renderer.setSize(w, 270);
+        renderer.setSize(w, 280);
       });
 
       return rebuild;
     }
 
-    const slL1_3R = document.getElementById('slL1_3R');
-    const slL1_3N = document.getElementById('slL1_3N');
-    const roL1_3 = document.getElementById('roL1_3');
-
-    const rebuild13 = mount3DTowers(document.getElementById('threeL1_3'), () => {
+    const rebuild13 = mount3DGPStaircase(three13Mount, () => {
+      const a = Number(slL1_3A.value);
       const r = Number(slL1_3R.value);
       const n = Number(slL1_3N.value);
+      document.getElementById('vL1_3A').textContent = a.toFixed(1);
       document.getElementById('vL1_3R').textContent = r.toFixed(1);
       document.getElementById('vL1_3N').textContent = n;
-      const apArr = Array.from({ length: n }, (_, i) => 1 + i * 0.6);
-      const gpArr = Array.from({ length: n }, (_, i) => Math.pow(r, i));
-      const maxH = Math.max(2, ...apArr, ...gpArr);
-      roL1_3.innerHTML = `GP $t_{${n}} = ${Math.pow(r, n - 1).toFixed(2)}$ (blue) vs. AP $t_{${n}} = ${apArr[n - 1].toFixed(1)}$ (gold).`;
-      const out = [];
-      for (let i = 0; i < n; i++) {
-        out.push({ h: (apArr[i] / maxH) * 4.2, color: 0xf7d038, z: -0.65 });
-        out.push({ h: (gpArr[i] / maxH) * 4.2, color: 0x58c4dd, z: 0.65 });
-      }
-      return out;
+
+      const terms = Array.from({ length: n }, (_, k) => a * Math.pow(r, k));
+      const formatted = terms.map((v, idx) => `t<sub>${idx + 1}</sub>=${Number(v.toFixed(2))}`).join(', ');
+      const behavior = r > 1.001
+        ? `Each step multiplies by <strong>${r.toFixed(1)}</strong> (grows taller than the grey <em>r = 1</em> reference slab).`
+        : (r < 0.999
+          ? `Each step multiplies by <strong>${r.toFixed(1)}</strong> (shrinks below the grey <em>r = 1</em> reference slab).`
+          : `Ratio <strong>r = 1.0</strong> matches the reference slab.`);
+      roL1_3.innerHTML = `${behavior}<br><span style="font-family:'JetBrains Mono',monospace;font-size:0.84rem;">${formatted}</span>`;
+      return { terms, baseVal: a, ratio: r };
     });
-    [slL1_3R, slL1_3N].forEach(el => el.addEventListener('input', () => { markChecked('l1-3'); rebuild13(); }));
+    [slL1_3A, slL1_3R, slL1_3N].forEach(el => el.addEventListener('input', () => { markChecked('l1-3'); rebuild13(); }));
     addTry('tryL1_3', 'l1-3', [
       { q: 'Find 4th term of GP with $a = 2, r = 3$.', a: 54, why: '$2 \\times 3^3 = 54$.' }
     ]);
@@ -1270,7 +1349,7 @@
 
     frameDrawers.push(phase => {
       if (!cL2_1.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL2_1, 270);
+      const { ctx, w, h } = prep2D(cL2_1, 280);
       const a = Number(slL2_1A.value), d = Number(slL2_1D.value), X = Number(inpL2_1X.value);
       document.getElementById('vL2_1A').textContent = a;
       document.getElementById('vL2_1D').textContent = d;
@@ -1278,17 +1357,17 @@
 
       const terms = Array.from({ length: 10 }, (_, i) => a + i * d);
       const minV = Math.min(-10, ...terms, X), maxV = Math.max(20, ...terms, X);
-      const pad = 34, y = 135;
+      const pad = 34, y = 140;
       const toX = v => pad + ((v - minV) / Math.max(1, maxV - minV)) * (w - pad * 2);
 
-      ctx.strokeStyle = P3B1B.muted; ctx.lineWidth = 2;
+      ctx.strokeStyle = PAL.muted; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
 
       terms.forEach((v, idx) => {
         const px = toX(v);
         ctx.beginPath(); ctx.arc(px, y, idx === 0 ? 7 : 5, 0, Math.PI * 2);
-        ctx.fillStyle = idx === 0 ? P3B1B.gold : P3B1B.blue; ctx.fill();
-        ctx.fillStyle = P3B1B.ink; ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = idx === 0 ? PAL.amber : PAL.cobalt; ctx.fill();
+        ctx.fillStyle = PAL.ink; ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
         ctx.fillText(String(v), px, y + (idx % 2 === 0 ? 18 : -12));
       });
 
@@ -1297,7 +1376,7 @@
       if (Number.isFinite(X)) {
         const tx = toX(X);
         ctx.beginPath(); ctx.arc(tx, y, 8 + Math.sin(phase * 3) * 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = isMember ? P3B1B.green : P3B1B.red; ctx.fill();
+        ctx.fillStyle = isMember ? PAL.emerald : PAL.crimson; ctx.fill();
       }
       const l = terms[terms.length - 1];
       roL2_1.innerHTML = `First 10: ${terms.join(', ')}. Candidate $X=${X}$: ${isMember ? `<strong>Term ${nPos}</strong>` : 'Not a term'}. 3rd from end ($l=${l}$): <strong>${l - 2 * d}</strong>.`;
@@ -1317,7 +1396,7 @@
 
     frameDrawers.push(phase => {
       if (!cL2_2.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL2_2, 270);
+      const { ctx, w, h } = prep2D(cL2_2, 280);
       const a = Number(slL2_2A.value), d = Number(slL2_2D.value), n = Number(slL2_2N.value);
       document.getElementById('vL2_2A').textContent = a;
       document.getElementById('vL2_2D').textContent = d;
@@ -1327,15 +1406,15 @@
       const l = a + (n - 1) * d, tot = a + l;
       const padL = 32, padR = 20, padT = 26, padB = 30;
       const rw = w - padL - padR, rh = h - padT - padB, colW = rw / n;
-      const wave = 0.88 + 0.12 * Math.sin(phase * 2);
+      const wave = 0.9 + 0.1 * Math.sin(phase * 2);
 
       for (let i = 0; i < n; i++) {
         const f = a + i * d, rev = l - i * d;
         const fh = (f / tot) * rh * wave, vh = (rev / tot) * rh * wave;
         const x = padL + i * colW + 3, bw = colW - 6;
-        ctx.fillStyle = P3B1B.blue; ctx.fillRect(x, padT + rh - fh, bw, fh);
-        ctx.fillStyle = P3B1B.gold; ctx.fillRect(x, padT, bw, vh);
-        ctx.fillStyle = P3B1B.ink; ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = PAL.coral; ctx.fillRect(x, padT + rh - fh, bw, fh);
+        ctx.fillStyle = PAL.cobalt; ctx.fillRect(x, padT, bw, vh);
+        ctx.fillStyle = PAL.ink; ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
         ctx.fillText(`${f}+${rev}=${tot}`, x + bw / 2, padT + rh + 14);
       }
       const sn = (n * tot) / 2;
@@ -1355,20 +1434,20 @@
 
     frameDrawers.push(phase => {
       if (!cL2_3.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL2_3, 270);
+      const { ctx, w, h } = prep2D(cL2_3, 280);
       const mode = selL2_3.value, n = Number(slL2_3N.value);
       document.getElementById('vL2_3N').textContent = n;
       ctx.clearRect(0, 0, w, h);
 
       if (mode === 'mid') {
         const a = 4, c = 4 + 2 * n, b = (a + c) / 2;
-        const pad = 40, y = 135;
+        const pad = 40, y = 140;
         const toX = v => pad + ((v - 0) / 30) * (w - pad * 2);
-        ctx.strokeStyle = P3B1B.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
-        [[a, `a=${a}`, P3B1B.blue], [b, `b=${b}`, P3B1B.gold], [c, `c=${c}`, P3B1B.green]].forEach(([v, lbl, col]) => {
+        ctx.strokeStyle = PAL.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
+        [[a, `a=${a}`, PAL.coral], [b, `b=${b}`, PAL.cobalt], [c, `c=${c}`, PAL.emerald]].forEach(([v, lbl, col]) => {
           const px = toX(v);
           ctx.beginPath(); ctx.arc(px, y + Math.sin(phase * 2) * 2, 8, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
-          ctx.fillStyle = P3B1B.ink; ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(lbl, px, y + 24);
+          ctx.fillStyle = PAL.ink; ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(lbl, px, y + 24);
         });
         roL2_3.innerHTML = `Midpoint $b = \\frac{${a} + ${c}}{2} = <strong>${b}</strong>$.`;
       } else {
@@ -1377,7 +1456,7 @@
         const padL = 32, padR = 20, padT = 26, padB = 28, slot = (w - padL - padR) / n;
         for (let i = 0; i < n; i++) {
           const val = a + i * d, bh = (val / maxV) * (h - padT - padB) * (0.9 + 0.1 * Math.sin(phase * 2 + i * 0.5));
-          ctx.fillStyle = mode === 'seats' ? P3B1B.teal : P3B1B.gold;
+          ctx.fillStyle = mode === 'seats' ? PAL.cobalt : PAL.amber;
           ctx.fillRect(padL + i * slot + 4, h - padB - bh, slot - 8, bh);
         }
         const tn = a + (n - 1) * d, sn = (n / 2) * (2 * a + (n - 1) * d);
@@ -1400,7 +1479,7 @@
 
     frameDrawers.push(phase => {
       if (!cL3_1.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL3_1, 270);
+      const { ctx, w, h } = prep2D(cL3_1, 280);
       const mode = selL3_1.value, a = Number(slL3_1A.value), bOrR = Number(slL3_1B.value), n = Number(slL3_1N.value);
       document.getElementById('vL3_1A').textContent = a;
       document.getElementById('vL3_1B').textContent = bOrR;
@@ -1426,9 +1505,9 @@
       vals.forEach((v, i) => {
         const bh = (Math.abs(v) / maxV) * (h - padT - padB) * (0.9 + 0.1 * Math.sin(phase * 2 + i));
         const x = padL + i * slot + 4, bw = slot - 8;
-        ctx.fillStyle = mode === 'gp' ? P3B1B.blue : (mode === 'sigma' ? P3B1B.green : P3B1B.gold);
+        ctx.fillStyle = mode === 'gp' ? PAL.cobalt : (mode === 'sigma' ? PAL.emerald : PAL.coral);
         ctx.fillRect(x, h - padB - bh, bw, bh);
-        ctx.fillStyle = P3B1B.ink; ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = PAL.ink; ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
         ctx.fillText(String(Number(v.toFixed(1))), x + bw / 2, h - padB - bh - 5);
       });
       roL3_1.innerHTML = summary;
@@ -1448,7 +1527,7 @@
 
     frameDrawers.push(phase => {
       if (!cL3_2.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL3_2, 270);
+      const { ctx, w, h } = prep2D(cL3_2, 280);
       const a = Number(slL3_2A.value), rawR = Number(slL3_2R.value);
       document.getElementById('vL3_2A').textContent = a;
       document.getElementById('vL3_2R').textContent = rawR.toFixed(1);
@@ -1468,18 +1547,18 @@
 
         if (conv) {
           const ly = toY(lim);
-          ctx.setLineDash([5, 4]); ctx.strokeStyle = P3B1B.gold; ctx.lineWidth = 2;
+          ctx.setLineDash([5, 4]); ctx.strokeStyle = PAL.amber; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(padL, ly); ctx.lineTo(w - padR, ly); ctx.stroke(); ctx.setLineDash([]);
         }
         ctx.beginPath();
         partials.forEach((v, i) => { const x = toX(i), y = toY(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
-        ctx.strokeStyle = conv ? P3B1B.blue : P3B1B.red; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.strokeStyle = conv ? PAL.cobalt : PAL.crimson; ctx.lineWidth = 2.5; ctx.stroke();
 
         const dotPos = (phase * 1.2) % 6;
         const idx0 = Math.floor(dotPos), idx1 = Math.min(6, idx0 + 1), frac = dotPos - idx0;
         const dx = toX(idx0) + (toX(idx1) - toX(idx0)) * frac;
         const dy = toY(partials[idx0]) + (toY(partials[idx1]) - toY(partials[idx0])) * frac;
-        ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI * 2); ctx.fillStyle = P3B1B.green; ctx.fill();
+        ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI * 2); ctx.fillStyle = PAL.emerald; ctx.fill();
 
         roL3_2.innerHTML = conv
           ? `Converges ($|r| &lt; 1$): $S_\\infty = \\frac{${a}}{1 - ${r.toFixed(1)}} = <strong>${lim.toFixed(2)}</strong>$.`
@@ -1489,9 +1568,9 @@
         const am = (a + b) / 2, gm = Math.sqrt(a * b), diam = a + b;
         const R = Math.min(w * 0.36, h - 70), cx = w / 2, by = h - 38;
         const sx = cx - R + (a / diam) * (2 * R), gh = (gm / am) * R * (0.92 + 0.08 * Math.sin(phase * 2));
-        ctx.beginPath(); ctx.arc(cx, by, R, Math.PI, 0); ctx.strokeStyle = P3B1B.ink; ctx.lineWidth = 2; ctx.stroke();
-        ctx.strokeStyle = P3B1B.gold; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, by); ctx.lineTo(cx, by - R); ctx.stroke();
-        ctx.strokeStyle = P3B1B.blue; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx, by); ctx.lineTo(sx, by - gh); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, by, R, Math.PI, 0); ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = PAL.coral; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, by); ctx.lineTo(cx, by - R); ctx.stroke();
+        ctx.strokeStyle = PAL.cobalt; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx, by); ctx.lineTo(sx, by - gh); ctx.stroke();
         roL3_2.innerHTML = `Radius (A.M.) = <strong>${am.toFixed(2)}</strong> $\\ge$ Altitude (G.M.) = <strong>${gm.toFixed(2)}</strong>.`;
       }
       renderMathIn(roL3_2);
@@ -1506,7 +1585,63 @@
     const slL3_3N = document.getElementById('slL3_3N');
     const roL3_3 = document.getElementById('roL3_3');
 
-    const rebuild33 = mount3DTowers(document.getElementById('threeL3_3'), () => {
+    function mount3DPowerBlocks(container, getHeights) {
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf8f9fc);
+      const camera = new THREE.PerspectiveCamera(44, Math.max(1, container.clientWidth) / 280, 0.1, 100);
+      camera.position.set(0, 5.2, 11);
+      camera.lookAt(0, 1.4, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(Math.max(260, container.clientWidth), 280);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+      const dir = new THREE.DirectionalLight(0xffffff, 1.2);
+      dir.position.set(5, 10, 7);
+      scene.add(dir);
+
+      const grid = new THREE.GridHelper(12, 12, 0xcbd2e1, 0xe4e8f0);
+      grid.position.y = -0.02;
+      scene.add(grid);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      function rebuild() {
+        while (group.children.length) group.remove(group.children[0]);
+        const items = getHeights();
+        items.forEach((it, i) => {
+          const hVal = Math.max(0.2, Math.min(5.2, it.h));
+          const geo = new THREE.BoxGeometry(0.68, hVal, 0.68);
+          const mat = new THREE.MeshStandardMaterial({ color: it.color, roughness: 0.32, metalness: 0.1 });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set((i - (items.length - 1) / 2) * 1.25, hVal / 2, 0);
+          group.add(mesh);
+        });
+      }
+      rebuild();
+
+      function tick() {
+        requestAnimationFrame(tick);
+        group.rotation.y += 0.009;
+        renderer.render(scene, camera);
+      }
+      tick();
+
+      window.addEventListener('resize', () => {
+        const w = Math.max(260, container.clientWidth);
+        camera.aspect = w / 280;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, 280);
+      });
+
+      return rebuild;
+    }
+
+    const rebuild33 = mount3DPowerBlocks(document.getElementById('threeL3_3'), () => {
       const mode = selL3_3.value, n = Number(slL3_3N.value);
       document.getElementById('vL3_3N').textContent = n;
       const terms = Array.from({ length: n }, (_, i) => {
@@ -1519,8 +1654,8 @@
         ? `$\\sum_{k=1}^{${n}} k^3 = <strong>${total}</strong>$`
         : `$\\sum_{k=1}^{${n}} k^2 = <strong>${total}</strong>$`;
       renderMathIn(roL3_3);
-      const pal = [0x58c4dd, 0xf7d038, 0x83c167, 0x29abca, 0xfc6255, 0x9fb0c7];
-      return terms.map((v, i) => ({ h: (v / maxT) * 4.4, color: pal[i % pal.length], z: 0 }));
+      const pal = [0x2b59ff, 0xe8482a, 0x0e8a5f, 0xc97a00, 0xc92a3e, 0x475569];
+      return terms.map((v, i) => ({ h: (v / maxT) * 4.2, color: pal[i % pal.length] }));
     });
     [selL3_3, slL3_3N].forEach(el => el.addEventListener('input', () => { markChecked('l3-3'); rebuild33(); }));
     addTry('tryL3_3', 'l3-3', [
