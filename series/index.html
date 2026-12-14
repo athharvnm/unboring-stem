@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sequences, Progressions &amp; Series — Interactive Math Studio</title>
+  <title>Sequences & Series: the story of what comes next | Unboring STEM</title>
+<meta name="description" content="18 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><link rel="canonical" href="https://unboringstem.pages.dev/series">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23171d45%22/%3E%3Cg%20fill%3D%22%238d9bff%22%3E%3Crect%20x%3D%2211%22%20y%3D%2244%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2223%22%20y%3D%2237%22%20width%3D%229%22%20height%3D%2216%22%20rx%3D%222%22%20opacity%3D%22.75%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2227%22%20width%3D%229%22%20height%3D%2226%22%20rx%3D%222%22/%3E%3C/g%3E%3Cpath%20class%3D%22arc%22%20d%3D%22M11%2034C27%2034%2045%2026%2050%2011%22%20fill%3D%22none%22%20stroke%3D%22%23f2c15b%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2211%22%20r%3D%225%22%20fill%3D%22%23f2c15b%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#171d45">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unboring STEM"><meta property="og:url" content="https://unboringstem.pages.dev/series">
+<meta property="og:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta property="og:description" content="18 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi.">
+<meta property="og:image" content="https://unboringstem.pages.dev/series/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta name="twitter:description" content="18 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><meta name="twitter:image" content="https://unboringstem.pages.dev/series/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Unboring STEM","item":"https://unboringstem.pages.dev/"},{"@type":"ListItem","position":2,"name":"Series","item":"https://unboringstem.pages.dev/series"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -329,34 +338,61 @@
       .app-shell.collapsed .sidebar { transform: translateX(-100%); }
     }
   </style>
+<style>
+:root{--bg:#f3f4fa;--surface:#fff;--surface-2:#eceefa;--ink:#171d45;--muted:#555c80;--border:#dfe2f2;--c-accent:#3d4ed0;--gold:#a87718}
+[data-theme="dark"]{--bg:#0e1333;--surface:#161d45;--surface-2:#202859;--ink:#f1f2ff;--muted:#a9b0d8;--border:#2e376b;--c-accent:#98a5ff;--gold:#f2c15b}
+html,body{height:auto;font-family:Figtree,system-ui,sans-serif}html{scroll-behavior:smooth}
+h1,h2,h3{font-family:Fraunces,Georgia,serif}
+.app-shell,.app-shell.collapsed{display:block}
+.main-area{overflow:visible}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px max(16px,calc(50% - 540px));background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:.92rem;min-width:0;white-space:nowrap}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--c-accent)}.crumb i{opacity:.4;font-style:normal}.crumb svg{width:36px;height:36px;flex:none}
+.arc{stroke-dasharray:70;animation:draw 1.6s ease both}@keyframes draw{from{stroke-dashoffset:70}}
+.bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gold);transition:width .6s}
+.wrap,.stage-container{max-width:1112px;margin:0 auto;padding:0 16px;overflow:visible;height:auto}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:56px 0 40px}
+.hero h1{font-size:clamp(2.3rem,5.5vw,4rem);line-height:1.05;margin:0 0 18px}.hero p{font-size:1.12rem;color:var(--muted);max-width:52ch}
+.proof{text-align:center}.sq{display:grid;gap:5px;max-width:300px;margin:0 auto 12px}.sq b{aspect-ratio:1;border-radius:5px;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.proof input{width:min(300px,100%);accent-color:var(--c-accent)}@keyframes pop{from{transform:scale(0)}}
+.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px;scroll-margin-top:70px}
+.rail button{font:600 .95rem Fraunces,serif;text-align:left;background:none;border:0;border-top:3px solid var(--border);color:var(--muted);padding:10px 6px;cursor:pointer;transition:.3s}.rail button[aria-current]{border-color:var(--gold);color:var(--ink)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.pills button{white-space:nowrap}
+.story{font:500 1.3rem/1.6 Fraunces,serif;max-width:64ch;margin:8px 0 18px;min-height:4.8em}.story span{animation:ink .5s both}@keyframes ink{from{opacity:0;filter:blur(5px)}}
+.sub-header h1{font-size:clamp(1.6rem,3.5vw,2.4rem)}
+.canvas-card{overflow-x:auto;border-radius:22px}.sim-canvas{height:auto;aspect-ratio:980/350;min-width:640px}.enter{animation:enter .6s ease}@keyframes enter{from{opacity:0;transform:scale(.97)}}
+.panel-card,.quiz-card,.canvas-card{box-shadow:0 18px 40px -28px #171d4566}
+.btn{border-radius:99px;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.95)}
+.btn.primary{background:var(--c-accent);border-color:var(--c-accent);color:var(--bg)}
+.kv-box{animation:enter .4s}
+.quiz-card.open{animation:enter .4s}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:30px 0 50px;flex-wrap:wrap}
+.sidebar{display:none}
+.app-shell.collapsed .sidebar{display:block;position:fixed;inset:0;height:100%;width:auto;overflow:auto;z-index:50;padding:12px max(16px,calc(50% - 540px));animation:enter .35s}
+.sidebar .nav-scroll{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;overflow:visible}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 0}.crumb .home{display:none}.rail button span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.dock{position:sticky;top:57px;z-index:19;background:var(--bg);padding:0 max(16px,calc(50% - 540px)) 6px;border-bottom:1px solid var(--border)}.dock .rail{margin:0}.stage-container{scroll-margin-top:170px}.top .btn{white-space:nowrap}@media(max-width:600px){.top .btn{font-size:.8rem;padding:0 10px}.crumb a[aria-current],.crumb a[aria-current]+i{display:none}}
+</style>
 </head>
 <body>
   <div class="app-shell" id="appShell">
     <aside class="sidebar" id="sidebar" aria-label="Curriculum modules">
       <div class="sidebar-header">
         <div>
-          <p class="brand-title">Sequence &amp; Series Studio</p>
+          <p class="brand-title">All lessons</p>
           <span class="brand-sub">5 Modules · 18 Interactive Labs</span>
         </div>
-        <button type="button" class="btn" id="closeSidebarMobile" title="Toggle sidebar">✕</button>
+        <button type="button" class="btn" id="closeSidebarMobile" title="Toggle sidebar">Close ✕</button>
       </div>
       <nav class="nav-scroll" id="navList"></nav>
     </aside>
 
-    <div class="main-area">
-      <header class="topbar">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn" id="toggleSidebar">☰ Modules</button>
-          <div class="legend" aria-label="Variable color key">
-            <span class="legend-chip"><span class="dot" style="background:var(--c-a)"></span><span class="var-a">a</span> First term</span>
-            <span class="legend-chip"><span class="dot" style="background:var(--c-dr)"></span><span class="var-dr">d / r</span> Step / Ratio</span>
-            <span class="legend-chip"><span class="dot" style="background:var(--c-nth)"></span><span class="var-nth">aₙ</span> nth term</span>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button type="button" class="btn" id="themeBtn">🌙 Dark Mode</button>
-        </div>
-      </header>
+    <div class="main-area"><header class="top"><nav class="crumb" aria-label="Breadcrumb"><a href="https://unboringstem.pages.dev/" aria-label="Unboring STEM home"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#171d45"/><g fill="#8d9bff"><rect x="11" y="44" width="9" height="9" rx="2" opacity=".5"/><rect x="23" y="37" width="9" height="16" rx="2" opacity=".75"/><rect x="35" y="27" width="9" height="26" rx="2"/></g><path class="arc" d="M11 34C27 34 45 26 50 11" fill="none" stroke="#f2c15b" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="11" r="5" fill="#f2c15b"/></svg></a><a class="home" href="https://unboringstem.pages.dev/">Unboring STEM</a><i>/</i><a href="https://unboringstem.pages.dev/series" aria-current="page"><b>Series</b></a><i>/</i><span id="here">1.1</span></nav>
+<div style="display:flex;gap:8px"><button type="button" class="btn" id="toggleSidebar">All lessons</button><button type="button" class="btn" id="themeBtn">🌙 Dark Mode</button></div><div class="bar" id="bar"></div></header>
+<div class="wrap"><section class="hero"><div><h1>What comes next?</h1><p>A temple staircase, a taxi meter, a poet counting syllables, a tower of golden disks. Each hides a pattern. Follow them through five chapters, and don’t take any formula on trust: you’ll watch it being built.</p><button type="button" class="btn primary" id="startBtn">Begin the story</button></div>
+<div class="proof"><div class="sq" id="sq"></div><input type="range" id="odd" min="1" max="8" value="5" aria-label="How many odd numbers"><p id="oddText" aria-live="polite"></p></div></section>
+</div><div class="dock"><div class="rail" id="rail"></div><div class="pills" id="pills"></div></div>
+      
 
       <main class="stage-container" id="stageMain">
         <div class="sub-header">
@@ -368,7 +404,11 @@
           <button type="button" class="btn primary" id="quizToggleBtn">⚡ Quick Challenge</button>
         </div>
 
-        <section class="canvas-card">
+        <p class="story" id="story"></p><div class="legend" aria-label="Variable color key">
+            <span class="legend-chip"><span class="dot" style="background:var(--c-a)"></span><span class="var-a">a</span> First term</span>
+            <span class="legend-chip"><span class="dot" style="background:var(--c-dr)"></span><span class="var-dr">d / r</span> Step / Ratio</span>
+            <span class="legend-chip"><span class="dot" style="background:var(--c-nth)"></span><span class="var-nth">aₙ</span> nth term</span>
+          </div><section class="canvas-card">
           <canvas id="simCanvas" class="sim-canvas" width="980" height="350"></canvas>
         </section>
 
@@ -400,7 +440,7 @@
             </div>
           </section>
         </div>
-      </main>
+      <nav class="pager" aria-label="Lessons"><button type="button" class="btn" id="prev"></button><button type="button" class="btn primary" id="next"></button></nav></main>
     </div>
   </div>
 
@@ -425,8 +465,8 @@
       { id: '4.3', mod: 'Module 4: Means & Their Relationship', title: 'A.M.–G.M. Inequality (A.M. ≥ G.M.)', desc: 'Semicircle of diameter a+b split at P: compare radius (a+b)/2 against perpendicular chord √(ab).' },
       // Module 5
       { id: '5.1', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of First n Natural Numbers (∑n)', desc: 'Interlock an inverted twin dot-triangle with the original to form an n × (n+1) rectangle, proving n(n+1)/2.' },
-      { id: '5.2', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of Squares (∑n²)', desc: 'Assemble three stepped square-pyramid layers into a solid block of volume n(n+1)(2n+1)/6.' },
-      { id: '5.3', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of Cubes (∑n³)', desc: 'Unfold k³ cubes into k square tiles of area k² that fill a grand square of side ∑k = n(n+1)/2.' },
+      { id: '5.2', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of Squares (∑n²)', desc: 'Turn three number triangles and add them: every place totals 2n+1, giving n(n+1)(2n+1)/6.' },
+      { id: '5.3', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of Cubes (∑n³)', desc: 'Split a square of side 1+2+…+n into L-shaped bands: band k holds exactly k³.' },
       { id: '5.4', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Virahāṅka–Fibonacci Sequence', desc: 'Switch between 1- and 2-unit tiling counts and the Golden Spiral built from squares of side Fₙ with quarter-circle arcs.' },
       { id: '5.5', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Tower of Hanoi & Fractals', desc: 'Play 3-peg disk moves (target 2ⁿ − 1, recurrence Tₙ = 2Tₙ₋₁ + 1) or explore Sierpiński & Koch fractals across depths n = 0..6.' }
     ];
@@ -519,6 +559,7 @@
       dragStartY: 0
     };
 
+    const DEFAULTS={'1.1':{a:2,d:3},'1.2':{a:5,d:3,n:5,dominoStep:5},'1.3':{a:2,d:3,r:1.5,n:5},'2.1':{a:2,d:3,n:5,walkerProgress:0},'2.2':{a:2,d:3,n:5,frogJump:0},'2.3':{a:2,d:3,n:5,gaussRotated:0,gaussHalf:0},'2.4':{a:20,d:4,sandboxTab:'seats',sandboxTarget:5},'3.1':{a:2,r:1.5,n:5},'3.2':{a:1,r:2,n:4,cellGen:4},'3.3':{a:.5,r:.5,gpTermsAdded:3},'4.1':{seesawA:2,seesawB:8,fulcrumX:5},'4.2':{a:2,d:8,morphT:0},'4.3':{semiA:3,semiB:7},'5.1':{n:5,twinSlide:0},'5.2':{n:4,pyrAssemble:0},'5.3':{n:4,cubeUnfold:0},'5.4':{fibTab:'tiling',fibLen:5},'5.5':{}};
     const $ = id => document.getElementById(id);
     const canvas = $('simCanvas');
     const ctx = canvas.getContext('2d');
@@ -607,6 +648,7 @@
       const k = state.hanoiDisks;
       state.hanoiPegs = [Array.from({ length: k }, (_, i) => k - i), [], []];
       state.hanoiMoves = 0;
+      state.from = null;
     }
 
     function buildControlsFor(id) {
@@ -645,7 +687,7 @@
         case '2.2':
           addSlider('Start <span class="var-a">a</span>', 0, 12, 1, state.a, v => state.a = v);
           addSlider('Jump <span class="var-dr">d</span>', 1, 6, 1, state.d, v => state.d = v);
-          addSlider('Target term <span class="var-nth">n</span>', 1, 8, 1, state.n, v => { state.n = v; state.frogJump = Math.min(state.frogJump, v - 1); });
+          addSlider('Target term <span class="var-nth">n</span>', 2, 8, 1, state.n, v => { state.n = v; state.frogJump = Math.min(state.frogJump, v - 1); });
           break;
         case '2.3':
           addSlider('First term <span class="var-a">a</span>', 1, 6, 1, state.a, v => state.a = v);
@@ -659,8 +701,8 @@
             { v: 'seats', l: '1. Auditorium Seating' },
             { v: 'taxi', l: '2. Taxi Fare Meter' },
             { v: 'depr', l: '3. Asset Depreciation' }
-          ], state.sandboxTab, v => state.sandboxTab = v);
-          addSlider('Base <span class="var-a">a</span>', 10, 50, 5, state.a * 5, v => state.a = v / 5);
+          ], state.sandboxTab, v => { state.sandboxTab = v; Object.assign(state, {seats:{a:20,d:4},taxi:{a:30,d:12},depr:{a:50,d:-4}}[v]); buildControlsFor(id); });
+          addSlider('Base <span class="var-a">a</span>', 10, 50, 5, state.a, v => state.a = v);
           addSlider('Rate <span class="var-dr">d</span>', -10, 20, 2, state.d, v => state.d = v);
           addSlider('Target <span class="var-nth">n</span>', 1, 10, 1, state.sandboxTarget, v => state.sandboxTarget = v);
           break;
@@ -720,10 +762,6 @@
           ], state.hanoiTab, v => state.hanoiTab = v);
           if (state.hanoiTab === 'hanoi') {
             addSlider('Disks <span class="var-nth">n</span> (2–6)', 2, 6, 1, state.hanoiDisks, v => { state.hanoiDisks = v; resetHanoi(); });
-            addActionBtn(state.showRecurrence ? 'Show Recurrence: ON' : 'Show Recurrence: OFF', b => {
-              state.showRecurrence = !state.showRecurrence;
-              b.textContent = state.showRecurrence ? 'Show Recurrence: ON' : 'Show Recurrence: OFF';
-            });
           } else {
             addSelect('Fractal', [
               { v: 'sierpinski', l: 'Sierpiński Triangle' },
@@ -756,6 +794,7 @@
         liveTex = state.mysteryMode && !state.filledSlot ? `\\text{Missing tile at slot } ${state.missingSlot}` : `\\text{Belt offset: } ${state.beltOffset.toFixed(1)}`;
       } else if (id === '1.2') {
         formulaTex = `\\text{Recursive: } a_1 = ${a},\\; a_k = a_{k-1} + ${d} \\quad\\Big|\\quad \\text{Explicit: } a_n = 3n + 2`;
+        kvs[0].v = 5; kvs[2].v = 3 * n + 2;
         liveTex = `\\text{Dominos reached: } ${state.dominoStep} \\quad\\Big|\\quad a_{${n}} = ${3 * n + 2}`;
       } else if (id === '1.3') {
         formulaTex = `a_n = a + (n-1)d \\quad\\Big|\\quad g_n = a \\cdot r^{n-1}`;
@@ -785,7 +824,7 @@
         const conv = Math.abs(r) < 1;
         let sPartial = 0;
         for (let i = 0; i < state.gpTermsAdded; i++) sPartial += a * Math.pow(r, i);
-        formulaTex = `S_n = \\frac{a(1 - r^n)}{1 - r}, \\quad S_\\infty = \\frac{a}{1 - r}\\;(|r| < 1)`;
+        formulaTex = `S_n = \\frac{a(1 - r^n)}{1 - r}, \\quad S_\\infty = \\frac{a}{1 - r}\\;(|r| < 1,\\; S_n \\text{ formula needs } r \\ne 1)`;
         liveTex = `S_{${state.gpTermsAdded}} = ${sPartial.toFixed(3)}` + (conv ? `,\\quad S_\\infty = ${(a / (1 - r)).toFixed(3)}` : `,\\quad \\text{Diverges (}|r|\\ge 1\\text{)}`);
       } else if (id === '4.1') {
         const am = (state.seesawA + state.seesawB) / 2;
@@ -815,8 +854,9 @@
       } else if (id === '5.4') {
         let fPrev = 0, fCur = 1;
         const seq = [];
+        if (state.fibTab === 'tiling') fPrev = 1;
         for (let i = 1; i <= state.fibLen; i++) { seq.push(fCur); [fPrev, fCur] = [fCur, fPrev + fCur]; }
-        formulaTex = `F_1 = 1,\\; F_2 = 2,\\; F_n = F_{n-1} + F_{n-2}`;
+        formulaTex = `F_1 = 1,\\; F_2 = ${state.fibTab === 'tiling' ? 2 : 1},\\; F_n = F_{n-1} + F_{n-2}`;
         liveTex = `\\text{Terms: } ${seq.join(', ')}`;
       } else if (id === '5.5') {
         if (state.hanoiTab === 'hanoi') {
@@ -856,7 +896,7 @@
             fb.textContent = 'Not quite — ' + q.why;
           }
         });
-        $('quizOpts').appendChild(b);
+        $('quizOpts').insertBefore(b, $('quizOpts').children[Math.floor(Math.random() * ($('quizOpts').children.length + 1))] || null);
       });
     }
 
@@ -921,6 +961,7 @@
     }
 
     function resetCurrent() {
+      Object.assign(state, DEFAULTS[state.currentId]);
       state.playing = false;
       $('playBtn').textContent = '▶ Play';
       state.beltOffset = 0;
@@ -1017,6 +1058,7 @@
       const cBorder = cssVar('--border');
 
       ctx.clearRect(0, 0, w, h);
+      const txt=(t,x,y,c)=>{ctx.fillStyle=c||cInk;ctx.font='700 13px Figtree,sans-serif';ctx.textAlign='center';ctx.fillText(t,x,y)};
       const id = state.currentId;
       const a = state.a, d = state.d, r = state.r, n = state.n;
 
@@ -1030,7 +1072,8 @@
         const tileW = 84;
         for (let i = 0; i < maxSlots; i++) {
           const idx = i + 1;
-          const val = a + (idx - 1) * d;
+          const shift = isInf ? Math.floor(state.beltOffset / (tileW + 12)) : 0;
+          const val = a + (idx - 1 + shift) * d;
           const x = 60 + i * (tileW + 12) - (isInf ? (state.beltOffset % (tileW + 12)) : 0);
           if (x > w - 110 && isInf) continue;
 
@@ -1051,7 +1094,7 @@
           ctx.fillText(isMissing ? '?' : String(val), x + tileW / 2, beltY + 6);
           ctx.font = '600 11px Inter, sans-serif';
           ctx.fillStyle = isMissing ? cDR : cMuted;
-          ctx.fillText(`n=${idx}`, x + tileW / 2, beltY - 38);
+          ctx.fillText(`n=${idx + shift}`, x + tileW / 2, beltY - 38);
         }
 
         if (!isInf) {
@@ -1076,7 +1119,7 @@
         ctx.font = '700 14px "Space Grotesk", sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText('Recursive Chain (aₙ = aₙ₋₁ + d)', 26, 38);
-        ctx.fillText(`Explicit Formula (aₙ = 3n + 2) → n = ${n}`, w / 2 + 22, 38);
+        ctx.fillText(`Explicit: aₙ = 3n + 2 → n = ${n}`, w / 2 + 22, 38);
 
         for (let k = 1; k <= n; k++) {
           const active = k <= state.dominoStep;
@@ -1144,25 +1187,7 @@
         ctx.lineWidth = 2.5;
         ctx.stroke();
       } else if (id === '2.1') {
-        const baseY = h - 55;
-        let curY = baseY - 24 - a * 10;
-        const stepW = Math.min(95, (w - 140) / n);
-        for (let i = 0; i < n; i++) {
-          const sx = 65 + i * stepW;
-          const termVal = a + i * d;
-          const nextY = baseY - 24 - termVal * 10;
-          ctx.fillStyle = i === 0 ? cA : (i === n - 1 ? cNTH : cDR);
-          ctx.fillRect(sx, nextY, stepW - 6, baseY - nextY);
-          ctx.fillStyle = cInk;
-          ctx.font = '700 12px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(String(termVal), sx + (stepW - 6) / 2, nextY - 8);
-          if (i > 0) {
-            ctx.fillStyle = cDR;
-            ctx.fillText(`${d >= 0 ? '+' : ''}${d}`, sx - 3, (curY + nextY) / 2);
-          }
-          curY = nextY;
-        }
+const vals=Array.from({length:n},(_,i)=>a+i*d),hi=Math.max(1,...vals),lo=Math.min(0,...vals),u=270/(hi-lo),z=40+hi*u,bw=Math.min(80,(w-100)/vals.length);vals.forEach((v,i)=>{ctx.fillStyle=i===0?cA:i===n-1?cNTH:cDR;ctx.fillRect(60+i*bw,Math.min(z,z-v*u),bw-8,Math.abs(v*u));txt(v,56+i*bw+bw/2,v<0?z-v*u+16:z-v*u-7)});ctx.fillStyle=cMuted;ctx.fillRect(50,z,w-100,1);txt(`Each step adds ${d}`,w/2,20,cDR);
       } else if (id === '2.2') {
         const lineY = 200;
         ctx.strokeStyle = cInk;
@@ -1194,90 +1219,25 @@
           }
         }
       } else if (id === '2.3') {
-        const colW = 34, gap = 8, baseY = h - 45;
-        const startX = 70;
-        for (let i = 0; i < n; i++) {
-          const val = a + i * d;
-          const bh = val * 18;
-          ctx.fillStyle = cA;
-          ctx.fillRect(startX + i * (colW + gap), baseY - bh, colW, bh);
-        }
-        if (state.gaussRotated > 0) {
-          ctx.save();
-          ctx.globalAlpha = state.gaussRotated;
-          const topRef = baseY - (a + (n - 1) * d) * 18 - 10;
-          for (let i = 0; i < n; i++) {
-            const revVal = a + (n - 1 - i) * d;
-            const bh = revVal * 18;
-            ctx.fillStyle = cDR;
-            ctx.fillRect(startX + i * (colW + gap), topRef + (1 - state.gaussRotated) * 60, colW, bh);
-          }
-          ctx.restore();
-        }
-        if (state.gaussHalf > 0) {
-          ctx.fillStyle = cNTH;
-          ctx.fillRect(startX + n * (colW + gap) + 30, baseY - 120, 180 * state.gaussHalf, 120);
-          ctx.fillStyle = '#fff';
-          ctx.font = '700 13px Inter, sans-serif';
-          ctx.fillText('Sₙ = (n/2)(a + l)', startX + n * (colW + gap) + 38, baseY - 56);
-        }
+const l=a+(n-1)*d,u=Math.min(18,250/(a+l)),base=h-30,g=state.gaussRotated;
+for(let i=0;i<n;i++){const v=a+i*d,x=70+i*44;ctx.fillStyle=cA;ctx.fillRect(x,base-v*u,36,v*u);
+ctx.globalAlpha=g*(1-.75*state.gaussHalf);ctx.fillStyle=cDR;ctx.fillRect(x,base-(a+l)*u-(1-g)*40,36,(a+l-v)*u);ctx.globalAlpha=1;}
+if(g===1)txt(`${n} columns, each a + l = ${a+l}. Rectangle = ${n*(a+l)}`,w-250,150);
+if(state.gaussHalf===1)txt(`Keep one staircase: Sₙ = ${n*(a+l)/2}`,w-250,180,cNTH);
       } else if (id === '2.4') {
-        const baseY = h - 45;
-        const barW = Math.min(64, (w - 120) / 10);
-        for (let i = 1; i <= 10; i++) {
-          const val = Math.max(2, a + (i - 1) * d);
-          const bh = val * 4;
-          const isT = i === state.sandboxTarget;
-          ctx.fillStyle = isT ? cNTH : cA;
-          ctx.fillRect(60 + (i - 1) * (barW + 8), baseY - bh, barW, bh);
-          ctx.fillStyle = cInk;
-          ctx.font = '700 11px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(String(val), 60 + (i - 1) * (barW + 8) + barW / 2, baseY - bh - 6);
-          ctx.fillStyle = cMuted;
-          ctx.fillText(`n=${i}`, 60 + (i - 1) * (barW + 8) + barW / 2, baseY + 16);
-        }
+const vals=Array.from({length:10},(_,i)=>a+i*d),hi=Math.max(1,...vals),lo=Math.min(0,...vals),u=270/(hi-lo),z=40+hi*u,bw=Math.min(80,(w-100)/vals.length);vals.forEach((v,i)=>{ctx.fillStyle=i+1===state.sandboxTarget?cNTH:cA;ctx.fillRect(60+i*bw,Math.min(z,z-v*u),bw-8,Math.abs(v*u));txt(v,56+i*bw+bw/2,v<0?z-v*u+16:z-v*u-7)});ctx.fillStyle=cMuted;ctx.fillRect(50,z,w-100,1);
       } else if (id === '3.1') {
-        const cy = h / 2;
-        for (let k = 0; k < n; k++) {
-          const areaVal = a * Math.pow(r, k);
-          const side = Math.min(95, Math.max(14, Math.sqrt(Math.abs(areaVal)) * 24));
-          const flip = areaVal < 0 ? -1 : 1;
-          const cx = 110 + k * 145;
-          ctx.fillStyle = k === 0 ? cA : (areaVal < 0 ? cDR : cNTH);
-          ctx.fillRect(cx - side / 2, cy - (flip > 0 ? side : 0), side, side);
-          ctx.fillStyle = cInk;
-          ctx.font = '700 12px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(`${areaVal.toFixed(1)}`, cx, cy + 22);
-        }
+const max=Math.max(...Array.from({length:n},(_,k)=>Math.abs(a*r**k)))||1;
+for(let k=0;k<n;k++){const v=a*r**k,side=Math.sqrt(Math.abs(v)/max)*120,cx=110+k*170;ctx.fillStyle=k===0?cA:v<0?cDR:cNTH;ctx.fillRect(cx-side/2,v<0?175:175-side,side,side);txt(+v.toFixed(2),cx,330);}
       } else if (id === '3.2') {
-        const cols = state.cellGen;
-        const stepX = (w - 120) / cols;
-        for (let g = 0; g < cols; g++) {
-          const count = Math.min(16, Math.pow(Math.max(1, Math.round(r)), g));
-          const x = 70 + g * stepX;
-          for (let b = 0; b < count; b++) {
-            const y = 40 + ((b + 0.5) * (h - 80)) / count;
-            ctx.fillStyle = g === cols - 1 ? cNTH : (g === 0 ? cA : cDR);
-            ctx.beginPath();
-            ctx.arc(x, y, 6, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
+const g=state.cellGen,step=(w-100)/g;
+for(let k=0;k<g;k++){const c=a*Math.round(r)**k,x=50+(k+.5)*step;ctx.fillStyle=k===g-1?cNTH:k?cDR:cA;
+if(c<=48)for(let j=0;j<c;j++){ctx.beginPath();ctx.arc(x-18+(j%4)*12,40+Math.floor(j/4)*22,5,0,7);ctx.fill();}else ctx.fillRect(x-24,40,48,260);txt(c,x,330);}
       } else if (id === '3.3') {
-        const boxSize = 230, bx = 70, by = 55;
-        ctx.strokeStyle = cInk;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(bx, by, boxSize, boxSize);
-        let accX = bx;
-        for (let i = 0; i < state.gpTermsAdded; i++) {
-          const term = a * Math.pow(r, i);
-          const segW = Math.min(boxSize * 1.4, Math.max(6, Math.abs(term) * boxSize));
-          ctx.fillStyle = i === 0 ? cA : (term >= 0 ? cNTH : cDR);
-          ctx.fillRect(accX, by + 10, segW, boxSize - 20);
-          accX += segW;
-        }
+const sums=[0];for(let i=0;i<state.gpTermsAdded;i++)sums.push(sums[i]+a*r**i);
+const lim=Math.abs(r)<1?a/(1-r):0,lo=Math.min(0,...sums),hi=Math.max(lim,...sums),X=v=>70+(v-lo)/(hi-lo)*(w-140);
+sums.slice(1).forEach((v,i)=>{const y=40+i*32,x0=X(sums[i]);ctx.fillStyle=v>=sums[i]?cNTH:cDR;ctx.fillRect(Math.min(x0,X(v)),y,Math.abs(X(v)-x0),20);txt('S'+(i+1)+' = '+v.toFixed(3),Math.max(X(v),x0)>w-110?w-110:Math.max(X(v),x0)+55,y+15);});
+if(Math.abs(r)<1){ctx.fillStyle=cA;ctx.fillRect(X(lim),25,3,290);txt('limit '+lim.toFixed(3),X(lim),340,cA);}else txt('No limit: the sums never settle',w/2,340,cDR);
       } else if (id === '4.1') {
         const yBase = 215;
         const scale = (w - 160) / 10;
@@ -1361,64 +1321,26 @@
           }
         }
       } else if (id === '5.2') {
-        const baseY = h - 55;
-        const spread = (1 - state.pyrAssemble) * 90;
-        const offsets = [-spread, 0, spread];
-        const cols = [cA, cDR, cNTH];
-        offsets.forEach((dx, idx) => {
-          for (let k = 1; k <= n; k++) {
-            const bh = k * 14;
-            ctx.fillStyle = cols[idx];
-            ctx.fillRect(140 + dx + (k - 1) * 28, baseY - bh, 24, bh);
-          }
-        });
+const t=state.pyrAssemble,c=Math.min(34,260/n),N=n*(n+1)/2;
+const V=[(i,j)=>i+1,(i,j)=>n-j,(i,j)=>n-i+j];
+for(let i=0;i<n;i++)for(let j=0;j<=i;j++){const y=70+i*c,x=(j-i/2)*c;
+if(t<1){ctx.globalAlpha=1-t;V.forEach((f,m)=>txt(f(i,j),w/2+(m-1)*300*(1-t)+x,y,[cA,cDR,cNTH][m]));}
+ctx.globalAlpha=t;txt(2*n+1,w/2+x,y);ctx.globalAlpha=1;}
+txt(t===1?`3 × (sum of squares) = ${N} places × ${2*n+1}`:'Three triangles of the same numbers, turned. Row k of the first holds k copies of k.',w/2,30);
       } else if (id === '5.3') {
-        const sSum = (n * (n + 1)) / 2;
-        const scale = Math.min(22, 220 / Math.max(1, sSum));
-        const ox = 85, oy = 55;
-        ctx.strokeStyle = cInk;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(ox, oy, sSum * scale, sSum * scale);
-        let curOff = 0;
-        for (let k = 1; k <= n; k++) {
-          const tilePx = k * scale;
-          const fly = (1 - state.cubeUnfold) * 70;
-          ctx.fillStyle = k % 2 === 1 ? cA : cDR;
-          ctx.fillRect(ox + curOff * scale + fly, oy + curOff * scale - fly, tilePx, tilePx);
-          curOff += k;
-        }
+const S=n*(n+1)/2,c=250/S,ox=w/2-125,oy=20,f=(1-state.cubeUnfold)*35;
+for(let k=1;k<=n;k++){const T=k*(k+1)/2,P=T-k,cells=[];for(let x=0;x<T;x+=k)cells.push([x,P,Math.min(k,T-x),k]);for(let y=0;y<P;y+=k)cells.push([P,y,k,Math.min(k,P-y)]);
+ctx.fillStyle=k%2?cA:cDR;ctx.strokeStyle=cSurf;ctx.lineWidth=2;cells.forEach(([x,y,cw,ch])=>{const X=ox+x*c+f*k/n,Y=oy+y*c+f*k/n;ctx.fillRect(X,Y,cw*c,ch*c);ctx.strokeRect(X,Y,cw*c,ch*c)});}
+txt(`Band k has area k³. Together: a ${S} × ${S} square`,w/2,335);
       } else if (id === '5.4') {
-        const fibs = [1, 2];
-        while (fibs.length < Math.max(2, state.fibLen)) fibs.push(fibs[fibs.length - 1] + fibs[fibs.length - 2]);
-        if (state.fibTab === 'tiling') {
-          let x = 60, y = 140;
-          for (let i = 0; i < state.fibLen; i++) {
-            const fVal = fibs[i];
-            ctx.fillStyle = i % 2 === 0 ? cA : cDR;
-            ctx.beginPath();
-            ctx.roundRect(x, y, fVal * 26, 44, 8);
-            ctx.fill();
-            ctx.fillStyle = '#fff';
-            ctx.font = '700 13px "JetBrains Mono", monospace';
-            ctx.fillText(`F=${fVal}`, x + (fVal * 26) / 2, y + 27);
-            x += fVal * 26 + 10;
-          }
-        } else {
-          let x = w / 2 - 40, y = h / 2 - 20;
-          const s = 12;
-          for (let i = 0; i < Math.min(6, state.fibLen); i++) {
-            const side = fibs[i] * s;
-            ctx.strokeStyle = i % 2 === 0 ? cA : cDR;
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x, y, side, side);
-            ctx.strokeStyle = cNTH;
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(x + side, y + side, side, Math.PI, Math.PI * 1.5);
-            ctx.stroke();
-            x += side;
-          }
-        }
+const L=state.fibLen;
+if(state.fibTab==='tiling'){const all=[];(function go(left,p){if(!left)return all.push(p);for(const k of[1,2])if(k<=left)go(left-k,[...p,k])})(L,[]);
+all.forEach((p,i)=>{let x=40+(i%3)*320;const y=20+Math.floor(i/3)*42;p.forEach(k=>{ctx.fillStyle=k===1?cA:cDR;ctx.fillRect(x,y,k*34-3,28);x+=k*34})});txt(`${all.length} ways to tile length ${L}`,w/2,340);}
+else{let box=[0,0,1,1];const sq=[[0,0,1]];let f0=1,f1=1;
+for(let i=1;i<L;i++){const z=i===1?1:f0+f1,[x0,y0,x1,y1]=box,q=[[x1,y0],[x0,y0-z],[x0-z,y0],[x0,y1]][(i-1)%4];sq.push([q[0],q[1],z]);box=[Math.min(x0,q[0]),Math.min(y0,q[1]),Math.max(x1,q[0]+z),Math.max(y1,q[1]+z)];if(i>1)[f0,f1]=[f1,z];}
+const c=Math.min(60,290/(box[3]-box[1])),ox=w/2-(box[0]+box[2])/2*c,oy=h/2-(box[1]+box[3])/2*c;
+sq.forEach(([x,y,z],i)=>{const X=ox+x*c,Y=oy+y*c,S=z*c;ctx.lineWidth=2;ctx.strokeStyle=cMuted;ctx.strokeRect(X,Y,S,S);
+const m=(i+3)%4,cx=X+(m===0||m===3?S:0),cy=Y+(m<2?S:0),st=[Math.PI,1.5*Math.PI,0,.5*Math.PI][m];ctx.strokeStyle=cNTH;ctx.beginPath();ctx.arc(cx,cy,S,st,st+Math.PI/2);ctx.stroke();if(S>16)txt(z,X+S/2,Y+S/2)});}
       } else if (id === '5.5') {
         if (state.hanoiTab === 'hanoi') {
           const pegXs = [w * 0.24, w * 0.5, w * 0.76];
@@ -1428,6 +1350,7 @@
           pegXs.forEach((px, pIdx) => {
             ctx.fillStyle = cMuted;
             ctx.fillRect(px - 3, baseY - 160, 6, 160);
+            if (state.from === pIdx) txt('selected', px, baseY - 172, cNTH);
             const stack = state.hanoiPegs[pIdx];
             stack.forEach((diskSize, dIdx) => {
               const dw = 36 + diskSize * 22;
@@ -1442,9 +1365,9 @@
           ctx.translate(w / 2 + state.fractalPanX, h / 2 + state.fractalPanY);
           ctx.scale(state.fractalZoom, state.fractalZoom);
           if (state.fractalType === 'sierpinski') {
-            drawSierpinskiCanvas(0, -120, -135, 110, 135, 110, Math.min(5, state.fractalDepth), cA);
+            drawSierpinskiCanvas(0, -120, -135, 110, 135, 110, state.fractalDepth, cA);
           } else {
-            const pts = kochPoints(-140, 55, 140, 55, Math.min(5, state.fractalDepth));
+            const q=state.fractalDepth,pts=[...kochPoints(-115,66,0,-133,q),...kochPoints(0,-133,115,66,q),...kochPoints(115,66,-115,66,q)];
             ctx.strokeStyle = cNTH;
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -1492,16 +1415,10 @@
         const pegXs = [canvas.width * 0.24, canvas.width * 0.5, canvas.width * 0.76];
         const clickedPeg = pegXs.findIndex(px => Math.abs(x - px) < 90);
         if (clickedPeg !== -1) {
-          const fromPeg = state.hanoiPegs.findIndex((st, idx) => idx !== clickedPeg && st.length > 0);
-          if (fromPeg !== -1) {
-            const disk = state.hanoiPegs[fromPeg][state.hanoiPegs[fromPeg].length - 1];
-            const destTop = state.hanoiPegs[clickedPeg][state.hanoiPegs[clickedPeg].length - 1];
-            if (!destTop || disk < destTop) {
-              state.hanoiPegs[clickedPeg].push(state.hanoiPegs[fromPeg].pop());
-              state.hanoiMoves++;
-              updateMathPanel();
-            }
-          }
+          if (state.from == null || !state.hanoiPegs[state.from].length) { state.from = state.hanoiPegs[clickedPeg].length ? clickedPeg : null; }
+          else { const src = state.hanoiPegs[state.from], dst = state.hanoiPegs[clickedPeg];
+            if (state.from !== clickedPeg && (!dst.length || src.at(-1) < dst.at(-1))) { dst.push(src.pop()); state.hanoiMoves++; updateMathPanel(); }
+            state.from = null; }
         }
       }
     });
@@ -1527,5 +1444,55 @@
     selectSubmodule('1.1');
     requestAnimationFrame(tick);
   </script>
+<script>
+const STORY={
+'1.1':'Our story starts with a conveyor belt of numbers. Some belts hit a wall. Others run past the horizon and never stop. Which one are you watching?',
+'1.2':'Two travellers want the same term. One walks every step, remembering only the last. The other knows the map and jumps straight there.',
+'1.3':'Give two savers the same start. One adds a fixed amount, the other multiplies. At first they look alike. Wait a few steps.',
+'2.1':'Every arithmetic staircase needs just a floor to start on and a rise that never changes. Set both, then send the walker up.',
+'2.2':'A frog sits on the first term. To reach the tenth it needs only nine jumps. That missing one is the secret of the formula.',
+'2.3':'The legend says a young Gauss summed 1 to 100 in moments. His trick: copy the staircase, flip it, and see a rectangle.',
+'2.4':'Theatre rows, taxi meters, ageing machines: the same staircase, wearing different clothes.',
+'3.1':'Now each step multiplies. Watch one block pass through the lens: it swells, shrinks, or flips upside down.',
+'3.2':'One branch splits, then every new branch splits again. Count the splits and the exponent reveals itself.',
+'3.3':'Walk half the way to a wall, then half of what is left, forever. Can endless pieces fit in a finite box?',
+'4.1':'Two weights sit on a seesaw. There is exactly one spot where it rests level.',
+'4.2':'A farmer swaps a long field for a square one of equal area. How long is each side?',
+'4.3':'Put both means inside one semicircle and the inequality needs no algebra. A radius is never shorter than that half-chord.',
+'5.1':'A heap of dots looks awkward to count. Give it an upside-down twin and it becomes a tidy rectangle.',
+'5.2':'Write each square as a little pile of numbers. Turn the triangle twice, add all three, and every place says the same thing.',
+'5.3':'Flatten each cube into slices, wrap them around a corner, and something astonishing appears: one perfect square.',
+'5.4':'Centuries ago, scholars of Sanskrit metre counted rhythms of short and long beats. The numbers they met now carry Fibonacci’s name too.',
+'5.5':'Legend speaks of monks moving golden disks, one at a time. Finish the small tower and you’ll see why theirs takes so long.'};
+const NAMES=['Patterns','Steady steps','Multiplying','The middle','Grand sums'];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const base=selectSubmodule;
+selectSubmodule=function(id){
+ Object.assign(state,DEFAULTS[id],{animT:0});
+ base(id);
+ const i=CURRICULUM.findIndex(x=>x.id===id),m=id[0];
+ $('appShell').classList.remove('collapsed');
+ $('here').textContent=id+' '+CURRICULUM[i].title;$('here').style.cssText='overflow:hidden;text-overflow:ellipsis';
+ $('modBreadcrumb').textContent=CURRICULUM[i].mod.replace('Module','Chapter');
+ $('story').innerHTML=STORY[id].split(' ').map((w,k)=>`<span style="animation-delay:${k*35}ms">${w}</span>`).join(' ');
+ $('bar').style.width=(i+1)/CURRICULUM.length*100+'%';
+ $('rail').innerHTML='';NAMES.forEach((n,k)=>{const b=document.createElement('button');b.innerHTML=`${k+1}<span>. ${n}</span>`;b.title=n;if(k+1==m)b.setAttribute('aria-current','true');b.onclick=()=>{selectSubmodule(k+1+'.1');$('stageMain').scrollIntoView()};$('rail').append(b)});
+ $('pills').innerHTML='';CURRICULUM.filter(x=>x.id[0]===m).forEach(x=>{const b=document.createElement('button');b.className='btn'+(x.id===id?' primary':'');b.textContent=x.title;b.onclick=()=>{selectSubmodule(x.id);$('stageMain').scrollIntoView()};$('pills').append(b)});
+ [['prev',-1,'← '],['next',1,'Next: ']].forEach(([k,o,t])=>{const x=CURRICULUM[i+o];$(k).style.visibility=x?'visible':'hidden';if(x){$(k).textContent=t+x.title;$(k).onclick=()=>{selectSubmodule(x.id);$('stageMain').scrollIntoView()}}});
+ $('pills').scrollLeft=$('pills').querySelector('.primary').offsetLeft-$('pills').offsetLeft-16;
+ canvas.classList.remove('enter');void canvas.offsetWidth;canvas.classList.add('enter');
+ if(!calm&&['1.1','2.1','2.2','2.3','4.2','5.1','5.2','5.3'].includes(id))$('playBtn').click();
+ history.replaceState(null,'','#l-'+id.replace('.','-'));
+};
+function odd(){const n=+$('odd').value,g=$('sq');g.style.gridTemplateColumns=`repeat(${n},1fr)`;g.innerHTML='';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const l=Math.max(x,n-1-y),c=document.createElement('b');c.style.background=l%2?'var(--gold)':'var(--c-accent)';c.style.animationDelay=l*.18+'s';g.append(c)}
+ $('oddText').textContent=Array.from({length:n},(_,i)=>2*i+1).join(' + ')+` = ${n}² = ${n*n}. Each L-shaped layer is the next odd number.`}
+$('odd').oninput=odd;odd();
+$('startBtn').onclick=()=>$('stageMain').scrollIntoView();
+const h=location.hash.slice(3).replace('-','.');
+selectSubmodule(CURRICULUM.some(x=>x.id===h)?h:'1.1');
+addEventListener('load',updateMathPanel);
+addEventListener('keydown',e=>{if(e.key==='Escape')$('appShell').classList.remove('collapsed')});
+</script>
 </body>
 </html>
