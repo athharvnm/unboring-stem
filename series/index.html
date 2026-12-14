@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Are You Series? — Sequences, Progressions &amp; Series | Unboring STEM</title>
-  <meta name="description" content="Interactive 2D and 3D lab on sequences, arithmetic and geometric progressions, series, means, and special sums." />
+  <meta name="description" content="Interactive visual lab on sequences, arithmetic &amp; geometric progressions, Tower of Hanoi, fractals, series, A.M. &amp; G.M., and special sums." />
   <meta name="theme-color" content="#FAF8F5" />
   <link rel="canonical" href="https://unboringstem.pages.dev/series" />
 
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Unboring STEM" />
   <meta property="og:title" content="Are You Series? — Sequences, Progressions &amp; Series" />
-  <meta property="og:description" content="Explore sequences like 4, 7, 12, 19, 28, ... (t₄ = 19), arithmetic &amp; geometric progressions, series, and 3D compounding models." />
+  <meta property="og:description" content="Interactive visual module covering Class 9–11 Sequences, Arithmetic &amp; Geometric Progressions, Tower of Hanoi, Fractals, Series, and Special Sums." />
   <meta property="og:url" content="https://unboringstem.pages.dev/series" />
   <meta property="og:image" content="https://unboringstem.pages.dev/series/social.png" />
   <meta property="og:image:alt" content="Are You Series? visual lab preview for sequences, progressions, and series" />
@@ -174,7 +174,6 @@
       padding: 18px 18px 80px;
     }
 
-    /* Breadcrumb */
     .breadcrumb {
       display: flex;
       align-items: center;
@@ -202,7 +201,7 @@
     @media (max-width: 720px) { .tabs { grid-template-columns: 1fr; } }
 
     .tab {
-      min-height: 56px;
+      min-height: 58px;
       padding: 14px 16px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
@@ -263,7 +262,7 @@
       border-radius: 9px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--ink);
     }
 
@@ -288,14 +287,14 @@
     .card-head h2 {
       font-family: 'Fraunces', Georgia, serif;
       margin: 0;
-      font-size: 1.28rem;
+      font-size: 1.26rem;
       color: var(--ink);
     }
 
     .tag {
       padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -350,15 +349,37 @@
       padding: 12px;
     }
 
-    .stage-box canvas, .stage-box .three-mount {
+    .stage-box canvas, .stage-box .scene-mount {
       display: block;
       width: 100%;
-      height: 280px;
+      height: 290px;
       border-radius: 10px;
       background: #FFFFFF;
       border: 1px solid var(--border);
       overflow: hidden;
     }
+
+    .gp-visual-notes {
+      margin-top: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .gp-note-box {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 8px 10px;
+      border-left: 3px solid var(--cobalt);
+    }
+
+    .gp-note-box.sum-box { border-left-color: var(--emerald); }
+    .gp-note-box.gm-box { border-left-color: var(--coral); }
 
     .ctrl-box {
       background: var(--surface-2);
@@ -398,8 +419,14 @@
       border-radius: 12px;
       background: var(--amber-soft);
       border: 1px solid rgba(201, 122, 0, 0.35);
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       overflow-x: auto;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px 14px;
     }
 
     .defn-btn {
@@ -488,7 +515,7 @@
         </div>
       </div>
       <div class="row-btns">
-        <span class="prog-pill" id="progText">0 / 9 checked</span>
+        <span class="prog-pill" id="progText">0 / 10 checked</span>
         <span class="btn anim-pill">Animations: Always On</span>
         <button type="button" class="btn" id="openGlossary">Definitions</button>
       </div>
@@ -519,41 +546,41 @@
 
     <nav class="tabs" role="tablist" aria-label="Syllabus levels">
       <button type="button" class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="p1">
-        <span><strong>Level 1</strong> · Foundations &amp; Patterns</span>
-        <span class="tag" id="b1">0/3</span>
+        <span><strong>Class 9</strong> · Sequences, AP, GP, Fractals &amp; Hanoi</span>
+        <span class="tag" id="b1">0/4</span>
       </button>
       <button type="button" class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="p2">
-        <span><strong>Level 2</strong> · Arithmetic Progressions</span>
+        <span><strong>Class 10</strong> · Arithmetic Progressions (AP)</span>
         <span class="tag coral" id="b2">0/3</span>
       </button>
       <button type="button" class="tab" role="tab" id="tab3" aria-selected="false" aria-controls="p3">
-        <span><strong>Level 3</strong> · Series, GPs &amp; Means</span>
+        <span><strong>Class 11</strong> · Series, GPs, Means &amp; Special Sums</span>
         <span class="tag emerald" id="b3">0/3</span>
       </button>
     </nav>
 
-    <!-- LEVEL 1 -->
+    <!-- CLASS 9 (GANITA MANJARI CH. 8) -->
     <section class="panel active" id="p1" role="tabpanel" aria-labelledby="tab1">
       <div class="banner">
-        <h1>Level 1 · Foundations, Rules, Triangular Numbers &amp; 3D GPs</h1>
+        <h1>Class 9 (Ganita Manjari · Chapter 8) · Sequences and Progressions</h1>
         <p style="margin:0;color:var(--muted);">
-          Spot how slot position $n$ and step rules work, flip dot triangles into rectangles, and see how a geometric progression multiplies step-by-step in 3D.
+          Discover recursive vs. explicit rules, Virahāṅka–Fibonacci, Arithmetic Progressions ($a_n = a + (n-1)d$), Geometric Progressions ($a_n = a r^{n-1}$), triangular numbers $\frac{n(n+1)}{2}$, fractals, and the Tower of Hanoi puzzle.
         </p>
         <div class="chips">
-          <span class="chip">$t_n = n^2 + 3$</span>
-          <span class="chip">$T_n = \frac{n(n+1)}{2}$</span>
-          <span class="chip">$t_n^{\text{AP}} = a + (n-1)d$</span>
-          <span class="chip">$t_n^{\text{GP}} = a r^{n-1}$</span>
+          <span class="chip">$a_n = a + (n-1)d$</span>
+          <span class="chip">$a_n = a r^{n-1}$</span>
+          <span class="chip">$\sum_{k=1}^n k = \frac{n(n+1)}{2}$</span>
+          <span class="chip">Hanoi Moves: $M_n = 2^n - 1$</span>
         </div>
       </div>
 
       <article class="card" id="m-l1-1">
         <div class="card-head">
-          <h2>1.1 Sequences, Explicit vs. Recursive Rules &amp; Virahānka–Fibonacci</h2>
-          <span class="tag">2D Rule Lab</span>
+          <h2>9.1 Number Patterns, Explicit vs. Recursive Rules &amp; Virahāṅka–Fibonacci</h2>
+          <span class="tag">Pattern Graph</span>
         </div>
         <p style="margin:0;">
-          A <button type="button" class="defn-btn" data-d="recursive">recursive rule</button> builds later terms from earlier ones (such as Virahānka–Fibonacci $1, 2, 3, 5, 8, 13, \dots$ where $F_n = F_{n-1} + F_{n-2}$), while an explicit formula computes $t_n$ straight from $n$.
+          A <button type="button" class="defn-btn" data-d="recursive">recursive rule</button> builds later terms from earlier ones (such as the Virahāṅka–Fibonacci sequence $1, 2, 3, 5, 8, 13, \dots$ where $F_n = F_{n-1} + F_{n-2}$), while an explicit formula computes $t_n$ straight from slot $n$.
         </p>
         <div class="split">
           <div class="stage-box">
@@ -561,14 +588,15 @@
           </div>
           <div class="ctrl-box">
             <div class="field">
-              <label for="selL1_1">Pattern mode</label>
+              <label for="selL1_1">Sequence rule</label>
               <select id="selL1_1">
-                <option value="quad">tₙ = n² + 3 (4, 7, 12, 19, 28, …)</option>
-                <option value="vf">Virahānka–Fibonacci (1, 2, 3, 5, 8, 13, …)</option>
+                <option value="quad">Explicit: tₙ = n² + 3 (4, 7, 12, 19, 28, …)</option>
+                <option value="vf">Recursive: Virahāṅka–Fibonacci (1, 2, 3, 5, 8, 13, …)</option>
+                <option value="ap">AP Graph: aₙ = 3 + 2(n − 1) (3, 5, 7, 9, …)</option>
               </select>
             </div>
             <div class="field">
-              <label for="slL1_1">Slot $n$: <span id="vL1_1">4</span></label>
+              <label for="slL1_1">Term position $n$: <span id="vL1_1">4</span></label>
               <input type="range" id="slL1_1" min="1" max="7" value="4" />
             </div>
             <div class="readout" id="roL1_1"></div>
@@ -580,8 +608,8 @@
 
       <article class="card" id="m-l1-2">
         <div class="card-head">
-          <h2>1.2 Triangular Numbers &amp; Dot Staircase Proof</h2>
-          <span class="tag">2D Shape Proof</span>
+          <h2>9.2 Sum of First $n$ Natural Numbers: $\frac{n(n+1)}{2}$</h2>
+          <span class="tag">Visual Proof</span>
         </div>
         <p style="margin:0;">
           A <button type="button" class="defn-btn" data-d="tri">triangular number</button> $T_n = 1 + 2 + \dots + n$ counts dots in a staircase. Rotating a twin staircase $180^\circ$ forms an $n \times (n+1)$ rectangle.
@@ -592,51 +620,85 @@
           </div>
           <div class="ctrl-box">
             <div class="field">
-              <label for="slL1_2">Rows $n$: <span id="vL1_2">5</span></label>
+              <label for="slL1_2">Natural numbers $n$: <span id="vL1_2">5</span></label>
               <input type="range" id="slL1_2" min="2" max="10" value="5" />
             </div>
             <div class="readout" id="roL1_2"></div>
           </div>
         </div>
-        <div class="formula-box">$$T_n = 1 + 2 + 3 + \dots + n = \frac{n(n+1)}{2}$$</div>
+        <div class="formula-box">$$1 + 2 + 3 + \dots + n = \frac{n(n+1)}{2}$$</div>
         <div class="try-row" id="tryL1_2"></div>
       </article>
 
       <article class="card" id="m-l1-3">
         <div class="card-head">
-          <h2>1.3 3D Geometric Progression (GP) Compounding Staircase</h2>
-          <span class="tag coral">Three.js 3D</span>
+          <h2>9.3 Geometric Progression (GP) Compounding Staircase, Sums &amp; GM</h2>
+          <span class="tag coral">Interactive GP Lab</span>
         </div>
         <p style="margin:0;">
-          Each step $k = 1, 2, \dots, n$ along the 3D staircase shows $t_k = a \cdot r^{k-1}$: starting at height $a$ and multiplying by the <button type="button" class="defn-btn" data-d="ratio">common ratio</button> $r$ on every step, compared against a steady $r = 1$ reference floor.
+          Each column shows $a_k = a \cdot r^{k-1}$ against a subtle grey $r = 1$ reference slab (height $a$). Adjust $a$, <button type="button" class="defn-btn" data-d="ratio">common ratio</button> $r$, and $n$ to see how $S_n$, $S_\infty$ (when $|r| &lt; 1$), and <button type="button" class="defn-btn" data-d="gm">geometric mean</button> ($b = \sqrt{ac}$) behave visually.
         </p>
         <div class="split">
           <div class="stage-box">
-            <div class="three-mount" id="threeL1_3" aria-label="3D geometric progression compounding staircase"></div>
+            <div class="scene-mount" id="gpSceneMount" aria-label="Geometric progression columns with sum and geometric mean overlays"></div>
+            <div class="gp-visual-notes" id="gpVisualNotes"></div>
           </div>
           <div class="ctrl-box">
             <div class="field">
-              <label for="slL1_3A">Start term $a$: <span id="vL1_3A">2</span></label>
+              <label for="slL1_3A">First term $a$: <span id="vL1_3A">2.0</span></label>
               <input type="range" id="slL1_3A" min="1" max="5" step="0.5" value="2" />
             </div>
             <div class="field">
-              <label for="slL1_3R">Common ratio $r$: <span id="vL1_3R">1.5</span></label>
-              <input type="range" id="slL1_3R" min="0.5" max="2.0" step="0.1" value="1.5" />
+              <label for="slL1_3R">Common ratio $r$: <span id="vL1_3R">0.5</span></label>
+              <input type="range" id="slL1_3R" min="0.2" max="1.8" step="0.1" value="0.5" />
             </div>
             <div class="field">
-              <label for="slL1_3N">Number of terms $n$: <span id="vL1_3N">6</span></label>
-              <input type="range" id="slL1_3N" min="3" max="7" value="6" />
+              <label for="slL1_3N">Number of terms $n$: <span id="vL1_3N">5</span></label>
+              <input type="range" id="slL1_3N" min="3" max="7" value="5" />
             </div>
             <div class="readout" id="roL1_3"></div>
           </div>
         </div>
-        <div class="formula-box">$$t_1 = a,\quad t_2 = a r,\quad t_3 = a r^2,\quad \dots,\quad t_n = a r^{n-1}$$</div>
+        <div class="formula-box">
+          $$S_n = \frac{a(r^n - 1)}{r - 1} = \frac{a(1 - r^n)}{1 - r}\;(r \neq 1),\quad S_n = n a\;(r = 1),\quad S_\infty = \frac{a}{1 - r}\;(|r| &lt; 1),\quad b = \sqrt{ac}$$
+        </div>
         <div class="try-row" id="tryL1_3"></div>
+      </article>
+
+      <article class="card" id="m-l1-4">
+        <div class="card-head">
+          <h2>9.4 Fractals &amp; The Tower of Hanoi Puzzle</h2>
+          <span class="tag">Recursive &amp; GP Patterns</span>
+        </div>
+        <p style="margin:0;">
+          Self-similar <button type="button" class="defn-btn" data-d="fractal">fractals</button> multiply the number of triangles by $3$ at every stage ($1, 3, 9, 27, \dots = 3^{k-1}$), while the <button type="button" class="defn-btn" data-d="hanoi">Tower of Hanoi</button> requires $M_n = 2M_{n-1} + 1 = 2^n - 1$ minimum moves to transfer $n$ discs across three pegs.
+        </p>
+        <div class="split">
+          <div class="stage-box">
+            <canvas id="cL1_4"></canvas>
+          </div>
+          <div class="ctrl-box">
+            <div class="field">
+              <label for="selL1_4">Exploration mode</label>
+              <select id="selL1_4">
+                <option value="hanoi">Tower of Hanoi (Mₙ = 2ⁿ − 1 moves)</option>
+                <option value="fractal">Sierpiński Fractal (Triangles = 3ᵏ⁻¹)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="slL1_4N">Discs / Stage $n$: <span id="vL1_4N">4</span></label>
+              <input type="range" id="slL1_4N" min="1" max="6" value="4" />
+            </div>
+            <div class="readout" id="roL1_4"></div>
+          </div>
+        </div>
+        <div class="formula-box">$$M_n = 2M_{n-1} + 1 = 2^n - 1 \qquad\vert\qquad \text{Fractal triangles at stage } k = 3^{k-1}$$</div>
+        <div class="try-row" id="tryL1_4"></div>
       </article>
 
       <section class="card" id="quiz1">
         <div class="card-head">
-          <h2>Level 1 Quiz</h2>
+          <h2>Class 9 Checkpoint Quiz</h2>
           <div class="row-btns">
             <span class="tag" id="sc1">Not graded</span>
             <button type="button" class="btn primary" id="gr1">Grade Quiz</button>
@@ -647,25 +709,27 @@
       </section>
     </section>
 
-    <!-- LEVEL 2 -->
+    <!-- CLASS 10 (CHAPTER 5: ARITHMETIC PROGRESSIONS) -->
     <section class="panel" id="p2" role="tabpanel" aria-labelledby="tab2">
       <div class="banner">
-        <h1>Level 2 · Arithmetic Progressions in Depth</h1>
+        <h1>Class 10 (Chapter 5) · Arithmetic Progressions</h1>
         <p style="margin:0;color:var(--muted);">
-          Explore positive, negative, and zero <button type="button" class="defn-btn" data-d="diff">common differences</button> $d$, membership tests, terms from the end, AP sums $S_n$, and 3-term midpoints.
+          Master finite and infinite APs: $a, a+d, a+2d, \dots$, common difference $d = a_n - a_{n-1}$, $n^{\text{th}}$ term from start and end, term count $n = \frac{l-a}{d}+1$, recovering $a_n = S_n - S_{n-1}$, and real-life word problems.
         </p>
         <div class="chips">
+          <span class="chip">$d = a_n - a_{n-1}$</span>
           <span class="chip">$a_n = a + (n-1)d$</span>
-          <span class="chip">From end: $l - (m-1)d$</span>
+          <span class="chip">From end: $l - (n-1)d$</span>
+          <span class="chip">$n = \frac{l-a}{d} + 1$</span>
+          <span class="chip">$a_n = S_n - S_{n-1}$</span>
           <span class="chip">$S_n = \frac{n}{2}[2a + (n-1)d] = \frac{n}{2}(a+l)$</span>
-          <span class="chip">$b = \frac{a+c}{2}$</span>
         </div>
       </div>
 
       <article class="card" id="m-l2-1">
         <div class="card-head">
-          <h2>2.1 AP General Form, Membership &amp; Counting from the End</h2>
-          <span class="tag coral">2D Number Line</span>
+          <h2>10.1 AP Sequence, $n^{\text{th}}$ Term from Start &amp; End, and Term Count $n$</h2>
+          <span class="tag coral">AP Explorer</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -677,24 +741,32 @@
               <input type="range" id="slL2_1A" min="-5" max="20" value="5" />
             </div>
             <div class="field">
-              <label for="slL2_1D">Common difference $d$: <span id="vL2_1D">6</span></label>
+              <label for="slL2_1D">Common difference $d = a_n - a_{n-1}$: <span id="vL2_1D">6</span></label>
               <input type="range" id="slL2_1D" min="-5" max="8" value="6" />
             </div>
             <div class="field">
-              <label for="inpL2_1X">Test candidate $X$</label>
+              <label for="inpL2_1X">Candidate / Last term $l$ or $X$</label>
               <input type="number" id="inpL2_1X" value="53" />
             </div>
             <div class="readout" id="roL2_1"></div>
           </div>
         </div>
-        <div class="formula-box">$$n = \frac{X - a}{d} + 1 \qquad\vert\qquad m\text{th from end} = l - (m-1)d$$</div>
+        <div class="formula-box">
+          <div class="formula-grid">
+            <div><strong>Sequence:</strong> $a,\; a+d,\; a+2d,\; \dots$</div>
+            <div><strong>Common difference:</strong> $d = a_n - a_{n-1} = a_2 - a_1$</div>
+            <div><strong>$n^{\text{th}}$ term:</strong> $a_n = a + (n - 1)d$</div>
+            <div><strong>$n^{\text{th}}$ from end:</strong> $l - (n - 1)d$</div>
+            <div><strong>Number of terms:</strong> $n = \frac{l - a}{d} + 1$</div>
+          </div>
+        </div>
         <div class="try-row" id="tryL2_1"></div>
       </article>
 
       <article class="card" id="m-l2-2">
         <div class="card-head">
-          <h2>2.2 Sum of First $n$ Terms ($S_n$) &amp; Forward–Reverse Pairing</h2>
-          <span class="tag coral">2D Sum Lab</span>
+          <h2>10.2 Sum of First $n$ Terms ($S_n$) &amp; Finding $a_n = S_n - S_{n-1}$</h2>
+          <span class="tag coral">Sum &amp; Difference Lab</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -716,14 +788,16 @@
             <div class="readout" id="roL2_2"></div>
           </div>
         </div>
-        <div class="formula-box">$$S_n = \frac{n}{2}(a + l) = \frac{n}{2}\big[2a + (n-1)d\big]$$</div>
+        <div class="formula-box">
+          $$S_n = \frac{n}{2}\big[2a + (n-1)d\big] = \frac{n}{2}(a + l) \qquad\vert\qquad a_n = S_n - S_{n-1}\;(n \ge 2),\; a_1 = S_1$$
+        </div>
         <div class="try-row" id="tryL2_2"></div>
       </article>
 
       <article class="card" id="m-l2-3">
         <div class="card-head">
-          <h2>2.3 Real-World APs &amp; Three-Term Midpoint Rule</h2>
-          <span class="tag coral">2D Scene</span>
+          <h2>10.3 Real-Life AP Word Problems &amp; Three-Term Midpoint</h2>
+          <span class="tag coral">Applied APs</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -731,27 +805,28 @@
           </div>
           <div class="ctrl-box">
             <div class="field">
-              <label for="selL2_3">Scenario</label>
+              <label for="selL2_3">Real-life scenario</label>
               <select id="selL2_3">
-                <option value="seats">Auditorium seats (18, 21, 24, …)</option>
-                <option value="logs">Stacked logs (12, 11, 10, …)</option>
+                <option value="seats">Auditorium rows (18, 21, 24, … seats)</option>
+                <option value="logs">Stacked logs (12, 11, 10, … logs)</option>
+                <option value="savings">Monthly savings (₹500, ₹650, ₹800, …)</option>
                 <option value="mid">3-Term AP midpoint (a, b, c)</option>
               </select>
             </div>
             <div class="field">
-              <label for="slL2_3N">Index / outer $n$: <span id="vL2_3N">6</span></label>
+              <label for="slL2_3N">Row / Month / Index $n$: <span id="vL2_3N">6</span></label>
               <input type="range" id="slL2_3N" min="2" max="10" value="6" />
             </div>
             <div class="readout" id="roL2_3"></div>
           </div>
         </div>
-        <div class="formula-box">$$a,\; b,\; c \text{ in AP} \iff b = \frac{a + c}{2}$$</div>
+        <div class="formula-box">$$a,\; b,\; c \text{ in AP} \iff b - a = c - b \iff b = \frac{a + c}{2}$$</div>
         <div class="try-row" id="tryL2_3"></div>
-      </section>
+      </article>
 
       <section class="card" id="quiz2">
         <div class="card-head">
-          <h2>Level 2 Quiz</h2>
+          <h2>Class 10 Checkpoint Quiz</h2>
           <div class="row-btns">
             <span class="tag coral" id="sc2">Not graded</span>
             <button type="button" class="btn primary" id="gr2">Grade Quiz</button>
@@ -762,25 +837,25 @@
       </section>
     </section>
 
-    <!-- LEVEL 3 -->
+    <!-- CLASS 11 (SEQUENCE AND SERIES) -->
     <section class="panel" id="p3" role="tabpanel" aria-labelledby="tab3">
       <div class="banner">
-        <h1>Level 3 · Series, Geometric Sums, Means &amp; 3D Power Sums</h1>
+        <h1>Class 11 · Sequence and Series</h1>
         <p style="margin:0;color:var(--muted);">
-          Add terms into a <button type="button" class="defn-btn" data-d="series">series</button> with <button type="button" class="defn-btn" data-d="sigma">sigma notation</button>, test infinite GP convergence, compare <button type="button" class="defn-btn" data-d="amgm">AM–GM</button>, and explore 3D blocks for $\sum k^2$ and $\sum k^3$.
+          Deepen AP &amp; GP series with <button type="button" class="defn-btn" data-d="sigma">sigma notation</button>, Arithmetic Mean (A.M.) &amp; Geometric Mean (G.M.), the $\text{A.M.} \ge \text{G.M.}$ inequality, infinite GP sums, and special series $\sum n, \sum n^2, \sum n^3$.
         </p>
         <div class="chips">
           <span class="chip">$S_n^{\text{GP}} = \frac{a(r^n - 1)}{r - 1}$</span>
           <span class="chip">$S_\infty = \frac{a}{1-r}\;(|r|&lt;1)$</span>
           <span class="chip">$\frac{a+b}{2} \ge \sqrt{ab}$</span>
-          <span class="chip">$\sum k^2 = \frac{n(n+1)(2n+1)}{6},\; \sum k^3 = \left(\frac{n(n+1)}{2}\right)^2$</span>
+          <span class="chip">$\sum n = \frac{n(n+1)}{2},\; \sum n^2 = \frac{n(n+1)(2n+1)}{6},\; \sum n^3 = \left(\frac{n(n+1)}{2}\right)^2$</span>
         </div>
       </div>
 
       <article class="card" id="m-l3-1">
         <div class="card-head">
-          <h2>3.1 Sigma Notation ($\Sigma$), Arithmetic Means &amp; Finite GP Sum</h2>
-          <span class="tag emerald">2D Series Lab</span>
+          <h2>11.1 Series ($\Sigma$), Inserting Arithmetic Means &amp; Finite GP Sum</h2>
+          <span class="tag emerald">Series Lab</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -816,8 +891,8 @@
 
       <article class="card" id="m-l3-2">
         <div class="card-head">
-          <h2>3.2 Infinite GP ($S_\infty$), Convergence &amp; AM–GM Semicircle</h2>
-          <span class="tag emerald">2D Limit &amp; Geometry</span>
+          <h2>11.2 Infinite GP ($S_\infty$) &amp; Relation Between A.M. and G.M.</h2>
+          <span class="tag emerald">Convergence &amp; Means</span>
         </div>
         <div class="split">
           <div class="stage-box">
@@ -828,7 +903,7 @@
               <label for="selL3_2">View</label>
               <select id="selL3_2">
                 <option value="inf">Infinite GP Partial Sums vs. S∞</option>
-                <option value="amgm">Semicircle Proof: (a+b)/2 ≥ √(ab)</option>
+                <option value="amgm">Semicircle Proof: A.M. ≥ G.M. ((a+b)/2 ≥ √(ab))</option>
               </select>
             </div>
             <div class="field">
@@ -842,25 +917,26 @@
             <div class="readout" id="roL3_2"></div>
           </div>
         </div>
-        <div class="formula-box">$$S_\infty = \frac{a}{1 - r}\;(|r| &lt; 1) \qquad\vert\qquad \frac{a+b}{2} \ge \sqrt{ab}\;(a,b &gt; 0)$$</div>
+        <div class="formula-box">$$S_\infty = \frac{a}{1 - r}\;(|r| &lt; 1) \qquad\vert\qquad \text{A.M.} = \frac{a+b}{2} \ge \sqrt{ab} = \text{G.M.}\;(a,b &gt; 0)$$</div>
         <div class="try-row" id="tryL3_2"></div>
       </article>
 
       <article class="card" id="m-l3-3">
         <div class="card-head">
-          <h2>3.3 3D Special Series: $\sum k^2$ &amp; $\sum k^3$</h2>
-          <span class="tag emerald">Three.js 3D</span>
+          <h2>11.3 Sums of Special Series: $\sum n$, $\sum n^2$ &amp; $\sum n^3$</h2>
+          <span class="tag emerald">Special Series Lab</span>
         </div>
         <div class="split">
           <div class="stage-box">
-            <div class="three-mount" id="threeL3_3" aria-label="3D stepped blocks for sum of squares and cubes"></div>
+            <div class="scene-mount" id="threeL3_3" aria-label="Stepped columns for special power sums"></div>
           </div>
           <div class="ctrl-box">
             <div class="field">
-              <label for="selL3_3">Power series</label>
+              <label for="selL3_3">Special series</label>
               <select id="selL3_3">
-                <option value="k3">Sum of cubes: Σk³ = [n(n+1)/2]²</option>
-                <option value="k2">Sum of squares: Σk² = n(n+1)(2n+1)/6</option>
+                <option value="k3">Sum of cubes: ∑k³ = [n(n+1)/2]²</option>
+                <option value="k2">Sum of squares: ∑k² = n(n+1)(2n+1)/6</option>
+                <option value="k1">Sum of natural numbers: ∑k = n(n+1)/2</option>
               </select>
             </div>
             <div class="field">
@@ -870,13 +946,15 @@
             <div class="readout" id="roL3_3"></div>
           </div>
         </div>
-        <div class="formula-box">$$\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}, \qquad \sum_{k=1}^{n} k^3 = \left[\frac{n(n+1)}{2}\right]^2$$</div>
+        <div class="formula-box">
+          $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}, \qquad \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}, \qquad \sum_{k=1}^{n} k^3 = \left[\frac{n(n+1)}{2}\right]^2$$
+        </div>
         <div class="try-row" id="tryL3_3"></div>
       </article>
 
       <section class="card" id="quiz3">
         <div class="card-head">
-          <h2>Level 3 Quiz</h2>
+          <h2>Class 11 Checkpoint Quiz</h2>
           <div class="row-btns">
             <span class="tag emerald" id="sc3">Not graded</span>
             <button type="button" class="btn primary" id="gr3">Grade Quiz</button>
@@ -977,14 +1055,17 @@
     const defs = {
       seq: 'A sequence is an ordered list of numbers where each position has an index (1st, 2nd, 3rd, …).',
       term: 'A term (tₙ or aₙ) is a single number at position n in a sequence.',
-      ap: 'An arithmetic progression (AP) adds a constant number d (common difference) to move from one term to the next.',
+      ap: 'An arithmetic progression (AP) adds a constant number d (common difference) to move from one term to the next: a, a+d, a+2d, …',
       explicit: 'An explicit formula computes tₙ directly from slot number n without needing earlier terms.',
-      recursive: 'A recursive rule builds each new term from earlier terms (such as Fₙ = Fₙ₋₁ + Fₙ₋₂).',
-      tri: 'A triangular number Tₙ = 1 + 2 + … + n = n(n+1)/2 is the sum of the first n positive integers.',
-      gp: 'A geometric progression (GP) multiplies each term by a fixed non-zero common ratio r.',
+      recursive: 'A recursive rule builds each new term from earlier terms (such as Fₙ = Fₙ₋₁ + Fₙ₋₂ or Mₙ = 2Mₙ₋₁ + 1).',
+      tri: 'A triangular number Tₙ = 1 + 2 + … + n = n(n+1)/2 is the sum of the first n natural numbers.',
+      gp: 'A geometric progression (GP) multiplies each term by a fixed non-zero common ratio r: a, ar, ar², …',
       ratio: 'The common ratio r is the constant multiplier between consecutive GP terms (r ≠ 0).',
-      diff: 'The common difference d is aₙ − aₙ₋₁ in an AP; it can be positive, negative, or zero.',
-      series: 'A series is the sum of the terms of a sequence: a₁ + a₂ + … + aₙ.',
+      gm: 'For three consecutive GP terms a, b, c, the square of the middle term equals the product of the outer terms: b² = ac (so b = √(ac) for positive terms).',
+      fractal: 'A fractal is a self-similar geometric pattern whose parts repeat at smaller scales, often producing geometric progressions in counts or lengths.',
+      hanoi: 'The Tower of Hanoi puzzle moves n stacked discs between 3 pegs without placing a larger disc on a smaller one, taking Mₙ = 2ⁿ − 1 moves.',
+      diff: 'The common difference d = aₙ − aₙ₋₁ (or a₂ − a₁) in an AP; it can be positive, negative, or zero.',
+      series: 'A series is the sum of the terms of a sequence: Sₙ = a₁ + a₂ + … + aₙ, with aₙ = Sₙ − Sₙ₋₁.',
       sigma: 'Sigma notation (∑) writes a sum compactly by stepping an index k from a start value to an end value.',
       amgm: 'For positive a and b, the arithmetic mean (a+b)/2 is always greater than or equal to the geometric mean √(ab).'
     };
@@ -1032,11 +1113,11 @@
     function markChecked(id) {
       if (!checkedSet.has(id)) {
         checkedSet.add(id);
-        document.getElementById('progText').textContent = `${checkedSet.size} / 9 checked`;
-        const b1 = ['l1-1', 'l1-2', 'l1-3'].filter(x => checkedSet.has(x)).length;
+        document.getElementById('progText').textContent = `${checkedSet.size} / 10 checked`;
+        const b1 = ['l1-1', 'l1-2', 'l1-3', 'l1-4'].filter(x => checkedSet.has(x)).length;
         const b2 = ['l2-1', 'l2-2', 'l2-3'].filter(x => checkedSet.has(x)).length;
         const b3 = ['l3-1', 'l3-2', 'l3-3'].filter(x => checkedSet.has(x)).length;
-        document.getElementById('b1').textContent = `${b1}/3`;
+        document.getElementById('b1').textContent = `${b1}/4`;
         document.getElementById('b2').textContent = `${b2}/3`;
         document.getElementById('b3').textContent = `${b3}/3`;
       }
@@ -1074,7 +1155,7 @@
       muted: '#555D73'
     };
 
-    function prep2D(canvas, h = 280) {
+    function prep2D(canvas, h = 290) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(260, Math.floor(canvas.getBoundingClientRect().width || 480));
       canvas.width = w * dpr;
@@ -1132,6 +1213,7 @@
 
     function seqVal11(mode, k) {
       if (mode === 'quad') return k * k + 3;
+      if (mode === 'ap') return 3 + 2 * (k - 1);
       let a = 1, b = 2;
       if (k === 1) return 1;
       for (let i = 3; i <= k; i++) [a, b] = [b, a + b];
@@ -1140,7 +1222,7 @@
 
     frameDrawers.push(phase => {
       if (!cL1_1.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL1_1, 280);
+      const { ctx, w, h } = prep2D(cL1_1, 290);
       const mode = selL1_1.value;
       const n = Number(slL1_1.value);
       document.getElementById('vL1_1').textContent = n;
@@ -1159,7 +1241,12 @@
         const x = toX(k), y = toY(val);
         if (k > 1) {
           const px = toX(k - 1), py = toY(seqVal11(mode, k - 1));
-          ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo((px + x) / 2, Math.min(py, y) - 20, x, y);
+          ctx.beginPath();
+          if (mode === 'ap') {
+            ctx.moveTo(px, py); ctx.lineTo(x, y);
+          } else {
+            ctx.moveTo(px, py); ctx.quadraticCurveTo((px + x) / 2, Math.min(py, y) - 20, x, y);
+          }
           ctx.strokeStyle = PAL.cobalt; ctx.lineWidth = 2; ctx.stroke();
         }
         const bob = k === n ? Math.sin(phase * 2) * 3.5 : 0;
@@ -1176,12 +1263,13 @@
       ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2);
       ctx.fillStyle = PAL.coral; ctx.fill();
 
-      roL1_1.innerHTML = `At <strong>n = ${n}</strong>, <strong style="color:var(--coral)">t<sub>${n}</sub> = ${seqVal11(mode, n)}</strong>.`;
+      const tagStr = mode === 'ap' ? ' (straight line — constant d = 2)' : '';
+      roL1_1.innerHTML = `At <strong>n = ${n}</strong>, <strong style="color:var(--coral)">t<sub>${n}</sub> = ${seqVal11(mode, n)}</strong>${tagStr}.`;
     });
     [selL1_1, slL1_1].forEach(el => el.addEventListener('input', () => markChecked('l1-1')));
     addTry('tryL1_1', 'l1-1', [
       { q: 'In $4, 7, 12, 19, 28, \\dots$, what is $t_4$?', a: 19, why: '4th term is 19 ($4^2 + 3 = 19$).' },
-      { q: 'Next Virahānka–Fibonacci number after $8, 13$?', a: 21, why: '$8 + 13 = 21$.' }
+      { q: 'Next Virahāṅka–Fibonacci number after $8, 13$?', a: 21, why: '$8 + 13 = 21$.' }
     ]);
 
     /* 2D L1.2 Triangular */
@@ -1191,7 +1279,7 @@
 
     frameDrawers.push(phase => {
       if (!cL1_2.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL1_2, 280);
+      const { ctx, w, h } = prep2D(cL1_2, 290);
       const n = Number(slL1_2.value);
       document.getElementById('vL1_2').textContent = n;
       ctx.clearRect(0, 0, w, h);
@@ -1221,31 +1309,49 @@
     });
     slL1_2.addEventListener('input', () => markChecked('l1-2'));
     addTry('tryL1_2', 'l1-2', [
-      { q: 'Find triangular number $T_8$.', a: 36, why: '$\\frac{8 \\times 9}{2} = 36$.' }
+      { q: 'Find sum of first $8$ natural numbers $T_8$.', a: 36, why: '$\\frac{8 \\times 9}{2} = 36$.' }
     ]);
 
-    /* 3D L1.3: Clear GP Compounding Staircase (t_k = a * r^(k-1)) with r = 1 baseline */
-    const three13Mount = document.getElementById('threeL1_3');
+    /* GP Compounding Staircase + Visual S_n, S_inf, and GM (b = sqrt(ac)) */
+    const gpMount = document.getElementById('gpSceneMount');
+    const gpNotes = document.getElementById('gpVisualNotes');
     const slL1_3A = document.getElementById('slL1_3A');
     const slL1_3R = document.getElementById('slL1_3R');
     const slL1_3N = document.getElementById('slL1_3N');
     const roL1_3 = document.getElementById('roL1_3');
 
-    function mount3DGPStaircase(container, getData) {
+    function computeGPStats(a, r, n) {
+      const terms = Array.from({ length: n }, (_, k) => a * Math.pow(r, k));
+      const sn = Math.abs(r - 1) < 1e-6
+        ? n * a
+        : (r > 1 ? (a * (Math.pow(r, n) - 1)) / (r - 1) : (a * (1 - Math.pow(r, n))) / (1 - r));
+      const snFormula = Math.abs(r - 1) < 1e-6
+        ? `S_n = n \\cdot a = ${n} \\times ${a.toFixed(1)}`
+        : (r > 1
+          ? `S_n = \\frac{a(r^n - 1)}{r - 1}`
+          : `S_n = \\frac{a(1 - r^n)}{1 - r}`);
+      const conv = Math.abs(r) < 1;
+      const sInf = conv ? a / (1 - r) : null;
+      const t1 = terms[0], t2 = terms[1], t3 = terms[2];
+      const gm = Math.sqrt(Math.max(0, t1 * t3));
+      return { terms, sn, snFormula, conv, sInf, t1, t2, t3, gm };
+    }
+
+    function mountGPColumns(container, getData) {
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0xf8f9fc);
-      const camera = new THREE.PerspectiveCamera(42, Math.max(1, container.clientWidth) / 280, 0.1, 100);
-      camera.position.set(0, 5.2, 11.5);
-      camera.lookAt(0, 1.5, 0);
+      const camera = new THREE.PerspectiveCamera(42, Math.max(1, container.clientWidth) / 290, 0.1, 100);
+      camera.position.set(0, 4.8, 11.2);
+      camera.lookAt(0, 1.4, 0);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(Math.max(260, container.clientWidth), 280);
+      renderer.setSize(Math.max(260, container.clientWidth), 290);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 1.4));
-      const dir = new THREE.DirectionalLight(0xffffff, 1.2);
+      scene.add(new THREE.AmbientLight(0xffffff, 1.45));
+      const dir = new THREE.DirectionalLight(0xffffff, 1.15);
       dir.position.set(6, 12, 8);
       scene.add(dir);
 
@@ -1256,68 +1362,73 @@
       const group = new THREE.Group();
       scene.add(group);
 
+      let gmMarker = null;
+
       function rebuild() {
         while (group.children.length) group.remove(group.children[0]);
-        const { terms, baseVal, ratio } = getData();
-        const maxMag = Math.max(1, baseVal, ...terms.map(v => Math.abs(v)));
+        gmMarker = null;
+        const { terms, baseVal, ratio, gm } = getData();
+        const maxMag = Math.max(1, baseVal, gm, ...terms.map(v => Math.abs(v)));
         const count = terms.length;
         const stepGap = 1.45;
         const startX = -((count - 1) * stepGap) / 2;
 
-        // Reference slab for r = 1 (height = a) in subtle translucent slate
+        // Subtle grey reference column at height a (r = 1 baseline)
         const refH = Math.max(0.15, (baseVal / maxMag) * 3.8);
-        const refGeo = new THREE.BoxGeometry(0.95, refH, 0.45);
-        const refMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.35 });
+        const refGeo = new THREE.BoxGeometry(0.9, refH, 0.42);
+        const refMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.32 });
         for (let i = 0; i < count; i++) {
           const refMesh = new THREE.Mesh(refGeo, refMat);
-          refMesh.position.set(startX + i * stepGap, refH / 2, -0.55);
+          refMesh.position.set(startX + i * stepGap, refH / 2, -0.5);
           group.add(refMesh);
         }
 
-        // GP step columns for t_k = a * r^(k-1)
+        // GP term bars t_k = a * r^(k-1)
         terms.forEach((val, i) => {
           const hVal = Math.max(0.16, (Math.abs(val) / maxMag) * 3.8);
-          const colHex = ratio > 1.001 ? 0x2b59ff : (ratio < 0.999 ? 0xe8482a : 0x0e8a5f);
-          const geo = new THREE.BoxGeometry(0.95, hVal, 0.72);
+          const colHex = ratio > 1.001 ? 0x2b59ff : (ratio < 0.999 ? 0x0e8a5f : 0xc97a00);
+          const geo = new THREE.BoxGeometry(0.92, hVal, 0.72);
           const mat = new THREE.MeshStandardMaterial({ color: colHex, roughness: 0.3, metalness: 0.08 });
           const mesh = new THREE.Mesh(geo, mat);
-          mesh.position.set(startX + i * stepGap, hVal / 2, 0.25);
+          mesh.position.set(startX + i * stepGap, hVal / 2, 0.2);
           group.add(mesh);
-
-          // Connector riser showing multiplication from previous term
-          if (i > 0) {
-            const prevH = Math.max(0.16, (Math.abs(terms[i - 1]) / maxMag) * 3.8);
-            const riserH = Math.abs(hVal - prevH);
-            if (riserH > 0.05) {
-              const rGeo = new THREE.BoxGeometry(0.18, riserH, 0.18);
-              const rMat = new THREE.MeshStandardMaterial({ color: 0xc97a00 });
-              const rMesh = new THREE.Mesh(rGeo, rMat);
-              rMesh.position.set(startX + (i - 0.5) * stepGap, Math.min(hVal, prevH) + riserH / 2, 0.25);
-              group.add(rMesh);
-            }
-          }
         });
+
+        // Coral sphere at middle term (index 1) showing GM = sqrt(t1 * t3)
+        if (count >= 3) {
+          const gmH = Math.max(0.16, (gm / maxMag) * 3.8);
+          const sph = new THREE.Mesh(
+            new THREE.SphereGeometry(0.24, 20, 20),
+            new THREE.MeshStandardMaterial({ color: 0xe8482a, roughness: 0.25 })
+          );
+          sph.position.set(startX + stepGap, gmH + 0.22, 0.25);
+          group.add(sph);
+          gmMarker = sph;
+        }
       }
       rebuild();
 
       function tick() {
         requestAnimationFrame(tick);
-        group.rotation.y = Math.sin(tPhase * 0.45) * 0.32;
+        group.rotation.y = Math.sin(tPhase * 0.45) * 0.28;
+        if (gmMarker) {
+          gmMarker.position.y += Math.sin(tPhase * 3) * 0.0025;
+        }
         renderer.render(scene, camera);
       }
       tick();
 
       window.addEventListener('resize', () => {
         const w = Math.max(260, container.clientWidth);
-        camera.aspect = w / 280;
+        camera.aspect = w / 290;
         camera.updateProjectionMatrix();
-        renderer.setSize(w, 280);
+        renderer.setSize(w, 290);
       });
 
       return rebuild;
     }
 
-    const rebuild13 = mount3DGPStaircase(three13Mount, () => {
+    const rebuild13 = mountGPColumns(gpMount, () => {
       const a = Number(slL1_3A.value);
       const r = Number(slL1_3R.value);
       const n = Number(slL1_3N.value);
@@ -1325,19 +1436,129 @@
       document.getElementById('vL1_3R').textContent = r.toFixed(1);
       document.getElementById('vL1_3N').textContent = n;
 
-      const terms = Array.from({ length: n }, (_, k) => a * Math.pow(r, k));
-      const formatted = terms.map((v, idx) => `t<sub>${idx + 1}</sub>=${Number(v.toFixed(2))}`).join(', ');
-      const behavior = r > 1.001
-        ? `Each step multiplies by <strong>${r.toFixed(1)}</strong> (grows taller than the grey <em>r = 1</em> reference slab).`
-        : (r < 0.999
-          ? `Each step multiplies by <strong>${r.toFixed(1)}</strong> (shrinks below the grey <em>r = 1</em> reference slab).`
-          : `Ratio <strong>r = 1.0</strong> matches the reference slab.`);
-      roL1_3.innerHTML = `${behavior}<br><span style="font-family:'JetBrains Mono',monospace;font-size:0.84rem;">${formatted}</span>`;
-      return { terms, baseVal: a, ratio: r };
+      const st = computeGPStats(a, r, n);
+      const sumBarPct = Math.min(100, Math.round((st.sn / Math.max(1, (st.sInf || st.sn) * 1.15)) * 100));
+      const infLine = st.conv
+        ? `<div>$S_\infty = \\frac{${a.toFixed(1)}}{1 - ${r.toFixed(1)}} = <strong>${st.sInf.toFixed(2)}</strong>$ ($|r| &lt; 1$)</div>`
+        : `<div>$S_\infty$ does not converge ($|r| \\ge 1$)</div>`;
+
+      gpNotes.innerHTML = `
+        <div class="gp-note-box sum-box">
+          <div><strong>Finite Sum ($S_{${n}}$):</strong> <strong>${st.sn.toFixed(2)}</strong></div>
+          <div style="font-size:0.8rem;color:var(--muted);">$${st.snFormula}$</div>
+          <div style="margin-top:6px;height:7px;background:#E2DCD2;border-radius:999px;overflow:hidden;">
+            <div style="width:${sumBarPct}%;height:100%;background:#0E8A5F;transition:width 0.25s ease;"></div>
+          </div>
+          <div style="margin-top:6px;font-size:0.82rem;">${infLine}</div>
+        </div>
+        <div class="gp-note-box gm-box">
+          <div><strong>Geometric Mean ($t_2 = \\sqrt{t_1 t_3}$):</strong></div>
+          <div style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">
+            t₁=${st.t1.toFixed(2)}, t₂=${st.t2.toFixed(2)}, t₃=${st.t3.toFixed(2)}
+          </div>
+          <div style="margin-top:4px;font-size:0.83rem;">
+            $\\sqrt{t_1 t_3} = \\sqrt{${(st.t1 * st.t3).toFixed(2)}} = <strong>${st.gm.toFixed(2)}</strong>$ ($t_2^2 = ${(st.t2 * st.t2).toFixed(2)}$)
+          </div>
+        </div>
+      `;
+
+      roL1_3.innerHTML = `Terms: ${st.terms.map((v, i) => `a<sub>${i + 1}</sub>=${Number(v.toFixed(2))}`).join(', ')}<br>Finite sum <strong>S<sub>${n}</sub> = ${st.sn.toFixed(2)}</strong>${st.conv ? ` · Limit <strong>S<sub>∞</sub> = ${st.sInf.toFixed(2)}</strong>` : ''}.`;
+      renderMathIn(gpNotes);
+      renderMathIn(roL1_3);
+      return { terms: st.terms, baseVal: a, ratio: r, gm: st.gm };
     });
     [slL1_3A, slL1_3R, slL1_3N].forEach(el => el.addEventListener('input', () => { markChecked('l1-3'); rebuild13(); }));
     addTry('tryL1_3', 'l1-3', [
-      { q: 'Find 4th term of GP with $a = 2, r = 3$.', a: 54, why: '$2 \\times 3^3 = 54$.' }
+      { q: 'Sum of first $3$ terms of GP with $a = 2, r = 3$?', a: 26, why: '$2(3^3 - 1)/(3 - 1) = 26$.' },
+      { q: 'If $t_1 = 4$ and $t_3 = 9$ in a positive GP, what is $t_2$?', a: 6, why: '$t_2 = \\sqrt{4 \\times 9} = 6$.' }
+    ]);
+
+    /* 2D L1.4: Fractals & Tower of Hanoi (Class 9 Ch. 8) */
+    const cL1_4 = document.getElementById('cL1_4');
+    const selL1_4 = document.getElementById('selL1_4');
+    const slL1_4N = document.getElementById('slL1_4N');
+    const roL1_4 = document.getElementById('roL1_4');
+
+    function drawSierpinski(ctx, ax, ay, bx, by, cx, cy, depth) {
+      if (depth === 0) {
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.lineTo(cx, cy);
+        ctx.closePath();
+        ctx.fill();
+        return;
+      }
+      const abx = (ax + bx) / 2, aby = (ay + by) / 2;
+      const bcx = (bx + cx) / 2, bcy = (by + cy) / 2;
+      const cax = (cx + ax) / 2, cay = (cy + ay) / 2;
+      drawSierpinski(ctx, ax, ay, abx, aby, cax, cay, depth - 1);
+      drawSierpinski(ctx, abx, aby, bx, by, bcx, bcy, depth - 1);
+      drawSierpinski(ctx, cax, cay, bcx, bcy, cx, cy, depth - 1);
+    }
+
+    frameDrawers.push(phase => {
+      if (!cL1_4.offsetParent) return;
+      const { ctx, w, h } = prep2D(cL1_4, 290);
+      const mode = selL1_4.value;
+      const n = Number(slL1_4N.value);
+      document.getElementById('vL1_4N').textContent = n;
+      ctx.clearRect(0, 0, w, h);
+
+      if (mode === 'hanoi') {
+        const pegX = [w * 0.22, w * 0.5, w * 0.78];
+        const baseY = h - 38;
+        ctx.strokeStyle = PAL.muted;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.1, baseY);
+        ctx.lineTo(w * 0.9, baseY);
+        ctx.stroke();
+
+        pegX.forEach((px, idx) => {
+          ctx.beginPath();
+          ctx.moveTo(px, baseY);
+          ctx.lineTo(px, 62);
+          ctx.stroke();
+          ctx.fillStyle = PAL.muted;
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(['Peg A', 'Peg B', 'Peg C'][idx], px, baseY + 18);
+        });
+
+        const totalMoves = Math.pow(2, n) - 1;
+        const discColors = [PAL.coral, PAL.cobalt, PAL.emerald, PAL.amber, PAL.crimson, '#475569'];
+        const discH = 18;
+        const topHover = Math.sin(phase * 2.5) * 6;
+
+        for (let i = 0; i < n; i++) {
+          const discSize = n - i; // bottom = n, top = 1
+          const dw = 34 + discSize * 18;
+          const isTop = i === n - 1;
+          const dx = isTop ? pegX[0] + (pegX[2] - pegX[0]) * (0.5 + 0.5 * Math.sin(phase * 1.1)) : pegX[0];
+          const dy = baseY - (i + 1) * (discH + 3) + (isTop ? -14 + topHover : 0);
+          ctx.fillStyle = discColors[i % discColors.length];
+          ctx.beginPath();
+          ctx.roundRect(dx - dw / 2, dy, dw, discH, 6);
+          ctx.fill();
+        }
+        roL1_4.innerHTML = `With <strong>${n} discs</strong>, minimum moves $M_{${n}} = 2^{${n}} - 1 = <strong>${totalMoves}</strong>$.`;
+      } else {
+        const depth = Math.min(5, n - 1);
+        const side = Math.min(w * 0.72, h * 0.86);
+        const cx = w / 2, topY = 24;
+        const triH = side * Math.sqrt(3) / 2;
+        ctx.fillStyle = PAL.cobalt;
+        drawSierpinski(ctx, cx, topY, cx - side / 2, topY + triH, cx + side / 2, topY + triH, depth);
+        const triCount = Math.pow(3, n - 1);
+        roL1_4.innerHTML = `Stage <strong>k = ${n}</strong> has $3^{${n - 1}} = <strong>${triCount}</strong>$ shaded triangles (GP with $r = 3$).`;
+      }
+      renderMathIn(roL1_4);
+    });
+    [selL1_4, slL1_4N].forEach(el => el.addEventListener('input', () => markChecked('l1-4')));
+    addTry('tryL1_4', 'l1-4', [
+      { q: 'Minimum Tower of Hanoi moves for $n = 5$ discs?', a: 31, why: '$2^5 - 1 = 31$.' },
+      { q: 'Shaded triangles at stage $k = 4$ of the Sierpiński fractal?', a: 27, why: '$3^{4-1} = 3^3 = 27$.' }
     ]);
 
     /* 2D L2.1 */
@@ -1349,7 +1570,7 @@
 
     frameDrawers.push(phase => {
       if (!cL2_1.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL2_1, 280);
+      const { ctx, w, h } = prep2D(cL2_1, 290);
       const a = Number(slL2_1A.value), d = Number(slL2_1D.value), X = Number(inpL2_1X.value);
       document.getElementById('vL2_1A').textContent = a;
       document.getElementById('vL2_1D').textContent = d;
@@ -1357,7 +1578,7 @@
 
       const terms = Array.from({ length: 10 }, (_, i) => a + i * d);
       const minV = Math.min(-10, ...terms, X), maxV = Math.max(20, ...terms, X);
-      const pad = 34, y = 140;
+      const pad = 34, y = 145;
       const toX = v => pad + ((v - minV) / Math.max(1, maxV - minV)) * (w - pad * 2);
 
       ctx.strokeStyle = PAL.muted; ctx.lineWidth = 2;
@@ -1379,12 +1600,13 @@
         ctx.fillStyle = isMember ? PAL.emerald : PAL.crimson; ctx.fill();
       }
       const l = terms[terms.length - 1];
-      roL2_1.innerHTML = `First 10: ${terms.join(', ')}. Candidate $X=${X}$: ${isMember ? `<strong>Term ${nPos}</strong>` : 'Not a term'}. 3rd from end ($l=${l}$): <strong>${l - 2 * d}</strong>.`;
+      roL2_1.innerHTML = `Sequence: ${terms.slice(0, 4).join(', ')}, … · $X=${X}$: ${isMember ? `<strong>$n = \\frac{${X}-${a}}{${d}}+1 = ${nPos}$</strong>` : 'Not in AP'}. 3rd from end ($l=${l}$): $l - (3-1)d = <strong>${l - 2 * d}</strong>$.`;
       renderMathIn(roL2_1);
     });
     [slL2_1A, slL2_1D, inpL2_1X].forEach(el => el.addEventListener('input', () => markChecked('l2-1')));
     addTry('tryL2_1', 'l2-1', [
-      { q: 'In AP $5, 11, 17, \\dots$, which term position is $53$?', a: 9, why: '$(53 - 5)/6 + 1 = 9$.' }
+      { q: 'In AP $5, 11, 17, \\dots, 53$, find number of terms $n = \\frac{l-a}{d}+1$.', a: 9, why: '$(53 - 5)/6 + 1 = 9$.' },
+      { q: 'Find $4^{\\text{th}}$ term from the end of $5, 11, 17, \\dots, 53$.', a: 35, why: '$53 - (4 - 1)\\times 6 = 35$.' }
     ]);
 
     /* 2D L2.2 */
@@ -1396,7 +1618,7 @@
 
     frameDrawers.push(phase => {
       if (!cL2_2.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL2_2, 280);
+      const { ctx, w, h } = prep2D(cL2_2, 290);
       const a = Number(slL2_2A.value), d = Number(slL2_2D.value), n = Number(slL2_2N.value);
       document.getElementById('vL2_2A').textContent = a;
       document.getElementById('vL2_2D').textContent = d;
@@ -1418,12 +1640,14 @@
         ctx.fillText(`${f}+${rev}=${tot}`, x + bw / 2, padT + rh + 14);
       }
       const sn = (n * tot) / 2;
-      roL2_2.innerHTML = `Each pair sums to $a + l = ${tot}$, so $S_{${n}} = \\frac{${n}}{2}(${a} + ${l}) = <strong>${sn}</strong>$.`;
+      const snPrev = ((n - 1) * (2 * a + (n - 2) * d)) / 2;
+      roL2_2.innerHTML = `$S_{${n}} = \\frac{${n}}{2}(${a} + ${l}) = <strong>${sn}</strong>$ · Check $a_{${n}} = S_{${n}} - S_{${n - 1}} = ${sn} - ${snPrev} = <strong>${sn - snPrev}</strong>$.`;
       renderMathIn(roL2_2);
     });
     [slL2_2A, slL2_2D, slL2_2N].forEach(el => el.addEventListener('input', () => markChecked('l2-2')));
     addTry('tryL2_2', 'l2-2', [
-      { q: 'Find $S_{10}$ for AP $2, 5, 8, \\dots$', a: 155, why: '$\\frac{10}{2}[4 + 27] = 155$.' }
+      { q: 'Find $S_{10}$ for AP $2, 5, 8, \\dots$', a: 155, why: '$\\frac{10}{2}[4 + 27] = 155$.' },
+      { q: 'If $S_n = 3n^2 + n$, find $a_3 = S_3 - S_2$.', a: 16, why: '$S_3 = 30,\\; S_2 = 14 \\implies a_3 = 16$.' }
     ]);
 
     /* 2D L2.3 */
@@ -1434,14 +1658,14 @@
 
     frameDrawers.push(phase => {
       if (!cL2_3.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL2_3, 280);
+      const { ctx, w, h } = prep2D(cL2_3, 290);
       const mode = selL2_3.value, n = Number(slL2_3N.value);
       document.getElementById('vL2_3N').textContent = n;
       ctx.clearRect(0, 0, w, h);
 
       if (mode === 'mid') {
         const a = 4, c = 4 + 2 * n, b = (a + c) / 2;
-        const pad = 40, y = 140;
+        const pad = 40, y = 145;
         const toX = v => pad + ((v - 0) / 30) * (w - pad * 2);
         ctx.strokeStyle = PAL.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
         [[a, `a=${a}`, PAL.coral], [b, `b=${b}`, PAL.cobalt], [c, `c=${c}`, PAL.emerald]].forEach(([v, lbl, col]) => {
@@ -1451,16 +1675,20 @@
         });
         roL2_3.innerHTML = `Midpoint $b = \\frac{${a} + ${c}}{2} = <strong>${b}</strong>$.`;
       } else {
-        const a = mode === 'seats' ? 18 : 12, d = mode === 'seats' ? 3 : -1;
-        const maxV = Math.max(...Array.from({ length: n }, (_, i) => a + i * d));
+        const cfg = mode === 'seats'
+          ? { a: 18, d: 3, unit: 'seats', col: PAL.cobalt }
+          : (mode === 'logs'
+            ? { a: 12, d: -1, unit: 'logs', col: PAL.amber }
+            : { a: 500, d: 150, unit: '₹', col: PAL.emerald });
+        const maxV = Math.max(...Array.from({ length: n }, (_, i) => cfg.a + i * cfg.d));
         const padL = 32, padR = 20, padT = 26, padB = 28, slot = (w - padL - padR) / n;
         for (let i = 0; i < n; i++) {
-          const val = a + i * d, bh = (val / maxV) * (h - padT - padB) * (0.9 + 0.1 * Math.sin(phase * 2 + i * 0.5));
-          ctx.fillStyle = mode === 'seats' ? PAL.cobalt : PAL.amber;
+          const val = cfg.a + i * cfg.d, bh = (val / maxV) * (h - padT - padB) * (0.9 + 0.1 * Math.sin(phase * 2 + i * 0.5));
+          ctx.fillStyle = cfg.col;
           ctx.fillRect(padL + i * slot + 4, h - padB - bh, slot - 8, bh);
         }
-        const tn = a + (n - 1) * d, sn = (n / 2) * (2 * a + (n - 1) * d);
-        roL2_3.innerHTML = `Row/Layer ${n}: <strong>${tn}</strong> · Total across ${n}: <strong>${sn}</strong>.`;
+        const tn = cfg.a + (n - 1) * cfg.d, sn = (n / 2) * (2 * cfg.a + (n - 1) * cfg.d);
+        roL2_3.innerHTML = `Step ${n}: <strong>${tn} ${cfg.unit}</strong> · Total across ${n} steps: <strong>${sn} ${cfg.unit}</strong>.`;
       }
       renderMathIn(roL2_3);
     });
@@ -1479,7 +1707,7 @@
 
     frameDrawers.push(phase => {
       if (!cL3_1.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL3_1, 280);
+      const { ctx, w, h } = prep2D(cL3_1, 290);
       const mode = selL3_1.value, a = Number(slL3_1A.value), bOrR = Number(slL3_1B.value), n = Number(slL3_1N.value);
       document.getElementById('vL3_1A').textContent = a;
       document.getElementById('vL3_1B').textContent = bOrR;
@@ -1527,7 +1755,7 @@
 
     frameDrawers.push(phase => {
       if (!cL3_2.offsetParent) return;
-      const { ctx, w, h } = prep2D(cL3_2, 280);
+      const { ctx, w, h } = prep2D(cL3_2, 290);
       const a = Number(slL3_2A.value), rawR = Number(slL3_2R.value);
       document.getElementById('vL3_2A').textContent = a;
       document.getElementById('vL3_2R').textContent = rawR.toFixed(1);
@@ -1580,20 +1808,20 @@
       { q: 'Infinite sum of $6 + 3 + 1.5 + \\dots$?', a: 12, why: '$6 / (1 - 0.5) = 12$.' }
     ]);
 
-    /* 3D L3.3 Special Series */
+    /* L3.3 Special Series */
     const selL3_3 = document.getElementById('selL3_3');
     const slL3_3N = document.getElementById('slL3_3N');
     const roL3_3 = document.getElementById('roL3_3');
 
-    function mount3DPowerBlocks(container, getHeights) {
+    function mountPowerBlocks(container, getHeights) {
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0xf8f9fc);
-      const camera = new THREE.PerspectiveCamera(44, Math.max(1, container.clientWidth) / 280, 0.1, 100);
+      const camera = new THREE.PerspectiveCamera(44, Math.max(1, container.clientWidth) / 290, 0.1, 100);
       camera.position.set(0, 5.2, 11);
       camera.lookAt(0, 1.4, 0);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(Math.max(260, container.clientWidth), 280);
+      renderer.setSize(Math.max(260, container.clientWidth), 290);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
@@ -1633,32 +1861,37 @@
 
       window.addEventListener('resize', () => {
         const w = Math.max(260, container.clientWidth);
-        camera.aspect = w / 280;
+        camera.aspect = w / 290;
         camera.updateProjectionMatrix();
-        renderer.setSize(w, 280);
+        renderer.setSize(w, 290);
       });
 
       return rebuild;
     }
 
-    const rebuild33 = mount3DPowerBlocks(document.getElementById('threeL3_3'), () => {
+    const rebuild33 = mountPowerBlocks(document.getElementById('threeL3_3'), () => {
       const mode = selL3_3.value, n = Number(slL3_3N.value);
       document.getElementById('vL3_3N').textContent = n;
       const terms = Array.from({ length: n }, (_, i) => {
         const k = i + 1;
-        return mode === 'k3' ? k * k * k : k * k;
+        return mode === 'k3' ? k * k * k : (mode === 'k2' ? k * k : k);
       });
       const maxT = Math.max(1, ...terms);
-      const total = mode === 'k3' ? Math.pow((n * (n + 1)) / 2, 2) : (n * (n + 1) * (2 * n + 1)) / 6;
+      const total = mode === 'k3'
+        ? Math.pow((n * (n + 1)) / 2, 2)
+        : (mode === 'k2' ? (n * (n + 1) * (2 * n + 1)) / 6 : (n * (n + 1)) / 2);
       roL3_3.innerHTML = mode === 'k3'
         ? `$\\sum_{k=1}^{${n}} k^3 = <strong>${total}</strong>$`
-        : `$\\sum_{k=1}^{${n}} k^2 = <strong>${total}</strong>$`;
+        : (mode === 'k2'
+          ? `$\\sum_{k=1}^{${n}} k^2 = <strong>${total}</strong>$`
+          : `$\\sum_{k=1}^{${n}} k = <strong>${total}</strong>$`);
       renderMathIn(roL3_3);
       const pal = [0x2b59ff, 0xe8482a, 0x0e8a5f, 0xc97a00, 0xc92a3e, 0x475569];
       return terms.map((v, i) => ({ h: (v / maxT) * 4.2, color: pal[i % pal.length] }));
     });
     [selL3_3, slL3_3N].forEach(el => el.addEventListener('input', () => { markChecked('l3-3'); rebuild33(); }));
     addTry('tryL3_3', 'l3-3', [
+      { q: 'Evaluate $1^2 + 2^2 + 3^2 + 4^2$.', a: 30, why: '$\\frac{4 \\times 5 \\times 9}{6} = 30$.' },
       { q: 'Evaluate $1^3 + 2^3 + 3^3 + 4^3$.', a: 100, why: '$(10)^2 = 100$.' }
     ]);
 
@@ -1666,15 +1899,15 @@
     const quizBanks = {
       1: [
         { q: 'In $4, 7, 12, 19, 28, \\dots$, what is $t_4$?', opts: ['19', '16', '28', '12'], ans: 0 },
-        { q: '$T_5 = 1 + 2 + 3 + 4 + 5$ equals:', opts: ['15', '20', '10', '25'], ans: 0 }
+        { q: 'Minimum Tower of Hanoi moves for $n = 4$ discs is:', opts: ['15', '16', '8', '31'], ans: 0 }
       ],
       2: [
-        { q: 'For AP $10, 7, 4, 1, \\dots$, common difference $d$ is:', opts: ['-3', '3', '-7', '7'], ans: 0 },
-        { q: 'Sum of first $5$ terms of $1, 3, 5, 7, 9$ is:', opts: ['25', '20', '30', '15'], ans: 0 }
+        { q: 'How many terms are in the AP $7, 11, 15, \\dots, 43$?', opts: ['10', '9', '11', '8'], ans: 0 },
+        { q: 'If $S_n = 2n^2 + 3n$, what is the $4^{\\text{th}}$ term $a_4 = S_4 - S_3$?', opts: ['17', '44', '27', '15'], ans: 0 }
       ],
       3: [
         { q: 'Infinite GP $8 + 4 + 2 + \\dots$ converges to:', opts: ['16', '12', '8', 'Diverges'], ans: 0 },
-        { q: 'For positive $a$ and $b$, $\\text{A.M.} \\ge \\text{G.M.}$ means:', opts: ['$(a+b)/2 \\ge \\sqrt{ab}$', '$(a+b)/2 \\le \\sqrt{ab}$', '$ab \\ge a+b$', '$a = b$ always'], ans: 0 }
+        { q: 'For three GP terms $a, b, c$, what is $b$?', opts: ['$\\sqrt{ac}$', '$(a+c)/2$', '$ac$', '$c - a$'], ans: 0 }
       ]
     };
 
