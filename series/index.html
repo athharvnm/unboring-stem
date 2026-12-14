@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<script>window.START=location.hash</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sequences & Series: the story of what comes next | Unboring STEM</title>
-<meta name="description" content="18 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><link rel="canonical" href="https://unboringstem.pages.dev/series">
+<meta name="description" content="25 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><link rel="canonical" href="https://unboringstem.pages.dev/series">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%233d4ed0%22/%3E%3Cpath%20d%3D%22M8%2052q2%204%2010%204h32q8%200%208-10V30q0-6-5-6t-5%206v18H18q-8%200-10%204z%22%20fill%3D%22%238ee6a8%22/%3E%3Cpath%20d%3D%22M50%2025l-4-12M56%2025l4-12%22%20stroke%3D%22%238ee6a8%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2212%22%20r%3D%224%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2212%22%20r%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2212%22%20r%3D%221.8%22%20fill%3D%22%23171d45%22/%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%2212%22%20r%3D%221.6%22%20fill%3D%22%23171d45%22/%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2233%22%20r%3D%2218%22%20fill%3D%22%23ffc94d%22/%3E%3Cpath%20class%3D%22arc%22%20d%3D%22M27%2033q4%200%204%204t-6%204q-8-1-8-9t10-10q12%200%2012%2013%22%20fill%3D%22none%22%20stroke%3D%22%23b8561a%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50%2034q3%203%206%200%22%20stroke%3D%22%23171d45%22%20stroke-width%3D%222%22%20fill%3D%22none%22/%3E%3C/svg%3E">
 <meta name="theme-color" content="#171d45">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Unboring STEM"><meta property="og:url" content="https://unboringstem.pages.dev/series">
-<meta property="og:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta property="og:description" content="18 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi.">
+<meta property="og:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta property="og:description" content="25 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi.">
 <meta property="og:image" content="https://unboringstem.pages.dev/series/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta name="twitter:description" content="18 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><meta name="twitter:image" content="https://unboringstem.pages.dev/series/social.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta name="twitter:description" content="25 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><meta name="twitter:image" content="https://unboringstem.pages.dev/series/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Unboring STEM","item":"https://unboringstem.pages.dev/"},{"@type":"ListItem","position":2,"name":"Series","item":"https://unboringstem.pages.dev/series"}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -380,7 +381,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif}
       <div class="sidebar-header">
         <div>
           <p class="brand-title">All lessons</p>
-          <span class="brand-sub">5 Modules · 18 Interactive Labs</span>
+          <span class="brand-sub">6 Chapters · 25 Interactive Labs</span>
         </div>
         <button type="button" class="btn" id="closeSidebarMobile" title="Toggle sidebar">Close ✕</button>
       </div>
@@ -389,7 +390,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif}
 
     <div class="main-area"><header class="top"><nav class="crumb" aria-label="Breadcrumb"><a href="https://unboringstem.pages.dev/" aria-label="Unboring STEM home"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#3d4ed0"/><path d="M8 52q2 4 10 4h32q8 0 8-10V30q0-6-5-6t-5 6v18H18q-8 0-10 4z" fill="#8ee6a8"/><path d="M50 25l-4-12M56 25l4-12" stroke="#8ee6a8" stroke-width="3"/><circle cx="46" cy="12" r="4" fill="#fff"/><circle cx="60" cy="12" r="3.5" fill="#fff"/><circle cx="47" cy="12" r="1.8" fill="#171d45"/><circle cx="59" cy="12" r="1.6" fill="#171d45"/><circle cx="27" cy="33" r="18" fill="#ffc94d"/><path class="arc" d="M27 33q4 0 4 4t-6 4q-8-1-8-9t10-10q12 0 12 13" fill="none" stroke="#b8561a" stroke-width="3.5" stroke-linecap="round"/><path d="M50 34q3 3 6 0" stroke="#171d45" stroke-width="2" fill="none"/></svg></a><a class="home" href="https://unboringstem.pages.dev/">Unboring STEM</a><i>/</i><a href="https://unboringstem.pages.dev/series" aria-current="page"><b>Series</b></a><i>/</i><span id="here">1.1</span></nav>
 <div style="display:flex;gap:8px"><button type="button" class="btn" id="toggleSidebar">All lessons</button><button type="button" class="btn" id="themeBtn">🌙 Dark Mode</button></div><div class="bar" id="bar"></div></header>
-<div class="wrap"><section class="hero"><div><h1>What comes next?</h1><p>A temple staircase, a taxi meter, a poet counting syllables, a tower of golden disks. Each hides a pattern. Follow them through five chapters, and don’t take any formula on trust: you’ll watch it being built.</p><button type="button" class="btn primary" id="startBtn">Begin the story</button></div>
+<div class="wrap"><section class="hero"><div><h1>What comes next?</h1><p>A temple staircase, a taxi meter, a poet counting syllables, a tower of golden disks. Each hides a pattern. Follow them through six chapters, and don’t take any formula on trust: you’ll watch it being built.</p><button type="button" class="btn primary" id="startBtn">Begin the story</button></div>
 <div class="proof"><div class="sq" id="sq"></div><input type="range" id="odd" min="1" max="8" value="5" aria-label="How many odd numbers"><p id="oddText" aria-live="polite"></p></div></section>
 </div><div class="dock"><div class="rail" id="rail"></div><div class="pills" id="pills"></div></div>
       
@@ -1941,5 +1942,158 @@ selectSubmodule(state.currentId);})();
 @media(max-width:700px){.story{font-size:.98rem;line-height:1.45}.sub-header h1{font-size:1.35rem}.legend{display:none!important}.law{min-height:64px}.dock .rail button{padding:6px}.zoom{display:inline-block;margin:0 0 6px}.notes{display:block}.notes:empty{display:none}.cap{font-size:.95rem}.law{font-size:.85rem}.sub-header{flex-wrap:wrap;gap:8px}.lower-grid{grid-template-columns:1fr!important}}
 @media(max-height:600px){.dock{position:static}}
 @media(max-width:380px){.deck .btn{min-width:0;padding:0 10px}.crumb .home,.crumb a[aria-current]{display:none}}</style>
+<script>
+(()=>{const M='Module 6: Famous Patterns',U='https://unboringstem.pages.dev/',phi=(1+5**.5)/2,sil=1+2**.5;
+const L=[['6.1','The Golden Ratio','Cut a square off a rectangle. Can the leftover be the same shape as before?'],
+['6.2','The Silver Ratio','The golden ratio has a sibling. This time you cut off two squares.'],
+['6.3','The Number e','A bank pays 100% a year on ₹1. What if it pays you every second? Do you become infinitely rich?'],
+['6.4','The Number π','Trap a circle between two polygons and squeeze. Archimedes did it with 96 sides.'],
+['6.5','Pascal’s Triangle','Start with 1. Add neighbours. Hidden inside are half the patterns of this whole journey.'],
+['6.6','Conway’s Look-and-Say','1, 11, 21, 1211, 111221 … Can you guess the next one before the story tells you?'],
+['6.7','The Collatz Conjecture','Halve it if even; triple it and add 1 if odd. A child can play it. Nobody has proved where it ends.']];
+L.forEach(([id,title,hook])=>{CURRICULUM.push({id,mod:M,title,desc:hook});STORY[id]=hook;DEFAULTS[id]={}});NAMES.push('Famous');
+Object.assign(DEFAULTS,{'6.1':{x:2},'6.2':{x:3},'6.3':{m:4},'6.4':{sides:6},'6.5':{rows:9},'6.6':{terms:6},'6.7':{start:27}});
+const Q=(q,a,b,c,why)=>({q,opts:[a,b,c],ans:0,why});
+Object.assign(QUIZZES,{'6.1':Q('The golden ratio solves','x² = x + 1','x² = 2x + 1','x² = 2','x = 1 + 1/x, so x² = x + 1.'),'6.2':Q('The silver ratio equals','1 + √2','√2','(1 + √5)/2','x² = 2x + 1 gives x = 1 + √2.'),
+'6.3':Q('As n grows, (1 + 1/n)ⁿ approaches','about 2.718','infinity','exactly 3','It climbs but levels off at e.'),'6.4':Q('A polygon drawn inside a circle has a perimeter that is','shorter than the circle’s','longer than the circle’s','the same','Each straight side is a shortcut across an arc.'),
+'6.5':Q('The numbers in row 4 (1 4 6 4 1) add to','16','15','8','Row n adds to 2ⁿ.'),'6.6':Q('What follows 21?','1211','2111','1121','21 is “one 2, one 1”.'),'6.7':Q('The Collatz conjecture is','still unproven','proved true','proved false','Huge numbers have been checked, but there is no proof.')});
+const look=s=>s.match(/(\d)\1*/g).map(r=>r.length+r[0]).join(''),says=n=>{const a=['1'];while(a.length<n)a.push(look(a.at(-1)));return a};
+const path=n=>{const a=[n];while(n>1){n=n%2?3*n+1:n/2;a.push(n)}return a};
+const C=(a,b)=>b?C(a-1,b-1)*a/b:1;
+const CAP={
+'6.1':()=>['Here is a rectangle with short side 1. Move the “long side” slider to choose its shape.','Cut off a 1 × 1 square. Look at the leftover strip.','Turn the leftover round (dashed). Does it match the original shape?','It matches only when x = 1 ÷ (x − 1), which means x² = x + 1.',`The answer is φ = (1 + √5) ÷ 2 ≈ ${phi.toFixed(6)}. Cut squares for ever and the shape never changes.`,'Fibonacci neighbours creep towards it: 2/1, 3/2, 5/3, 8/5, 13/8 ≈ 1.625.'],
+'6.2':()=>['Short side 1 again. Choose the long side with the slider.','This time cut off TWO 1 × 1 squares.','Turn the leftover round (dashed). Same shape as the original?','It matches only when x = 1 ÷ (x − 2), which means x² = 2x + 1.',`So x = 1 + √2 ≈ ${sil.toFixed(6)}, the silver ratio.`,'Its own number family: 1, 2, 5, 12, 29, 70 (double the last, add the one before). 70/29 ≈ 2.4138.'],
+'6.3':m=>['Put ₹1 in a dream bank paying 100% a year. Paid once, you end with ₹2.',`Paid ${m} times, each payment is 1/${m}, and interest earns interest.`,`You end with (1 + 1/${m})^${m} = ₹${((1+1/m)**m).toFixed(5)}. Drag the slider higher.`,'More payments always help, but by less and less.','The ceiling is e ≈ 2.718281… No payment plan ever beats it.','It is also a series you can add up: e = 1 + 1/1! + 1/2! + 1/3! + …'],
+'6.4':n=>['A circle with diameter 1 has circumference π. But how long is that?',`Inside it, a polygon with ${n} sides. Its edges take shortcuts, so it is shorter than π.`,'Outside it, a polygon that hugs the circle. It is longer than π.',`So π is trapped: ${(n*Math.sin(Math.PI/n)).toFixed(5)} < π < ${(n*Math.tan(Math.PI/n)).toFixed(5)}. Add more sides!`,'Archimedes reached 96 sides and showed 223/71 < π < 22/7.','In Kerala, Mādhava’s school found an endless series: π = 4(1 − 1/3 + 1/5 − 1/7 + …).'],
+'6.5':()=>['Start with a single 1. Each number is the sum of the two above it. Tap any number.','Add across a row: 1, 2, 4, 8, 16 … a doubling GP.','The highlighted slant lists 1, 2, 3 …; the next holds 1, 3, 6, 10 …, the sums from lesson 5.1.','Colour only the odd numbers: a Sierpiński triangle appears.','Add along the gently sloping diagonals: 1, 1, 2, 3, 5, 8 … Fibonacci!','Indian scholars knew it as Meru Prastāra, long before Pascal.'],
+'6.6':n=>{const a=says(n);return['Do not do arithmetic. Just read the last line aloud.',...a.slice(0,-1).map((v,i)=>`${v} is read as “${v.match(/(\d)\1*/g).map(r=>['','one','two','three'][r.length]+' '+r[0]).join(', ')}”, so write ${a[i+1]}.`),'Start from 1 and no digit above 3 ever appears.','The lengths grow by a factor that nears 1.303577…, Conway’s constant.']},
+'6.7':n=>{const a=path(n);return[`Start at ${n}. Even? Halve it. Odd? Triple it and add 1.`,'Watch the journey. It leaps and crashes like a hailstone.',`${n} takes ${a.length-1} steps to reach 1, climbing as high as ${Math.max(...a)}.`,'After 1 comes 4, 2, 1 for ever. Does EVERY start end there?','Computers have checked beyond 10²⁰ starts. No counterexample, and no proof.']}};
+let T=0,stop=99,play=true,key='',shown=-1,N=1,pick=[4,2],hit=[];
+const card=canvas.closest('.canvas-card'),cap=document.createElement('p'),pl=document.createElement('div');cap.className='cap';cap.setAttribute('aria-live','polite');pl.className='player';
+pl.innerHTML='<button type="button" class="btn">‹ Step</button><button type="button" class="btn primary">Pause</button><button type="button" class="btn">Step ›</button><input type="range" min="0" step="0.01" aria-label="Move through the story">';card.before(cap);card.after(pl);
+const[bk,pp,fw,sc]=pl.children;
+bk.onclick=()=>{T=Math.max(0,Math.ceil(T)-2);stop=T+1;play=true};fw.onclick=()=>{if(T<N){T=Math.floor(T+.3);stop=Math.min(N,T+1);play=true}};pp.onclick=()=>{if(T>=N){T=0;play=true}else play=!play;stop=99};sc.oninput=()=>{T=+sc.value;play=false};
+const cl=v=>Math.max(0,Math.min(1,v));
+const txt=(t,x,y,col,px=18)=>{ctx.font=`700 ${px}px Figtree,sans-serif`;ctx.textAlign='center';ctx.fillStyle=col||getComputedStyle(canvas).getPropertyValue('--ink');ctx.fillText(t,x,y)};
+const rect=(x,y,w,h,col,stroke)=>{if(col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}ctx.strokeStyle=stroke||'#8890b0';ctx.lineWidth=3;ctx.strokeRect(x,y,w,h)};
+const line=(pts,col,w=3)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke()};
+const metal=(k,best,gold)=>{const x=state.x,u=Math.min(250,760/x),X=490-x*u/2,Y=92;rect(X,Y,x*u,u,'#8d9bff33');txt(`long side x = ${x.toFixed(3)}`,490,Y+u+32);txt('1',X-20,Y+u/2);
+ if(T>1)for(let i=0;i<k;i++){ctx.globalAlpha=cl(T-1-i*.3);rect(X+i*u,Y,u,u,gold);txt('1×1',X+i*u+u/2,Y+u/2,'#171d45');ctx.globalAlpha=1}
+ const r=x-k;if(T>2&&r>.02){ctx.setLineDash([8,6]);rect(X+k*u,Y,r*u,u,null,'#c2455a');ctx.setLineDash([]);txt(`leftover 1/${r.toFixed(2)}`,X+k*u+r*u/2,Y-14,'#c2455a');txt(`its shape: ${(1/r).toFixed(3)}`,490,48,Math.abs(1/r-x)<.02?'#0c9a6c':'#c2455a',22)}
+ if(Math.abs(x-best)<.006){txt('✨ Same shape!',490,22,'#0c9a6c',24);
+  if(T>4){let bx=X+k*u,by=Y,w=r*u,h=u;for(let i=0;i<Math.min(9,(T-4)*5);i++){const s=Math.min(w,h);for(let j=0;j<k;j++){if(w<h){rect(bx,by,s,s,i%2?'#f2c15b88':'#8d9bff88');by+=s;h-=s}else{rect(bx,by,s,s,i%2?'#f2c15b88':'#8d9bff88');bx+=s;w-=s}}}}}};
+const draw={
+'6.1':()=>metal(1,phi,'#f2c15b'),'6.2':()=>metal(2,sil,'#cfd4e2'),
+'6.3':()=>{const m=state.m,Y=v=>390-v*115,v=(1+1/m)**m,shownM=Math.min(m,24),bw=600/(shownM+1);
+ for(let i=0;i<=shownM;i++){if(T<1&&i>0)break;if(i>(T-1)*shownM*1.2+1)break;const j=Math.round(i*m/shownM),b=(1+1/m)**j;rect(70+i*bw,Y(b),bw*.8,b*115,i===shownM?'#0c9a6c':'#8d9bff')}
+ line([[50,Y(Math.E)],[720,Y(Math.E)]],'#c2455a');txt('e = 2.71828…',820,Y(Math.E)+5,'#c2455a');txt(`₹${v.toFixed(5)}`,370,Y(v)-14,null,24);txt(`${m} payments`,370,420);txt(`gap to e: ${(Math.E-v).toFixed(5)}`,830,250)},
+'6.4':()=>{const n=state.sides,cx=330,cy=220,R=165,P=(r,off)=>Array.from({length:n+1},(_,i)=>{const a=2*Math.PI*i/n+off;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+ ctx.strokeStyle='#8890b0';ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2*cl(T));ctx.stroke();
+ if(T>1)line(P(R,0),'#3d4ed0');if(T>2)line(P(R/Math.cos(Math.PI/n),0),'#e08a12');
+ txt(`${n} sides`,750,110,null,30);if(T>1)txt(`inside: ${(n*Math.sin(Math.PI/n)).toFixed(6)}`,750,180,'#3d4ed0',22);if(T>3)txt(`π = ${Math.PI.toFixed(6)}…`,750,230,'#0c9a6c',26);if(T>2)txt(`outside: ${(n*Math.tan(Math.PI/n)).toFixed(6)}`,750,280,'#e08a12',22)},
+'6.5':()=>{const n=state.rows,ph=Math.min(5,Math.floor(T)),dy=Math.min(42,390/n),dx=Math.min(64,700/n),X=(r,k)=>430+(k-r/2)*dx,Y=r=>28+r*dy;hit=[];
+ const fib=['#3d4ed0','#e08a12','#0c9a6c','#c2455a','#7a4fd0'];
+ for(let r=0;r<n;r++)for(let k=0;k<=r;k++){if(T<1&&r>T*n)continue;let col='#8d9bff';
+  if(ph===0&&pick[0]<n){const[a,b]=pick;col=r===a&&k===b?'#f2c15b':r===a-1&&(k===b||k===b-1)?'#8ee6a8':col}
+  if(ph===2)col=k===1?'#f2c15b':k===2?'#8ee6a8':col;if(ph===3)col=C(r,k)%2?'#f2c15b':'#c9cde8';if(ph===4)col=fib[(r+k)%5];
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(r,k),Y(r),dy*.47,0,7);ctx.fill();txt(C(r,k),X(r,k),Y(r)+5,ph===4?'#fff':'#171d45',14);hit.push([X(r,k),Y(r),dy*.5,r,k])}
+ if(ph===1)for(let r=0;r<n;r++)txt(`= ${2**r}`,880,Y(r)+5,'#0c9a6c',16);
+ if(ph===4)for(let d=0;d<n;d++){let t=0;for(let k=0;k<=d/2;k++)t+=C(d-k,k);txt(`${t}`,X(d,0)-dx*.8,Y(d)+5,fib[d%5])}},
+'6.6':()=>{const a=says(state.terms),n=a.length,dy=360/n;a.forEach((v,i)=>{if(i>Math.floor(T))return;const runs=v.match(/(\d)\1*/g),w=Math.min(26,860/v.length),y=36+i*dy;let x=490-v.length*w/2;
+ runs.forEach((r,j)=>{rect(x+1,y-20,r.length*w-2,28,['#8d9bff','#f2c15b','#8ee6a8'][j%3],'#fff');for(const ch of r){txt(ch,x+w/2,y,'#171d45',Math.min(18,w));x+=w}})});
+ txt(`length ${a[Math.min(n-1,Math.floor(T))].length}`,490,428)},
+'6.7':()=>{const a=path(state.start),mx=Math.max(4,...a),X=i=>60+i*860/Math.max(1,a.length-1),Y=v=>390-v/mx*330,m=Math.max(1,Math.ceil(cl((T-1)/1.6)*a.length)),pts=a.slice(0,m).map((v,i)=>[X(i),Y(v)]);
+ line([[60,390],[920,390]],'#8890b0',1);line(pts,'#3d4ed0');const[x,y]=pts.at(-1);ctx.fillStyle='#f2c15b';ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();txt(a[m-1],Math.max(80,Math.min(900,x)),y-16,null,22);txt(`step ${m-1}`,490,425);txt(`peak ${mx}`,140,30,'#c2455a')}};
+canvas.addEventListener('pointerdown',e=>{if(state.currentId!=='6.5')return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height,h=hit.find(c=>Math.hypot(c[0]-x,c[1]-y)<c[2]);if(h){pick=[h[3],h[4]];T=.99;play=false}});
+const prev=window.GROW;window.GROW=(id,dt,c)=>{const on=id[0]==='6';cap.hidden=pl.hidden=!on;if(!on)return prev(id,dt,c);
+ document.querySelectorAll('.cap,.player').forEach(e=>{if(e!==cap&&e!==pl)e.hidden=true});
+ if(canvas.height!==440){canvas.height=440;canvas.style.aspectRatio='980/440'}canvas.style.clipPath=canvas.style.touchAction='';ctx.clearRect(0,0,980,440);
+ const arg={'6.3':state.m,'6.4':state.sides,'6.6':state.terms,'6.7':state.start}[id],caps=CAP[id](arg),k=id;N=caps.length;sc.max=N;
+ if(k!==key){key=k;T=0;stop=99;play=true;shown=-1}
+ if(play){T=Math.min(N,stop,T+dt/3.6);if(T>=Math.min(N,stop))play=false}
+ pp.textContent=play?'Pause':T>=N?'Replay':'Play';if(document.activeElement!==sc)sc.value=T;
+ const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T)),line_=`${i+1}/${N}  ${caps[i]}`;if(cap.textContent!==line_)cap.textContent=line_;draw[id]();return true};
+const build=buildControlsFor;buildControlsFor=id=>{build(id);const sl=(l,a,b,s,k)=>addSlider(l,a,b,s,state[k],v=>state[k]=v);
+ if(id==='6.1'){sl('Long side x',1.2,2.4,.001,'x')}if(id==='6.2'){sl('Long side x',2.2,3,.001,'x')}
+ if(id==='6.3')sl('Payments per year',1,365,1,'m');if(id==='6.4')sl('Number of sides',3,96,1,'sides');if(id==='6.5')sl('Rows',5,12,1,'rows');if(id==='6.6')sl('Lines',3,9,1,'terms');if(id==='6.7')sl('Starting number',2,200,1,'start');
+ if(id==='6.1'||id==='6.2'){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='✨ Find the magic shape';b.onclick=()=>{state.x=id==='6.1'?phi:sil;T=Math.max(T,4);play=true;stop=99;buildControlsFor(id)};$('controlsHost').append(b)}};
+const sel=selectSubmodule;selectSubmodule=id=>{key='';sel(id);const on=id[0]==='6',math=$('mathLive').closest('.panel-card');math.style.display=on?'none':'';
+ if(on){for(const b of['playBtn','stepBtn','resetBtn'])$(b).style.display='none';const n=id==='6.3'?['e',U+'e']:id==='6.4'?['π',U+'pi']:null;
+  if(n)document.querySelector('.why').innerHTML=`Want the whole story of ${n[0]}? <a href="${n[1]}">Visit Unboring STEM: ${n[0]} →</a>`}else{cap.hidden=pl.hidden=true}};
+buildSidebar();const h=(window.START||'').slice(3).replace('-','.');selectSubmodule(CURRICULUM.some(x=>x.id===h)?h:'1.1');
+window.CHECK={says,path,C};})();
+</script>
+<script>
+(()=>{const phi=(1+5**.5)/2,sil=1+2**.5,GOLD='#f2c15b',SIL='#cdd6ea',GREY='#8b93ab';
+const SC=[['Line',0],['Golden',9],['Silver',21],['Octagon',33],['A4 paper',40],['Side by side',49]],END=60;
+const film=document.createElement('section');film.className='film';
+film.innerHTML='<div class="screen"><h3></h3><canvas width="980" height="520" aria-label="Animated film about the golden and silver ratios"></canvas><p></p><div class="eq"></div></div><div class="player"><button type="button" class="btn primary">Pause</button><input type="range" min="0" max="'+END+'" step="0.05" aria-label="Move through the film"><button type="button" class="btn">⛶ Full screen</button></div><div class="chips"></div>';
+const sw=document.createElement('button');sw.type='button';sw.className='btn mode';
+const card=document.querySelector('.canvas-card'),stage=$('stageMain');document.querySelector('.story').after(sw,film);
+const[title,cv,note,eq]=film.firstChild.children,[pp,sc,fs]=film.children[1].children,x=cv.getContext('2d');
+let t=0,play=true,on=false,last=0,said='';
+SC.forEach(([n,at])=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=n;b.onclick=()=>{t=at;play=true};film.lastChild.append(b)});
+pp.onclick=()=>{if(t>=END){t=0;play=true}else play=!play};sc.oninput=()=>{t=+sc.value;play=false};
+if(!film.requestFullscreen)fs.hidden=true;else fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():film.requestFullscreen();
+const cl=v=>Math.max(0,Math.min(1,v)),E=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,p)=>a+(b-a)*p,at=(a,d=1)=>E((t-a)/d);
+const label=(s,X,Y,col)=>{x.font=`700 ${cv.clientWidth<600?40:24}px Figtree,sans-serif`;x.textAlign='center';x.fillStyle=col||'#fff';x.fillText(s,X,Y)};
+const line=(a,b,c,d,col,w=6)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+const rect=(X,Y,W,H,col,w=4,fill)=>{if(fill){x.fillStyle=fill;x.fillRect(X,Y,W,H)}x.strokeStyle=col;x.lineWidth=w;x.strokeRect(X,Y,W,H)};
+// self-similar rectangle: k squares, long side m. p = zoom progress through one level, slice = how far the cuts are drawn
+function metal(X,Y,u,m,k,col,p,slice,spiral){const cx=m/(1+1/m**2),cy=cx/m;x.save();x.translate(X,Y);x.scale(u,u);
+ x.translate(cx,cy);x.scale(m**p,m**p);x.rotate(-Math.PI/2*p);x.translate(-cx,-cy);
+ for(let L=0;L<9;L++){const z=u*m**(p-L);x.globalAlpha=L?1:1-p;x.strokeStyle=col;x.lineWidth=3.5/z;x.strokeRect(0,0,m,1);
+  for(let i=1;i<=k;i++){const q=cl(slice*k-(i-1));if(!q)continue;x.fillStyle=col+'18';x.fillRect(i-1,0,1,q);x.setLineDash([10/z,7/z]);x.beginPath();x.moveTo(i,0);x.lineTo(i,q);x.stroke();x.setLineDash([])}
+  if(spiral){x.save();x.shadowColor=GOLD;x.shadowBlur=14;x.strokeStyle='#ffe7a8';x.lineWidth=4/z;x.beginPath();x.arc(1,1,1,Math.PI,1.5*Math.PI);x.stroke();x.restore()}
+  x.transform(0,1/m,-1/m,0,m,0);if(slice<1)break}
+ x.restore();x.globalAlpha=1}
+const loop=a=>t<a?0:E(((t-a)%3)/2.3);
+function draw(){x.clearRect(0,0,980,520);let h='',n='',q=[];
+ if(t<9){h=t>2.5?'THE GOLDEN RATIO':'';const L=640,a=L/phi,X=170,d=at(0,2),gap=at(2)*4,up=at(3.8,1.6);
+  if(t<2)line(X,360,X+L*d,360,'#fff');else{line(X,360,X+a-gap,360,GOLD,10);line(X+a+gap,360,X+L,360,GREY,10);label('a',X+a/2,405,GOLD);label('b',X+a+(L-a)/2,405,GREY)}
+  if(t>3.8){const y=mix(360,150,up);line(X,y,X+a,y,GOLD,8);line(X+a,y,X+L,y,GREY,8);label('a + b',X+L/2,y-18);const y2=mix(360,270,up);line(X,y2,X+a,y2,GOLD,8);label('a',X+a/2,y2-18,GOLD)}
+  if(up===1){label('whole : a',885,215,GREY);label('a : b',885,335,GREY)}
+  if(t>5.8)q=[String.raw`\frac{a+b}{a}=\frac{a}{b}=\phi\approx 1.618`]}
+ else if(t<21){const u=330,X=490-u*phi/2,Y=95,g=at(9,1.6);
+  if(t<10.6){const hh=mix(3,u,g);rect(X,mix(360,Y,g),u*phi,hh,GOLD);}else{metal(X,Y,u,phi,1,GOLD,loop(14),at(11,2),false)}
+  h='THE GOLDEN RATIO';if(t>12)n='Slice 1 square → identical proportions remain';if(t>13)q=['x^2-x-1=0']}
+ else if(t<33){const g=at(21,1.4),u=mix(330,120,g),gx=mix(490-330*phi/2,30,g),gy=mix(95,200,g);
+  if(t<26){rect(gx,gy,u*phi,u,GOLD,3);label('φ',gx+u*phi/2,gy+u/2+8,GOLD)}
+  const s=at(22,1.6),U=mix(230,300,at(26,1)),SX=mix(350,490-U*sil/2,at(26,1));
+  if(t>22){if(t<23.6)rect(SX,110,U*mix(phi,sil,s),U,SIL);else metal(SX,110,U,sil,2,SIL,loop(27),at(23.8,2),false)}
+  h='THE SILVER RATIO (δₛ)';if(t>25)n='Slice 2 squares → identical proportions remain';if(t>26)q=['x^2-2x-1=0',String.raw`\delta_S=1+\sqrt{2}\approx 2.414`]}
+ else if(t<40){h='OCTAGON GEOMETRY';const g=at(33,1.5),S=150,R=S/2/Math.sin(Math.PI/8),cy=265,A=S*sil/2;
+  const P=Array.from({length:64},(_,i)=>{const an=Math.PI/8+i*Math.PI/32,k=Math.floor(i/8),mid=Math.PI/4*k+Math.PI/4,oct=A/Math.cos(an-mid);
+   const rx=A/Math.abs(Math.cos(an)),ry=300/2/Math.abs(Math.sin(an)),rr=Math.min(rx*1.0,ry);return[490+Math.cos(an)*mix(rr,oct,g),cy+Math.sin(an)*mix(rr,oct,g)]});
+  x.strokeStyle=SIL;x.lineWidth=5;x.beginPath();P.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.stroke();
+  if(t>34.5){line(490-S/2,cy+A,490+S/2,cy+A,'#fff',11);label('side = 1',490,cy+A+42)}
+  if(t>35.5){const k=at(35.5),y1=cy+A*.45,y2=cy-A*.45;x.setLineDash([9,7]);for(const X of[490-A,490+A])line(X,y1,X,mix(y1,y2,k),GOLD,3);x.setLineDash([]);if(k===1){line(490-A,y2,490+A,y2,GOLD,3);label('span = 2.414',490,y2-14,GOLD)}}
+  if(t>37){n='Width between opposite flat sides ÷ side';q=[String.raw`\text{Span}:\text{Side}=2.414:1`]}}
+ else if(t<49){h='ISO PAPER STANDARD (A4 → A5)';const H=380,W=H/Math.SQRT2,cx=490,cy=260,rise=at(40,1.2),fold=at(43,1.4),turn=at(44.8,2);
+  x.setLineDash([6,8]);rect(cx-W/2,cy-H/2,W,H,GREY,2);x.setLineDash([]);
+  x.save();x.translate(cx,cy);x.transform(1,0,(1-rise)*.45,mix(.45,1,rise),0,0);
+  if(fold<1){const hh=H/2*Math.cos(fold*Math.PI/2);x.fillStyle=`rgba(222,228,240,${1-fold})`;x.fillRect(-W/2,0,W,hh)}
+  x.translate(0,mix(-H/4,0,turn));x.rotate(Math.PI/2*turn);const k=mix(1,Math.SQRT2,turn);x.scale(k,k);x.fillStyle='#eef1f8';x.fillRect(-W/2,-H/4,W,H/2);x.restore();
+  if(t>41.5&&fold<.1){x.save();x.shadowColor=GOLD;x.shadowBlur=18;x.setLineDash([12,8]);line(cx-W/2,cy,cx+W/2,cy,GOLD,5);x.restore()}
+  label(turn>0?'A5':'A4',170,250,turn===1?GOLD:'#fff');if(turn===1){label('turned, then',170,285,GOLD);label('enlarged × √2',170,318,GOLD)}
+  if(t>47){n='Halve it and the shape survives. A √2 rectangle is a silver rectangle minus one square.';q=[String.raw`\text{Aspect Ratio}=\sqrt{2}=\delta_S-1`]}}
+ else{h='TWO RATIOS, ONE IDEA';const g=at(49,1);x.globalAlpha=g;line(490,60,490,470,GREY,1);
+  x.save();x.beginPath();x.rect(20,60,450,380);x.clip();metal(45,130,400/phi,phi,1,GOLD,loop(50.5),1,true);x.restore();
+  x.save();x.beginPath();x.rect(510,60,450,380);x.clip();metal(535,160,400/sil,sil,2,SIL,loop(50.5),1,false);x.restore();
+  label('Golden (φ)',245,480,GOLD);label('Silver (δₛ)',735,480,SIL);q=['x^2-x-1=0','x^2-2x-1=0'];
+  const out=at(58,2);if(out){x.globalAlpha=out;x.fillStyle='#070a18';x.fillRect(0,0,980,520);x.globalAlpha=1;if(out===1){h='';q=[]}}x.globalAlpha=1}
+ title.textContent=h;note.textContent=n;const k=q.join('|');if(k!==said){said=k;eq.innerHTML='';q.forEach(f=>{const e=document.createElement('span');try{katex.render(f,e)}catch(_){e.textContent=f}eq.append(e)})}}
+(function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(on){if(play){t=Math.min(END,t+dt);if(t>=END)play=false}pp.textContent=play?'Pause':t>=END?'Replay':'Play';if(document.activeElement!==sc)sc.value=t;draw()}requestAnimationFrame(frame)})(0);
+const set=v=>{on=v;film.hidden=!v;stage.classList.toggle('filming',v);sw.textContent=v?'🧪 Try it yourself':'🎬 Watch the film'};
+sw.onclick=()=>set(!on);
+const sel=selectSubmodule;selectSubmodule=id=>{sel(id);const has=id==='6.1'||id==='6.2';sw.hidden=!has;if(has){t=id==='6.2'?21:0;play=!matchMedia('(prefers-reduced-motion: reduce)').matches}set(has)};
+selectSubmodule(state.currentId);
+})();
+</script>
+<style>.film .screen{background:#070a18;color:#fff;border-radius:22px;padding:14px 10px 10px;animation:fadein 1.2s ease;margin-bottom:8px}@keyframes fadein{from{opacity:0}}
+.film canvas{display:block;width:100%;height:auto}.film h3{margin:0;text-align:center;letter-spacing:.16em;font-size:clamp(1rem,3vw,1.7rem);min-height:1.4em;color:#fff}
+.film .screen p{margin:4px 0;text-align:center;font-weight:600;min-height:1.5em;color:#ffe7a8}.film .eq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;min-height:52px;align-items:center;font-size:clamp(.95rem,2.4vw,1.2rem);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.mode{margin:0 0 8px}.film:fullscreen{background:#070a18;padding:12px;overflow:auto;color:#fff}.film:fullscreen canvas{max-height:62vh;object-fit:contain}
+.filming .canvas-card,.filming .cap,.filming .player:not(.film .player),.filming .toolbar,.filming .notes,.filming .zoom,.filming .law,.filming .legend{display:none!important}</style>
 </body>
 </html>
