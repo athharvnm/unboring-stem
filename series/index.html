@@ -1841,7 +1841,7 @@ const[bk,pp,fw,scrub]=pl.children;let N=1;
 bk.onclick=()=>{T=Math.max(0,Math.ceil(T)-2);stop=T+1;play=true};fw.onclick=()=>{if(T>=N-.01)return;T=Math.floor(T+.3);stop=Math.min(N,T+1);play=true};
 pp.onclick=()=>{if(T>=N){T=0;play=true}else play=!play;stop=99};scrub.oninput=()=>{T=+scrub.value;play=false};
 const dot=(x,y,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
-const tag=(t,x,y,col)=>{ctx.font='700 17px Figtree,sans-serif';ctx.textAlign='center';const w=ctx.measureText(t).width+14;ctx.fillStyle='#171d45e6';ctx.beginPath();ctx.roundRect(x-w/2,y-18,w,26,8);ctx.fill();ctx.fillStyle=col||'#fff';ctx.fillText(t,x,y)};
+const tag=(t,x,y,col)=>{const big=canvas.clientWidth<600?27:17;ctx.font=`700 ${big}px Figtree,sans-serif`;ctx.textAlign='center';const w=ctx.measureText(t).width+14;ctx.fillStyle='#171d45e6';ctx.beginPath();ctx.roundRect(x-w/2,y-18,w,26,8);ctx.fill();ctx.fillStyle=col||'#fff';ctx.fillText(t,x,y)};
 const draw={
 '5.1'(n){const d=Math.min(40,330/(n+1)),x0=250,y0=(440-(n-1)*d)/2,h=(n-1)/2,m=E((T-2)/.8),sx=mix(x0+(n+4)*d,x0+(n+1)/2*d,m);
  for(let r=0;r<n;r++)for(let c=0;c<=r;c++){if(T*n>r)dot(x0+c*d,y0+r*d,d*.36,COL[0]);
@@ -1896,5 +1896,50 @@ selectSubmodule(state.currentId);})();
 </script>
 <style>.cap{margin:0 0 8px;padding:12px 16px;min-height:3.6em;border-radius:14px;background:#171d45;color:#fff;font:600 1.08rem/1.45 Figtree,sans-serif;animation:say .45s ease}@keyframes say{from{opacity:0;transform:translateY(8px)}}
 .player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.player input{flex:1 1 180px;accent-color:var(--c-accent)}[hidden]{display:none!important}</style>
+<script>
+(()=>{const G5=['5.1','5.2','5.3','5.4','5.5'],card=canvas.closest('.canvas-card');
+// controls sit above the drawing
+const panel=$('controlsHost').closest('.panel-card');panel.classList.add('toolbar');
+const bar=document.querySelector('.player'),cap=document.querySelector('.cap');card.before(panel);cap.after(bar);
+const law=document.createElement('div');law.className='law';law.setAttribute('aria-live','polite');(cap).before(law);
+const zoom=document.createElement('button');zoom.type='button';zoom.className='btn zoom';zoom.textContent='⤢ Enlarge picture';zoom.onclick=()=>{zoom.textContent=card.classList.toggle('big')?'⤡ Fit to screen':'⤢ Enlarge picture'};card.before(zoom);
+const notes=document.createElement('p');notes.className='notes';card.after(notes);
+// phones: bigger labels, and long sentences move below the drawing as real text
+let said=new Set();const raw=ctx.fillText.bind(ctx);
+ctx.fillText=(t,x,y)=>{const w=canvas.clientWidth;if(w>=600||card.classList.contains('big'))return raw(t,x,y);
+ if(String(t).length>28){said.add(String(t));return}const f=ctx.font,px=parseFloat((f.match(/([\d.]+)px/)||[])[1]);if(px<20)ctx.font=f.replace(/[\d.]+px/,'21px');raw(t,x,y);ctx.font=f};
+(function show(){const s=[...said].join('\n');if(notes.textContent!==s)notes.textContent=s;said.clear();requestAnimationFrame(show)})();
+const tri=n=>n*(n+1)/2,LAW={
+'5.1':n=>[String.raw`1+2+\dots+n=\dfrac{n(n+1)}{2}`,`n = ${n}: ${tri(n)}`],
+'5.2':n=>[String.raw`1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}{6}`,`n = ${n}: ${n*(n+1)*(2*n+1)/6}`],
+'5.3':n=>[String.raw`1^3+2^3+\dots+n^3=\left[\dfrac{n(n+1)}{2}\right]^2`,`n = ${n}: ${tri(n)**2}`],
+'5.4':()=>[String.raw`F_n=F_{n-1}+F_{n-2}`,'each term is the sum of the two before it'],
+'5.5':()=>[String.raw`T_n=2T_{n-1}+1=2^n-1`,`${state.hanoiDisks} discs: ${2**state.hanoiDisks-1} moves at least`]};
+let seen='',age=0,tick=0,moves=[],panelT=0;
+const solve=(n,a,b,c)=>{if(n){solve(n-1,a,c,b);moves.push([a,b]);solve(n-1,c,b,a)}};
+const prev=window.GROW;window.GROW=(id,dt,c)=>{
+ if(id==='4.1'&&(panelT+=dt)>.3){panelT=0;updateMathPanel()}
+ if(id==='5.5'&&state.solving&&state.hanoiTab==='hanoi'&&(tick+=dt)>.45){tick=0;if(!state.hanoiMoves){moves=[];solve(state.hanoiDisks,0,2,1)}
+  const m=moves[state.hanoiMoves];if(m){state.hanoiPegs[m[1]].push(state.hanoiPegs[m[0]].pop());state.hanoiMoves++;updateMathPanel()}else state.solving=false}
+ const done=prev(id,dt,c);
+ if(G5.includes(id)){const k=[id,state.n,state.hanoiDisks,state.fibTab,state.hanoiTab].join();if(k!==seen){seen=k;age=0;law.dataset.on=''}age+=dt;
+  const end=id<'5.4'?+document.querySelector('.player input').value>=+document.querySelector('.player input').max-.05:id==='5.4'?age>8:state.hanoiPegs[2].length===state.hanoiDisks||state.hanoiTab==='fractal';
+  if(end&&!law.dataset.on){const[tex,sub]=LAW[id](state.n);law.innerHTML='<div></div><small></small>';try{katex.render(tex,law.firstChild,{displayMode:true})}catch(e){law.firstChild.textContent=tex}law.lastChild.textContent=sub;law.dataset.on='1'}
+  if(!end&&law.dataset.on){law.dataset.on=''}
+  if(!law.dataset.on){law.textContent=id==='5.5'?'✨ Solve the puzzle to reveal the formula':'✨ Watch to the end to reveal the formula'}}
+ return done};
+document.addEventListener('click',e=>{if(e.target.id!=='playBtn'||state.currentId!=='5.5')return;if(state.hanoiTab==='hanoi'){resetHanoi();moves=[];tick=0;state.solving=true;updateMathPanel();card.scrollIntoView({block:'center'})}},true);
+card.after(bar);bar.after(zoom);const why=document.querySelector('.why'),legend=document.querySelector('.legend');notes.after(why);
+const sl=selectSubmodule;selectSubmodule=id=>{seen='';sl(id);law.hidden=!G5.includes(id);legend.style.display=id<'4'?'':'none';$('resetBtn').style.display=id>='5'&&id<'5.4'?'none':''};
+selectSubmodule(state.currentId);})();
+</script>
+<style>.sim-canvas{min-width:0!important;width:100%;height:auto}.canvas-card.big{overflow-x:auto}.canvas-card.big .sim-canvas{min-width:860px!important}
+.toolbar{margin:0 0 8px}.toolbar h2,.toolbar h3,.toolbar .panel-title{display:none}.panel-card.toolbar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px;min-height:0;height:auto}#controlsHost{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:10px!important;align-items:flex-end;width:100%}#controlsHost>*{flex:1 1 140px;margin:0}.toolbar .action-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0}.toolbar .action-bar:empty{display:none}
+.toolbar .btn,.player .btn{min-height:44px}.law{margin:0 0 8px;padding:8px 14px;border-radius:14px;border:2px dashed var(--border);text-align:center;min-height:86px;display:flex;flex-direction:column;justify-content:center;color:var(--muted);overflow-x:auto}
+.law[data-on="1"]{border:2px solid var(--gold);background:var(--surface);color:var(--ink);animation:say .7s ease}.law .katex-display{margin:4px 0}
+.zoom,.notes{display:none}.notes{white-space:pre-line;margin:0 0 12px;font-weight:600;text-align:center}
+@media(max-width:700px){.story{font-size:.98rem;line-height:1.45}.sub-header h1{font-size:1.35rem}.legend{display:none!important}.law{min-height:64px}.dock .rail button{padding:6px}.zoom{display:inline-block;margin:0 0 6px}.notes{display:block}.notes:empty{display:none}.cap{font-size:.95rem}.law{font-size:.85rem}.sub-header{flex-wrap:wrap;gap:8px}.lower-grid{grid-template-columns:1fr!important}}
+@media(max-height:600px){.dock{position:static}}
+@media(max-width:380px){.deck .btn{min-width:0;padding:0 10px}.crumb .home,.crumb a[aria-current]{display:none}}</style>
 </body>
 </html>
