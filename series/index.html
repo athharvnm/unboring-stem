@@ -564,6 +564,10 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif}
     const $ = id => document.getElementById(id);
     const canvas = $('simCanvas');
     const ctx = canvas.getContext('2d');
+    const _w=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),_h=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height'),SC_=Math.min(3,Math.max(2,Math.ceil(window.devicePixelRatio||1)));let LW=canvas.width||980,LH=canvas.height||350;
+    Object.defineProperty(canvas,'width',{get:()=>LW,set:v=>{LW=v;_w.set.call(canvas,v*SC_);ctx.setTransform(SC_,0,0,SC_,0,0)}});Object.defineProperty(canvas,'height',{get:()=>LH,set:v=>{LH=v;_h.set.call(canvas,v*SC_);ctx.setTransform(SC_,0,0,SC_,0,0)}});canvas.width=LW;canvas.height=LH;
+    window.dur=t=>Math.max(5,String(t).split(/\s+/).length*.45);
+    window.rich=(el,txt)=>{const html=txt===undefined,src=html?el.innerHTML:txt;el.textContent='';src.split(/(\$[^$]+\$)/).forEach(part=>{if(part.length>2&&part[0]==='$'&&part.at(-1)==='$'){const sp=document.createElement('span');const t=part.slice(1,-1);try{sp.innerHTML=window.katex?katex.renderToString(t,{throwOnError:false}):t}catch(e){sp.textContent=t}el.append(sp)}else if(html){const tp=document.createElement('template');tp.innerHTML=part;el.append(tp.content)}else el.append(document.createTextNode(part))})};
 
     function cssVar(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -1832,8 +1836,8 @@ const cubes=n=>{const out=[];for(let k=1;k<=n;k++){const P=Tn(k-1),full=[],half=
  for(let i=0;i<w;i++)for(let j=0;j<h;j++)out.push({k,layer,sx:o+(w<=h?i:j),sy:w<=h?j:i,dx:X+i,dy:Y+j})})}return out};
 window.PROOF={squares,cubes};
 const CAP={
-'5.1':n=>[`We want 1 + 2 + … + ${n}. Draw it as a staircase: row k has k dots.`,`Make a second staircase with exactly the same number of dots.`,`Turn the copy upside down and slide it into the first.`,`Every row now has ${n+1} dots: what one row lacks, the other supplies.`,`${n} rows × ${n+1} dots = ${n*(n+1)} dots.`,`We used two staircases, so halve it: ${n*(n+1)} ÷ 2 = ${Tn(n)}. In general, n(n + 1) / 2.`],
-'5.2':n=>{const S=list(n,k=>k*k).reduce((a,b)=>a+b);return[`Here are the squares ${list(n,k=>k+'²').join(', ')}. We want their total.`,`Take three identical sets. If we can measure all three, we divide by 3.`,`Set 1 stacks on the left, smallest on top.`,`Set 2 stacks on the right, as a mirror image. A gap is left in the middle.`,`Peel set 3 into L-shaped strips of 1, 3, 5, … tiles.`,`Lay each strip flat. They fill the gap exactly: no holes, no overlaps.`,`The rectangle is ${2*n+1} wide and 1 + 2 + … + ${n} = ${Tn(n)} tall.`,`3 × sum = ${2*n+1} × ${Tn(n)} = ${3*S}, so sum = ${S}. In general, n(n + 1)(2n + 1) / 6.`]},
+'5.1':n=>[`We want 1 + 2 + … + ${n}. Draw it as a staircase: row k has k dots.`,`Make a second staircase with exactly the same number of dots.`,`Turn the copy upside down and slide it into the first.`,`Every row now has ${n+1} dots: what one row lacks, the other supplies.`,`${n} rows × ${n+1} dots = ${n*(n+1)} dots.`,`We used two staircases, so halve it: ${n*(n+1)} ÷ 2 = ${Tn(n)}. In general, $\\dfrac{n(n+1)}{2}$.`],
+'5.2':n=>{const S=list(n,k=>k*k).reduce((a,b)=>a+b);return[`Here are the squares ${list(n,k=>k+'²').join(', ')}. We want their total.`,`Take three identical sets. If we can measure all three, we divide by 3.`,`Set 1 stacks on the left, smallest on top.`,`Set 2 stacks on the right, as a mirror image. A gap is left in the middle.`,`Peel set 3 into L-shaped strips of 1, 3, 5, … tiles.`,`Lay each strip flat. They fill the gap exactly: no holes, no overlaps.`,`The rectangle is ${2*n+1} wide and 1 + 2 + … + ${n} = ${Tn(n)} tall.`,`3 × sum = ${2*n+1} × ${Tn(n)} = ${3*S}, so sum = ${S}. In general, $\\dfrac{n(n+1)(2n+1)}{6}$.`]},
 '5.3':n=>{const S=Tn(n);return[`Solid cubes: ${list(n,k=>k+'³').join(' + ')}. Drag the picture to turn them.`,`Slice the cube of side k into k flat slabs, each k × k.`,...list(n,k=>k===1?`The 1 × 1 slab starts a square in the corner.`:`Wrap the ${k} slabs of size ${k} × ${k} around it in an L shape.${k%2?'':' One slab is cut in half to fit both ends.'}`),`Look straight down: one perfect square, with no gaps.`,`Its side is 1 + 2 + … + ${n} = ${S}. So the sum of cubes = ${S}² = ${S*S}.`]}};
 let T=0,stop=99,play=true,key='',yaw=0,fit=null,drag=null,shown=-1;
 const pl=document.createElement('div');pl.className='player';pl.innerHTML='<button type="button" class="btn" aria-label="Previous step">‹ Step</button><button type="button" class="btn primary">Pause</button><button type="button" class="btn" aria-label="Next step">Step ›</button><input type="range" min="0" step="0.01" aria-label="Scrub through the proof">';
@@ -1885,9 +1889,9 @@ const prev=window.GROW;window.GROW=(id,dt,c)=>{const on=MINE.includes(id),h=on?4
  cap.hidden=pl.hidden=!on;if(!on)return prev(id,dt,c);
  canvas.style.minWidth='0';canvas.style.clipPath='';canvas.style.touchAction=id==='5.3'?'pan-y':'';ctx.clearRect(0,0,canvas.width,h);
  const n=state.n,caps=CAP[id](n),k=id+n;N=caps.length;if(k!==key){key=k;T=0;stop=99;play=true;fit=null;yaw=0;shown=-1;scrub.max=N}
- if(play){T=Math.min(N,stop,T+dt/3.4);if(T>=Math.min(N,stop))play=false}
+ if(play){T=Math.min(N,stop,T+dt/dur(caps[Math.min(N-1,Math.floor(T))]));if(T>=Math.min(N,stop))play=false}
  pp.textContent=play?'Pause':T>=N?'Replay':'Play';if(document.activeElement!==scrub)scrub.value=T;
- const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T));if(i!==shown){shown=i;cap.textContent=`${i+1}/${N}  ${caps[i]}`;cap.style.animation='none';void cap.offsetWidth;cap.style.animation=''}
+ const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T));if(i!==shown){shown=i;rich(cap,`${i+1}/${N}  ${caps[i]}`);cap.style.animation='none';void cap.offsetWidth;cap.style.animation=''}
  draw[id](n);return true};
 const sl=selectSubmodule;selectSubmodule=id=>{key='';sl(id);
  const first=document.querySelector('.kv-box');if(first)first.parentElement.style.display=['1.2','2.1','2.2','2.3','2.4','3.1','3.2'].includes(id)?'':'none';
@@ -1944,30 +1948,30 @@ selectSubmodule(state.currentId);})();
 @media(max-width:380px){.deck .btn{min-width:0;padding:0 10px}.crumb .home,.crumb a[aria-current]{display:none}}</style>
 <script>
 (()=>{const M='Module 6: Wonders of Maths',U='https://unboringstem.pages.dev/',phi=(1+5**.5)/2,sil=1+2**.5;
-const L=[['6.1','The Golden Ratio','Cut a square off a rectangle. Can the leftover be the same shape as before?'],
-['6.2','The Silver Ratio','The golden ratio has a sibling. This time you cut off two squares.'],
-['6.3','The Number e','A bank pays 100% a year on ₹1. What if it pays you every second? Do you become infinitely rich?'],
-['6.4','The Number π','Trap a circle between two polygons and squeeze. Archimedes did it with 96 sides.'],
-['6.5','Pascal’s Triangle','Start with 1. Add neighbours. Hidden inside are half the patterns of this whole journey.'],
-['6.6','Conway’s Look-and-Say','1, 11, 21, 1211, 111221 … Can you guess the next one before the story tells you?'],
-['6.7','The Collatz Conjecture','Halve it if even; triple it and add 1 if odd. A child can play it. Nobody has proved where it ends.']];
+const L=[['6.1','🌻 The Golden Ratio','Cut a square off a rectangle. Can the leftover be the same shape as before?'],
+['6.2','🥈 The Silver Ratio','The golden ratio has a sibling. This time you cut off two squares.'],
+['6.3','🌱 The Number e','A bank pays 100% a year on ₹1. What if it pays you every second? Do you become infinitely rich?'],
+['6.4','⭕ The Number π','Trap a circle between two polygons and squeeze. Archimedes did it with 96 sides.'],
+['6.5','🔺 Pascal’s Triangle','Start with 1. Add neighbours. Hidden inside are half the patterns of this whole journey.'],
+['6.6','🗣️ Conway’s Look-and-Say','1, 11, 21, 1211, 111221 … Can you guess the next one before the story tells you?'],
+['6.7','🌨️ The Collatz Conjecture','Halve it if even; triple it and add 1 if odd. A child can play it. Nobody has proved where it ends.']];
 L.forEach(([id,title,hook])=>{CURRICULUM.push({id,mod:M,title,desc:hook});STORY[id]=hook;DEFAULTS[id]={}});NAMES.push('Wonders');
 Object.assign(DEFAULTS,{'6.1':{x:2},'6.2':{x:3},'6.3':{m:4},'6.4':{sides:6},'6.5':{rows:10},'6.6':{terms:6},'6.7':{start:27}});
 const Q=(q,a,b,c,why)=>({q,opts:[a,b,c],ans:0,why});
 Object.assign(QUIZZES,{'6.1':Q('The golden ratio solves','x² = x + 1','x² = 2x + 1','x² = 2','x = 1 + 1/x, so x² = x + 1.'),'6.2':Q('The silver ratio equals','1 + √2','√2','(1 + √5)/2','x² = 2x + 1 gives x = 1 + √2.'),
-'6.3':Q('As n grows, (1 + 1/n)ⁿ approaches','about 2.718','infinity','exactly 3','It climbs but levels off at e.'),'6.4':Q('A polygon drawn inside a circle has a perimeter that is','shorter than the circle’s','longer than the circle’s','the same','Each straight side is a shortcut across an arc.'),
+'6.3':Q('Paying interest more and more often, ₹1 grows towards about','₹2.718','infinity','exactly ₹3','It climbs but levels off at e ≈ 2.718.'),'6.4':Q('A polygon drawn inside a circle has a perimeter that is','shorter than the circle’s','longer than the circle’s','the same','Each straight side is a shortcut across an arc.'),
 '6.5':Q('The numbers in row 4 (1 4 6 4 1) add to','16','15','8','Counting rows from 0, row n adds to 2ⁿ, and 2⁴ = 16.'),'6.6':Q('What follows 21?','1211','2111','1121','21 is “one 2, one 1”.'),'6.7':Q('The Collatz conjecture is','still unproven','proved true','proved false','Huge numbers have been checked, but there is no proof.')});
 const look=s=>s.match(/(\d)\1*/g).map(r=>r.length+r[0]).join(''),says=n=>{const a=['1'];while(a.length<n)a.push(look(a.at(-1)));return a};
 const path=n=>{const a=[n];while(n>1){n=n%2?3*n+1:n/2;a.push(n)}return a};
 const C=(a,b)=>b?C(a-1,b-1)*a/b:1;
 const CAP={
-'6.1':()=>['Here is a rectangle with short side 1. Move the “long side” slider to choose its shape.','Cut off a 1 × 1 square. Look at the leftover strip.','Turn the leftover round (dashed). Does it match the original shape?','It matches only when x = 1 ÷ (x − 1), which means x² = x + 1.',`The answer is φ = (1 + √5) ÷ 2 ≈ ${phi.toFixed(6)}. Cut squares for ever and the shape never changes.`,'Fibonacci neighbours creep towards it: 2/1, 3/2, 5/3, 8/5, 13/8 ≈ 1.625.'],
-'6.2':()=>['Short side 1 again. Choose the long side with the slider.','This time cut off TWO 1 × 1 squares.','Turn the leftover round (dashed). Same shape as the original?','It matches only when x = 1 ÷ (x − 2), which means x² = 2x + 1.',`So x = 1 + √2 ≈ ${sil.toFixed(6)}, the silver ratio.`,'Its own number family: 1, 2, 5, 12, 29, 70 (double the last, add the one before). 70/29 ≈ 2.4138.'],
-'6.3':m=>['Imagine a bank that pays 100% interest a year. Put in ₹1 and wait a year: you get back ₹1 + ₹1 = ₹2.','Now pay 50% twice a year. After six months you have ₹1.50, and that ₹1.50 earns interest too. After the year: 1.5 × 1.5 = ₹2.25.',`Pay 1/${m} of the interest each time, ${m} times. Each payment multiplies your money by the same ratio, 1 + 1/${m}. That is a geometric progression! After the year: ₹${((1+1/m)**m).toFixed(5)}. Drag the slider.`,'Compare plans. More frequent payments always help, but less and less: daily beats weekly by only about 2 paise.','Even paying every instant never passes e ≈ 2.71828…. So e is the growth factor of continuous 100% growth.','e is also an endless sum: 1 + 1 + 1/2 + 1/6 + 1/24 + … Each bar adds one more term. It settles on e very quickly.'],
-'6.4':n=>['π is how many diameters fit round a circle. For a circle of diameter 1, its length is exactly π. But how do you measure a curve?',`Archimedes’ trick: trap it. A polygon drawn inside (here ${n} sides) cuts corners, so its perimeter is a little less than the circle’s: ${(n*Math.sin(Math.PI/n)).toFixed(5)}.`,`A polygon drawn outside, touching the circle, is a little longer: ${(n*Math.tan(Math.PI/n)).toFixed(5)}.`,`So π is squeezed: ${(n*Math.sin(Math.PI/n)).toFixed(5)} < π < ${(n*Math.tan(Math.PI/n)).toFixed(5)}. Drag the slider to add sides and watch the gap close.`,'Archimedes (about 250 BCE) stopped at 96 sides and proved 223/71 < π < 22/7, that is 3.1408 < π < 3.1429.','Series beat polygons. Mādhava of Kerala (about 1400) found π/4 = 1 − 1/3 + 1/5 − 1/7 + … Each dot adds one more term and zigzags in on π, slowly.'],
-'6.5':()=>['Start with a single 1 at the top. Each number below is the sum of the two just above it (an empty spot counts as 0). Tap any number to see its two parents.','Add up each row: 1, 2, 4, 8, 16 … The rows double, so the sums form a geometric progression.','The slanting edge reads 1, 2, 3, 4 … (counting numbers). One slant further in: 1, 3, 6, 10 … the triangular numbers of lesson 5.1.','Colour the odd numbers and a Sierpiński triangle appears: a fractal built by plain adding.','Add along the shallow slopes (each colour is one slope) and the totals are 1, 1, 2, 3, 5, 8 … the Fibonacci numbers!','Why it works: the number in row n, place k counts the ways to choose k things from n. The same numbers are the coefficients in (a + b)⁴ = 1a⁴ + 4a³b + 6a²b² + 4ab³ + 1b⁴.','Indian scholars described this triangle over 2,000 years ago (Meru Prastāra, explained by Halāyudha in the 10th century). In China it is Yang Hui’s triangle; in Persia Khayyām and al-Karajī knew it. Pascal studied it in 1654.'],
+'6.1':()=>['Here is a rectangle with short side 1. Use the slider to choose its long side, $x$.','Cut off a $1\\times1$ square. A strip is left over.','Turn the strip round (dashed). Does it have the same shape as the original?','Only when $x=\\dfrac{1}{x-1}$, which rearranges to $x^2=x+1$.',`That number is $\\varphi=\\dfrac{1+\\sqrt5}{2}\\approx ${phi.toFixed(6)}$. Cut squares for ever and the shape never changes.`,'Fibonacci neighbours creep towards it: $\\dfrac21,\\dfrac32,\\dfrac53,\\dfrac85,\\dfrac{13}{8}=1.625\\ldots$'],
+'6.2':()=>['Short side 1 again. Choose the long side $x$ with the slider.','This time cut off TWO $1\\times1$ squares.','Turn the leftover round (dashed). Same shape as the original?','Only when $x=\\dfrac{1}{x-2}$, which rearranges to $x^2=2x+1$.',`So $x=1+\\sqrt2\\approx ${sil.toFixed(6)}$, the silver ratio.`,'It has its own number family, the Pell numbers: 1, 2, 5, 12, 29, 70. Double the last, add the one before. And $\\dfrac{70}{29}\\approx2.4138$.'],
+'6.3':m=>['Imagine a bank paying 100% interest a year. Put in ₹1 and wait a year: you get ₹1 + ₹1 = ₹2.','Now pay 50% twice a year. After six months you have ₹1.50, and that earns interest too. After the year: $1.5\\times1.5=$ ₹2.25.',`Pay $\\dfrac1{${m}}$ of the interest each time, ${m} times. Every payment multiplies your money by the same ratio, $1+\\dfrac1{${m}}$. That is a geometric progression! After the year: ₹${((1+1/m)**m).toFixed(5)}. Drag the slider.`,'Compare plans. More payments always help, but less and less: paying daily beats weekly by only about 2 paise.','Even paying every instant never passes $e\\approx2.71828\\ldots$ So $e$ is the growth factor of continuous 100% growth.','It is also an endless sum, $e=1+1+\\dfrac12+\\dfrac16+\\dfrac1{24}+\\cdots$ Each bar adds one more term, and the total settles on $e$ very quickly.'],
+'6.4':n=>['$\\pi$ is how many diameters fit round a circle. For a circle of diameter 1, its length is exactly $\\pi$. But how do you measure a curve?',`Archimedes’ trick: trap it. A polygon inside (here ${n} sides) cuts corners, so its perimeter is a little less than the circle’s: ${(n*Math.sin(Math.PI/n)).toFixed(5)}.`,`A polygon outside, touching the circle, is a little longer: ${(n*Math.tan(Math.PI/n)).toFixed(5)}.`,`So π is squeezed: ${(n*Math.sin(Math.PI/n)).toFixed(5)} < π < ${(n*Math.tan(Math.PI/n)).toFixed(5)}. Drag the slider to add sides and watch the gap close.`,'Archimedes (about 250 BCE) stopped at 96 sides and proved $\\dfrac{223}{71}<\\pi<\\dfrac{22}{7}$, that is $3.1408<\\pi<3.1429$.','Series beat polygons. Mādhava of Kerala (about 1400) found $\\dfrac\\pi4=1-\\dfrac13+\\dfrac15-\\dfrac17+\\cdots$ Each dot adds one more term and zigzags in on $\\pi$, slowly.'],
+'6.5':()=>['Start with a single 1 at the top. Each number below is the sum of the two just above it (an empty spot counts as 0). Tap any number to see its two parents.','Add up each row: 1, 2, 4, 8, 16 … Each row doubles, so the sums form a geometric progression, $2^n$.','The slanting edge reads 1, 2, 3, 4 … One slant further in: 1, 3, 6, 10 … the triangular numbers of lesson 5.1.','Colour the odd numbers and a Sierpiński triangle appears: a fractal built by plain adding.','Add along the shallow slopes (each colour is one slope) and the totals are 1, 1, 2, 3, 5, 8 … the Fibonacci numbers!','Why it works: the number in row $n$, place $k$ counts the ways to choose $k$ things from $n$, written $\\binom{n}{k}$. Either the newest thing is chosen or it is not, so $\\binom{n}{k}=\\binom{n-1}{k-1}+\\binom{n-1}{k}$. The same numbers are the coefficients of $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$.','Indian scholars described this triangle over 2,000 years ago (Meru Prastāra, explained by Halāyudha in the 10th century). In China it is Yang Hui’s triangle; in Persia Khayyām and al-Karajī knew it. Pascal studied it in 1654.'],
 '6.6':n=>{const a=says(n);return['Do not do arithmetic. Just read the last line aloud.',...a.slice(0,-1).map((v,i)=>`${v} is read as “${v.match(/(\d)\1*/g).map(r=>['','one','two','three'][r.length]+' '+r[0]).join(', ')}”, so write ${a[i+1]}.`),'Start from 1 and no digit above 3 ever appears.','The lengths grow by a factor that nears 1.303577…, Conway’s constant.']},
-'6.7':n=>{const a=path(n);return[`Start at ${n}. Even? Halve it. Odd? Triple it and add 1.`,'Watch the journey. It leaps and crashes like a hailstone.',`${n} takes ${a.length-1} steps to reach 1, climbing as high as ${Math.max(...a)}.`,'After 1 comes 4, 2, 1 for ever. Does EVERY start end there?','Computers have checked beyond 10²⁰ starts. No counterexample, and no proof.']}};
+'6.7':n=>{const a=path(n);return[`Start at ${n}. Even? Halve it. Odd? Triple it and add 1.`,'Watch the journey. It leaps and crashes like a hailstone.',`${n} takes ${a.length-1} steps to reach 1, climbing as high as ${Math.max(...a)}.`,'After 1 comes 4, 2, 1 for ever. Does EVERY start end there?','Computers have checked every start up to about $3\\times10^{20}$. No counterexample has been found, and there is no proof.']}};
 let T=0,stop=99,play=true,key='',shown=-1,N=1,pick=[4,2],hit=[];
 const card=canvas.closest('.canvas-card'),cap=document.createElement('p'),pl=document.createElement('div');cap.className='cap';cap.setAttribute('aria-live','polite');pl.className='player';
 pl.innerHTML='<button type="button" class="btn">‹ Step</button><button type="button" class="btn primary">Pause</button><button type="button" class="btn">Step ›</button><input type="range" min="0" step="0.01" aria-label="Move through the story">';card.before(cap);card.after(pl);
@@ -2018,9 +2022,9 @@ const prev=window.GROW;window.GROW=(id,dt,c)=>{const on=id[0]==='6';cap.hidden=p
  if(canvas.height!==440){canvas.height=440;canvas.style.aspectRatio='980/440'}canvas.style.clipPath=canvas.style.touchAction='';ctx.clearRect(0,0,980,440);
  const arg={'6.3':state.m,'6.4':state.sides,'6.6':state.terms,'6.7':state.start}[id],caps=CAP[id](arg),k=id;N=caps.length;sc.max=N;
  if(k!==key){key=k;T=0;stop=99;play=true;shown=-1}
- if(play){T=Math.min(N,stop,T+dt/3.6);if(T>=Math.min(N,stop))play=false}
+ if(play){T=Math.min(N,stop,T+dt/dur(caps[Math.min(N-1,Math.floor(T))]));if(T>=Math.min(N,stop))play=false}
  pp.textContent=play?'Pause':T>=N?'Replay':'Play';if(document.activeElement!==sc)sc.value=T;
- const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T)),line_=`${i+1}/${N}  ${caps[i]}`;if(cap.textContent!==line_)cap.textContent=line_;draw[id]();return true};
+ const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T)),line_=`${i+1}/${N}  ${caps[i]}`;if(cap.dataset.s!==line_){cap.dataset.s=line_;rich(cap,line_)}draw[id]();return true};
 const build=buildControlsFor;buildControlsFor=id=>{build(id);const sl=(l,a,b,s,k)=>addSlider(l,a,b,s,state[k],v=>state[k]=v);
  if(id==='6.1'){sl('Long side x',1.2,2.4,.001,'x')}if(id==='6.2'){sl('Long side x',2.2,3,.001,'x')}
  if(id==='6.3')sl('Payments per year',1,365,1,'m');if(id==='6.4')sl('Number of sides',3,96,1,'sides');if(id==='6.5')sl('Rows',6,12,1,'rows');if(id==='6.6')sl('Lines',3,9,1,'terms');if(id==='6.7')sl('Starting number',2,200,1,'start');
@@ -2033,17 +2037,20 @@ window.CHECK={says,path,C};})();
 </script>
 <script>
 (()=>{let phi=(1+5**.5)/2,sil=1+2**.5,GOLD,SIL,GREY,INK,GLOW,PAPER;const pal=()=>{const d=document.documentElement.getAttribute('data-theme')==='dark';[GOLD,SIL,GREY,INK,GLOW,PAPER]=d?['#f2c15b','#cdd6ea','#8b93ab','#ffffff',GLOW,PAPER]:['#b57d0c','#4f6291','#7b83a3','#171d45','#d79a1c','#ffffff']};pal();
-const SC=[['Line',0],['Golden',9],['Silver',21],['Octagon',33],['A4 paper',40],['Side by side',49]],END=60;
+const LES={'6.1':{lo:0,hi:30,sc:[['The cut',0],['Square cuts',9],['Fibonacci',21]]},'6.2':{lo:21,hi:60,sc:[['Two squares',21],['Octagon',33],['A4 paper',40],['Golden vs silver',49]]}};let lid='6.1',END=30;
 const film=document.createElement('section');film.className='film';
-film.innerHTML='<div class="screen"><h3></h3><canvas width="980" height="520" aria-label="Animated film about the golden and silver ratios"></canvas><p></p><div class="eq"></div></div><div class="player"><button type="button" class="btn primary">Pause</button><input type="range" min="0" max="'+END+'" step="0.05" aria-label="Move through the film"><button type="button" class="btn">⛶ Full screen</button></div><div class="chips"></div>';
-const sw=document.createElement('button');sw.type='button';sw.className='btn mode';
+film.innerHTML='<div class="screen"><h3></h3><canvas width="1960" height="1040" role="img" aria-label="Animated film about the golden and silver ratios"></canvas><p></p><div class="eq"></div></div><div class="player"><button type="button" class="btn primary">Pause</button><input type="range" min="0" max="'+END+'" step="0.05" aria-label="Move through the film"><button type="button" class="btn">⛶ Full screen</button></div><div class="chips"></div>';
+const sw=document.createElement('div');sw.className='seg';sw.innerHTML='<button type="button" class="segb on">🎬 Film</button><button type="button" class="segb mode">🧪 Explore</button>';
 const card=document.querySelector('.canvas-card'),stage=$('stageMain');document.querySelector('.story').after(sw,film);
 const[title,cv,note,eq]=film.firstChild.children,[pp,sc,fs]=film.children[1].children,x=cv.getContext('2d');
 let t=0,play=true,on=false,last=0,said='';
-SC.forEach(([n,at])=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=n;b.onclick=()=>{t=at;play=true};film.lastChild.append(b)});
-pp.onclick=()=>{if(t>=END){t=0;play=true}else play=!play};sc.oninput=()=>{t=+sc.value;play=false};
+const chips=()=>{film.lastChild.innerHTML='';LES[lid].sc.forEach(([n,at])=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=n;b.onclick=()=>{t=at;play=true};film.lastChild.append(b)})};chips();
+pp.onclick=()=>{if(t>=END){t=LES[lid].lo;play=true}else play=!play};sc.oninput=()=>{t=+sc.value;play=false};
 if(!film.requestFullscreen)fs.hidden=true;else fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():film.requestFullscreen();
-const NARR=[[0,'Take a line and cut it into two unequal parts: a, the longer one, and b, the shorter one.'],[3.8,'Compare two ratios: the whole line to the long part, and the long part to the short part.'],[5.8,'Cut at the one special point where both ratios are equal. That ratio is called φ (phi), about 1.618.'],[9,'The same idea in 2D: a rectangle whose sides are in the ratio φ : 1.'],[11,'Cut off a square. The leftover strip has sides 1 and 1/φ, and 1 ÷ (1/φ) = φ again.'],[14,'Turn the strip 90° and it is the whole rectangle in miniature. Repeat for ever. As algebra: φ = 1 + 1/φ, so φ² − φ − 1 = 0.'],[21,'The silver ratio asks a new question: which rectangle is left self-similar after cutting off TWO squares?'],[24,'The leftover strip has sides 1 and x − 2, and it must have ratio x : 1. So x = 1/(x − 2), which means x² − 2x − 1 = 0.'],[27,'Solve it: x = 1 + √2 ≈ 2.414. Turn the strip 90° and it matches the original again.'],[33,'A regular octagon hides this number. Its width across flat sides is one side + two corner triangles: s + 2 × (s/√2) = (1 + √2) s.'],[40,'A-series paper (A4, A5 …) is built so that halving a sheet leaves the same shape. If long ÷ short = r, halving needs 2/r = r, so r = √2.'],[47,'A √2 rectangle is exactly a silver rectangle with one square removed: (1 + √2) − 1 = √2.'],[49,'Golden removes one square at a time, silver removes two at a time. Both build an endless, self-similar pattern.'],[55,'Remove k squares and you get x² − kx − 1 = 0. These “metallic means” include the bronze ratio (3 + √13)/2 ≈ 3.303.']];const cl=v=>Math.max(0,Math.min(1,v)),E=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,p)=>a+(b-a)*p,at=(a,d=1)=>E((t-a)/d);
+const NG=[[0,'Take a line and cut it into two unequal parts: $a$, the longer, and $b$, the shorter.'],[3.8,'Compare two ratios: the whole line to the long part, $\\dfrac{a+b}{a}$, and the long part to the short part, $\\dfrac{a}{b}$.'],[5.8,'Cut at the one special point where both ratios are equal. That ratio is $\\varphi$ (phi), about 1.618.'],[9,'The same idea in 2D: a rectangle whose sides are in the ratio $\\varphi:1$.'],[11,'Cut off a square. The leftover strip has sides 1 and $\\dfrac1\\varphi$, and $1\\div\\dfrac1\\varphi=\\varphi$ again.'],[14,'Turn the strip $90^\\circ$ and it is the whole rectangle in miniature. Repeat for ever. As algebra, $\\varphi=1+\\dfrac1\\varphi$, so $\\varphi^2-\\varphi-1=0$.'],[21,'Now divide each Fibonacci number by the one before it: $\\dfrac11,\\dfrac21,\\dfrac32,\\dfrac53,\\dfrac85,\\dfrac{13}{8},\\ldots$ The ratios zigzag in on $\\varphi$, because $F_{n+1}=F_n+F_{n-1}$ is the same kind of rule as $\\varphi^2=\\varphi+1$.']],
+NS=[[21,'The silver ratio asks a new question: which rectangle stays self-similar after cutting off TWO squares?'],[24,'The leftover strip has sides 1 and $x-2$, and it must have ratio $x:1$. So $x=\\dfrac{1}{x-2}$, which means $x^2-2x-1=0$.'],[27,'Solve it: $x=1+\\sqrt2\\approx2.414$. Turn the strip $90^\\circ$ and it matches the original again.'],[33,'A regular octagon hides this number. Its width across flat sides is one side plus two corner triangles: $s+2\\cdot\\dfrac{s}{\\sqrt2}=(1+\\sqrt2)\\,s$.'],[40,'A-series paper (A4, A5 …) is built so that halving a sheet leaves the same shape. If long ÷ short is $r$, halving needs $\\dfrac2r=r$, so $r=\\sqrt2$.'],[47,'A $\\sqrt2$ rectangle is a silver rectangle with one square removed: $(1+\\sqrt2)-1=\\sqrt2$.'],[49,'Golden removes one square at a time, silver removes two. Both build an endless self-similar pattern.'],[55,'Remove $k$ squares and you get $x^2-kx-1=0$. These “metallic means” include bronze, $\\dfrac{3+\\sqrt{13}}{2}\\approx3.303$.']];
+const narr=()=>lid==='6.1'?NG:NS,rate=()=>{const N=narr(),k=N.filter(r=>t>=r[0]).length-1,seg=(N[k+1]?N[k+1][0]:END)-N[k][0];return seg/Math.max(seg,N[k][1].split(' ').length*.42+2)};
+const cl=v=>Math.max(0,Math.min(1,v)),E=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,p)=>a+(b-a)*p,at=(a,d=1)=>E((t-a)/d);
 const label=(s,X,Y,col)=>{x.font=`700 ${cv.clientWidth<600?40:24}px Figtree,sans-serif`;x.textAlign='center';x.fillStyle=col||INK;x.fillText(s,X,Y)};
 const line=(a,b,c,d,col,w=6)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
 const rect=(X,Y,W,H,col,w=4,fill)=>{if(fill){x.fillStyle=fill;x.fillRect(X,Y,W,H)}x.strokeStyle=col;x.lineWidth=w;x.strokeRect(X,Y,W,H)};
@@ -2056,7 +2063,7 @@ function metal(X,Y,u,m,k,col,p,slice,spiral){const cx=m/(1+1/m**2),cy=cx/m;x.sav
   x.transform(0,1/m,-1/m,0,m,0);if(slice<1)break}
  x.restore();x.globalAlpha=1}
 const loop=a=>t<a?0:E(((t-a)%3)/2.3);
-function draw(){pal();x.clearRect(0,0,980,520);let h='',n='',q=[];
+function draw(){pal();x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,980,520);let h='',n='',q=[];
  if(t<9){h=t>2.5?'THE GOLDEN RATIO':'';const L=640,a=L/phi,X=170,d=at(0,2),gap=at(2)*4,up=at(3.8,1.6);
   if(t<2)line(X,360,X+L*d,360,INK);else{line(X,360,X+a-gap,360,GOLD,10);line(X+a+gap,360,X+L,360,GREY,10);label('a',X+a/2,405,GOLD);label('b',X+a+(L-a)/2,405,GREY)}
   if(t>3.8){const y=mix(360,150,up);line(X,y,X+a,y,GOLD,8);line(X+a,y,X+L,y,GREY,8);label('a + b',X+L/2,y-18);const y2=mix(360,270,up);line(X,y2,X+a,y2,GOLD,8);label('a',X+a/2,y2-18,GOLD)}
@@ -2065,6 +2072,9 @@ function draw(){pal();x.clearRect(0,0,980,520);let h='',n='',q=[];
  else if(t<21){const u=330,X=490-u*phi/2,Y=95,g=at(9,1.6);
   if(t<10.6){const hh=mix(3,u,g);rect(X,mix(360,Y,g),u*phi,hh,GOLD);}else{metal(X,Y,u,phi,1,GOLD,loop(14),at(11,2),false)}
   h='THE GOLDEN RATIO';if(t>12)n='Slice 1 square → identical proportions remain';if(t>13)q=['x^2-x-1=0']}
+ else if(lid==='6.1'){h='FIBONACCI MEETS φ';const F=[1,1];while(F.length<11)F.push(F.at(-1)+F.at(-2));const cnt=Math.min(9,Math.floor((t-21)*1.1)+1),X=k=>90+k*95,Y=v=>440-(v-1)*330;
+  line(60,Y(phi),930,Y(phi),GOLD,2);label('φ = 1.618…',860,Y(phi)-12,GOLD);const pts=[];for(let k=1;k<=cnt;k++)pts.push([X(k-1),Y(F[k]/F[k-1])]);x.strokeStyle=SIL;x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();
+  pts.forEach(([a,b],i)=>{x.fillStyle=GOLD;x.beginPath();x.arc(a,b,8,0,7);x.fill();label(`${F[i+1]}/${F[i]}`,a,b+(i%2?-18:34),INK)});q=['F_{n+1}=F_n+F_{n-1}','\\varphi^2=\\varphi+1']}
  else if(t<33){const g=at(21,1.4),u=mix(330,120,g),gx=mix(490-330*phi/2,30,g),gy=mix(95,200,g);
   if(t<26){rect(gx,gy,u*phi,u,GOLD,3);label('φ',gx+u*phi/2,gy+u/2+8,GOLD)}
   const s=at(22,1.6),U=mix(230,300,at(26,1)),SX=mix(350,490-U*sil/2,at(26,1));
@@ -2090,11 +2100,11 @@ function draw(){pal();x.clearRect(0,0,980,520);let h='',n='',q=[];
   x.save();x.beginPath();x.rect(510,60,450,380);x.clip();metal(535,160,400/sil,sil,2,SIL,loop(50.5),1,false);x.restore();
   label('Golden (φ)',245,480,GOLD);label('Silver (δₛ)',735,480,SIL);q=['x^2-x-1=0','x^2-2x-1=0'];
   const out=at(58,2);cv.style.opacity=1-out;if(out===1){h='';q=[]}}if(t<58)cv.style.opacity=1
- title.textContent=h;note.textContent=NARR.filter(r=>t>=r[0]).pop()[1];const k=q.join('|');if(k!==said){said=k;eq.innerHTML='';q.forEach(f=>{const e=document.createElement('span');try{katex.render(f,e)}catch(_){e.textContent=f}eq.append(e)})}}
-(function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(on){if(play){t=Math.min(END,t+dt);if(t>=END)play=false}pp.textContent=play?'Pause':t>=END?'Replay':'Play';if(document.activeElement!==sc)sc.value=t;draw()}requestAnimationFrame(frame)})(0);
-const set=v=>{on=v;film.hidden=!v;stage.classList.toggle('filming',v);sw.textContent=v?'🧪 Try it yourself':'🎬 Watch the film'};
-sw.onclick=()=>set(!on);
-const sel=selectSubmodule;selectSubmodule=id=>{sel(id);const has=id==='6.1'||id==='6.2';sw.hidden=!has;if(has){t=id==='6.2'?21:0;play=!matchMedia('(prefers-reduced-motion: reduce)').matches}set(has)};
+ title.textContent=h;{const z=narr().filter(r=>t>=r[0]).pop()[1];if(note.dataset.s!==z){note.dataset.s=z;rich(note,z)}}const k=q.join('|');if(k!==said){said=k;eq.innerHTML='';q.forEach(f=>{const e=document.createElement('span');try{katex.render(f,e)}catch(_){e.textContent=f}eq.append(e)})}}
+(function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(on){if(play){t=Math.min(END,t+dt*rate());if(t>=END)play=false}pp.textContent=play?'Pause':t>=END?'Replay':'Play';if(document.activeElement!==sc)sc.value=t;draw()}requestAnimationFrame(frame)})(0);
+const set=v=>{on=v;film.hidden=!v;stage.classList.toggle('filming',v);sw.children[0].classList.toggle('on',v);sw.children[1].classList.toggle('on',!v)};
+sw.children[0].onclick=()=>set(true);sw.children[1].onclick=()=>set(false);
+const sel=selectSubmodule;selectSubmodule=id=>{sel(id);const has=id==='6.1'||id==='6.2';sw.hidden=!has;if(has){lid=id;END=LES[id].hi;t=LES[id].lo;sc.min=t;sc.max=END;chips();film.firstChild.className='screen w'+id.replace('.','');play=!matchMedia('(prefers-reduced-motion: reduce)').matches}set(has)};
 selectSubmodule(state.currentId);
 })();
 </script>
@@ -2105,37 +2115,80 @@ selectSubmodule(state.currentId);
 .filming .canvas-card,.filming .cap,.filming .player:not(.film .player),.filming .toolbar,.filming .notes,.filming .zoom,.filming .law,.filming .legend{display:none!important}</style>
 <script>
 (()=>{const E={
-'6.1':[['What is it?','The golden ratio φ (phi) is the number (1 + √5) ÷ 2 = 1.6180339887… Cut a line so that whole : long part = long part : short part, and that ratio is φ.'],
-['Where does the equation come from?','If the ratio is x, then x = 1 + 1/x. Multiply by x: x² = x + 1, so x² − x − 1 = 0. The quadratic formula gives x = (1 + √5) ÷ 2. Two neat consequences: φ² = φ + 1 and 1/φ = φ − 1.'],
-['The Fibonacci link','Divide each Fibonacci number by the one before: 1, 2, 1.5, 1.667, 1.6, 1.625 … The ratios close in on φ. Binet’s formula even writes Fₙ using φⁿ.'],
-['Where it really appears','In the regular pentagon, a diagonal ÷ a side = φ exactly. Many plants grow new leaves and seeds about 137.5° apart, the golden angle (360° ÷ φ²), which packs them well.'],
-['Be sceptical','Claims that the Parthenon, the pyramids or the Mona Lisa were deliberately built on φ are mostly exaggerated or unproven. The maths is beautiful enough without the myths.']],
-'6.2':[['What is it?','The silver ratio δ = 1 + √2 = 2.41421356… A rectangle with sides δ : 1 keeps its shape after you cut off two squares.'],
-['Where does the equation come from?','The leftover has sides 1 and x − 2, so x = 1/(x − 2), giving x² = 2x + 1. So δ² = 2δ + 1 and 1/δ = δ − 2.'],
-['Its own number family','Pell numbers: 1, 2, 5, 12, 29, 70, 169 … (double the last, add the one before). Their ratios approach δ: 70/29 = 2.4138. They also approximate √2: 99/70 = 1.41428.'],
-['Where it appears','The regular octagon (width ÷ side = 1 + √2) and A-series paper (√2 = δ − 1).'],
-['The metallic family','Remove k squares and you meet x² − kx − 1 = 0, with x = (k + √(k² + 4)) ÷ 2. k = 1 is golden, k = 2 silver, k = 3 bronze (3.303).']],
-'6.3':[['What is e?','e = 2.718281828459… is the number you get when growth is compounded again and again, as often as possible, at a rate of 100% per year.'],
-['The link to this chapter','Money after j payments is (1 + 1/m)ʲ, a geometric progression with ratio 1 + 1/m. Letting m grow without limit gives e.'],
-['Why mathematicians love it','The function eˣ is its own slope: its growth rate at any moment equals its size. That is why e describes populations, cooling, radioactive decay and loans.'],
-['Facts','Jacob Bernoulli met e in 1683 studying compound interest. Euler named it and proved it irrational (1737); Hermite showed it is transcendental (1873).'],
+'6.1':[['What is it?','The golden ratio $\\varphi$ (phi) is $\\dfrac{1+\\sqrt5}{2}=1.6180339887\\ldots$ Cut a line so that $\\dfrac{\\text{whole}}{\\text{long part}}=\\dfrac{\\text{long part}}{\\text{short part}}$. That common ratio is $\\varphi$.'],
+['Where does the equation come from?','If the ratio is $x$, then $x=1+\\dfrac1x$. Multiply by $x$: $x^2=x+1$, so $x^2-x-1=0$. The quadratic formula gives $x=\\dfrac{1+\\sqrt5}{2}$. Two handy facts follow: $\\varphi^2=\\varphi+1$ and $\\dfrac1\\varphi=\\varphi-1$.'],
+['The Fibonacci link','Divide each Fibonacci number by the one before: $\\dfrac11,\\dfrac21,\\dfrac32,\\dfrac53,\\dfrac85,\\dfrac{13}{8}$, that is 1, 2, 1.5, 1.667, 1.6, 1.625 … The ratios close in on $\\varphi$. Binet’s formula writes $F_n=\\dfrac{\\varphi^n-\\psi^n}{\\sqrt5}$ with $\\psi=\\dfrac{1-\\sqrt5}{2}$.'],
+['Where it really appears','In a regular pentagon, diagonal ÷ side $=\\varphi$ exactly. Many plants set new leaves and seeds about $137.5^\\circ$ apart, the golden angle $360^\\circ\\div\\varphi^2$, which packs them well.'],
+['Be sceptical','Claims that the Parthenon, the pyramids or the Mona Lisa were deliberately built on $\\varphi$ are mostly exaggerated or unproven. The maths is beautiful enough without the myths.']],
+'6.2':[['What is it?','The silver ratio is $\\delta_S=1+\\sqrt2=2.41421356\\ldots$ A rectangle with sides $\\delta_S:1$ keeps its shape after you cut off two squares.'],
+['Where does the equation come from?','The leftover has sides 1 and $x-2$, so $x=\\dfrac{1}{x-2}$, giving $x^2=2x+1$. So $\\delta_S^2=2\\delta_S+1$ and $\\dfrac1{\\delta_S}=\\delta_S-2$.'],
+['Its own number family','The Pell numbers 1, 2, 5, 12, 29, 70, 169 … (double the last, add the one before). Their ratios approach $\\delta_S$: $\\dfrac{70}{29}=2.4138$. They also approximate $\\sqrt2$: $\\dfrac{99}{70}=1.41428$.'],
+['Where it appears','The regular octagon (width ÷ side $=1+\\sqrt2$) and A-series paper ($\\sqrt2=\\delta_S-1$).'],
+['The metallic family','Remove $k$ squares and you meet $x^2-kx-1=0$, so $x=\\dfrac{k+\\sqrt{k^2+4}}{2}$. $k=1$ is golden, $k=2$ silver, $k=3$ bronze (3.303).']],
+'6.3':[['What is e?','$e=2.718281828459\\ldots$ is the number you get when growth is compounded again and again, as often as possible, at a rate of 100% per year.'],
+['The link to this chapter','Money after $j$ payments is $\\left(1+\\dfrac1m\\right)^j$, a geometric progression with ratio $1+\\dfrac1m$. Let $m$ grow without limit and $\\left(1+\\dfrac1m\\right)^m\\to e$.'],
+['An endless sum too','$e=1+\\dfrac1{1!}+\\dfrac1{2!}+\\dfrac1{3!}+\\dfrac1{4!}+\\cdots$ where $n!=n\\times(n-1)\\times\\cdots\\times1$. The terms shrink so fast that eight of them already give 2.71825.'],
+['Why mathematicians love it','The function $e^x$ is its own slope: its growth rate at any moment equals its size. That is why $e$ describes populations, cooling, radioactive decay and loans.'],
+['Facts','Jacob Bernoulli met $e$ in 1683 studying compound interest. Euler named it and proved it irrational (1737); Hermite showed it is transcendental (1873).'],
 ['Go deeper','<a class="deeper" href="https://unboringstem.pages.dev/e">Read the full story of e on Unboring STEM →</a>']],
-'6.4':[['What is π?','π = 3.14159265… is the circumference of a circle divided by its diameter. It is the same for every circle, because all circles are scaled copies of each other.'],
-['How do you pin it down?','Archimedes squeezed a circle between two regular polygons. With 96 sides he proved 223/71 < π < 22/7. A polygon with n sides and a circle of diameter 1 give n·sin(π/n) < π < n·tan(π/n).'],
-['Series instead of polygons','Mādhava of Kerala (about 1400) found π/4 = 1 − 1/3 + 1/5 − 1/7 + … Gregory and Leibniz found it again in Europe in the 1670s. It is an infinite series, a cousin of the ones in this course.'],
-['Facts','Lambert proved π irrational (1761). Lindemann showed it is transcendental (1882), so a circle can never be squared with ruler and compass.'],
+'6.4':[['What is π?','$\\pi=3.14159265\\ldots$ is the circumference of a circle divided by its diameter. It is the same for every circle, because all circles are scaled copies of each other.'],
+['How do you pin it down?','Archimedes squeezed a circle between two regular polygons. For a circle of diameter 1, an $n$-sided polygon gives $n\\sin\\dfrac{\\pi}{n}\\lt\\pi\\lt n\\tan\\dfrac{\\pi}{n}$. With 96 sides he proved $\\dfrac{223}{71}\\lt\\pi\\lt\\dfrac{22}{7}$.'],
+['Series instead of polygons','Mādhava of Kerala (about 1400) found $\\dfrac\\pi4=1-\\dfrac13+\\dfrac15-\\dfrac17+\\cdots$ Gregory and Leibniz found it again in Europe in the 1670s. It is an infinite series, a cousin of the ones in this course.'],
+['Facts','Lambert proved $\\pi$ irrational (1761). Lindemann showed it is transcendental (1882), so a circle can never be squared with ruler and compass.'],
 ['Go deeper','<a class="deeper" href="https://unboringstem.pages.dev/pi">Read the full story of π on Unboring STEM →</a>']],
-'6.5':[['What is it?','Row n, place k holds C(n, k): the number of ways to choose k things from n. Rows and places are counted from 0, so the top 1 is row 0.'],
-['Why “add the two above” works','Choose k from n things. Either the last thing is in your choice (C(n−1, k−1) ways) or it is not (C(n−1, k) ways). Add them.'],
-['Patterns to find','Row sums 2ⁿ. Slants of counting and triangular numbers. Shallow slopes add to Fibonacci numbers. Odd numbers draw a Sierpiński triangle. Rows 0 to 4 are powers of 11: 11⁴ = 14641.'],
+'6.5':[['What is it?','Row $n$, place $k$ holds $\\binom{n}{k}$, the number of ways to choose $k$ things from $n$. Rows and places are counted from 0, so the top 1 is row 0.'],
+['Why “add the two above” works','Choose $k$ from $n$ things. Either the newest thing is in your choice ($\\binom{n-1}{k-1}$ ways) or it is not ($\\binom{n-1}{k}$ ways). Add them.'],
+['Patterns to find','Row sums are $2^n$. Slants give counting and triangular numbers. Shallow slopes add to Fibonacci numbers. Odd numbers draw a Sierpiński triangle. Rows 0 to 4 are powers of 11: $11^4=14641$.'],
 ['History','Pingala described it in India more than 2,000 years ago; Halāyudha explained it in the 10th century; Yang Hui and Jia Xian in China, al-Karajī and Khayyām in Persia. Pascal wrote about it in 1654.']],
-'6.6':[['What is it?','Each line describes the line before it by counting runs of equal digits. John Conway studied it in 1986. Starting from 1, only digits 1, 2 and 3 ever appear.'],['Growth','The lengths grow by a factor that approaches 1.303577…, now called Conway’s constant.']],
-'6.7':[['What is it?','Lothar Collatz posed it in 1937: halve even numbers, triple-plus-one odd numbers. Does every start reach 1?'],['What is known','Computers have checked every start up to about 2⁶⁸ (about 3 × 10²⁰) and found no exception, but nobody has a proof. Paul Erdős is said to have remarked that mathematics may not be ready for such problems.']]};
+'6.6':[['What is it?','Each line describes the line before it by counting runs of equal digits. John Conway studied it in 1986. Starting from 1, only the digits 1, 2 and 3 ever appear.'],['Growth','The lengths grow by a factor that approaches $1.303577\\ldots$, now called Conway’s constant.']],
+'6.7':[['What is it?','Lothar Collatz posed it in 1937: halve even numbers, triple-plus-one odd numbers. Does every start reach 1?'],['What is known','Computers have checked every start up to about $2^{68}\\approx3\\times10^{20}$ and found no exception, but nobody has a proof. Paul Erdős is said to have remarked that mathematics may not be ready for such problems.']]};
 const box=document.createElement('section');box.className='explain';document.querySelector('.why').after(box);
-const sl=selectSubmodule;selectSubmodule=id=>{sl(id);const e=E[id];box.hidden=!e;box.innerHTML=e?'<h2>Understand it</h2>'+e.map(([h,t])=>`<h3>${h}</h3><p>${t}</p>`).join(''):''};
+const sl=selectSubmodule;selectSubmodule=id=>{sl(id);const e=E[id];box.hidden=!e;box.innerHTML=e?'<h2>Understand it</h2>'+e.map(([h,t])=>`<h3>${h}</h3><p>${t}</p>`).join(''):'';box.querySelectorAll('p').forEach(q=>rich(q))};
 selectSubmodule(state.currentId);})();
 </script>
 <style>.explain{margin:14px 0 24px;padding:18px 22px;border-radius:22px;background:var(--surface);border:1px solid var(--border);max-width:90ch}.explain h2{margin:0 0 6px}.explain h3{margin:14px 0 4px;font-size:1.05rem;color:var(--c-accent)}.explain p{margin:0;line-height:1.6}
 a.deeper{display:inline-block;padding:10px 18px;border-radius:99px;background:var(--c-accent);color:var(--bg);font-weight:700;text-decoration:none}a.deeper:hover{transform:translateY(-2px)}.why a.deeper{margin-left:6px}</style>
+<script>
+(()=>{const COLORS=['#3d4ed0','#c2700a','#0c8a60','#c2455a','#7a4fd0','#a56f00'],ICON=['🧩','🪜','✖️','⚖️','🧮','🏆'],KEY='unboring-series-done',total=CURRICULUM.length;
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+document.documentElement.style.setProperty('--ch',COLORS[0]);
+const stars=document.createElement('span');stars.className='stars';stars.title='Lessons you have completed';$('themeBtn').before(stars);
+const chip=document.createElement('span');chip.className='chchip';document.querySelector('.sub-header h1').before(chip);
+const skip=document.createElement('a');skip.className='skip';skip.href='#stageMain';skip.textContent='Skip to the lesson';document.body.prepend(skip);
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.append(toast);
+const say=(m)=>{toast.textContent=m;toast.classList.add('on');for(let i=0;i<18;i++){const c=document.createElement('i');c.className='pop';c.textContent=['🎉','⭐','✨','🌟'][i%4];c.style.cssText=`left:${10+i*5}%;animation-delay:${i*40}ms`;document.body.append(c);setTimeout(()=>c.remove(),2200)}setTimeout(()=>toast.classList.remove('on'),3800)};
+const names=NAMES;
+function paint(){const cur=state.currentId;stars.textContent=`⭐ ${done.size}/${total}`;$('bar').style.width=done.size/total*100+'%';
+ document.querySelectorAll('#pills button').forEach((b,i)=>{const x=CURRICULUM.filter(q=>q.id[0]===cur[0])[i];if(x&&done.has(x.id)&&!b.textContent.endsWith('✓'))b.textContent+='  ✓'});
+ document.querySelectorAll('.sub-btn').forEach((b,i)=>b.classList.toggle('done',done.has(CURRICULUM[i].id)));
+ document.querySelectorAll('#rail button').forEach((b,k)=>{const L=CURRICULUM.filter(q=>q.id[0]==k+1);if(!b.querySelector('small'))b.insertAdjacentHTML('beforeend',`<small>${L.filter(q=>done.has(q.id)).length}/${L.length}</small>`);b.style.setProperty('--c',COLORS[k])})}
+function mark(id){if(done.has(id))return;done.add(id);try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}
+ const ch=id[0],L=CURRICULUM.filter(q=>q.id[0]===ch);paint();
+ if(done.size===total)say('🏆 You finished the whole series!');else if(L.every(q=>done.has(q.id)))say(`🏅 Chapter ${ch} complete: ${names[ch-1]}!`);else say('⭐ Lesson complete!')}
+let timer;const sl=selectSubmodule;
+selectSubmodule=id=>{sl(id);clearTimeout(timer);const ch=+id[0];document.documentElement.style.setProperty('--ch',COLORS[ch-1]);chip.textContent=`${ICON[ch-1]} Chapter ${ch} · ${names[ch-1]}`;
+ const cc=document.querySelector('.canvas-card');cc.className='canvas-card'+(ch===6?' w'+id.replace('.',''):'');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',CURRICULUM.find(x=>x.id===id).title+': animated picture. The text explanation is in the box above.');
+ timer=setTimeout(()=>mark(id),30000);paint()};
+setInterval(()=>{const id=state.currentId;if(done.has(id))return;const v=[...document.querySelectorAll('.player input')].find(e=>e.getClientRects().length);if(v&&+v.value>=+v.max-.05&&+v.max>0)mark(id)},1500);
+selectSubmodule(state.currentId);})();
+</script>
+<style>:root{--ch:#3d4ed0}
+.stars{font-weight:700;padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--border);white-space:nowrap}
+.chchip{display:inline-block;margin:0 0 6px;padding:4px 12px;border-radius:99px;background:var(--ch);color:#fff;font:700 .8rem Figtree,sans-serif;letter-spacing:.03em}
+.rail button{border-top-color:color-mix(in srgb,var(--c,var(--border)) 40%,transparent)!important}.rail button[aria-current]{border-top-color:var(--c)!important;color:var(--c)!important}.rail button small{display:block;font:600 .72rem Figtree,sans-serif;opacity:.7}
+.pills .btn.primary{background:var(--ch)!important;border-color:var(--ch)!important;color:#fff!important}.bar{background:var(--ch)!important}.sub-btn.done::after{content:' ✓';color:#0c9a6c;font-weight:700}
+.seg{display:flex;width:fit-content;align-self:flex-start;gap:2px;padding:3px;margin:0 0 8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border)}.segb{font:700 .88rem Figtree,sans-serif;padding:7px 16px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;min-height:36px;transition:.2s}.segb.on{background:var(--ch);color:#fff;box-shadow:0 4px 12px -4px var(--ch)}
+.top>div{display:flex;align-items:center;gap:6px}@media(max-width:420px){.top{padding-left:10px!important;padding-right:10px!important;gap:6px}.top .btn{padding:0 9px;font-size:.74rem}.stars{font-size:.74rem;padding:5px 8px}.crumb{gap:4px}.crumb svg{width:32px;height:32px}.chchip{font-size:.72rem}}.dock,.main-area,.app-shell{min-width:0;max-width:100vw;box-sizing:border-box}.dock .rail,.dock .pills{max-width:100%;overflow-x:auto}.panel-card,.lower-grid>*{min-width:0;max-width:100%}.math-readout{overflow-x:auto;overflow-y:hidden;max-width:100%}.math-readout .katex-display{margin:.4em 0}.katex{max-width:100%}.explain,.cap,.law{overflow-wrap:anywhere}.skip{position:fixed;left:8px;top:-60px;z-index:100;padding:10px 16px;border-radius:10px;background:#171d45;color:#fff}.skip:focus{top:8px}
+:focus-visible{outline:3px solid var(--ch);outline-offset:2px}
+.toast{position:fixed;z-index:90;left:50%;top:76px;transform:translate(-50%,-30px);opacity:0;pointer-events:none;padding:12px 22px;border-radius:16px;background:#171d45;color:#fff;font:700 1.05rem Figtree,sans-serif;transition:.4s;box-shadow:0 14px 40px -10px #000a}.toast.on{opacity:1;transform:translate(-50%,0)}
+.pop{position:fixed;top:60px;z-index:91;font-style:normal;font-size:1.6rem;pointer-events:none;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translateY(80vh) rotate(260deg);opacity:0}}
+.canvas-card.w61,.film .screen.w61{background:linear-gradient(135deg,#fff6d6,#ffe2a0)}.canvas-card.w62,.film .screen.w62{background:linear-gradient(135deg,#f1f3fa,#cfd7ec)}
+.canvas-card.w63{background:linear-gradient(135deg,#e6f8ee,#bff0d3)}.canvas-card.w64{background:linear-gradient(135deg,#f0e8ff,#d9c8ff)}.canvas-card.w65{background:linear-gradient(135deg,#ffe6e9,#fff1d6 35%,#e4f6e6 65%,#e3ebff)}
+.canvas-card.w66{background:linear-gradient(135deg,#e0f7fa,#b2ebf2)}.canvas-card.w67{background:linear-gradient(135deg,#fff0e0,#ffd9b3)}
+[data-theme="dark"] .canvas-card.w61,[data-theme="dark"] .film .screen.w61{background:linear-gradient(135deg,#3a2c0b,#1d1604)}[data-theme="dark"] .canvas-card.w62,[data-theme="dark"] .film .screen.w62{background:linear-gradient(135deg,#222b52,#141a38)}
+[data-theme="dark"] .canvas-card.w63{background:linear-gradient(135deg,#0f3326,#08201a)}[data-theme="dark"] .canvas-card.w64{background:linear-gradient(135deg,#2c2158,#17112f)}[data-theme="dark"] .canvas-card.w65{background:linear-gradient(135deg,#3a1d2a,#3a301a 35%,#1d3321 65%,#1d2a45)}
+[data-theme="dark"] .canvas-card.w66{background:linear-gradient(135deg,#0e3a40,#082126)}[data-theme="dark"] .canvas-card.w67{background:linear-gradient(135deg,#40260f,#241406)}
+.canvas-card[class*=" w6"] .sim-canvas{background:transparent!important}.canvas-card[class*=" w6"]{border:0}.film .screen{border:0}.explain{border-top:5px solid var(--ch)}.explain .katex{font-size:1.08em}.cap .katex,.film .screen p .katex{font-size:1.1em}
+</style>
 </body>
 </html>
