@@ -565,8 +565,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif}
     const canvas = $('simCanvas');
     const ctx = canvas.getContext('2d');
     const _w=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),_h=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height'),SC_=Math.min(3,Math.max(2,Math.ceil(window.devicePixelRatio||1)));let LW=canvas.width||980,LH=canvas.height||350;
-    Object.defineProperty(canvas,'width',{get:()=>LW,set:v=>{LW=v;_w.set.call(canvas,v*SC_);ctx.setTransform(SC_,0,0,SC_,0,0)}});Object.defineProperty(canvas,'height',{get:()=>LH,set:v=>{LH=v;_h.set.call(canvas,v*SC_);ctx.setTransform(SC_,0,0,SC_,0,0)}});canvas.width=LW;canvas.height=LH;
-    window.dur=t=>Math.max(5,String(t).split(/\s+/).length*.45);
+    Object.defineProperty(canvas,'width',{get:()=>LW,set:v=>{LW=v;_w.set.call(canvas,v*SC_);ctx.setTransform(SC_,0,0,SC_,0,0);ctx.fontKerning='normal'}});Object.defineProperty(canvas,'height',{get:()=>LH,set:v=>{LH=v;_h.set.call(canvas,v*SC_);ctx.setTransform(SC_,0,0,SC_,0,0)}});canvas.width=LW;canvas.height=LH;
+    window.VOICE={on:false,rate:1,last:'',est:()=>0,say(t){this.last=t}};window.dur=t=>VOICE.on?Math.max(5,VOICE.est(t)):Math.max(5,String(t).split(/\s+/).length*.45);
     window.rich=(el,txt)=>{const html=txt===undefined,src=html?el.innerHTML:txt;el.textContent='';src.split(/(\$[^$]+\$)/).forEach(part=>{if(part.length>2&&part[0]==='$'&&part.at(-1)==='$'){const sp=document.createElement('span');const t=part.slice(1,-1);try{sp.innerHTML=window.katex?katex.renderToString(t,{throwOnError:false}):t}catch(e){sp.textContent=t}el.append(sp)}else if(html){const tp=document.createElement('template');tp.innerHTML=part;el.append(tp.content)}else el.append(document.createTextNode(part))})};
 
     function cssVar(name) {
@@ -1891,7 +1891,7 @@ const prev=window.GROW;window.GROW=(id,dt,c)=>{const on=MINE.includes(id),h=on?4
  const n=state.n,caps=CAP[id](n),k=id+n;N=caps.length;if(k!==key){key=k;T=0;stop=99;play=true;fit=null;yaw=0;shown=-1;scrub.max=N}
  if(play){T=Math.min(N,stop,T+dt/dur(caps[Math.min(N-1,Math.floor(T))]));if(T>=Math.min(N,stop))play=false}
  pp.textContent=play?'Pause':T>=N?'Replay':'Play';if(document.activeElement!==scrub)scrub.value=T;
- const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T));if(i!==shown){shown=i;rich(cap,`${i+1}/${N}  ${caps[i]}`);cap.classList.toggle('final',i===N-1);cap.style.animation='none';void cap.offsetWidth;cap.style.animation=''}
+ const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T));if(i!==shown){shown=i;rich(cap,`${i+1}/${N}  ${caps[i]}`);VOICE.say(caps[i]);cap.classList.toggle('final',i===N-1);cap.style.animation='none';void cap.offsetWidth;cap.style.animation=''}
  draw[id](n);return true};
 const sl=selectSubmodule;selectSubmodule=id=>{key='';sl(id);
  const first=document.querySelector('.kv-box');if(first)first.parentElement.style.display=['1.2','2.1','2.2','2.3','2.4','3.1','3.2'].includes(id)?'':'none';
@@ -1968,7 +1968,7 @@ const CAP={
 '6.1':()=>['Here is a rectangle with short side 1. Use the slider to choose its long side, $x$.','Cut off a $1\\times1$ square. A strip is left over.','Turn the strip round (dashed). Does it have the same shape as the original?','Only when $x=\\dfrac{1}{x-1}$, which rearranges to $x^2=x+1$.',`That number is $\\varphi=\\dfrac{1+\\sqrt5}{2}\\approx ${phi.toFixed(6)}$. Cut squares for ever and the shape never changes.`,'Fibonacci neighbours creep towards it: $\\dfrac21,\\dfrac32,\\dfrac53,\\dfrac85,\\dfrac{13}{8}=1.625\\ldots$'],
 '6.2':()=>['Short side 1 again. Choose the long side $x$ with the slider.','This time cut off TWO $1\\times1$ squares.','Turn the leftover round (dashed). Same shape as the original?','Only when $x=\\dfrac{1}{x-2}$, which rearranges to $x^2=2x+1$.',`So $x=1+\\sqrt2\\approx ${sil.toFixed(6)}$, the silver ratio.`,'It has its own number family, the Pell numbers: 1, 2, 5, 12, 29, 70. Double the last, add the one before. And $\\dfrac{70}{29}\\approx2.4138$.'],
 '6.3':m=>['Imagine a bank paying 100% interest a year. Put in ₹1 and wait a year: you get ₹1 + ₹1 = ₹2.','Now pay 50% twice a year. After six months you have ₹1.50, and that earns interest too. After the year: $1.5\\times1.5=$ ₹2.25.',`Pay $\\dfrac1{${m}}$ of the interest each time, ${m} times. Every payment multiplies your money by the same ratio, $1+\\dfrac1{${m}}$. That is a geometric progression! After the year: ₹${((1+1/m)**m).toFixed(5)}. Drag the slider.`,'Compare plans. More payments always help, but less and less: paying daily beats weekly by only about 2 paise.','Even paying every instant never passes $e\\approx2.71828\\ldots$ So $e$ is the growth factor of continuous 100% growth.','It is also an endless sum, $e=1+1+\\dfrac12+\\dfrac16+\\dfrac1{24}+\\cdots$ Each bar adds one more term, and the total settles on $e$ very quickly.'],
-'6.4':n=>['$\\pi$ is how many diameters fit round a circle. For a circle of diameter 1, its length is exactly $\\pi$. But how do you measure a curve?',`Archimedes’ trick: trap it. A polygon inside (here ${n} sides) cuts corners, so its perimeter is a little less than the circle’s: ${(n*Math.sin(Math.PI/n)).toFixed(5)}.`,`A polygon outside, touching the circle, is a little longer: ${(n*Math.tan(Math.PI/n)).toFixed(5)}.`,`So π is squeezed: ${(n*Math.sin(Math.PI/n)).toFixed(5)} < π < ${(n*Math.tan(Math.PI/n)).toFixed(5)}. Drag the slider to add sides and watch the gap close.`,'Archimedes (about 250 BCE) stopped at 96 sides and proved $\\dfrac{223}{71}<\\pi<\\dfrac{22}{7}$, that is $3.1408<\\pi<3.1429$.','Series beat polygons. Mādhava of Kerala (about 1400) found $\\dfrac\\pi4=1-\\dfrac13+\\dfrac15-\\dfrac17+\\cdots$ Each dot adds one more term and zigzags in on $\\pi$, slowly.'],
+'6.4':n=>['$\\pi$ is how many diameters fit round a circle. For a circle of diameter 1, its length is exactly $\\pi$. But how do you measure a curve?',`Archimedes’ trick: trap it. A polygon inside (here ${n} sides) cuts corners, so its perimeter is a little less than the circle’s: ${(n*Math.sin(Math.PI/n)).toFixed(5)}.`,`A polygon outside, touching the circle, is a little longer: ${(n*Math.tan(Math.PI/n)).toFixed(5)}.`,`So π is squeezed: ${(n*Math.sin(Math.PI/n)).toFixed(5)} < π < ${(n*Math.tan(Math.PI/n)).toFixed(5)}. Watch the sides double, 6, 12, 24, 48, 96, and the gap close. You can also drag the slider.`,'Archimedes (about 250 BCE) stopped at 96 sides and proved $\\dfrac{223}{71}<\\pi<\\dfrac{22}{7}$, that is $3.1408<\\pi<3.1429$.','Series beat polygons. Mādhava of Kerala (about 1400) found $\\dfrac\\pi4=1-\\dfrac13+\\dfrac15-\\dfrac17+\\cdots$ Each dot is the running total after one more term (blue: just added, orange: just subtracted). The total swings either side of $\\pi$ and closes in slowly.'],
 '6.5':()=>['Start with a single 1 at the top. Each number below is the sum of the two just above it (an empty spot counts as 0). Tap any number to see its two parents.','Add up each row: 1, 2, 4, 8, 16 … Each row doubles, so the sums form a geometric progression, $2^n$.','The slanting edge reads 1, 2, 3, 4 … One slant further in: 1, 3, 6, 10 … the triangular numbers of lesson 5.1.','Colour the odd numbers and a Sierpiński triangle appears: a fractal built by plain adding.','Add along the shallow slopes (each colour is one slope) and the totals are 1, 1, 2, 3, 5, 8 … the Fibonacci numbers!','Why it works: the number in row $n$, place $k$ counts the ways to choose $k$ things from $n$, written $\\binom{n}{k}$. Either the newest thing is chosen or it is not, so $\\binom{n}{k}=\\binom{n-1}{k-1}+\\binom{n-1}{k}$. The same numbers are the coefficients of $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$.','Indian scholars described this triangle over 2,000 years ago (Meru Prastāra, explained by Halāyudha in the 10th century). In China it is Yang Hui’s triangle; in Persia Khayyām and al-Karajī knew it. Pascal studied it in 1654.'],
 '6.6':n=>{const a=says(n);return['Do not do arithmetic. Just read the last line aloud.',...a.slice(0,-1).map((v,i)=>`${v} is read as “${v.match(/(\d)\1*/g).map(r=>['','one','two','three'][r.length]+' '+r[0]).join(', ')}”, so write ${a[i+1]}.`),'Start from 1 and no digit above 3 ever appears.','The lengths grow by a factor that nears 1.303577…, Conway’s constant.']},
 '6.7':n=>{const a=path(n);return[`Start at ${n}. Even? Halve it. Odd? Triple it and add 1.`,'Watch the journey. It leaps and crashes like a hailstone.',`${n} takes ${a.length-1} steps to reach 1, climbing as high as ${Math.max(...a)}.`,'After 1 comes 4, 2, 1 for ever. Does EVERY start end there?','Computers have checked every start up to about $3\\times10^{20}$. No counterexample has been found, and there is no proof.']}};
@@ -1996,13 +1996,32 @@ const draw={
   txt(`₹${((1+1/mm)**(mm*pr)).toFixed(4)}`,490,100,'#0c9a6c',30);txt('start ₹1',80,424,null,14);txt('one year',910,424,null,14)}
  else if(ph<5){const M=[1,2,4,12,52,365,1e6];bars(M.map(k=>(1+1/k)**k),['yearly','2×','4×','12×','52×','365×','10⁶×'],-1);if(ph===4){line([[60,Y(e)],[930,Y(e)]],'#c2455a');txt('e = 2.718281828…',800,Y(e)-10,'#c2455a',20)}}
  else{let t=0,f2=1;const S=[];for(let k=0;k<8;k++){if(k)f2*=k;t+=1/f2;S.push(t)}bars(S,S.map((_,k)=>'k = '+k),7);line([[60,Y(e)],[930,Y(e)]],'#c2455a');txt('e',950,Y(e)+5,'#c2455a',20)}},
-'6.4':()=>{const ph=Math.floor(T);if(ph>=5){const X=k=>70+k*28,Y=v=>420-(v-2.6)*250,pts=[];let t=0;for(let k=0;k<30;k++){t+=4*(k%2?-1:1)/(2*k+1);pts.push([X(k),Y(t)])}
-  line([[50,Y(Math.PI)],[930,Y(Math.PI)]],'#0c9a6c',2);txt('π',945,Y(Math.PI)+5,'#0c9a6c',22);const m=Math.max(1,Math.floor((T-5)*20));line(pts.slice(0,m),'#3d4ed0',3);pts.slice(0,m).forEach((p,k)=>{ctx.fillStyle=k%2?'#e08a12':'#3d4ed0';ctx.beginPath();ctx.arc(p[0],p[1],5,0,7);ctx.fill()});
-  txt('4 − 4/3 + 4/5 − 4/7 + …',490,40,null,22);txt(`after ${m} terms: ${pts[m-1]?(2.6+(420-pts[m-1][1])/250).toFixed(4):''}`,490,70,'#3d4ed0',20);return}
- const n=state.sides,cx=330,cy=220,R=165,P=(r,off)=>Array.from({length:n+1},(_,i)=>{const a=2*Math.PI*i/n+off;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+'6.4':()=>{const ph=Math.floor(T);
+ if(ph>=5){const K=30,X=k=>110+k*27,Y=v=>405-(v-2.6)*205,S=[];let t=0;for(let k=0;k<K;k++){t+=4*(k%2?-1:1)/(2*k+1);S.push(t)}
+  const m=Math.max(1,Math.min(K,Math.floor((T-5)*K*1.05)+1)),grey='#8890b0';
+  txt('Running total of  4 − 4/3 + 4/5 − 4/7 + …',490,26,null,20);txt('total so far',62,60,grey,14);txt('number of terms added →',520,438,grey,14);
+  [3,3.5,4].forEach(v=>{line([[100,Y(v)],[930,Y(v)]],'#8890b055',1);txt(v.toFixed(1),80,Y(v)+5,grey,14)});
+  line([[100,Y(Math.PI)],[930,Y(Math.PI)]],'#0c9a6c',2);txt('π = 3.1416',880,Y(Math.PI)-8,'#0c9a6c',16);
+  [1,5,10,15,20,25,30].forEach(k=>{line([[X(k-1),402],[X(k-1),410]],grey,1);txt(k,X(k-1),424,grey,14)});
+  const pts=S.slice(0,m).map((v,k)=>[X(k),Y(v)]);line(pts,'#3d4ed0',2);
+  pts.forEach((p,k)=>{ctx.fillStyle=k%2?'#e08a12':'#3d4ed0';ctx.beginPath();ctx.arc(p[0],p[1],6,0,7);ctx.fill();if(k<5)txt(`${k+1} term${k?'s':''}: ${S[k].toFixed(2)}`,p[0]+(k?0:48),p[1]+(k%2?30:-14),null,13)});
+  ctx.fillStyle='#3d4ed0';ctx.beginPath();ctx.arc(560,64,6,0,7);ctx.fill();txt('just added a term',640,69,null,14);ctx.fillStyle='#e08a12';ctx.beginPath();ctx.arc(740,64,6,0,7);ctx.fill();txt('just subtracted',810,69,null,14);
+  txt(`after ${m} term${m>1?'s':''}: ${S[m-1].toFixed(4)}   (error ${Math.abs(S[m-1]-Math.PI).toFixed(4)})`,490,92,'#3d4ed0',17);return}
+ const n=state.sides,cx=290,cy=215,R=150,P=(r,off)=>Array.from({length:n+1},(_,i)=>{const a=2*Math.PI*i/n+off;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
  ctx.strokeStyle='#8890b0';ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2*cl(T));ctx.stroke();txt('diameter 1',cx,cy+5,'#8890b0',16);
  if(T>1)line(P(R,0),'#3d4ed0');if(T>2)line(P(R/Math.cos(Math.PI/n),0),'#e08a12');
- txt(`${n} sides`,750,110,null,30);if(T>1)txt(`inside: ${(n*Math.sin(Math.PI/n)).toFixed(6)}`,750,180,'#3d4ed0',22);if(T>3)txt(`π = ${Math.PI.toFixed(6)}…`,750,230,'#0c9a6c',26);if(T>2)txt(`outside: ${(n*Math.tan(Math.PI/n)).toFixed(6)}`,750,280,'#e08a12',22)},
+ const lo=N=>(N*Math.sin(Math.PI/N)).toFixed(5),hi=N=>(N*Math.tan(Math.PI/N)).toFixed(5);
+ txt(`${n} sides`,770,50,null,28);
+ if(T<3){if(T>1)txt(`inside: ${lo(n)}`,770,120,'#3d4ed0',22);if(T>2)txt(`outside: ${hi(n)}`,770,170,'#e08a12',22)}
+ else{txt('Double the sides each time:',770,80,'#8890b0',15);[...new Set([6,12,24,48,96,n])].filter(N=>N<=n).sort((a,b)=>a-b).forEach((N,i)=>txt(`${N} sides:  ${lo(N)} < π < ${hi(N)}`,770,106+i*26,N===n?null:'#8890b0',16));
+  {const a=Math.PI/n,bx=650,by=252,bw=240,bh=130,Mx=105/(R*Math.tan(a)),My=82/(R*(1-Math.cos(a))),X=x=>bx+bw/2+x*Mx,Y=y=>by+14+(y+R)*My;
+   ctx.save();ctx.beginPath();ctx.rect(bx,by,bw,bh);ctx.fillStyle='#ffffffaa';ctx.fill();ctx.clip();
+   const pl=(pts,c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();pts.forEach((q,k)=>k?ctx.lineTo(X(q[0]),Y(q[1])):ctx.moveTo(X(q[0]),Y(q[1])));ctx.stroke()};
+   pl(Array.from({length:41},(_,k)=>{const f=-a+2*a*k/40;return[R*Math.sin(f),-R*Math.cos(f)]}),'#8890b0',3);
+   pl([[-R*Math.sin(a),-R*Math.cos(a)],[R*Math.sin(a),-R*Math.cos(a)]],'#3d4ed0',3);pl([[-R*Math.tan(a),-R],[R*Math.tan(a),-R]],'#e08a12',3);ctx.restore();
+   ctx.strokeStyle='#8890b0';ctx.lineWidth=1;ctx.strokeRect(bx,by,bw,bh);txt('outside',bx+36,by+11,'#e08a12',12);txt('circle',bx+bw/2,by+bh-22,'#8890b0',12);txt('inside',bx+bw-34,by+bh-8,'#3d4ed0',12);
+   txt(`zoom on one side (up-down stretched ×${Math.round(My)})`,bx+bw/2,by+bh+18,'#8890b0',13)}
+  txt('π = 3.141593…',770,425,'#0c9a6c',22)}},
 '6.5':()=>{const ph=Math.min(6,Math.floor(T)),n=ph===3?16:state.rows,dy=Math.min(42,390/n),dx=Math.min(64,700/n),X=(r,k)=>430+(k-r/2)*dx,Y=r=>28+r*dy;hit=[];const fib=['#3d4ed0','#e08a12','#0c9a6c','#c2455a','#7a4fd0'],sh=n>10?12:14;
  for(let r=0;r<n;r++)for(let k=0;k<=r;k++){if(T<1&&r>T*n)continue;let col='#8d9bff';
   if(ph===0&&pick[0]<n){const[a,b]=pick;col=r===a&&k===b?'#f2c15b':r===a-1&&(k===b||k===b-1)?'#8ee6a8':col}
@@ -2020,11 +2039,12 @@ canvas.addEventListener('pointerdown',e=>{if(state.currentId!=='6.5')return;cons
 const prev=window.GROW;window.GROW=(id,dt,c)=>{const on=id[0]==='6';cap.hidden=pl.hidden=!on;if(!on)return prev(id,dt,c);
  document.querySelectorAll('.cap,.player').forEach(e=>{if(e!==cap&&e!==pl&&!e.closest('.film'))e.hidden=true});
  if(canvas.height!==440){canvas.height=440;canvas.style.aspectRatio='980/440'}canvas.style.clipPath=canvas.style.touchAction='';ctx.clearRect(0,0,980,440);
+ if(id==='6.4'){if(T<.05)window.piTouched=false;if(!window.piTouched){const ph=Math.floor(T),n=ph<3?6:ph===3?6*2**Math.min(3,Math.floor((T-3)*4)):ph===4?96:state.sides;if(n!==state.sides){state.sides=n;const r=document.querySelector('#controlsHost input');if(r){r.value=n;r.dispatchEvent(new Event('input'))}}}}
  const arg={'6.3':state.m,'6.4':state.sides,'6.6':state.terms,'6.7':state.start}[id],caps=CAP[id](arg),k=id;N=caps.length;sc.max=N;
  if(k!==key){key=k;T=0;stop=99;play=true;shown=-1}
  if(play){T=Math.min(N,stop,T+dt/dur(caps[Math.min(N-1,Math.floor(T))]));if(T>=Math.min(N,stop))play=false}
  pp.textContent=play?'Pause':T>=N?'Replay':'Play';if(document.activeElement!==sc)sc.value=T;
- const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T)),line_=`${i+1}/${N}  ${caps[i]}`;if(cap.dataset.s!==line_){cap.dataset.s=line_;rich(cap,line_);cap.classList.toggle('final',i===N-1)}draw[id]();return true};
+ const i=Math.min(N-1,Math.floor(T>=stop?T-.01:T)),line_=`${i+1}/${N}  ${caps[i]}`;if(cap.dataset.s!==line_){cap.dataset.s=line_;rich(cap,line_);VOICE.say(caps[i]);cap.classList.toggle('final',i===N-1)}draw[id]();return true};
 const build=buildControlsFor;buildControlsFor=id=>{build(id);const sl=(l,a,b,s,k)=>addSlider(l,a,b,s,state[k],v=>state[k]=v);
  if(id==='6.1'){sl('Long side x',1.2,2.4,.001,'x')}if(id==='6.2'){sl('Long side x',2.2,3,.001,'x')}
  if(id==='6.3')sl('Payments per year',1,365,1,'m');if(id==='6.4')sl('Number of sides',3,96,1,'sides');if(id==='6.5')sl('Rows',6,12,1,'rows');if(id==='6.6')sl('Lines',3,9,1,'terms');if(id==='6.7')sl('Starting number',2,200,1,'start');
@@ -2049,7 +2069,7 @@ pp.onclick=()=>{if(t>=END){t=LES[lid].lo;play=true}else play=!play};sc.oninput=(
 if(!film.requestFullscreen)fs.hidden=true;else fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():film.requestFullscreen();
 const NG=[[0,'Take a line and cut it into two unequal parts: $a$, the longer, and $b$, the shorter.'],[3.8,'Compare two ratios: the whole line to the long part, $\\dfrac{a+b}{a}$, and the long part to the short part, $\\dfrac{a}{b}$.'],[5.8,'Cut at the one special point where both ratios are equal. That ratio is $\\varphi$ (phi), about 1.618.'],[9,'The same idea in 2D: a rectangle whose sides are in the ratio $\\varphi:1$.'],[11,'Cut off a square. The leftover strip has sides 1 and $\\dfrac1\\varphi$, and $1\\div\\dfrac1\\varphi=\\varphi$ again.'],[14,'Turn the strip $90^\\circ$ and it is the whole rectangle in miniature. Repeat for ever. As algebra, $\\varphi=1+\\dfrac1\\varphi$, so $\\varphi^2-\\varphi-1=0$.'],[21,'Now divide each Fibonacci number by the one before it: $\\dfrac11,\\dfrac21,\\dfrac32,\\dfrac53,\\dfrac85,\\dfrac{13}{8},\\ldots$ The ratios zigzag in on $\\varphi$, because $F_{n+1}=F_n+F_{n-1}$ is the same kind of rule as $\\varphi^2=\\varphi+1$.']],
 NS=[[21,'The silver ratio asks a new question: which rectangle stays self-similar after cutting off TWO squares?'],[24,'The leftover strip has sides 1 and $x-2$, and it must have ratio $x:1$. So $x=\\dfrac{1}{x-2}$, which means $x^2-2x-1=0$.'],[27,'Solve it: $x=1+\\sqrt2\\approx2.414$. Turn the strip $90^\\circ$ and it matches the original again.'],[33,'A regular octagon hides this number. Its width across flat sides is one side plus two corner triangles: $s+2\\cdot\\dfrac{s}{\\sqrt2}=(1+\\sqrt2)\\,s$.'],[40,'A-series paper (A4, A5 …) is built so that halving a sheet leaves the same shape. If long ÷ short is $r$, halving needs $\\dfrac2r=r$, so $r=\\sqrt2$.'],[47,'A $\\sqrt2$ rectangle is a silver rectangle with one square removed: $(1+\\sqrt2)-1=\\sqrt2$.'],[49,'Golden removes one square at a time, silver removes two. Both build an endless self-similar pattern.'],[55,'Remove $k$ squares and you get $x^2-kx-1=0$. These “metallic means” include bronze, $\\dfrac{3+\\sqrt{13}}{2}\\approx3.303$.']];
-const narr=()=>lid==='6.1'?NG:NS,rate=()=>{const N=narr(),k=N.filter(r=>t>=r[0]).length-1,seg=(N[k+1]?N[k+1][0]:END)-N[k][0];return seg/Math.max(seg,N[k][1].split(' ').length*.42+2)};
+const narr=()=>lid==='6.1'?NG:NS,rate=()=>{const N=narr(),k=N.filter(r=>t>=r[0]).length-1,seg=(N[k+1]?N[k+1][0]:END)-N[k][0];return seg/Math.max(seg,VOICE.on?VOICE.est(N[k][1]):N[k][1].split(' ').length*.42+2)};
 const cl=v=>Math.max(0,Math.min(1,v)),E=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,p)=>a+(b-a)*p,at=(a,d=1)=>E((t-a)/d);
 const label=(s,X,Y,col)=>{x.font=`700 ${cv.clientWidth<600?40:24}px Figtree,sans-serif`;x.textAlign='center';x.fillStyle=col||INK;x.fillText(s,X,Y)};
 const line=(a,b,c,d,col,w=6)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
@@ -2100,7 +2120,7 @@ function draw(){pal();x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,980,520);let h
   x.save();x.beginPath();x.rect(510,60,450,380);x.clip();metal(535,160,400/sil,sil,2,SIL,loop(50.5),1,false);x.restore();
   label('Golden (φ)',245,480,GOLD);label('Silver (δₛ)',735,480,SIL);q=['x^2-x-1=0','x^2-2x-1=0'];
   const out=at(58,2);cv.style.opacity=1-out;if(out===1){h='';q=[]}}if(t<58)cv.style.opacity=1
- title.textContent=h;{const z=narr().filter(r=>t>=r[0]).pop()[1];if(note.dataset.s!==z){note.dataset.s=z;rich(note,z)}}const k=q.join('|');if(k!==said){said=k;eq.innerHTML='';q.forEach(f=>{const e=document.createElement('span');try{katex.render(f,e)}catch(_){e.textContent=f}eq.append(e)})}}
+ title.textContent=h;{const z=narr().filter(r=>t>=r[0]).pop()[1];if(note.dataset.s!==z){note.dataset.s=z;rich(note,z);VOICE.say(z)}}const k=q.join('|');if(k!==said){said=k;eq.innerHTML='';q.forEach(f=>{const e=document.createElement('span');try{katex.render(f,e)}catch(_){e.textContent=f}eq.append(e)})}}
 (function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(on){if(play){t=Math.min(END,t+dt*rate());if(t>=END){play=false;sw.children[1].classList.add('nudge')}}pp.textContent=play?'Pause':t>=END?'Replay':'Play';if(document.activeElement!==sc)sc.value=t;draw()}requestAnimationFrame(frame)})(0);
 const set=v=>{on=v;film.hidden=!v;stage.classList.toggle('filming',v);sw.children[0].classList.toggle('on',v);sw.children[1].classList.remove('nudge');sw.children[1].classList.toggle('on',!v)};
 sw.children[0].onclick=()=>set(true);sw.children[1].onclick=()=>set(false);
@@ -2206,7 +2226,7 @@ window.navPaint=()=>{const cur=state.currentId,ch=+cur[0],D=window.DONE||new Set
 const head=q('.sub-header'),story=$('story'),film=q('.film'),seg=q('.seg'),zoom=q('.zoom'),card=q('.canvas-card'),tool=q('.toolbar'),acts=tool.querySelector('.action-bar'),why=q('.why'),explain=q('.explain'),lower=q('.lower-grid'),legend=q('.legend'),notes=q('.notes');
 const caps=qa(':scope>.cap'),players=qa(':scope>.player');
 const lab=el('div','lab'),stage=el('section','stage'),side=el('aside','side'),bar=el('div','stagebar');
-bar.append(seg,zoom);stage.append(bar,film,...caps,card,acts,...players,notes);side.append(legend,tool,lower,why);lab.append(stage,side);story.after(lab);lab.after(explain);
+bar.append(seg,zoom);stage.append(bar,film,...caps,card,acts,...players,lower,notes);side.append(legend,tool,why);lab.append(stage,side);story.after(lab);lab.after(explain);
 const sel=selectSubmodule;selectSubmodule=id=>{sel(id);last[+id[0]]=id;bar.classList.toggle('empty',seg.hidden);window.navPaint()};
 // ---- cover page: shown once, then the lesson takes over
 const cover=!(window.START||'').startsWith('#l-');document.body.classList.toggle('cover',cover);
@@ -2233,6 +2253,52 @@ selectSubmodule(state.currentId);})();
 .stagebar{display:flex;justify-content:space-between;align-items:center;gap:8px}.stagebar.empty{display:none}.seg{margin:0}.segb.nudge{animation:nudge 1s ease infinite;background:color-mix(in srgb,var(--ch) 20%,transparent);color:var(--ink)}@keyframes nudge{50%{transform:scale(1.08);box-shadow:0 0 0 6px color-mix(in srgb,var(--ch) 25%,transparent)}}
 .stage .action-bar{display:flex;flex-wrap:wrap;gap:8px}.stage .action-bar:empty{display:none}.filming .action-bar{display:none}.stage .player{margin:0}.cap.final .katex{font-size:1.3em;color:#f2c15b}
 @media(max-width:900px){.lab{grid-template-columns:1fr}.side{position:static;max-height:none;overflow:visible}.mtab span{display:none}.mtab[aria-current]{flex:2.4 1 0}.mtab[aria-current] span{display:block}.mchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.stagebar.empty{display:flex}.stagebar.empty .seg{display:none}.mods{padding:8px 10px 0}}
+</style>
+<script>
+(()=>{if(!('speechSynthesis' in window))return;const ss=speechSynthesis,KEY='unboring-voice';let pref={};try{pref=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const WORDS={varphi:'phi',pi:'pi',psi:'psi',delta:'delta',approx:'is approximately',ldots:'and so on',cdots:'and so on',times:'times',cdot:'times',div:'divided by',lt:'is less than',gt:'is greater than',to:'approaches',e:'e',sin:'sine',tan:'tangent',circ:'degrees',sum:'the sum',leq:'is at most',geq:'is at least',infty:'infinity',dots:'and so on'};
+const SYM={'=':' equals ','+':' plus ','-':' minus ','<':' is less than ','>':' is greater than ','!':' factorial ','^':' ','≈':' is approximately ','×':' times ','÷':' divided by ','−':' minus ','…':' and so on ','φ':' phi ','π':' pi ','√':' square root of ','²':' squared ','³':' cubed ','⁴':' to the power 4 ','ⁿ':' to the power n ','°':' degrees ','₹':' rupees ','≥':' is at least ','≤':' is at most ','→':' to ','∑':' sum ','Σ':' sum ','·':' times ','/':' over ','δ':' delta ','ₛ':' S'};
+const A=(t,i)=>{while(t[i]===' ')i++;if(t[i]==='{'){let d=1,j=i+1;while(d&&j<t.length){d+=t[j]==='{'?1:t[j]==='}'?-1:0;j++}return[t.slice(i+1,j-1),j]}if(t[i]==='\\'){const m=/^\\[a-zA-Z]+/.exec(t.slice(i));return[m[0],i+m[0].length]}return[t[i]||'',i+1]};
+const tex=t=>{let o='';for(let i=0;i<t.length;){const c=t[i];
+ if(c==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(t.slice(i)),cmd=m[1];i+=m[0].length;
+  if(cmd==='frac'||cmd==='dfrac'){const[a,j]=A(t,i),[b,k]=A(t,j);i=k;const N=tex(a).trim();o+=N.split(' ').length>3?` the quantity ${N}, all over ${tex(b)} `:` ${N} over ${tex(b)} `}
+  else if(cmd==='sqrt'){const[a,j]=A(t,i);i=j;o+=` square root of ${tex(a)} `}
+  else if(cmd==='binom'){const[a,j]=A(t,i),[b,k]=A(t,j);i=k;o+=` ${tex(a)} choose ${tex(b)} `}
+  else if(cmd==='text'||cmd==='mathrm'){const[a,j]=A(t,i);i=j;o+=` ${a} `}
+  else if(cmd==='left'||cmd==='right')i++;else o+=` ${WORDS[cmd]||''} `}
+ else if(c==='^'){const[a,j]=A(t,i+1);i=j;o+=a==='2'?' squared ':a==='3'?' cubed ':` to the power ${tex(a)} `}
+ else if(c==='_'){const[a,j]=A(t,i+1);i=j;o+=` ${tex(a)} `}
+ else if(c==='{'||c==='}')i++;else{o+=SYM[c]??c;i++}}return o};
+const speakable=src=>String(src).split(/(\$[^$]+\$)/).map(p=>p.length>2&&p[0]==='$'&&p.at(-1)==='$'?tex(p.slice(1,-1)):p.replace(/[×÷≈−…φπ√²³⁴ⁿ°₹≥≤→δₛ]/g,c=>SYM[c]).replace(/\s—\s/g,', ').replace(/ \+ /g,' plus ').replace(/ = /g,' equals ').replace(/ < /g,' is less than ').replace(/ > /g,' is greater than ')).join(' ').replace(/\b(\d+)\s*\/\s*(\d+)\b/g,'$1 over $2').replace(/\s+/g,' ').replace(/ ([,.;:?!])/g,'$1').trim();
+const rank=v=>(/^en/i.test(v.lang)?10:0)+(/en[-_]IN/i.test(v.lang)?3:0)+(/natural|neural|online|premium|enhanced|wavenet/i.test(v.name)?20:0)+(/google/i.test(v.name)?8:0)+(/samantha|serena|daniel|karen|moira|rishi|aria|jenny|libby|ryan|sonia|neerja|prabhat|veena|ava|allison/i.test(v.name)?6:0);
+let voices=[];const load=()=>{voices=ss.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));fill()};
+const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.id='voiceBtn';btn.setAttribute('aria-pressed','false');btn.title='Read the lessons aloud';btn.textContent='🔊 Voice';$('themeBtn').before(btn);
+const pop=document.createElement('div');pop.className='voicepop';pop.hidden=true;pop.innerHTML='<label>Voice<select></select></label><label>Speed<select><option value="0.85">Slower</option><option value="1" selected>Normal</option><option value="1.15">Faster</option></select></label><button type="button" class="btn primary">▶ Hear a sample</button><p>Voices come from your device. “Natural” or “Neural” voices (Edge, Chrome, Safari) sound the most human.</p>';document.body.append(pop);
+const[vs,rs,test]=[pop.querySelector('select'),pop.querySelectorAll('select')[1],pop.querySelector('.btn')];
+function fill(){vs.innerHTML='';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent=`${v.name.replace(/^Microsoft |^Google /,'')} (${v.lang})`;vs.append(o)});if(pref.v&&voices.some(v=>v.name===pref.v))vs.value=pref.v;rs.value=pref.r||'1';VOICE.rate=+rs.value}
+const save=()=>{pref={v:vs.value,r:rs.value,on:VOICE.on};try{localStorage.setItem(KEY,JSON.stringify(pref))}catch(e){}};
+VOICE.speakable=speakable;VOICE.est=t=>speakable(t).split(' ').length/(2.5*VOICE.rate)+1.6;
+VOICE.say=function(t){this.last=t;if(!this.on)return;ss.cancel();const u=new SpeechSynthesisUtterance(speakable(t));const v=voices.find(x=>x.name===vs.value)||voices[0];if(v){u.voice=v;u.lang=v.lang}u.rate=VOICE.rate*.96;u.pitch=1;ss.speak(u)};
+btn.onclick=e=>{e.stopPropagation();if(!VOICE.on){VOICE.on=true;btn.setAttribute('aria-pressed','true');btn.textContent='🔊 Voice on';pop.hidden=false;save();VOICE.say(VOICE.last||'Voice is on.')}else pop.hidden=!pop.hidden};
+document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('.voicepop,#voiceBtn'))pop.hidden=true});
+vs.onchange=rs.onchange=()=>{VOICE.rate=+rs.value;save();VOICE.say(VOICE.last)};test.onclick=()=>{VOICE.say('The golden ratio is about one point six one eight.')};
+const off=document.createElement('button');off.type='button';off.className='btn';off.textContent='Turn voice off';off.onclick=()=>{VOICE.on=false;ss.cancel();btn.setAttribute('aria-pressed','false');btn.textContent='🔊 Voice';pop.hidden=true;save()};pop.append(off);
+ss.onvoiceschanged=load;load();
+setInterval(()=>{if(!VOICE.on)return;const pb=[...document.querySelectorAll('.player .btn.primary')].find(b=>b.getClientRects().length);if(!pb)return;if(pb.textContent!=='Pause'&&ss.speaking&&!ss.paused)ss.pause();else if(pb.textContent==='Pause'&&ss.paused)ss.resume()},300);
+const sl=selectSubmodule;selectSubmodule=id=>{ss.cancel();VOICE.last='';sl(id)};
+$('controlsHost').addEventListener('input',e=>{if(e.isTrusted)window.piTouched=true});
+selectSubmodule(state.currentId);})();
+</script>
+<style>
+html{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga","calt"}
+body,button,input,select{font-family:Figtree,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif}
+h1,h2,h3,.story{font-family:Fraunces,Georgia,"Times New Roman",serif;font-optical-sizing:auto;letter-spacing:-.012em}h1{line-height:1.12}.story{letter-spacing:-.004em;font-weight:500}
+.mtab small,.stars,.mchip em,.kv-box,.math-readout,.cap,.quiz-card,.stagebar{font-variant-numeric:tabular-nums lining-nums}
+.chchip{letter-spacing:.02em}.film h3{letter-spacing:.09em;font-weight:600}.btn,.segb,.mchip,.mtab span{letter-spacing:.003em}.cap{line-height:1.5;word-spacing:.02em}.katex{font-size:1.06em}
+.voicepop{position:fixed;z-index:60;right:12px;top:64px;width:min(320px,92vw);padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:0 18px 40px -16px #171d4588;display:flex;flex-direction:column;gap:10px}.voicepop[hidden]{display:none}
+.voicepop label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.85rem}.voicepop select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink)}.voicepop p{margin:0;font-size:.78rem;color:var(--muted)}
+.stage .lower-grid{display:block}.stage .lower-grid .panel-card{padding:14px 16px}
+@media(max-width:420px){#voiceBtn{font-size:0;padding:0 10px}#voiceBtn::before{content:'🔊';font-size:1rem}}
 </style>
 </body>
 </html>
