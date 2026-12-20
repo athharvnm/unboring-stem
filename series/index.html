@@ -488,7 +488,7 @@ html.reduce *{animation:none!important;transition:none!important;scroll-behavior
       '3.3': { q: 'An infinite geometric progression converges to a/(1 − r) when:', opts: ['|r| < 1', '|r| ≥ 1', 'r = 1'], ans: 0, why: 'Terms shrink toward 0 only when |r| < 1.' },
       '4.1': { q: 'Which statement is true of the arithmetic mean A = (a + b)/2?', opts: ['A − a = b − A (it is exactly as far from a as from b)', 'A² = ab (that describes the geometric mean, squared)', 'A = 2ab ÷ (a + b) (that is the harmonic mean)'], ans: 0, why: 'The arithmetic mean sits exactly halfway between a and b. The harmonic mean, 2ab ÷ (a + b), is the right average for rates: drive there at 60 km/h and back at 40 km/h and your average speed is 48 km/h, not 50.' },
       '4.2': { q: 'A rectangle of sides a and b morphed into an equal-area square has side:', opts: ['√(ab)', '(a + b)/2', 'ab/2'], ans: 0, why: 'Side s satisfies s² = ab, so s = √(ab).' },
-      '4.3': { q: 'For two fields with the same length of fence, when does A.M. = G.M.?', opts: ['When a = b', 'When a = 0', 'Never'], ans: 0, why: '(a + b)² = 4ab + (a − b)², and (a − b)² is zero only when a = b, so the leftover hole closes only then.' },
+      '4.3': { q: 'For two fields with the same length of fence, when is the arithmetic mean equal to the geometric mean?', opts: ['When a = b', 'When a = 0', 'Never'], ans: 0, why: '(a + b)² = 4ab + (a − b)², and (a − b)² is zero only when a = b, so the leftover hole closes only then.' },
       '5.1': { q: 'Two inverted triangular grids of size n interlock into:', opts: ['n × (n + 1)', 'n × n', '(n + 1) × (n + 1)'], ans: 0, why: 'Row k has k + (n + 1 − k) = n + 1 dots across n rows.' },
       '5.2': { q: 'The sum of squares ∑k² from k = 1 to n is:', opts: ['n(n+1)(2n+1)/6', '[n(n+1)/2]²', 'n(n+1)/2'], ans: 0, why: '∑k² = n(n+1)(2n+1)/6.' },
       '5.3': { q: 'The sum of cubes ∑k³ from k = 1 to n equals:', opts: ['(∑k)² = [n(n+1)/2]²', 'n(n+1)(2n+1)/6', '2ⁿ − 1'], ans: 0, why: '1³ + 2³ + … + n³ = (1 + 2 + … + n)².' },
@@ -1504,9 +1504,9 @@ let T=0,stop=99,key='';
 const cl=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),f=v=>+v.toFixed(2);
 const IDS=['1.2','1.3','2.1','2.2','2.4','3.1','3.2','3.3','5.4'];
 function bars(c,vals,x0,W,lo,hi,geo,step,hl){
- const u=230/(hi-lo),z=100+hi*u,bw=Math.min(90,W/vals.length),b=bw*.68,box=(x,from,to,col)=>{ctx.fillStyle=col;ctx.fillRect(x,z-Math.max(from,to)*u,b,Math.abs(to-from)*u)};
- ctx.fillStyle=c.cMuted;ctx.fillRect(x0,z,W,1);
- vals.forEach((v,i)=>{const t=T-i;if(t<=0)return;const x=x0+i*bw,prev=vals[i-1],col=i===hl?c.cNTH:c.cA;let now=v;
+ const u=230/(hi-lo),cell=u*Math.max(1,Math.ceil(10/u)),pitch=Math.max(cell*2,Math.floor(Math.min(90,W/vals.length)/cell)*cell),bw=pitch,b=pitch-cell,z=Math.round((100+hi*u)/cell)*cell,x0a=Math.round(x0/cell)*cell,_g=(window.GR!==window.FRAME)&&(window.GR=window.FRAME,DRAWGRID(cell,0,0)),box=(x,from,to,col)=>{ctx.fillStyle=col;ctx.fillRect(x,z-Math.max(from,to)*u,b,Math.abs(to-from)*u)};
+ ctx.fillStyle=c.cMuted;ctx.fillRect(x0a,z,W,1);
+ vals.forEach((v,i)=>{const t=T-i;if(t<=0)return;const x=x0a+i*bw,prev=vals[i-1],col=i===hl?c.cNTH:c.cA;let now=v;
   if(!i){now=v*ease(cl(t));box(x,0,now,col)}
   else{const m=ease(cl(t/.4)),g=ease(cl((t-.45)/.5)),X=mix(x-bw,x,m);now=mix(prev,v,g);
    if(geo){box(X,0,now,g<1?c.cDR:col);if(g>0&&g<1)c.txt('× '+step,X+b/2,z-Math.max(now,0)*u-24,c.cDR)}
@@ -1515,7 +1515,7 @@ function bars(c,vals,x0,W,lo,hi,geo,step,hl){
     else if(t>.4){ctx.globalAlpha=1-g;ctx.fillStyle=c.cDR;ctx.fillRect(X,z-prev*u-g*40,b,-d*u);ctx.globalAlpha=1}
     if(t>.4)c.txt((d<0?'− ':'+ ')+Math.abs(d),X+b/2,z-Math.max(prev,v,0)*u-24-drop,c.cDR)}}
   if(t>=1)c.txt(f(v),x+b/2,v<0?z-v*u+16:z-v*u-6)});
- ctx.strokeStyle=geo?c.cDR:c.cA;ctx.lineWidth=3;ctx.beginPath();let go=0;vals.forEach((v,i)=>{if(T-i<1)return;const X=x0+i*bw+b/2,Y=z-v*u;go?ctx.lineTo(X,Y):ctx.moveTo(X,Y);go=1});ctx.stroke();}
+ ctx.strokeStyle=geo?c.cDR:c.cA;ctx.lineWidth=3;ctx.beginPath();let go=0;vals.forEach((v,i)=>{if(T-i<1)return;const X=x0a+i*bw+b/2,Y=z-v*u;go?ctx.lineTo(X,Y):ctx.moveTo(X,Y);go=1});ctx.stroke();}
 const range=v=>[Math.min(0,...v),Math.max(1,...v)];
 const draw={
  '1.2'(c){const n=state.n,v=Array.from({length:n},(_,i)=>state.a+i*state.d),H=v.map(q=>q*Math.min(10,215/Math.max(...v))),W=H.map(()=>16),base=295,X=[];let x=30;H.forEach((h,i)=>{X.push(x);x+=W[i]+h*.5});
@@ -1725,7 +1725,7 @@ const box=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h);ctx.strokeStyl
 const A='#3d4ed0',B='#e08a12',G='#0c9a6c';
 const tile=(x,val,n,s,c)=>{ctx.save();ctx.globalAlpha=cl(s*1.5-.4);const w=80*s;box(x-w/2,190-55*s,w,55*s,n===1?A:G);c.txt(val,x,190-22*s,'#fff');c.txt('n = '+n,x,226,c.cMuted);ctx.restore()};
 const scenes={
-'1.1'(c){const inf=state.seqMode==='infinite',a=state.a,d=state.d,belt=236,W=84,H=62,gp=10,L0=60,sp=220,every=1.1,hide=n=>state.mysteryMode&&!state.filledSlot&&n===state.missingSlot,val=n=>hide(n)?'?':a+(n-1)*d;
+'1.1'(c){const inf=state.seqMode==='infinite',a=state.a,d=state.d,belt=240,W=80,H=60,gp=20,L0=60,sp=220,every=1.1,hide=n=>state.mysteryMode&&!state.filledSlot&&n===state.missingSlot,val=n=>hide(n)?'?':a+(n-1)*d;
  const big=(s,x,y,col,px)=>{ctx.font=`800 ${px}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(s,x,y)};
  const tile=(x,y,w,h,n,al)=>{ctx.globalAlpha=al;ctx.fillStyle=hide(n)?'#c9cde8':n===1?A:(!inf&&n===8)?G:'#7c8cff';ctx.beginPath();ctx.roundRect(x,y,w,h,Math.max(2,8*w/W));ctx.fill();ctx.strokeStyle='#111';ctx.lineWidth=Math.max(1,2.5*w/W);ctx.stroke();big(val(n),x+w/2,y+h*.66,'#fff',Math.max(8,30*w/W));ctx.globalAlpha=1};
  const tEnd=7*every+(c.w+10-(L0+7*(W+gp)))/sp+.2;let flash=0;
@@ -1867,7 +1867,7 @@ pp.onclick=()=>{if(T>=N){T=0;play=true}else play=!play;stop=99};scrub.oninput=()
 const dot=(x,y,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
 const tag=(t,x,y,col)=>{const sv=String(t),narrow=canvas.clientWidth<600,px=narrow?(sv.length>22?20:25):17;ctx.font=`700 ${px}px Inter,sans-serif`;ctx.textAlign='center';const w=ctx.measureText(sv).width+18,W=canvas.width,H=canvas.height;x=Math.max(w/2+4,Math.min(W-w/2-4,x));y=Math.max(px+6,Math.min(H-10,y));ctx.fillStyle='#171d45e6';ctx.beginPath();ctx.roundRect(x-w/2,y-px-3,w,px+13,8);ctx.fill();ctx.fillStyle=col||'#fff';(ctx.rawFillText||ctx.fillText).call(ctx,sv,x,y)};
 const draw={
-'2.3'(n){const a=state.a,d=state.d,l=a+(n-1)*d,v=Array.from({length:n},(_,i)=>a+i*d),cw=Math.min(58,380/n),u=Math.min(22,300/(a+l)),base=392,top=base-(a+l)*u,Xo=40,Xc=530,Xf=490-n*cw/2,w=cw-4;
+'2.3'(n){const a=state.a,d=state.d,l=a+(n-1)*d,v=Array.from({length:n},(_,i)=>a+i*d),u0=Math.min(22,300/(a+l)),cell=u0/2,u=cell*2,cw=Math.max(2*cell,Math.floor(Math.min(58,380/n)/cell)*cell),R=x=>Math.round(x/cell)*cell,base=R(392),top=base-(a+l)*u,Xo=R(40),Xc=R(530),Xf=R(490-n*cw/2),w=cw-cell;DRAWGRID(cell,0,0);
  const col=(x,yb,val,c1,al=1)=>{ctx.globalAlpha=al;ctx.fillStyle=c1;ctx.fillRect(x,yb-val*u,w,val*u);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.strokeRect(x,yb-val*u,w,val*u);ctx.globalAlpha=1};
  const stair=(x,i,al=1)=>{if(d>0){ctx.globalAlpha=al;col(x,base,a,COL[0],al);for(let j=1;j<=i;j++)col(x,base-(a+(j-1)*d)*u,d,COL[1],al*(j%2?1:.82));ctx.globalAlpha=1}else col(x,base,v[i],COL[0],al)};
  const m=E(T-2),f=T>=1?E(T-1):0,fin=T>=5?E(T-5):0;
@@ -2400,7 +2400,15 @@ const sl=selectSubmodule;selectSubmodule=id=>{closeQ();sl(id);after.classList.re
 })();
 </script>
 <script>
-(()=>{const prev=window.GROW;window.GROW=(id,dt,c)=>{window.DRAWGRID(20,0,0);return prev(id,dt,c)}})();
+(()=>{const prev=window.GROW;window.GROW=(id,dt,c)=>{window.FRAME=(window.FRAME||0)+1;window.DRAWGRID(20,0,0);return prev(id,dt,c)}})();
 </script>
+<style>
+/* one sheet of graph paper only: the one drawn inside the picture, at the shapes' own size */
+body{background-image:none!important}
+.canvas-card,.canvas-card[class*=" w6"]{background-image:none!important;background-color:var(--surface)!important;padding:0!important;overflow:hidden}
+.canvas-card .sim-canvas,.canvas-card[class*=" w6"] .sim-canvas{border:0!important;border-radius:0!important;background:transparent!important;display:block;box-shadow:none!important}
+.film .screen,.film .screen[class*="w6"]{background-image:none!important}
+@media(min-width:901px){.canvas-card{width:fit-content;max-width:100%;align-self:center}}
+</style>
 </body>
 </html>
