@@ -8,13 +8,13 @@ window.START=location.hash</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sequences & Series: the story of what comes next | Unboring STEM</title>
-<meta name="description" content="25 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><link rel="canonical" href="https://unboringstem.pages.dev/series">
+<meta name="description" content="25 interactive lessons with animated visual proofs: arithmetic and geometric progressions, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><link rel="canonical" href="https://unboringstem.pages.dev/series">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%233d4ed0%22/%3E%3Cpath%20d%3D%22M8%2052q2%204%2010%204h32q8%200%208-10V30q0-6-5-6t-5%206v18H18q-8%200-10%204z%22%20fill%3D%22%238ee6a8%22/%3E%3Cpath%20d%3D%22M50%2025l-4-12M56%2025l4-12%22%20stroke%3D%22%238ee6a8%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2212%22%20r%3D%224%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2212%22%20r%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2212%22%20r%3D%221.8%22%20fill%3D%22%23171d45%22/%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%2212%22%20r%3D%221.6%22%20fill%3D%22%23171d45%22/%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2233%22%20r%3D%2218%22%20fill%3D%22%23ffc94d%22/%3E%3Cpath%20class%3D%22arc%22%20d%3D%22M27%2033q4%200%204%204t-6%204q-8-1-8-9t10-10q12%200%2012%2013%22%20fill%3D%22none%22%20stroke%3D%22%23b8561a%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50%2034q3%203%206%200%22%20stroke%3D%22%23171d45%22%20stroke-width%3D%222%22%20fill%3D%22none%22/%3E%3C/svg%3E">
 <meta name="theme-color" content="#171d45">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Unboring STEM"><meta property="og:url" content="https://unboringstem.pages.dev/series">
-<meta property="og:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta property="og:description" content="25 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi.">
+<meta property="og:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta property="og:description" content="25 interactive lessons with animated visual proofs: arithmetic and geometric progressions, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi.">
 <meta property="og:image" content="https://unboringstem.pages.dev/series/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta name="twitter:description" content="25 interactive lessons with animated visual proofs: AP, GP, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><meta name="twitter:image" content="https://unboringstem.pages.dev/series/social.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sequences & Series: the story of what comes next | Unboring STEM"><meta name="twitter:description" content="25 interactive lessons with animated visual proofs: arithmetic and geometric progressions, means, sums of squares and cubes, Fibonacci and the Tower of Hanoi."><meta name="twitter:image" content="https://unboringstem.pages.dev/series/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Unboring STEM","item":"https://unboringstem.pages.dev/"},{"@type":"ListItem","position":2,"name":"Series","item":"https://unboringstem.pages.dev/series"}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -453,20 +453,20 @@ html.reduce *{animation:none!important;transition:none!important;scroll-behavior
       // Module 1
       { id: '1.1', mod: 'Module 1: Foundations of Sequences', title: 'Finite vs. Infinite Sequences', desc: 'Toggle between a Finite belt (stops at n=8) and an Infinite belt accelerating into a horizon with trailing ellipsis, or drag/click missing tiles in Mystery Gap mode.' },
       { id: '1.2', mod: 'Module 1: Foundations of Sequences', title: 'Recursive vs. Explicit Rules', desc: 'Compare a Recursive Machine cascading step-by-step from n=1 to target n against an Explicit Teleporter computing a_n = 3n + 2 directly.' },
-      { id: '1.3', mod: 'Module 1: Foundations of Sequences', title: 'Graphical Visualization (Linear vs. Exponential)', desc: 'Plot linear AP bars and trendline aₙ = a + (n−1)d alongside exponential GP bars and curve gₙ = a·r^(n−1) with real-time sliders and Step n.' },
+      { id: '1.3', mod: 'Module 1: Foundations of Sequences', title: 'Graphical Visualization (Linear vs. Exponential)', desc: 'Plot linear arithmetic progression bars and trendline aₙ = a + (n−1)d alongside exponential geometric progression bars and curve gₙ = a·r^(n−1) with real-time sliders and Step n.' },
       // Module 2
-      { id: '2.1', mod: 'Module 2: Arithmetic Progressions (AP)', title: 'Core Components (a, d, l)', desc: 'Build a 2D staircase with base height a and step change d (positive or negative) as a walker crosses ±d brackets to landing l.' },
-      { id: '2.2', mod: 'Module 2: Arithmetic Progressions (AP)', title: 'nth Term Formula (aₙ = a + (n−1)d)', desc: 'Watch a number-line jumper leap from a in (n−1) arcs of size d to land on aₙ.' },
-      { id: '2.3', mod: 'Module 2: Arithmetic Progressions (AP)', title: 'Sum of First n Terms (Sₙ)', desc: 'Gauss block-doubling: clone, rotate 180°, and lock onto the original AP staircase to form an n × (a+l) rectangle, then divide by 2.' },
-      { id: '2.4', mod: 'Module 2: Arithmetic Progressions (AP)', title: 'Real-Life AP Sandbox', desc: 'Explore (1) Auditorium Seating, (2) Taxi Fare Meter, and (3) Asset Depreciation with sliders and a draggable target finder.' },
+      { id: '2.1', mod: 'Module 2: Arithmetic Progressions', title: 'Core Components (a, d, l)', desc: 'Build a 2D staircase with base height a and step change d (positive or negative) as a walker crosses ±d brackets to landing l.' },
+      { id: '2.2', mod: 'Module 2: Arithmetic Progressions', title: 'nth Term Formula (aₙ = a + (n−1)d)', desc: 'Watch a number-line jumper leap from a in (n−1) arcs of size d to land on aₙ.' },
+      { id: '2.3', mod: 'Module 2: Arithmetic Progressions', title: 'Sum of First n Terms (Sₙ)', desc: 'Gauss block-doubling: clone, rotate 180°, and lock onto the original arithmetic progression staircase to form an n × (a+l) rectangle, then divide by 2.' },
+      { id: '2.4', mod: 'Module 2: Arithmetic Progressions', title: 'Real-Life Arithmetic Progression Sandbox', desc: 'Explore (1) Auditorium Seating, (2) Taxi Fare Meter, and (3) Asset Depreciation with sliders and a draggable target finder.' },
       // Module 3
-      { id: '3.1', mod: 'Module 3: Geometric Progressions (GP)', title: 'Core Components (a, r)', desc: 'Pass an initial block of area a through multiplier lenses set to ratio r (−2 to 3), scaling area and flipping vertically when r < 0.' },
-      { id: '3.2', mod: 'Module 3: Geometric Progressions (GP)', title: 'nth Term Formula (aₙ = arⁿ⁻¹)', desc: 'Step through generations n = 1 to 6 as each branch splits by ratio r, building a·r^(n−1).' },
-      { id: '3.3', mod: 'Module 3: Geometric Progressions (GP)', title: 'Finite & Infinite GP Sum (|r| < 1)', desc: 'Slide fractional rectangles ar^(k−1) into a unit frame to watch Sₙ approach a/(1−r) when |r| < 1 or overflow when |r| ≥ 1.' },
+      { id: '3.1', mod: 'Module 3: Geometric Progressions', title: 'Core Components (a, r)', desc: 'Pass an initial block of area a through multiplier lenses set to ratio r (−2 to 3), scaling area and flipping vertically when r < 0.' },
+      { id: '3.2', mod: 'Module 3: Geometric Progressions', title: 'nth Term Formula (aₙ = arⁿ⁻¹)', desc: 'Step through generations n = 1 to 6 as each branch splits by ratio r, building a·r^(n−1).' },
+      { id: '3.3', mod: 'Module 3: Geometric Progressions', title: 'Finite & Infinite Geometric Sums (|r| < 1)', desc: 'Slide fractional rectangles ar^(k−1) into a unit frame to watch Sₙ approach a/(1−r) when |r| < 1 or overflow when |r| ≥ 1.' },
       // Module 4
-      { id: '4.1', mod: 'Module 4: Means & Their Relationship', title: 'Arithmetic Mean (A.M.)', desc: 'Physics seesaw on a number line with weights at a and b: move the fulcrum to balance at (a+b)/2 where (A−a) = (b−A).' },
-      { id: '4.2', mod: 'Module 4: Means & Their Relationship', title: 'Geometric Mean (G.M.)', desc: 'Morph a rectangle of sides a and b (area ab) into an equal-area square of side √(ab).' },
-      { id: '4.3', mod: 'Module 4: Means & Their Relationship', title: 'A.M.–G.M. Inequality (A.M. ≥ G.M.)', desc: 'Semicircle of diameter a+b split at P: compare radius (a+b)/2 against perpendicular chord √(ab).' },
+      { id: '4.1', mod: 'Module 4: Means & Their Relationship', title: 'Arithmetic Mean', desc: 'Physics seesaw on a number line with weights at a and b: move the fulcrum to balance at (a+b)/2 where (A−a) = (b−A).' },
+      { id: '4.2', mod: 'Module 4: Means & Their Relationship', title: 'Geometric Mean', desc: 'Morph a rectangle of sides a and b (area ab) into an equal-area square of side √(ab).' },
+      { id: '4.3', mod: 'Module 4: Means & Their Relationship', title: 'Arithmetic Mean ≥ Geometric Mean', desc: 'Semicircle of diameter a+b split at P: compare radius (a+b)/2 against perpendicular chord √(ab).' },
       // Module 5
       { id: '5.1', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of First n Natural Numbers (∑n)', desc: 'Interlock an inverted twin dot-triangle with the original to form an n × (n+1) rectangle, proving n(n+1)/2.' },
       { id: '5.2', mod: 'Module 5: Special Series, Sums & Recursive Puzzles', title: 'Sum of Squares (∑n²)', desc: 'Turn three number triangles and add them: every place totals 2n+1, giving n(n+1)(2n+1)/6.' },
@@ -478,17 +478,17 @@ html.reduce *{animation:none!important;transition:none!important;scroll-behavior
     const QUIZZES = {
       '1.1': { q: 'A sequence stops cleanly at n = 8 against a barrier. What kind of sequence is it?', opts: ['Finite sequence', 'Infinite sequence', 'Divergent series'], ans: 0, why: 'A sequence with a last term (n = 8) is finite.' },
       '1.2': { q: 'For explicit formula aₙ = 3n + 2, what is a₅?', opts: ['17', '15', '12'], ans: 0, why: '3(5) + 2 = 17.' },
-      '1.3': { q: 'Which grows with a constant additive step d?', opts: ['Linear AP: a + (n−1)d', 'Exponential GP: a·rⁿ⁻¹', 'Harmonic mean'], ans: 0, why: 'An AP adds d each step; a GP multiplies by r.' },
+      '1.3': { q: 'Which one grows by adding the same step d every time?', opts: ['Arithmetic progression: a + (n−1)d', 'Geometric progression: a·rⁿ⁻¹', 'Harmonic mean: 2ab ÷ (a + b), an average for rates, not a growth pattern'], ans: 0, why: 'An arithmetic progression adds d each step; a geometric progression multiplies by r. The harmonic mean is something else: a way of averaging rates such as speeds.' },
       '2.1': { q: 'If a = 10 and d = −2, what is the 4th term?', opts: ['4', '16', '2'], ans: 0, why: '10 + 3(−2) = 4.' },
       '2.2': { q: 'Reaching term n from a takes how many jumps of d?', opts: ['n − 1 jumps', 'n jumps', 'n + 1 jumps'], ans: 0, why: 'Start at a (0 jumps); 1st jump reaches a + d, so (n−1) jumps reach a + (n−1)d.' },
-      '2.3': { q: 'Two identical AP staircases of n terms locked together form area:', opts: ['n(a + l)', 'n(a + l)/2', 'a + l'], ans: 0, why: 'Each of the n columns sums to a + l, giving n(a + l); one staircase is half that.' },
-      '2.4': { q: 'In an AP model with base a and step d, the nth step equals:', opts: ['a + (n − 1)d', 'a · dⁿ', '(a + d)/2'], ans: 0, why: 'Every real-life AP follows aₙ = a + (n−1)d.' },
-      '3.1': { q: 'When ratio r is negative in a GP, consecutive terms:', opts: ['Alternate sign', 'Stay strictly positive', 'Become arithmetic'], ans: 0, why: 'Multiplying by a negative r flips sign each step.' },
+      '2.3': { q: 'Two identical arithmetic progression staircases of n terms locked together form area:', opts: ['n(a + l)', 'n(a + l)/2', 'a + l'], ans: 0, why: 'Each of the n columns sums to a + l, giving n(a + l); one staircase is half that.' },
+      '2.4': { q: 'In an arithmetic progression model with base a and step d, the nth step equals:', opts: ['a + (n − 1)d', 'a · dⁿ', '(a + d)/2'], ans: 0, why: 'Every real-life arithmetic progression follows aₙ = a + (n−1)d.' },
+      '3.1': { q: 'When ratio r is negative in a geometric progression, consecutive terms:', opts: ['Alternate sign', 'Stay strictly positive', 'Become arithmetic'], ans: 0, why: 'Multiplying by a negative r flips sign each step.' },
       '3.2': { q: 'In aₙ = arⁿ⁻¹, generation n = 4 has how many factors of r?', opts: ['3 factors of r', '4 factors of r', '5 factors of r'], ans: 0, why: 'n − 1 = 3 factors of r multiply a.' },
-      '3.3': { q: 'An infinite GP converges to a/(1 − r) when:', opts: ['|r| < 1', '|r| ≥ 1', 'r = 1'], ans: 0, why: 'Terms shrink toward 0 only when |r| < 1.' },
-      '4.1': { q: 'The arithmetic mean A = (a + b)/2 satisfies:', opts: ['A − a = b − A', 'A² = ab', 'A = 2ab/(a+b)'], ans: 0, why: 'A is equidistant from a and b.' },
+      '3.3': { q: 'An infinite geometric progression converges to a/(1 − r) when:', opts: ['|r| < 1', '|r| ≥ 1', 'r = 1'], ans: 0, why: 'Terms shrink toward 0 only when |r| < 1.' },
+      '4.1': { q: 'Which statement is true of the arithmetic mean A = (a + b)/2?', opts: ['A − a = b − A (it is exactly as far from a as from b)', 'A² = ab (that describes the geometric mean, squared)', 'A = 2ab ÷ (a + b) (that is the harmonic mean)'], ans: 0, why: 'The arithmetic mean sits exactly halfway between a and b. The harmonic mean, 2ab ÷ (a + b), is the right average for rates: drive there at 60 km/h and back at 40 km/h and your average speed is 48 km/h, not 50.' },
       '4.2': { q: 'A rectangle of sides a and b morphed into an equal-area square has side:', opts: ['√(ab)', '(a + b)/2', 'ab/2'], ans: 0, why: 'Side s satisfies s² = ab, so s = √(ab).' },
-      '4.3': { q: 'For two fields with the same length of fence, when does A.M. = G.M.?', opts: ['When a = b', 'When a = 0', 'Never'], ans: 0, why: 'The perpendicular chord equals the radius only at the center where a = b.' },
+      '4.3': { q: 'For two fields with the same length of fence, when does A.M. = G.M.?', opts: ['When a = b', 'When a = 0', 'Never'], ans: 0, why: '(a + b)² = 4ab + (a − b)², and (a − b)² is zero only when a = b, so the leftover hole closes only then.' },
       '5.1': { q: 'Two inverted triangular grids of size n interlock into:', opts: ['n × (n + 1)', 'n × n', '(n + 1) × (n + 1)'], ans: 0, why: 'Row k has k + (n + 1 − k) = n + 1 dots across n rows.' },
       '5.2': { q: 'The sum of squares ∑k² from k = 1 to n is:', opts: ['n(n+1)(2n+1)/6', '[n(n+1)/2]²', 'n(n+1)/2'], ans: 0, why: '∑k² = n(n+1)(2n+1)/6.' },
       '5.3': { q: 'The sum of cubes ∑k³ from k = 1 to n equals:', opts: ['(∑k)² = [n(n+1)/2]²', 'n(n+1)(2n+1)/6', '2ⁿ − 1'], ans: 0, why: '1³ + 2³ + … + n³ = (1 + 2 + … + n)².' },
@@ -563,13 +563,13 @@ html.reduce *{animation:none!important;transition:none!important;scroll-behavior
       dragStartY: 0
     };
 
-    const DEFAULTS={'1.1':{a:2,d:3},'1.2':{a:5,d:3,n:5,dominoStep:5},'1.3':{a:2,d:3,r:1.5,n:5},'2.1':{a:2,d:3,n:5,walkerProgress:0},'2.2':{a:2,d:3,n:5,frogJump:0},'2.3':{a:2,d:3,n:5,gaussRotated:0,gaussHalf:0},'2.4':{a:20,d:4,sandboxTab:'seats',sandboxTarget:5},'3.1':{a:2,r:2,n:5},'3.2':{a:1,r:2,n:4,cellGen:4},'3.3':{a:.5,r:.5,gpTermsAdded:3},'4.1':{seesawA:2,seesawB:8,fulcrumX:5},'4.2':{a:2,d:8,morphT:0},'4.3':{semiA:3,semiB:7},'5.1':{n:5,twinSlide:0},'5.2':{n:4,pyrAssemble:0},'5.3':{n:4,cubeUnfold:0},'5.4':{fibTab:'seq',fibLen:6},'5.5':{hanoiDisks:6,hanoiTab:'hanoi'}};
+    const DEFAULTS={'1.1':{a:2,d:3},'1.2':{a:5,d:3,n:8,dominoStep:8},'1.3':{a:2,d:3,r:1.5,n:5},'2.1':{a:2,d:3,n:5,walkerProgress:0},'2.2':{a:2,d:3,n:5,frogJump:0},'2.3':{a:2,d:3,n:5,gaussRotated:0,gaussHalf:0},'2.4':{a:20,d:4,sandboxTab:'seats',sandboxTarget:5},'3.1':{a:2,r:2,n:5},'3.2':{a:1,r:2,n:4,cellGen:4},'3.3':{a:.5,r:.5,gpTermsAdded:3},'4.1':{seesawA:2,seesawB:8,fulcrumX:5},'4.2':{a:2,d:8,morphT:0},'4.3':{semiA:3,semiB:7},'5.1':{n:5,twinSlide:0},'5.2':{n:4,pyrAssemble:0},'5.3':{n:4,cubeUnfold:0},'5.4':{fibTab:'seq',fibLen:6},'5.5':{hanoiDisks:6,hanoiTab:'hanoi'}};
     const $ = id => document.getElementById(id);
     const canvas = $('simCanvas');
     const ctx = canvas.getContext('2d');
     const _w=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width'),_h=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height'),SC_=Math.min(3,Math.max(2,Math.ceil(window.devicePixelRatio||1)));let LW=canvas.width||980,LH=canvas.height||350;
     Object.defineProperty(canvas,'width',{get:()=>LW,set:v=>{LW=v;_w.set.call(canvas,v*SC_);ctx.setTransform(SC_,0,0,SC_,0,0);ctx.fontKerning='normal'}});Object.defineProperty(canvas,'height',{get:()=>LH,set:v=>{LH=v;_h.set.call(canvas,v*SC_);ctx.setTransform(SC_,0,0,SC_,0,0)}});canvas.width=LW;canvas.height=LH;
-    window.ART=window.ART||(()=>{});window.VOICE={on:false,rate:1,last:'',est:()=>0,say(t){this.last=t}};window.dur=t=>VOICE.on?Math.max(5,VOICE.est(t)):Math.max(5,String(t).split(/\s+/).length*.45);
+    window.ART=window.ART||(()=>{});window.VOICE={on:false,rate:1,last:'',est:()=>0,say(t){this.last=t}};window.DRAWGRID=(cell,ox=0,oy=0)=>{const W=canvas.width,H=canvas.height,dk=document.documentElement.getAttribute('data-theme')==='dark';ctx.clearRect(0,0,W,H);ctx.save();ctx.strokeStyle=dk?'rgba(255,255,255,.13)':'rgba(13,13,13,.13)';ctx.lineWidth=1;ctx.beginPath();for(let x=((ox%cell)+cell)%cell;x<=W+.5;x+=cell){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=((oy%cell)+cell)%cell;y<=H+.5;y+=cell){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();ctx.restore()};window.dur=t=>VOICE.on?Math.max(5,VOICE.est(t)):Math.max(5,String(t).split(/\s+/).length*.45);
     window.rich=(el,txt)=>{const html=txt===undefined,src=html?el.innerHTML:txt;el.textContent='';src.split(/(\$[^$]+\$)/).forEach(part=>{if(part.length>2&&part[0]==='$'&&part.at(-1)==='$'){const sp=document.createElement('span');const t=part.slice(1,-1);try{sp.innerHTML=window.katex?katex.renderToString(t,{throwOnError:false,output:'html'}):t}catch(e){sp.textContent=t}el.append(sp)}else if(html){const tp=document.createElement('template');tp.innerHTML=part;el.append(tp.content)}else el.append(document.createTextNode(part))})};
 
     function cssVar(name) {
@@ -678,13 +678,13 @@ html.reduce *{animation:none!important;transition:none!important;scroll-behavior
           addActionBtn('Place Missing Tile', () => { state.filledSlot = true; });
           break;
         case '1.2':
-          addSlider('Target index <span class="var-nth">n</span>', 1, 7, 1, state.n, v => { state.n = v; state.dominoStep = v; });
+          addSlider('Target index <span class="var-nth">n</span>', 2, 8, 1, state.n, v => { state.n = v; state.dominoStep = v; });
           addActionBtn('Topple the dominoes', () => $('playBtn').click());
           break;
         case '1.3':
           addSlider('First term <span class="var-a">a</span>', 1, 6, 1, state.a, v => state.a = v);
-          addSlider('AP step <span class="var-dr">d</span>', 1, 6, 1, state.d, v => state.d = v);
-          addSlider('GP ratio <span class="var-dr">r</span>', 0.5, 2.0, 0.1, state.r, v => state.r = v);
+          addSlider('Arithmetic step <span class="var-dr">d</span>', 1, 6, 1, state.d, v => state.d = v);
+          addSlider('Geometric ratio <span class="var-dr">r</span>', 0.5, 2.0, 0.1, state.r, v => state.r = v);
           addSlider('Terms <span class="var-nth">n</span>', 2, 7, 1, state.n, v => state.n = v);
           break;
         case '2.1':
@@ -730,7 +730,7 @@ html.reduce *{animation:none!important;transition:none!important;scroll-behavior
         case '4.1':
           addSlider('Weight A position <span class="var-a">a</span>', 0, 8, 1, state.seesawA, v => state.seesawA = v);
           addSlider('Weight B position <span class="var-dr">b</span>', 2, 10, 1, state.seesawB, v => state.seesawB = v);
-          addActionBtn('Snap to A.M. = (a+b)/2', () => { state.fulcrumX = (state.seesawA + state.seesawB) / 2; });
+          addActionBtn('Snap to the arithmetic mean (a+b)/2', () => { state.fulcrumX = (state.seesawA + state.seesawB) / 2; });
           break;
         case '4.2':
           addSlider('Width <span class="var-a">a</span>', 1, 8, 1, state.a, v => state.a = v);
@@ -794,7 +794,7 @@ html.reduce *{animation:none!important;transition:none!important;scroll-behavior
 
       if (id === '1.1') {
         formulaTex = state.seqMode === 'finite' ? `\\text{Finite: } t_k = a + (k-1)d,\\; 1 \\le k \\le 8` : `\\text{Infinite: } t_1, t_2, t_3, \\dots \\to \\infty`;
-        liveTex = state.mysteryMode && !state.filledSlot ? `\\text{Missing tile at slot } ${state.missingSlot}` : `\\text{Belt offset: } ${state.beltOffset.toFixed(1)}`;
+        liveTex = state.mysteryMode && !state.filledSlot ? `\\text{Missing tile at slot } ${state.missingSlot}` : (state.seqMode === 'infinite' ? `t_n = ${state.a} + ${state.d}(n-1) \\text{ for every } n = 1, 2, 3, \\dots` : `a = ${state.a},\\; d = ${state.d},\\; t_8 = ${state.a + 7 * state.d}`);
       } else if (id === '1.2') {
         formulaTex = `\\text{Recursive: } a_1 = ${a},\\; a_k = a_{k-1} + ${d} \\quad\\Big|\\quad \\text{Explicit: } a_n = 3n + 2`;
         kvs[0].v = 5; kvs[2].v = 3 * n + 2;
@@ -831,17 +831,17 @@ html.reduce *{animation:none!important;transition:none!important;scroll-behavior
         liveTex = `S_{${state.gpTermsAdded}} = ${sPartial.toFixed(3)}` + (conv ? `,\\quad S_\\infty = ${(a / (1 - r)).toFixed(3)}` : `,\\quad \\text{Diverges (}|r|\\ge 1\\text{)}`);
       } else if (id === '4.1') {
         const am = (state.seesawA + state.seesawB) / 2;
-        formulaTex = `\\text{A.M.} = \\frac{a + b}{2}, \\quad (A - a) = (b - A)`;
-        liveTex = `a = ${state.seesawA},\\; b = ${state.seesawB},\\; \\text{A.M.} = ${am},\\; \\text{Fulcrum} = ${state.fulcrumX.toFixed(1)}`;
+        formulaTex = `\\text{arithmetic mean} = \\frac{a + b}{2}, \\quad (A - a) = (b - A)`;
+        liveTex = `a = ${state.seesawA},\\; b = ${state.seesawB},\\; \\text{arithmetic mean} = ${am},\\; \\text{Fulcrum} = ${state.fulcrumX.toFixed(1)}`;
       } else if (id === '4.2') {
         const gm = Math.sqrt(Math.max(0, a * d));
-        formulaTex = `\\text{Area} = a \\cdot b = s^2 \\implies \\text{G.M.} = \\sqrt{ab}`;
-        liveTex = `a = ${a},\\; b = ${d},\\; \\text{G.M.} = ${gm.toFixed(2)}`;
+        formulaTex = `\\text{Area} = a \\cdot b = s^2 \\implies \\text{geometric mean} = \\sqrt{ab}`;
+        liveTex = `a = ${a},\\; b = ${d},\\; \\text{geometric mean} = ${gm.toFixed(2)}`;
       } else if (id === '4.3') {
         const am = (state.semiA + state.semiB) / 2;
         const gm = Math.sqrt(state.semiA * state.semiB);
         formulaTex = `\\frac{a+b}{2} \\ge \\sqrt{ab} \\quad (\\text{equality iff } a = b)`;
-        liveTex = `\\text{A.M.} = ${am.toFixed(2)} \\ge \\text{G.M.} = ${gm.toFixed(2)}`;
+        liveTex = `\\text{arithmetic mean} = ${am.toFixed(2)} \\ge \\text{geometric mean} = ${gm.toFixed(2)}`;
       } else if (id === '5.1') {
         const tri = (n * (n + 1)) / 2;
         formulaTex = `\\sum_{k=1}^{n} k = 1 + 2 + \\dots + n = \\frac{n(n+1)}{2}`;
@@ -1518,7 +1518,7 @@ function bars(c,vals,x0,W,lo,hi,geo,step,hl){
  ctx.strokeStyle=geo?c.cDR:c.cA;ctx.lineWidth=3;ctx.beginPath();let go=0;vals.forEach((v,i)=>{if(T-i<1)return;const X=x0+i*bw+b/2,Y=z-v*u;go?ctx.lineTo(X,Y):ctx.moveTo(X,Y);go=1});ctx.stroke();}
 const range=v=>[Math.min(0,...v),Math.max(1,...v)];
 const draw={
- '1.2'(c){const n=state.n,v=Array.from({length:n},(_,i)=>state.a+i*state.d),H=v.map(q=>q*10),W=H.map(()=>16),base=295,X=[];let x=30;H.forEach((h,i)=>{X.push(x);x+=W[i]+h*.5});
+ '1.2'(c){const n=state.n,v=Array.from({length:n},(_,i)=>state.a+i*state.d),H=v.map(q=>q*Math.min(10,215/Math.max(...v))),W=H.map(()=>16),base=295,X=[];let x=30;H.forEach((h,i)=>{X.push(x);x+=W[i]+h*.5});
   const th=Array(n);for(let k=n-1;k>=0;k--){const p=cl((T-k*.6)/1.05);let t=p*p*Math.PI/2;
    if(k<n-1){const P=X[k]+W[k],q=th[k+1],Q=X[k+1]+W[k+1],bx=Q-W[k+1]*Math.cos(q),by=W[k+1]*Math.sin(q);let u=0;while(u<t&&(P+H[k]*Math.sin(u)-bx)*Math.cos(q)-(H[k]*Math.cos(u)-by)*Math.sin(q)<0)u+=.01;t=u}th[k]=t}
   const wood=ctx.createLinearGradient(0,base,0,350);wood.addColorStop(0,'#c58b52');wood.addColorStop(1,'#8a5a2e');ctx.fillStyle=wood;ctx.fillRect(0,base,c.w,55);
@@ -1534,7 +1534,7 @@ const draw={
   const s2=Math.max(1,Math.min(n,Math.floor(T/.6)+1));if(state.dominoStep!==s2){state.dominoStep=s2;updateMathPanel()}return n},
  '1.3'(c){const n=state.n,A=[],G=[];for(let i=0;i<n;i++){A.push(state.a+i*state.d);G.push(state.a*state.r**i)}
   const[lo,hi]=range([...A,...G]);bars(c,A,30,430,lo,hi,false);bars(c,G,520,430,lo,hi,true,f(state.r));
-  c.txt(`AP: add ${state.d} each time: a straight line (linear)`,245,22,c.cA);c.txt('a + (n − 1)d',245,42,c.cMuted);c.txt(`GP: multiply by ${f(state.r)} each time: a curve (exponential ${state.r>1?'growth':state.r<1?'decay':'(flat)'})`,735,22,c.cDR);c.txt('a · rⁿ⁻¹  (n is in the exponent)',735,42,c.cMuted);return n},
+  c.txt(`Arithmetic: add ${state.d} each time, a straight line (linear)`,245,22,c.cA);c.txt('a + (n − 1)d',245,42,c.cMuted);c.txt(`Geometric: multiply by ${f(state.r)} each time, a curve (exponential ${state.r>1?'growth':state.r<1?'decay':'(flat)'})`,735,22,c.cDR);c.txt('a · rⁿ⁻¹  (n is in the exponent)',735,42,c.cMuted);return n},
  '2.1'(c){const v=Array.from({length:state.n},(_,i)=>state.a+i*state.d);bars(c,v,70,c.w-120,...range(v),false);c.txt(`Start at ${state.a}, then add ${state.d} every time`,c.w/2,22);return state.n},
  '2.4'(c){const v=Array.from({length:10},(_,i)=>state.a+i*state.d),g=state.sandboxTarget-1,tab=state.sandboxTab,m=ease(cl(T/(g+1)));
   if(tab==='seats'){const mx=Math.max(...v),sw=Math.min(14,740/mx);for(let i=0;i<10;i++){const p=cl(T-i);if(!p)break;const y=14+i*32;ctx.globalAlpha=p;const x0=575-v[i]*sw/2;for(let j=0;j<v[i];j++)ART('seat',x0+j*sw,y,sw-1,22);c.txt(`Row ${i+1}: ${v[i]} seats`,105,y+16,i===g?c.cNTH:c.cInk);ctx.globalAlpha=1}return 10}
@@ -1560,11 +1560,12 @@ const draw={
    else for(let j=0;j<N;j++){let[x,y]=pos(k,j);if(k&&N/R<=48){const[px,py]=pos(k-1,Math.floor(j/R));x=mix(px,x,m);y=mix(py,y,m)}ctx.fillStyle=k?c.cDR:c.cA;ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill()}
    if(t>=1)c.txt(N,50+(k+.5)*step,335);if(k)c.txt('× '+R,50+k*step,30,c.cDR)}return G},
  '3.3'(c){const N=state.gpTermsAdded,S=[0],q=[];for(let i=0;i<N;i++){q.push(state.a*state.r**i);S.push(S[i]+q[i])}
-  const L=Math.abs(state.r)<1?state.a/(1-state.r):null,hi=Math.max(L??0,...S),lo=Math.min(0,...S),X=v=>20+(v-lo)/(hi-lo||1)*600,rh=Math.min(56,300/N);
-  q.forEach((term,i)=>{const p=ease(cl(T-i));if(!p)return;const y=8+i*rh,now=S[i]+term*p;ctx.fillStyle='#8d9bff66';ctx.fillRect(Math.min(X(0),X(S[i])),y,Math.abs(X(S[i])-X(0)),rh-8);
-   ctx.fillStyle=term<0?c.cDR:c.cNTH;ctx.fillRect(Math.min(X(S[i]),X(now)),y,Math.abs(X(now)-X(S[i])),rh-8);
-   c.txt(`new term ${f(term)}  →  S${i+1} = ${S[i+1].toFixed(3)}`,810,y+rh/2)});
-  if(L===null)c.txt('No limit: the totals never settle',320,342,c.cDR);else{ctx.fillStyle=c.cA;ctx.fillRect(X(L),4,3,316);c.txt('limit '+L.toFixed(3),Math.min(X(L),590),342,c.cA)}return N},
+  const L=Math.abs(state.r)<1?state.a/(1-state.r):null,hi=Math.max(L??0,...S),lo=Math.min(0,...S),span=hi-lo||1,st=[.02,.05,.1,.2,.25,.5,1,2,5].find(v=>span/v<=30)||5,cell=20,X0=40,X=v=>X0+(v-lo)/st*cell;
+  q.forEach((term,i)=>{const p=ease(cl(T-i));if(!p)return;const y=40+i*40,now=S[i]+term*p;ctx.fillStyle='#8d9bff66';ctx.fillRect(Math.min(X(0),X(S[i])),y,Math.abs(X(S[i])-X(0)),cell);
+   ctx.fillStyle=term<0?c.cDR:c.cNTH;ctx.fillRect(Math.min(X(S[i]),X(now)),y,Math.abs(X(now)-X(S[i])),cell);ctx.strokeStyle=c.cInk;ctx.lineWidth=1.5;ctx.strokeRect(Math.min(X(0),X(now)),y,Math.abs(X(now)-X(0)),cell);
+   c.txt(`new term ${f(term)}  →  S${i+1} = ${S[i+1].toFixed(3)}`,810,y+15)});
+  if(L===null)c.txt('No limit: the totals never settle',480,342,c.cDR);else{ctx.fillStyle=c.cA;ctx.fillRect(X(L)-1,20,3,N*40+20);c.txt('limit '+L.toFixed(3),Math.min(Math.max(X(L),90),600),Math.min(342,N*40+48),c.cA)}
+  c.txt(`one square of the paper across = ${st}`,810,342,c.cMuted);return N},
  '5.4'(){return 0}};
 window.GROW=(id,dt,c)=>{
  if(!IDS.includes(id))return false;
@@ -1739,33 +1740,34 @@ const scenes={
  else{for(let n=Math.max(1,Math.floor(t/every)-11);n<=Math.floor(t/every)+1;n++){const age=t-(n-1)*every;if(age<0)continue;const pr=1-Math.exp(-age/3.4),x=L0+8+(c.w-170-L0)*(1-pr),sc=1-.88*Math.pow(pr,.8),al=1-.9*Math.pow(pr,3);
    tile(x,belt-H*sc,W*sc,H*sc,n,al);if(sc>.55)c.txt('n = '+n,x+W*sc/2,belt+36,c.cMuted)}
   big('…',34,belt-30,c.cMuted,34);c.txt('Terms keep arriving and shrinking into the distance: an infinite sequence has no last term.',c.w/2,34)}},
- '3.1'(c){const n=state.n,a=state.a,r=state.r;let x=30;const vals=[...Array(n)].map((_,i)=>a*r**i),dbl=r===2;
- const dim=i=>dbl?[a*2**Math.ceil(i/2),2**Math.floor(i/2)]:[Math.sqrt(Math.abs(vals[i])),Math.sqrt(Math.abs(vals[i]))];
- const u=Math.min(24,...vals.map((v,i)=>Math.min((900/n-24)/dim(i)[0],180/dim(i)[1]))),slot=920/n;
- for(let i=0;i<n;i++){const q=t-i*1.2;if(q<0)break;const[w,h]=dim(i),X=30+i*slot,v=vals[i];
-  if(dbl){const[pw,ph]=i?dim(i-1):[w,h],m=E(q);for(let y=0;y<h;y++)for(let z=0;z<w;z++){const copy=i&&(z>=pw||y>=ph),sx=copy?X-slot+(z%pw)*u:X+z*u,sy=copy?260-(y%ph+1)*u:260-(y+1)*u;
-     box(copy?mix(sx,X+z*u,m):X+z*u,copy?mix(sy,260-(y+1)*u,m):sy,u,u,copy?B:i?G:A)}}
-  else{const g=E(q);box(X,v<0?260:260-h*u*g,w*u*g,h*u*g,v<0?B:i?G:A)}
-  c.txt(f(v),X+w*u/2,315);if(i)c.txt('× '+r,X-14,40,c.cDR)}
- c.txt(dbl?'Double it: keep the block, then slide in one copy of it':'Each block’s area is the one before × '+r,c.w/2,20)},
-'3.2'(c){const g=state.cellGen,R=Math.round(state.r),a=state.a,step=(c.w-60)/g,max=a*R**(g-1),W=step-34,s=Math.min(30,Math.floor(Math.sqrt(W*250/max)*.92)),cols=Math.max(1,Math.floor(W/s));
- const at=(k,j)=>[30+k*step+(j%cols)*s,300-(Math.floor(j/cols)+1)*s];
+ '3.1'(c){const n=state.n,a=state.a,r=state.r,vals=[...Array(n)].map((_,i)=>a*r**i),dbl=r===2;
+ if(dbl){const dim=i=>[a*2**Math.ceil(i/2),2**Math.floor(i/2)],gapC=2,tot=[...Array(n)].reduce((q,_,i)=>q+dim(i)[0]+gapC,-gapC),maxH=Math.max(...[...Array(n)].map((_,i)=>dim(i)[1]));
+  const u=Math.max(6,Math.min(24,Math.floor(900/tot),Math.floor(200/maxH))),ox=Math.round(30/u)*u,base=Math.floor(280/u)*u;DRAWGRID(u,0,0);const xs=[];let cx=ox/u;for(let i=0;i<n;i++){xs.push(cx);cx+=dim(i)[0]+gapC}
+  for(let i=0;i<n;i++){const q=t-i*1.2;if(q<0)break;const[w,h]=dim(i),X=xs[i]*u,[pw,ph]=i?dim(i-1):[w,h],PX=i?xs[i-1]*u:X,m=E(q);
+   for(let y=0;y<h;y++)for(let z=0;z<w;z++){const copy=i&&(z>=pw||y>=ph),fx=X+z*u,fy=base-(y+1)*u,sx=copy?PX+(z%pw)*u:fx,sy=copy?base-(y%ph+1)*u:fy;box(mix(sx,fx,m),mix(sy,fy,m),u,u,copy?B:i?G:A)}
+   c.txt(f(vals[i]),X+w*u/2,base+28);if(i)c.txt('× 2',X-u,40,c.cDR)}
+  c.txt('Double it: keep the block, then slide in one copy of it. Every tile is one square of the paper.',c.w/2,20);return}
+ const dim=i=>[Math.sqrt(Math.abs(vals[i])),Math.sqrt(Math.abs(vals[i]))],u=Math.min(24,...vals.map((v,i)=>Math.min((900/n-24)/dim(i)[0],180/dim(i)[1]))),slot=920/n;
+ for(let i=0;i<n;i++){const q=t-i*1.2;if(q<0)break;const[w,h]=dim(i),X=30+i*slot,v=vals[i],g=E(q);box(X,v<0?260:260-h*u*g,w*u*g,h*u*g,v<0?B:i?G:A);c.txt(f(v),X+w*u/2,315);if(i)c.txt('× '+r,X-14,40,c.cDR)}
+ c.txt('Each block’s area is the one before × '+r,c.w/2,20)},
+ '3.2'(c){const g=state.cellGen,R=Math.round(state.r),a=state.a,max=a*R**(g-1),avail=c.w-60;let s=30,stepC=1,per=1;for(;s>=4;s--){stepC=Math.floor((avail/g)/s);per=stepC-1;if(per>=1&&Math.ceil(max/per)*s<=250)break}
+ const step=stepC*s,x0=Math.round(30/s)*s,base=Math.floor(300/s)*s;DRAWGRID(s,0,0);const at=(k,j)=>[x0+k*step+(j%per)*s,base-(Math.floor(j/per)+1)*s];
  for(let k=0;k<g;k++){const q=t-k*1.1;if(q<0)break;const N=a*R**k,prev=N/R,m=E(q);
-  for(let j=0;j<N;j++){const[x,y]=at(k,j);if(!k)box(x,y,s-1,s-1,A);else{const[px,py]=at(k-1,j%prev);box(mix(px,x,m),mix(py,y,m),s-1,s-1,Math.floor(j/prev)%2?B:G)}}
-  c.txt(N+(N===1?' block':' blocks'),30+k*step+W/3,325);if(k)c.txt('× '+R,30+k*step-20,40,c.cDR)}
- c.txt(R===1?'One copy of the last pile: nothing grows':`Each new pile is ${R} copies of the pile before it`,c.w/2,20)},
-'4.2'(c){const a=state.a,b=state.d,S=Math.sqrt(a*b),u=32,N=a*b,whole=Number.isInteger(S),m=E((t-2)/3),base=300;
+  for(let j=0;j<N;j++){const[x,y]=at(k,j);if(!k)box(x,y,s,s,A);else{const[px,py]=at(k-1,j%prev);box(mix(px,x,m),mix(py,y,m),s,s,Math.floor(j/prev)%2?B:G)}}
+  c.txt(N+(N===1?' block':' blocks'),x0+k*step+Math.min(N,per)*s/2,base+26);if(k)c.txt('× '+R,x0+k*step-s,40,c.cDR)}
+ c.txt(R===1?'One copy of the last pile: nothing grows':`Each new pile is ${R} copies of the pile before it. One block is one square of the paper.`,c.w/2,20)},
+ '4.2'(c){DRAWGRID(30,0,0);const a=state.a,b=state.d,S=Math.sqrt(a*b),u=30,N=a*b,whole=Number.isInteger(S),m=E((t-2)/3),base=300;
  if(whole){for(let k=0;k<N;k++){const p=E((t-1.5-k*2.5/N)),x0=120+(k%a)*u,y0=base-(Math.floor(k/a)+1)*u,x1=600+(k%S)*u,y1=base-(Math.floor(k/S)+1)*u;
    box(x0,y0,u,u,'#8d9bff33');box(mix(x0,x1,p),mix(y0,y1,p)-Math.sin(Math.PI*p)*60,u,u,p===1?G:A)}}
  else{const w=a*Math.pow(S/a,m),h=N/w;box(360,base-h*u,w*u,h*u,m===1?G:A);c.txt(`${w.toFixed(2)} × ${h.toFixed(2)} = ${N}`,360+w*u/2,base+25)}
  c.txt(`The farmer’s long field: ${a} × ${b} = ${N} tiles`,c.w/2,22);
  if(t>5.5)c.txt(`Same ${N} tiles as a square. Its side, ${f(S)}, is the geometric mean: √(${a} × ${b})`,c.w/2,335,c.cNTH)},
-'4.3'(c){const a=state.semiA,b=state.semiB,m=(a+b)/2,d=Math.abs(b-a)/2,u=Math.min(30,230/(m+d)),x=90,base=290,p=E((t-3)/2);
+'4.3'(c){const a=state.semiA,b=state.semiB,m=(a+b)/2,d=Math.abs(b-a)/2,u=Math.max(2,Math.floor(Math.min(30,230/(m+d))/2)*2),x=Math.round(90/(u/2))*(u/2),base=Math.round(290/(u/2))*(u/2),p=E((t-3)/2);DRAWGRID(u/2,0,0);
  ctx.setLineDash([7,5]);ctx.strokeStyle=c.cInk;ctx.lineWidth=2;ctx.strokeRect(x,base-m*u,m*u,m*u);ctx.setLineDash([]);
  box(x,base-(m-d)*u,(m-d)*u,(m-d)*u,A);box(x+(m-d)*u,base-(m-d)*u,d*u,(m-d)*u,A);
  if(d){const w=mix(d,m-d,p)*u,h=mix(m-d,d,p)*u;box(mix(x+m*u,x,p),mix(base-(m-d)*u,base-m*u,p)-Math.sin(Math.PI*p)*40,w,h,B)}
  if(t>5.5&&d)box(x+(m-d)*u,base-m*u,d*u,d*u,'#e0556b');
- [[0,'Same length of fence, two field shapes.'],[1,`Square (dashed): side = average = ${f(m)}, area ${f(m*m)}`],[2,`Long field (colour): ${f(m+d)} × ${f(m-d)}, area ${f(a*b)}`],[3,'Cut off the part sticking out and move it on top.'],[5.5,d?`A ${f(d)} × ${f(d)} hole remains (red): ${f(m*m)} = ${f(a*b)} + ${f(d*d)}`:'No hole: the two shapes are identical.'],[6.5,d?'So the square always wins: AM ≥ GM':'AM = GM exactly when a = b']].forEach(([at,l],i)=>{if(t>at)c.txt(l,690,60+i*48,i===5?c.cNTH:c.cInk)})}};
+ [[0,'Same length of fence, two field shapes.'],[1,`Square (dashed): side = average = ${f(m)}, area ${f(m*m)}`],[2,`Long field (colour): ${f(m+d)} × ${f(m-d)}, area ${f(a*b)}`],[3,'Cut off the part sticking out and move it on top.'],[5.5,d?`A ${f(d)} × ${f(d)} hole remains (red): ${f(m*m)} = ${f(a*b)} + ${f(d*d)}`:'No hole: the two shapes are identical.'],[6.5,d?'So the square always wins: arithmetic mean ≥ geometric mean':'The two means are equal exactly when a = b']].forEach(([at,l],i)=>{if(t>at)c.txt(l,690,60+i*48,i===5?c.cNTH:c.cInk)})}};
 const prev=window.GROW;window.GROW=(id,dt,c)=>{if(!MINE.includes(id))return prev(id,dt,c);
  const k=[id,state.a,state.d,state.r,state.n,state.cellGen,state.semiA,state.semiB,state.seqMode].join();if(k!==key){key=k;t=0}t+=dt;canvas.style.clipPath='';canvas.style.minWidth='';scenes[id](c);return true};
 document.addEventListener('click',e=>{if(e.target.id==='playBtn'&&MINE.includes(state.currentId)){e.stopPropagation();t=0}},true);
@@ -1832,8 +1834,8 @@ STORY['1.2']='Each domino falls only after the one before it: a recursive rule. 
 STORY['1.3']='Adding the same amount each step draws a straight line. Multiplying by the same amount each step bends upward, because n sits in the exponent: exponential growth.';
 const WHY={'5.2':'Why it is here: a special series with a neat closed formula. The proof turns adding into measuring a rectangle.',
 '5.3':'Why it is here: a special series that turns out to be the square of the one in lesson 5.1.',
-'5.4':'Why it is in this chapter: it is a recursive sequence. It is neither an AP (no fixed difference) nor a GP (no fixed ratio). Each term needs the two before it: Fₙ = Fₙ₋₁ + Fₙ₋₂. Indian scholars of verse, Virahāṅka among them, found it by counting rhythms, centuries before Fibonacci.',
-'5.5':'Why it is in this chapter: it is a recursive puzzle. To move n discs, move n − 1 aside, move the biggest, then move n − 1 back on top. So Tₙ = 2Tₙ₋₁ + 1, giving 1, 3, 7, 15, 31, 63: each one less than a doubling GP. Six discs need at least 63 moves.'};
+'5.4':'Why it is in this chapter: it is a recursive sequence. It is neither an arithmetic progression (no fixed difference) nor a geometric progression (no fixed ratio). Each term needs the two before it: Fₙ = Fₙ₋₁ + Fₙ₋₂. Indian scholars of verse, Virahāṅka among them, found it by counting rhythms, centuries before Fibonacci.',
+'5.5':'Why it is in this chapter: it is a recursive puzzle. To move n discs, move n − 1 aside, move the biggest, then move n − 1 back on top. So Tₙ = 2Tₙ₋₁ + 1, giving 1, 3, 7, 15, 31, 63: each one less than a doubling geometric progression. Six discs need at least 63 moves.'};
 STORY['5.2']='Three copies of the same squares lock together into one rectangle. Measure it and the formula is yours.';
 STORY['5.3']='Open up each cube into flat squares and wrap them around a corner, one L-shaped band at a time.';
 STORY['5.4']='A poet has short and long syllables. How many different rhythms fit in a line? First, meet the numbers that answer it.';
@@ -1852,7 +1854,7 @@ const cubes=n=>{const out=[];for(let k=1;k<=n;k++){const P=Tn(k-1),full=[],half=
  for(let i=0;i<w;i++)for(let j=0;j<h;j++)out.push({k,layer,sx:o+(w<=h?i:j),sy:w<=h?j:i,dx:X+i,dy:Y+j})})}return out};
 window.PROOF={squares,cubes};
 const CAP={
-'2.3':n=>{const a=state.a,d=state.d,l=a+(n-1)*d,v=Array.from({length:n},(_,i)=>a+i*d);return[`Add the first ${n} terms of an AP: ${v.join(' + ')}. Call the first term $a$ (blue) and the last $l$. Each orange block is one step $d$.`,'Make an identical copy of the staircase (pink).','Turn the copy upside down, a 180° turn, and slide it against the original.',`Look at any column. One term from each staircase add up to the same total every time: $a+l=${a+l}$.`,`So the two staircases make a rectangle: ${n} columns, each ${a+l} high. Its area is $n(a+l)=${n*(a+l)}$.`,`The rectangle is two copies of the staircase, so one staircase is half of it: $S_n=\\dfrac{n(a+l)}{2}=${n*(a+l)/2}$.`]},
+'2.3':n=>{const a=state.a,d=state.d,l=a+(n-1)*d,v=Array.from({length:n},(_,i)=>a+i*d);return[`Add the first ${n} terms of an arithmetic progression: ${v.join(' + ')}. Call the first term $a$ (blue) and the last $l$. Each orange block is one step $d$.`,'Make an identical copy of the staircase (pink).','Turn the copy upside down, a 180° turn, and slide it against the original.',`Look at any column. One term from each staircase add up to the same total every time: $a+l=${a+l}$.`,`So the two staircases make a rectangle: ${n} columns, each ${a+l} high. Its area is $n(a+l)=${n*(a+l)}$.`,`The rectangle is two copies of the staircase, so one staircase is half of it: $S_n=\\dfrac{n(a+l)}{2}=${n*(a+l)/2}$.`]},
 '5.1':n=>[`We want 1 + 2 + … + ${n}. Draw it as a staircase: row k has k dots.`,`Make a second staircase with exactly the same number of dots.`,`Turn the copy upside down and slide it into the first.`,`Every row now has ${n+1} dots: what one row lacks, the other supplies.`,`${n} rows × ${n+1} dots = ${n*(n+1)} dots.`,`We used two staircases, so halve it: ${n*(n+1)} ÷ 2 = ${Tn(n)}. In general, $\\dfrac{n(n+1)}{2}$.`],
 '5.2':n=>{const S=list(n,k=>k*k).reduce((a,b)=>a+b);return[`Here are the squares ${list(n,k=>k+'²').join(', ')}. We want their total.`,`Take three identical sets. If we can measure all three, we divide by 3.`,`Set 1 stacks on the left, smallest on top.`,`Set 2 stacks on the right, as a mirror image. A gap is left in the middle.`,`Peel set 3 into L-shaped strips of 1, 3, 5, … tiles.`,`Lay each strip flat. They fill the gap exactly: no holes, no overlaps.`,`The rectangle is ${2*n+1} wide and 1 + 2 + … + ${n} = ${Tn(n)} tall.`,`3 × sum = ${2*n+1} × ${Tn(n)} = ${3*S}, so sum = ${S}. In general, $\\dfrac{n(n+1)(2n+1)}{6}$.`]},
 '5.3':n=>{const S=Tn(n);return[`Solid cubes: ${list(n,k=>k+'³').join(' + ')}. Drag the picture to turn them.`,`Slice the cube of side k into k flat slabs, each k × k.`,...list(n,k=>k===1?`The 1 × 1 slab starts a square in the corner.`:`Wrap the ${k} slabs of size ${k} × ${k} around it in an L shape.${k%2?'':' One slab is cut in half to fit both ends.'}`),`Look straight down: one perfect square, with no gaps.`,`Its side is 1 + 2 + … + ${n} = ${S}. So the sum of cubes is ${S}² = ${S*S}. In general, $\\left[\\dfrac{n(n+1)}{2}\\right]^2$.`]}};
@@ -1863,7 +1865,7 @@ const[bk,pp,fw,scrub]=pl.children;let N=1;
 bk.onclick=()=>{T=Math.max(0,Math.ceil(T)-2);stop=T+1;play=true};fw.onclick=()=>{if(T>=N-.01)return;T=Math.floor(T+.3);stop=Math.min(N,T+1);play=true};
 pp.onclick=()=>{if(T>=N){T=0;play=true}else play=!play;stop=99};scrub.oninput=()=>{T=+scrub.value;play=false};
 const dot=(x,y,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
-const tag=(t,x,y,col)=>{const big=canvas.clientWidth<600?27:17;ctx.font=`700 ${big}px Inter,sans-serif`;ctx.textAlign='center';const w=ctx.measureText(t).width+14;ctx.fillStyle='#171d45e6';ctx.beginPath();ctx.roundRect(x-w/2,y-18,w,26,8);ctx.fill();ctx.fillStyle=col||'#fff';ctx.fillText(t,x,y)};
+const tag=(t,x,y,col)=>{const sv=String(t),narrow=canvas.clientWidth<600,px=narrow?(sv.length>22?20:25):17;ctx.font=`700 ${px}px Inter,sans-serif`;ctx.textAlign='center';const w=ctx.measureText(sv).width+18,W=canvas.width,H=canvas.height;x=Math.max(w/2+4,Math.min(W-w/2-4,x));y=Math.max(px+6,Math.min(H-10,y));ctx.fillStyle='#171d45e6';ctx.beginPath();ctx.roundRect(x-w/2,y-px-3,w,px+13,8);ctx.fill();ctx.fillStyle=col||'#fff';(ctx.rawFillText||ctx.fillText).call(ctx,sv,x,y)};
 const draw={
 '2.3'(n){const a=state.a,d=state.d,l=a+(n-1)*d,v=Array.from({length:n},(_,i)=>a+i*d),cw=Math.min(58,380/n),u=Math.min(22,300/(a+l)),base=392,top=base-(a+l)*u,Xo=40,Xc=530,Xf=490-n*cw/2,w=cw-4;
  const col=(x,yb,val,c1,al=1)=>{ctx.globalAlpha=al;ctx.fillStyle=c1;ctx.fillRect(x,yb-val*u,w,val*u);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.strokeRect(x,yb-val*u,w,val*u);ctx.globalAlpha=1};
@@ -1872,7 +1874,7 @@ const draw={
  for(let i=0;i<n;i++){const a1=E(T*n*.9-i);if(!a1)continue;stair(mix(Xo,Xf,m)+i*cw,i,a1);if(T<1)tag(v[i],Xo+i*cw+w/2,base+22)}
  if(f){const px=(Xc+Xf+(n-1)*cw+w)/2,py=(top+base)/2;ctx.save();ctx.translate(px,py);ctx.rotate(Math.PI*m);ctx.translate(-px,-py);ctx.globalAlpha=f*(1-.55*fin);
   for(let j=0;j<n;j++){const h=v[j]*u,x=Xc+j*cw;ctx.fillStyle=COL[3];ctx.fillRect(x,base-h,w,h);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.strokeRect(x,base-h,w,h)}ctx.restore();ctx.globalAlpha=1}
- if(T>=3)for(let i=0;i<n;i++){const al=E(T-3-i*.12);ctx.globalAlpha=al;tag(`= ${a+l}`,Xf+i*cw+w/2,top-12);ctx.globalAlpha=1}
+ if(T>=3&&canvas.clientWidth>=600)for(let i=0;i<n;i++){const al=E(T-3-i*.12);ctx.globalAlpha=al;tag(`= ${a+l}`,Xf+i*cw+w/2,top-12);ctx.globalAlpha=1}
  if(T>=4){const k=E(T-4);ctx.strokeStyle='#f2c15b';ctx.lineWidth=5;ctx.strokeRect(Xf-3,top-3,n*cw+2,(a+l)*u+6);tag(`${n} columns`,490,base+40);tag(`each ${a+l} high`,Xf+n*cw+66,top+(a+l)*u/2)}
  if(T>=5)tag(`one staircase: ${n} × ${a+l} ÷ 2 = ${n*(a+l)/2}`,490,28,'#8ee6a8')},
 '5.1'(n){const d=Math.min(40,330/(n+1)),x0=250,y0=(440-(n-1)*d)/2,h=(n-1)/2,m=E((T-2)/.8),sx=mix(x0+(n+4)*d,x0+(n+1)/2*d,m);
@@ -1937,7 +1939,7 @@ const law=document.createElement('div');law.className='law';law.setAttribute('ar
 const zoom=document.createElement('button');zoom.type='button';zoom.className='btn zoom';zoom.textContent='⤢ Enlarge picture';zoom.onclick=()=>{zoom.textContent=card.classList.toggle('big')?'⤡ Fit to screen':'⤢ Enlarge picture'};card.before(zoom);
 const notes=document.createElement('p');notes.className='notes';card.after(notes);
 // phones: bigger labels, and long sentences move below the drawing as real text
-let said=new Set();const raw=ctx.fillText.bind(ctx);
+let said=new Set();const raw=ctx.fillText.bind(ctx);ctx.rawFillText=raw;
 ctx.fillText=(t,x,y)=>{const w=canvas.clientWidth;if(w>=600||card.classList.contains('big'))return raw(t,x,y);
  if(String(t).length>28){said.add(String(t));return}const f=ctx.font,px=parseFloat((f.match(/([\d.]+)px/)||[])[1]);if(px<20)ctx.font=f.replace(/[\d.]+px/,'21px');raw(t,x,y);ctx.font=f};
 (function show(){const s=[...said].join('\n');if(notes.textContent!==s)notes.textContent=s;said.clear();requestAnimationFrame(show)})();
@@ -1986,7 +1988,7 @@ L.forEach(([id,title,hook])=>{CURRICULUM.push({id,mod:M,title,desc:hook});STORY[
 Object.assign(DEFAULTS,{'6.1':{x:2},'6.2':{x:3},'6.3':{m:4},'6.4':{sides:6},'6.5':{rows:10},'6.6':{terms:6},'6.7':{start:27}});
 const Q=(q,a,b,c,why)=>({q,opts:[a,b,c],ans:0,why});
 Object.assign(QUIZZES,{'6.1':Q('The golden ratio solves','x² = x + 1','x² = 2x + 1','x² = 2','x = 1 + 1/x, so x² = x + 1.'),'6.2':Q('The silver ratio equals','1 + √2','√2','(1 + √5)/2','x² = 2x + 1 gives x = 1 + √2.'),
-'6.3':Q('Paying interest more and more often, ₹1 grows towards about','₹2.718','infinity','exactly ₹3','It climbs but levels off at e ≈ 2.718.'),'6.4':Q('A polygon drawn inside a circle has a perimeter that is','shorter than the circle’s','longer than the circle’s','the same','Each straight side is a shortcut across an arc.'),
+'6.3':Q('Paying 100% interest a year more and more often, ₹1 grows towards about','₹2.718','infinity','exactly ₹3','It climbs but levels off at e ≈ 2.718.'),'6.4':Q('A polygon drawn inside a circle has a perimeter that is','shorter than the circle’s','longer than the circle’s','the same','Each straight side is a shortcut across an arc.'),
 '6.5':Q('The numbers in row 4 (1 4 6 4 1) add to','16','15','8','Counting rows from 0, row n adds to 2ⁿ, and 2⁴ = 16.'),'6.6':Q('What follows 21?','1211','2111','1121','21 is “one 2, one 1”.'),'6.7':Q('The Collatz conjecture is','still unproven','proved true','proved false','Huge numbers have been checked, but there is no proof.')});
 const look=s=>s.match(/(\d)\1*/g).map(r=>r.length+r[0]).join(''),says=n=>{const a=['1'];while(a.length<n)a.push(look(a.at(-1)));return a};
 const path=n=>{const a=[n];while(n>1){n=n%2?3*n+1:n/2;a.push(n)}return a};
@@ -2005,10 +2007,10 @@ pl.innerHTML='<button type="button" class="btn">‹ Step</button><button type="b
 const[bk,pp,fw,sc]=pl.children;
 bk.onclick=()=>{T=Math.max(0,Math.ceil(T)-2);stop=T+1;play=true};fw.onclick=()=>{if(T<N){T=Math.floor(T+.3);stop=Math.min(N,T+1);play=true}};pp.onclick=()=>{if(T>=N){T=0;play=true}else play=!play;stop=99};sc.oninput=()=>{T=+sc.value;play=false};
 const cl=v=>Math.max(0,Math.min(1,v)),E=v=>{v=cl(v);return v*v*(3-2*v)};
-const txt=(t,x,y,col,px=18)=>{ctx.font=`700 ${px}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillStyle=col||getComputedStyle(canvas).getPropertyValue('--ink');ctx.fillText(t,x,y)};
+const txt=(t,x,y,col,px=18)=>{ctx.font=`700 ${px}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillStyle=col||getComputedStyle(canvas).getPropertyValue('--ink');(ctx.rawFillText||ctx.fillText).call(ctx,t,x,y)};
 const rect=(x,y,w,h,col,stroke)=>{if(col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}ctx.strokeStyle=stroke||'#8890b0';ctx.lineWidth=3;ctx.strokeRect(x,y,w,h)};
 const line=(pts,col,w=3)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke()};
-const metal=(k,best,gold)=>{const x=state.x,u=Math.min(250,760/x),X=490-x*u/2,Y=92;rect(X,Y,x*u,u,'#8d9bff33');txt(`long side x = ${x.toFixed(3)}`,490,Y+u+32);txt('1',X-20,Y+u/2);
+const metal=(k,best,gold)=>{const x=state.x,u=Math.min(250,760/x),X=490-x*u/2,Y=92;DRAWGRID(u/5,X,Y);rect(X,Y,x*u,u,'#8d9bff33');txt(`long side x = ${x.toFixed(3)}`,490,Y+u+32);txt('1',X-20,Y+u/2);
  if(T>1)for(let i=0;i<k;i++){ctx.globalAlpha=cl(T-1-i*.3);rect(X+i*u,Y,u,u,gold);txt('1×1',X+i*u+u/2,Y+u/2,'#171d45');ctx.globalAlpha=1}
  const r=x-k;if(T>2&&r>.02){ctx.setLineDash([8,6]);rect(X+k*u,Y,r*u,u,null,'#c2455a');ctx.setLineDash([]);txt(`leftover 1/${r.toFixed(2)}`,X+k*u+r*u/2,Y-14,'#c2455a');txt(`its shape: ${(1/r).toFixed(3)}`,490,48,Math.abs(1/r-x)<.02?'#0c9a6c':'#c2455a',22)}
  if(Math.abs(x-best)<.006){txt('✨ Same shape!',490,22,'#0c9a6c',24);
@@ -2240,7 +2242,7 @@ selectSubmodule(state.currentId);})();
 </style>
 <script>
 (()=>{const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
-const ICON=['🧩','🪜','✖️','⚖️','🧮','🌟'],SHORT={'1.1':'Finite or infinite','1.2':'Rules','1.3':'Linear vs exponential','2.1':'a, d and l','2.2':'nth term','2.3':'Sum of n terms','2.4':'Real life','3.1':'a and r','3.2':'nth term','3.3':'GP sums','4.1':'A.M.','4.2':'G.M.','4.3':'AM ≥ GM','5.1':'Sum of 1…n','5.2':'Sum of squares','5.3':'Sum of cubes','5.4':'Fibonacci','5.5':'Hanoi','6.1':'Golden ratio','6.2':'Silver ratio','6.3':'The number e','6.4':'The number π','6.5':'Pascal','6.6':'Look-and-say','6.7':'Collatz'};
+const ICON=['🧩','🪜','✖️','⚖️','🧮','🌟'],SHORT={'1.1':'Finite or infinite','1.2':'Rules','1.3':'Linear vs exponential','2.1':'a, d and l','2.2':'nth term','2.3':'Sum of n terms','2.4':'Real life','3.1':'a and r','3.2':'nth term','3.3':'Geometric sums','4.1':'Arithmetic mean','4.2':'Geometric mean','4.3':'Mean inequality','5.1':'Sum of 1…n','5.2':'Sum of squares','5.3':'Sum of cubes','5.4':'Fibonacci','5.5':'Hanoi','6.1':'Golden ratio','6.2':'Silver ratio','6.3':'The number e','6.4':'The number π','6.5':'Pascal','6.6':'Look-and-say','6.7':'Collatz'};
 const main=$('stageMain'),q=s=>main.querySelector(s),qa=s=>[...main.querySelectorAll(s)];
 // ---- one compact menu: six chapter tabs, then that chapter's lessons
 const mods=el('nav','mods');mods.setAttribute('aria-label','Chapters and lessons');const tabs=el('div','mtabs'),chips=el('div','mchips');mods.append(tabs,chips);document.querySelector('.dock').before(mods);
@@ -2379,6 +2381,26 @@ html.reduce .toc{transition:none}
 .mtab small::after{content:' done'}.mchips{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;overflow:visible!important}.mchip{white-space:normal!important;text-align:left;line-height:1.2;display:flex;gap:6px;align-items:baseline;min-height:42px;padding:7px 11px}.mchip em{flex:none}
 @media(max-width:900px){.mtab small::after{content:''}.mtab{padding:7px 6px}.mtab[aria-current]{flex:3.6 1 0!important}.mtab span{display:none}.mtab[aria-current] span{display:block;font-size:.72rem;white-space:nowrap}.mchips{grid-template-columns:repeat(2,1fr)}.mchip{font-size:.8rem;padding:6px 8px}}
 @media(min-width:560px) and (max-width:900px){.mchips{grid-template-columns:repeat(3,1fr)}}
+
+.quiz-card{display:none}.quiz-card.open{display:block!important;position:fixed;z-index:96;left:50%;top:50%;width:min(600px,94vw);max-height:88vh;overflow:auto;padding:20px 22px!important;animation:qpop .22s ease both;transform:translate(-50%,-50%)}@keyframes qpop{from{opacity:0;transform:translate(-50%,-47%)}}
+.quizback{position:fixed;inset:0;z-index:95;background:#000a}.quizback[hidden]{display:none}
+#quizPrompt{font:800 1.25rem/1.25 "Inter Tight",Inter,sans-serif!important;letter-spacing:-.02em}.quiz-opts{grid-template-columns:1fr!important}#quizOpts .btn{justify-content:flex-start;text-align:left;min-height:48px;font-size:1rem}
+.quiz-feedback{border:2px solid var(--ink);border-radius:10px!important;font-size:.95rem!important}.quiz-feedback.ok{background:#8fe3b9!important;color:#0d0d0d!important}.quiz-feedback.bad{background:#ffb4b4!important;color:#0d0d0d!important}
+#quizAfter{display:none;gap:10px;margin-top:12px;flex-wrap:wrap}#quizAfter.on{display:flex}
+html.reduce .quiz-card.open{animation:none}
 </style>
+<script>
+(()=>{const card=$('quizCard'),back=document.createElement('div'),after=document.createElement('div');back.className='quizback';back.hidden=true;after.id='quizAfter';
+document.body.append(back,card);$('quizFeedback').after(after);
+const nxt=document.createElement('button');nxt.type='button';nxt.className='btn primary';const again=document.createElement('button');again.type='button';again.className='btn';again.textContent='Close';after.append(nxt,again);
+const closeQ=()=>card.classList.remove('open');back.onclick=closeQ;again.onclick=closeQ;addEventListener('keydown',e=>{if(e.key==='Escape')closeQ()});
+new MutationObserver(()=>{back.hidden=!card.classList.contains('open')}).observe(card,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{const ok=$('quizFeedback').classList.contains('ok');after.classList.toggle('on',ok);if(ok){const i=CURRICULUM.findIndex(x=>x.id===state.currentId),n=CURRICULUM[i+1];nxt.hidden=!n;if(n){nxt.textContent='Next lesson → '+n.id;nxt.onclick=()=>{closeQ();selectSubmodule(n.id);scrollTo({top:0,behavior:'smooth'})}}}}).observe($('quizFeedback'),{attributes:true,attributeFilter:['class']});
+const sl=selectSubmodule;selectSubmodule=id=>{closeQ();sl(id);after.classList.remove('on')};
+})();
+</script>
+<script>
+(()=>{const prev=window.GROW;window.GROW=(id,dt,c)=>{window.DRAWGRID(20,0,0);return prev(id,dt,c)}})();
+</script>
 </body>
 </html>
