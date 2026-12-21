@@ -2000,9 +2000,9 @@ const CAP={
 '6.2':()=>['Short side 1 again. Choose the long side $x$ with the slider.','This time cut off TWO $1\\times1$ squares.','Turn the leftover round (dashed). Same shape as the original?','Only when $x=\\dfrac{1}{x-2}$, which rearranges to $x^2=2x+1$.',`So $x=1+\\sqrt2\\approx ${sil.toFixed(6)}$, the silver ratio.`,'It has its own number family, the Pell numbers: 1, 2, 5, 12, 29, 70. Double the last, add the one before. And $\\dfrac{70}{29}\\approx2.4138$.'],
 '6.3':m=>['Imagine a bank paying 100% interest a year. Put in ₹1 and wait a year: you get ₹1 + ₹1 = ₹2.','Now pay 50% twice a year. After six months you have ₹1.50, and that earns interest too. After the year: $1.5\\times1.5=$ ₹2.25.',`Pay $\\dfrac1{${m}}$ of the interest each time, ${m} times. Every payment multiplies your money by the same ratio, $1+\\dfrac1{${m}}$. That is a geometric progression! After the year: ₹${((1+1/m)**m).toFixed(5)}. Drag the slider.`,'Compare plans. More payments always help, but less and less: paying daily beats weekly by only about 2 paise.','Even paying every instant never passes $e\\approx2.71828\\ldots$ So $e$ is the growth factor of continuous 100% growth.','It is also an endless sum, $e=1+1+\\dfrac12+\\dfrac16+\\dfrac1{24}+\\cdots$ Each bar adds one more term, and the total settles on $e$ very quickly.'],
 '6.4':n=>['$\\pi$ is how many diameters fit round a circle. For a circle of diameter 1, its length is exactly $\\pi$. But how do you measure a curve?',`Archimedes’ trick: trap it. A polygon inside (here ${n} sides) cuts corners, so its perimeter is a little less than the circle’s: ${(n*Math.sin(Math.PI/n)).toFixed(5)}.`,`A polygon outside, touching the circle, is a little longer: ${(n*Math.tan(Math.PI/n)).toFixed(5)}.`,`So π is squeezed: ${(n*Math.sin(Math.PI/n)).toFixed(5)} < π < ${(n*Math.tan(Math.PI/n)).toFixed(5)}. Watch the sides double, 6, 12, 24, 48, 96, and the gap close. You can also drag the slider.`,'Archimedes (about 250 BCE) stopped at 96 sides and proved $\\dfrac{223}{71}<\\pi<\\dfrac{22}{7}$, that is $3.1408<\\pi<3.1429$.','Series beat polygons. Mādhava of Kerala (about 1400) found $\\dfrac\\pi4=1-\\dfrac13+\\dfrac15-\\dfrac17+\\cdots$ Each dot is the running total after one more term (blue: just added, orange: just subtracted). The total swings either side of $\\pi$ and closes in slowly.'],
-'6.5':()=>['Start with a single 1 at the top. Each number below is the sum of the two just above it (an empty spot counts as 0). Tap any number to see its two parents.','Add up each row: 1, 2, 4, 8, 16 … Each row doubles, so the sums form a geometric progression, $2^n$.','The slanting edge reads 1, 2, 3, 4 … One slant further in: 1, 3, 6, 10 … the triangular numbers of lesson 5.1.','Colour the odd numbers and a Sierpiński triangle appears: a fractal built by plain adding.','Add along the shallow slopes (each colour is one slope) and the totals are 1, 1, 2, 3, 5, 8 … the Fibonacci numbers!','Why it works: the number in row $n$, place $k$ counts the ways to choose $k$ things from $n$, written $\\binom{n}{k}$. Either the newest thing is chosen or it is not, so $\\binom{n}{k}=\\binom{n-1}{k-1}+\\binom{n-1}{k}$. The same numbers are the coefficients of $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$.','Indian scholars described this triangle over 2,000 years ago (Meru Prastāra, explained by Halāyudha in the 10th century). In China it is Yang Hui’s triangle; in Persia Khayyām and al-Karajī knew it. Pascal studied it in 1654.'],
+'6.5':()=>['Start with a single 1 at the top. Each number below is the sum of the two just above it (an empty spot counts as 0). Tap any number to see its two parents.','Add up each row: 1, 2, 4, 8, 16 … Each row doubles, so the sums form a geometric progression, $2^n$.','The slanting edge reads 1, 2, 3, 4 … One slant further in: 1, 3, 6, 10 … the triangular numbers of lesson 5.1.','Colour the odd numbers and a Sierpiński triangle appears: a fractal built by plain adding.','Add along the shallow slopes (each colour is one slope) and the totals are 1, 1, 2, 3, 5, 8 … the Fibonacci numbers!','Why it works: the number in row $n$, place $k$ counts the ways to choose $k$ things from $n$, written $\\binom{n}{k}$. Either the newest thing is chosen or it is not, so $\\binom{n}{k}=\\binom{n-1}{k-1}+\\binom{n-1}{k}$. The same numbers are the coefficients of $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$.','In India it grew out of Piṅgala’s study of poetic metres over 2,000 years ago; Halāyudha spelt out the triangle, Meru Prastāra, in the 10th century. In China it is Yang Hui’s triangle; in Persia Khayyām and al-Karajī knew it. Pascal studied it in 1654.'],
 '6.6':n=>{const a=says(n);return['Do not do arithmetic. Just read the last line aloud.',...a.slice(0,-1).map((v,i)=>`${v} is read as “${v.match(/(\d)\1*/g).map(r=>['','one','two','three'][r.length]+' '+r[0]).join(', ')}”, so write ${a[i+1]}.`),'Start from 1 and no digit above 3 ever appears.','The lengths grow by a factor that nears 1.303577…, Conway’s constant.']},
-'6.7':n=>{const a=path(n);return[`Start at ${n}. Even? Halve it. Odd? Triple it and add 1.`,'Watch the journey. It leaps and crashes like a hailstone.',`${n} takes ${a.length-1} steps to reach 1, climbing as high as ${Math.max(...a)}.`,'After 1 comes 4, 2, 1 for ever. Does EVERY start end there?','Computers have checked every start up to about $3\\times10^{20}$. No counterexample has been found, and there is no proof.']}};
+'6.7':n=>{const a=path(n);return[`Start at ${n}. Even? Halve it. Odd? Triple it and add 1.`,'Watch the journey. It leaps and crashes like a hailstone.',`${n} takes ${a.length-1} steps to reach 1, climbing as high as ${Math.max(...a)}.`,'After 1 comes 4, 2, 1 for ever. Does EVERY start end there?','Computers have checked every start up to about $2\\times10^{21}$. No counterexample has been found, and there is no proof.']}};
 let T=0,stop=99,play=true,key='',shown=-1,N=1,pick=[4,2],hit=[];
 const card=canvas.closest('.canvas-card'),cap=document.createElement('p'),pl=document.createElement('div');cap.className='cap';cap.setAttribute('aria-live','polite');pl.className='player';
 pl.innerHTML='<button type="button" class="btn">‹ Step</button><button type="button" class="btn primary">Pause</button><button type="button" class="btn">Step ›</button><input type="range" min="0" step="0.01" aria-label="Move through the story">';card.before(cap);card.after(pl);
@@ -2192,7 +2192,7 @@ selectSubmodule(state.currentId);
 ['Patterns to find','Row sums are $2^n$. Slants give counting and triangular numbers. Shallow slopes add to Fibonacci numbers. Odd numbers draw a Sierpiński triangle. Rows 0 to 4 are powers of 11: $11^4=14641$.'],
 ['History','Pingala described it in India more than 2,000 years ago; Halāyudha explained it in the 10th century; Yang Hui and Jia Xian in China, al-Karajī and Khayyām in Persia. Pascal wrote about it in 1654.']],
 '6.6':[['What is it?','Each line describes the line before it by counting runs of equal digits. John Conway studied it in 1986. Starting from 1, only the digits 1, 2 and 3 ever appear.'],['Growth','The lengths grow by a factor that approaches $1.303577\\ldots$, now called Conway’s constant.']],
-'6.7':[['What is it?','Lothar Collatz posed it in 1937: halve even numbers, triple-plus-one odd numbers. Does every start reach 1?'],['What is known','Computers have checked every start up to about $2^{68}\\approx3\\times10^{20}$ and found no exception, but nobody has a proof. Paul Erdős is said to have remarked that mathematics may not be ready for such problems.']]};
+'6.7':[['What is it?','Lothar Collatz posed it in 1937: halve even numbers, triple-plus-one odd numbers. Does every start reach 1?'],['What is known','Computers have checked every start up to about $2^{71}\\approx2\\times10^{21}$ and found no exception, but nobody has a proof. Paul Erdős is said to have remarked that mathematics may not be ready for such problems.']]};
 const box=document.createElement('section');box.className='explain';document.querySelector('.why').after(box);
 const sl=selectSubmodule;selectSubmodule=id=>{sl(id);const e=E[id];box.hidden=!e;box.innerHTML=e?'<h2>Understand it</h2>'+e.map(([h,t])=>`<div class="ex"><h3>${h}</h3><p>${t}</p></div>`).join(''):'';box.querySelectorAll('p').forEach(q=>rich(q))};
 selectSubmodule(state.currentId);})();
@@ -2313,7 +2313,6 @@ selectSubmodule(state.currentId);})();
 html,body{background-color:var(--bg)!important;color:var(--ink)}
 body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:36px 36px}
 h1,h2,h3,h4,.story{font-family:"Inter Tight",Inter,system-ui,sans-serif}
-.panel-card,.canvas-card,.film .screen,.explain,.quiz-card,.panel-card,.explain,.quiz-card,.canvas-card,.canvas-card[class*=" w6"],.film .screen,.film .screen[class*="w6"]{background-color:var(--surface)!important;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)!important;background-size:24px 24px!important}
 .canvas-card .sim-canvas,.canvas-card[class*=" w6"] .sim-canvas{background:transparent!important}
 .cap,.film .screen p{background:var(--ink)!important;color:var(--bg)!important}.cap.final .katex{color:var(--gold)}
 .kv-box,.math-readout{background:var(--surface-2)!important;border:2px solid var(--ink)!important;border-radius:10px!important}
@@ -2434,7 +2433,7 @@ tk.after(grid);
 /* a puzzle you can play right away */
 const PUZ=[{s:[2,6,18,54],a:162,o:[108,162,72],r:'Multiply by 3 each time: a geometric progression.',l:'3.1'},{s:[3,7,11,15],a:19,o:[18,19,21],r:'Add 4 each time: an arithmetic progression.',l:'2.1'},{s:[1,1,2,3,5],a:8,o:[7,8,9],r:'Add the last two terms: the Fibonacci numbers.',l:'5.4'},{s:[1,4,9,16],a:25,o:[20,24,25],r:'Square numbers: 1², 2², 3², 4², 5². The gaps are 3, 5, 7, 9 …',l:'5.2'},{s:[1,3,6,10],a:15,o:[14,15,16],r:'Triangular numbers: add 2, then 3, then 4, then 5 …',l:'5.1'}];let pi=0;
 const pz=el('section','tile pz'),side=el('div','cside'),rs=el('section','tile cta');
-function puz(){const q=PUZ[pi],opts=[...q.o].sort(()=>Math.random()-.5);pz.innerHTML=`<small>Warm-up puzzle ${pi+1} of ${PUZ.length}</small><h4>What comes next?</h4><div class="seq">${q.s.map(v=>`<b>${v}</b>`).join('')}<b class="qm">?</b></div><div class="opts">${opts.map(o=>`<button type="button" class="btn">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><div class="pzb"></div>`;
+function puz(){const q=PUZ[pi],opts=[...q.o].sort(()=>Math.random()-.5);pz.innerHTML=`<small>Warm-up puzzle ${pi+1} of ${PUZ.length}</small><h4>What comes next?</h4><p class="hint">Spot the rule, then pick the number. Every puzzle is the seed of a lesson.</p><div class="seq">${q.s.map(v=>`<b>${v}</b>`).join('')}<b class="qm">?</b></div><div class="opts">${opts.map(o=>`<button type="button" class="btn">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><div class="pzb"></div>`;
  pz.querySelectorAll('.opts .btn').forEach(b=>b.onclick=()=>{const ok=+b.textContent===q.a,fb=pz.querySelector('.fb'),bar=pz.querySelector('.pzb');pz.querySelector('.qm').textContent=q.a;fb.textContent=(ok?'Yes! ':'Not quite. The answer is '+q.a+'. ')+q.r;fb.className='fb '+(ok?'ok':'bad');pz.querySelectorAll('.opts .btn').forEach(x=>x.disabled=true);
   bar.innerHTML='';const more=el('button','btn');more.type='button';more.textContent='Another puzzle';more.onclick=()=>{pi=(pi+1)%PUZ.length;puz()};const go=el('button','btn primary');go.type='button';go.textContent='See why → lesson '+q.l;go.onclick=()=>start(q.l);bar.append(go,more)})}
 puz();
@@ -2475,5 +2474,45 @@ body.cover .wrap{display:block!important}.wrap{max-width:1312px;margin:0 auto;pa
 html.reduce .track,html.reduce .float,html.reduce .mb i{animation:none}
 body.cover{padding-top:env(safe-area-inset-top,0px)}.top{padding-top:calc(10px + env(safe-area-inset-top,0px))!important}html{-webkit-text-size-adjust:100%}
 </style>
+<style>
+.wrap{width:100%;box-sizing:border-box;min-width:0}.hero>*,.cgrid>*,.crow>*,.ticker{min-width:0}.ticker{max-width:100%}
+body.cover .crumb #here,body.cover .crumb i:last-of-type{display:none}
+.pz .seq b{font-size:clamp(1.4rem,3vw,2.1rem);min-width:64px;padding:12px 14px}.pz .opts .btn{min-width:84px;min-height:54px;font-size:1.25rem}.pz>p.hint{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.crow{align-items:stretch}.tile.pz{display:flex;flex-direction:column;justify-content:center}
+</style>
+<style>
+/* restored shared card look: thick outline, hard shadow, flat fill and no pattern */
+.panel-card,.canvas-card,.film .screen,.explain,.quiz-card,.side .why,.tile,.cap,.law{border:2px solid var(--ink)!important;border-radius:var(--r)!important;box-shadow:4px 4px 0 var(--sh)!important}
+.panel-card,.explain,.quiz-card,.side .why,.tile{background-color:var(--surface)!important;background-image:none!important}
+.panel-card .kv-box,.panel-card .math-readout{background-image:none!important}
+</style>
+<style>
+.toys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:18px}
+.toys .tile{display:flex;flex-direction:column;gap:10px;min-width:0;margin:0}.toys h4,.toys p{margin:0}
+.toys .big{font:800 clamp(1.5rem,5vw,2.3rem)/1.1 "Inter Tight",Inter,sans-serif}.toys input{width:100%;min-height:32px}
+.toys svg{width:100%;height:190px}.toys .btn{min-height:44px;align-self:flex-start}
+.wrap .pz{display:flex;flex-direction:column;justify-content:center}
+</style>
+<script>
+(()=>{const row=document.querySelector('.wrap .crow');if(!row)return;
+const box=document.createElement('div');box.className='toys';
+const go=id=>{document.body.classList.remove('cover');selectSubmodule(id);scrollTo(0,0)};
+box.innerHTML=`<section class="tile"><h4>Fold a paper to the Moon</h4><p>A sheet 0.1 mm thick doubles with every fold. Real paper gives up after a few; yours won’t.</p><input type="range" min="0" max="42" value="7" aria-label="Number of folds"><p class="big"></p><p aria-live="polite"></p><button type="button" class="btn" data-l="3.1">Meet this growth in lesson 3.1</button></section>
+<section class="tile"><h4>Grow a Fibonacci spiral</h4><p>Each new square is as wide as the last two put together.</p><svg role="img" aria-label="Fibonacci squares and spiral"></svg><p aria-live="polite"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn primary grow">Add a square</button><button type="button" class="btn" data-l="5.4">Lesson 5.4</button></div></section>`;
+row.after(box);box.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go(b.dataset.l));
+const [A,B]=box.children,r=A.querySelector('input'),big=A.querySelector('.big'),note=A.querySelectorAll('p')[2];
+const fold=()=>{const n=+r.value,mm=.1*2**n,f=v=>v.toLocaleString('en-IN',{maximumFractionDigits:1});
+big.textContent=mm<10?f(mm)+' mm':mm<1000?f(mm/10)+' cm':mm<1e6?f(mm/1000)+' m':f(mm/1e6)+' km';
+note.textContent=`${n} folds = ${(2**n).toLocaleString("en-IN")} layers. `+(n>=42?'Past the Moon (about 3,84,400 km away)!':n>=30?'Beyond 100 km, the usual edge of space.':n>=27?'Taller than Everest.':n>=23?'Taller than the Burj Khalifa.':n>=14?'Taller than a person.':'Keep dragging.')};
+r.oninput=fold;fold();
+const svg=B.querySelector('svg'),txt=B.querySelectorAll('p')[1],btn=B.querySelector('.grow');let n=5;
+const draw=()=>{let F=[1,1];while(F.length<n)F.push(F.at(-1)+F.at(-2));let x0=0,y0=0,x1=1,y1=1,h='',path='M0 0A1 1 0 0 0 1 1';
+const col=window.COLORS,sq=(x,y,s,i)=>h+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${col[i%6]}" stroke="#0d0d0d" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;sq(0,0,1,0);
+for(let i=1;i<n;i++){const s=F[i],d=(i-1)%4;const x=d===0?x1:d===2?x0-s:d===1?x1-s:x0,y=d===1?y0-s:d===3?y1:d===0?y1-s:y0;sq(x,y,s,i);
+const e=[[x+s,y],[x,y],[x,y+s],[x+s,y+s]][d];path+=`A${s} ${s} 0 0 0 ${e}`;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+s);y1=Math.max(y1,y+s)}
+svg.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);svg.innerHTML=h+`<path d="${path}" fill="none" stroke="#0d0d0d" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+txt.textContent=`${F.join(', ')} … last ratio ${F[n-1]} ÷ ${F[n-2]} = ${(F[n-1]/F[n-2]).toFixed(4)} (φ ≈ 1.6180)`;btn.textContent=n<10?'Add a square':'Start again'};
+btn.onclick=()=>{n=n<10?n+1:2;draw()};draw()})();
+</script>
 </body>
 </html>
