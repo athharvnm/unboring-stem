@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coordinate Geometry Studio — Unboring STEM</title>
+  <meta name="description" content="An interactive, hands-on visual playground for Coordinate Geometry. Drag points, explore lines, reflections, distance, circles, conics, and 3D space." />
+  <link rel="canonical" href="https://unboringstem.pages.dev/coordinate-geometry" />
+  <!-- Favicon (inline SVG matching brand badge) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23FF6B6B' stroke='%23111111' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%23111111'%3Exy%3C/text%3E%3C/svg%3E" />
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Unboring STEM" />
+  <meta property="og:url" content="https://unboringstem.pages.dev/coordinate-geometry" />
+  <meta property="og:title" content="Coordinate Geometry Studio — Unboring STEM" />
+  <meta property="og:description" content="Drag points, tilt lines, prove shapes, and explore 3D space in this interactive Coordinate Geometry playground." />
+  <meta property="og:image" content="https://unboringstem.pages.dev/coordinate-geometry/social.png" />
+  <meta property="og:image:alt" content="Coordinate Geometry Studio interactive playground preview" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://unboringstem.pages.dev/coordinate-geometry" />
+  <meta name="twitter:title" content="Coordinate Geometry Studio — Unboring STEM" />
+  <meta name="twitter:description" content="Drag points, tilt lines, prove shapes, and explore 3D space in this interactive Coordinate Geometry playground." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/coordinate-geometry/social.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script id="katex-js" defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              neo: {
+                bg: '#FFFDF7',
+                ink: '#111111',
+                yellow: '#FFDE59',
+                blue: '#74C0FC',
+                coral: '#FF6B6B',
+                green: '#69DB7C',
+                purple: '#E599F7',
+              },
+            },
+          },
+        },
+      };
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FFFDF7;
+      color: #111111;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Neobrutalism core components */
+    .neo-box {
+      background: #ffffff;
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0 #111111;
+      border-radius: 12px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .neo-box-sm {
+      border: 2.5px solid #111111;
+      box-shadow: 3px 3px 0 #111111;
+      border-radius: 8px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .neo-btn {
+      border: 2.5px solid #111111;
+      box-shadow: 3px 3px 0 #111111;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .neo-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #111111;
+    }
+
+    .neo-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #111111;
+    }
+
+    .neo-btn-active {
+      background-color: #FFDE59 !important;
+      color: #111111 !important;
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 #111111;
+    }
+
+    /* Overflow-safe formula boxes */
+    .math-fit {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-size: clamp(0.8rem, 1.25vw, 0.96rem);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .math-fit .katex {
+      font-size: clamp(0.82rem, 1.25vw, 0.96rem);
+    }
+
+    .math-fit .katex-display {
+      margin: 0.2em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Custom range sliders */
+    input[type="range"].neo-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: #111111;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].neo-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      background: #FFDE59;
+      border: 3px solid #111111;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #111111;
+    }
+
+    input[type="range"].neo-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      background: #FFDE59;
+      border: 3px solid #111111;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #111111;
+    }
+
+    /* Interactive SVG & Canvas */
+    #main-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #canvas-3d {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #canvas-3d:active {
+      cursor: grabbing;
+    }
+
+    .drag-handle {
+      cursor: grab;
+      transition: r 0.1s ease;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    /* Smooth micro-animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .anim-pop {
+      animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .neo-box {
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    /* Subtle scrollbar for tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    #main-svg.hidden,#canvas-3d.hidden{display:none}
+    button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1864AB;outline-offset:3px}
+    .drag-hit{cursor:grab;outline:none}
+    .drag-hit:focus-visible{stroke:#1864AB;stroke-width:4}
+    #stage-container{height:min(580px,calc(100vh - 200px));min-height:300px;max-height:none;aspect-ratio:auto}
+    @media(min-width:1024px){#stage{position:sticky;top:110px}}
+    @media(max-width:1023px){
+      header{position:static!important}
+      #tab-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+      #tab-bar button{flex:none}
+      #stage{position:sticky;top:0;z-index:20}
+      #stage-container{height:min(100vw,48vh);height:min(100vw,48svh);min-height:240px}
+    }
+    @media(max-width:1023px) and (orientation:landscape) and (max-height:600px){
+      main{grid-template-columns:1fr 1fr!important}
+      #stage-container{height:calc(100svh - 90px);min-height:200px}
+    }
+    @media(pointer:coarse){
+      .neo-btn{min-height:42px}
+      input[type=range].neo-slider{margin:10px 0}
+      input[type=range].neo-slider::-webkit-slider-thumb{width:30px;height:30px}
+      input[type=range].neo-slider::-moz-range-thumb{width:28px;height:28px}
+    }
+    @media(hover:none){.neo-btn:hover{transform:none;box-shadow:3px 3px 0 #111}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="w-full border-b-[3px] border-neo-ink bg-neo-yellow px-4 py-3 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-col gap-1">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs font-mono font-bold">
+          <a href="https://unboringstem.pages.dev/" class="underline decoration-2 underline-offset-2 hover:text-neo-coral transition-colors">Unboring STEM</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" class="opacity-80">Coordinate Geometry</span>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-neo-coral border-[3px] border-neo-ink shadow-[3px_3px_0_#111] rounded-lg flex items-center justify-center font-mono font-bold text-lg shrink-0">
+            xy
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold leading-none tracking-tight">Coordinate Geometry Studio</h1>
+            <p class="text-xs font-mono font-medium mt-0.5">Interactive Visual Playground • Drag, Tweak &amp; Discover</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-reset" class="neo-btn bg-white px-3 py-1.5 text-xs sm:text-sm">↺ Reset Lab</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="w-full border-b-[3px] border-neo-ink bg-white px-4 py-2.5">
+    <div id="tab-bar" class="max-w-7xl mx-auto flex flex-wrap items-center gap-2">
+      <button data-lab="1" class="neo-btn neo-btn-active bg-white px-3 py-1.5 text-xs sm:text-sm">1. Grid &amp; Reflections</button>
+      <button data-lab="2" class="neo-btn bg-white px-3 py-1.5 text-xs sm:text-sm">2. Distance &amp; Ratio</button>
+      <button data-lab="3" class="neo-btn bg-white px-3 py-1.5 text-xs sm:text-sm">3. Area &amp; Collinearity</button>
+      <button data-lab="4" class="neo-btn bg-white px-3 py-1.5 text-xs sm:text-sm">4. Lines &amp; Inclination</button>
+      <button data-lab="5" class="neo-btn bg-white px-3 py-1.5 text-xs sm:text-sm">5. Intersections &amp; Motion</button>
+      <button data-lab="6" class="neo-btn bg-white px-3 py-1.5 text-xs sm:text-sm">6. Proofs &amp; Bisector</button>
+      <button data-lab="7" class="neo-btn bg-white px-3 py-1.5 text-xs sm:text-sm">7. Circle &amp; Conics</button>
+      <button data-lab="8" class="neo-btn bg-white px-3 py-1.5 text-xs sm:text-sm">8. 3D Space</button>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <!-- Left Canvas / SVG Stage -->
+    <section id="stage" class="lg:col-span-7 neo-box bg-white overflow-hidden relative flex flex-col">
+      <div class="flex items-center justify-between px-3 py-2 border-b-[3px] border-neo-ink bg-neo-blue/40">
+        <span id="canvas-badge" class="font-mono text-xs font-bold">STAGE 1 • INTERACTIVE PLANE</span>
+        <span id="canvas-hint" class="text-xs font-semibold text-neo-ink/80">Drag points on the grid</span>
+      </div>
+      <div id="stage-container" class="relative w-full aspect-square max-h-[580px] bg-white">
+        <svg id="main-svg" role="group" aria-label="Interactive coordinate plane. Tab to a point, then use arrow keys to move it." viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+        <canvas id="canvas-3d" class="hidden"></canvas>
+      </div>
+      <div class="flex items-center justify-between px-3 py-2 border-t-[3px] border-neo-ink bg-neo-bg">
+        <button id="btn-prev" class="neo-btn bg-white px-3 py-1 text-xs sm:text-sm disabled:opacity-40 disabled:pointer-events-none">← Previous</button>
+        <span id="nav-progress" class="font-mono text-xs font-bold">Module 1 / 8</span>
+        <button id="btn-next" class="neo-btn bg-neo-yellow px-3 py-1 text-xs sm:text-sm disabled:opacity-40 disabled:pointer-events-none">Next →</button>
+      </div>
+    </section>
+
+    <!-- Right Controls & Live Math Panel -->
+    <aside class="lg:col-span-5 flex flex-col gap-4 min-w-0 w-full"><div id="challenge" class="neo-box p-4 bg-neo-yellow/25"></div><div id="side-panel" class="flex flex-col gap-4 min-w-0"></div></aside>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const SIZE = 600;
+      const CENTER = 300;
+      const UNIT = 30;
+      const GRID_MIN = -8;
+      const GRID_MAX = 8;
+
+      const svg = document.getElementById('main-svg');
+      const canvas3d = document.getElementById('canvas-3d');
+      const sidePanel = document.getElementById('side-panel');
+      const canvasBadge = document.getElementById('canvas-badge');
+      const canvasHint = document.getElementById('canvas-hint');
+      const btnReset = document.getElementById('btn-reset');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const navProgress = document.getElementById('nav-progress');
+      const tabButtons = document.querySelectorAll('#tab-bar button');
+      const TOTAL_LABS = tabButtons.length;
+      let activeLab = 1;
+      let dragging = null;
+      let orbiting3D = false;
+      let lastPointer = { x: 0, y: 0 };
+
+      function initialState() {
+        return {
+          lab1: {
+            p: { x: 3, y: 4 },
+            rect: { x1: -5, y1: -2, x2: -2, y2: -5 },
+            showReflectX: true,
+            showReflectY: true,
+            showReflectYX: false,
+            showRect: true,
+          },
+          lab2: {
+            a: { x: -4, y: -2 },
+            b: { x: 4, y: 4 },
+            c: { x: 0, y: -4 },
+            showCentroid: true,
+            m: 1,
+            n: 2,
+          },
+          lab3: {
+            a: { x: -4, y: -2 },
+            b: { x: 4, y: -2 },
+            c: { x: 1, y: 5 },
+          },
+          lab4: {
+            m: 1,
+            c: 1,
+            form: 'slope-intercept',
+            mode: 'line',
+            linA: 2,
+            linN: 1.5,
+          },
+          lab5: {
+            mode: 'lines',
+            m1: 1,
+            c1: 1,
+            m2: -1,
+            c2: 3,
+            q: { x: 4, y: -2 },
+            graphType: 'distance',
+            t1: 2,
+            v1: 4,
+            t2: 5,
+            v2: 4,
+            t3: 8,
+            v3: 0,
+          },
+          lab6: {
+            mode: 'quad',
+            quad: [
+              { x: -3, y: 3 },
+              { x: 3, y: 3 },
+              { x: 3, y: -2 },
+              { x: -3, y: -2 },
+            ],
+            a: { x: -4, y: -1 },
+            b: { x: 4, y: 3 },
+            testPt: { x: -2, y: 5 },
+          },
+          lab7: {
+            mode: 'circle',
+            h: 1,
+            k: -1,
+            r: 4,
+            showTangent: true,
+            p: 2,
+            a: 4,
+            b: 3,
+          },
+          lab8: {
+            x: 3,
+            y: 4,
+            z: 5,
+            x2: -2,
+            y2: 1,
+            z2: 3,
+            showSecond: false,
+            rotX: 0.45,
+            rotY: -0.65,
+          },
+        };
+      }
+
+      let state = initialState();
+
+      const par = (v) => (v < 0 ? `(${fmt(v)})` : fmt(v));
+      const signed = (v) => `${v < 0 ? '-' : '+'} ${fmt(Math.abs(v))}`;
+      let view = { x: CENTER, y: CENTER, u: UNIT };
+      const textScale = () => Math.max(1, Math.min(1.7, 480 / (svg.getBoundingClientRect().width || 480)));
+
+      // Patch the panel in place so a slider being dragged is never destroyed.
+      function patch(from, to) {
+        const a = [...from.childNodes], b = [...to.childNodes];
+        if (a.length !== b.length || a.some((n, i) => n.nodeName !== b[i].nodeName || n.id !== b[i].id)) {
+          from.replaceChildren(...b);
+          return;
+        }
+        a.forEach((n, i) => {
+          const t = b[i];
+          if (n.nodeType !== 1) { if (n.nodeValue !== t.nodeValue) n.nodeValue = t.nodeValue; return; }
+          [...n.attributes].forEach((x) => { if (!t.hasAttribute(x.name)) n.removeAttribute(x.name); });
+          [...t.attributes].forEach((x) => n.setAttribute(x.name, x.value));
+          if (n.tagName === 'INPUT') { n.value = t.getAttribute('value'); n.setAttribute('aria-label', n.id.replace('sl-', 'Value of ')); }
+          if (!n.classList.contains('math-fit')) patch(n, t);
+        });
+      }
+      function setPanel(html) {
+        const t = document.createElement('div');
+        t.innerHTML = html;
+        patch(sidePanel, t);
+      }
+
+      function toSvgX(x) {
+        return view.x + x * view.u;
+      }
+
+      function toSvgY(y) {
+        return view.y - y * view.u;
+      }
+
+      function toGrid(clientX, clientY) {
+        const { x: sx, y: sy } = new DOMPoint(clientX, clientY).matrixTransform(svg.getScreenCTM().inverse());
+        const gx = Math.round((sx - CENTER) / UNIT);
+        const gy = Math.round((CENTER - sy) / UNIT);
+        return {
+          x: Math.max(GRID_MIN, Math.min(GRID_MAX, gx)),
+          y: Math.max(GRID_MIN, Math.min(GRID_MAX, gy)),
+        };
+      }
+
+      function fmt(n, digits = 2) {
+        if (!Number.isFinite(n)) return '∞';
+        const rounded = Math.round(n * Math.pow(10, digits)) / Math.pow(10, digits);
+        return Object.is(rounded, -0) ? '0' : String(rounded);
+      }
+
+      function el(tag, attrs = {}, parent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      function renderMath(id, latex) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        target.dataset.latex = latex;
+        if (window.katex && typeof window.katex.render === 'function') {
+          try {
+            window.katex.render(latex, target, {
+              throwOnError: false,
+              displayMode: true,
+              strict: false,
+            });
+            return;
+          } catch (e) {
+            // Fallback below
+          }
+        }
+        target.textContent = latex;
+      }
+
+      function flushPendingMath() {
+        if (!window.katex || typeof window.katex.render !== 'function') return;
+        document.querySelectorAll('[data-latex]').forEach((node) => {
+          const tex = node.dataset.latex;
+          if (!tex) return;
+          try {
+            window.katex.render(tex, node, {
+              throwOnError: false,
+              displayMode: true,
+              strict: false,
+            });
+          } catch (e) {
+            // Ignore single formula error
+          }
+        });
+      }
+
+      const katexScript = document.getElementById('katex-js');
+      if (katexScript) {
+        katexScript.addEventListener('load', flushPendingMath);
+      }
+      window.addEventListener('load', flushPendingMath);
+
+      function drawGrid(options = {}) {
+        const {
+          showLabels = true,
+          minX = GRID_MIN,
+          maxX = GRID_MAX,
+          minY = GRID_MIN,
+          maxY = GRID_MAX,
+          xLabel = 'x',
+          yLabel = 'y',
+        } = options;
+
+        svg.innerHTML = '';
+        view = minX === 0 ? { x: 60, y: 540, u: 60 } : { x: CENTER, y: CENTER, u: UNIT };
+
+        for (let i = minX; i <= maxX; i++) {
+          const x = toSvgX(i);
+          el('line', {
+            x1: x,
+            y1: toSvgY(maxY) - 18,
+            x2: x,
+            y2: toSvgY(minY) + 18,
+            stroke: i === 0 ? '#111111' : '#e5e7eb',
+            'stroke-width': i === 0 ? 3 : 1.5,
+          }, svg);
+
+          if (showLabels && i !== 0 && i % 2 === 0) {
+            const t = el('text', {
+              x,
+              y: view.y + 18,
+              'text-anchor': 'middle',
+              'font-family': 'JetBrains Mono, monospace',
+              'font-size': 11 * textScale(),
+              'font-weight': 700,
+              fill: '#555555',
+            }, svg);
+            t.textContent = i;
+          }
+        }
+
+        for (let j = minY; j <= maxY; j++) {
+          const y = toSvgY(j);
+          el('line', {
+            x1: toSvgX(minX) - 18,
+            y1: y,
+            x2: toSvgX(maxX) + 18,
+            y2: y,
+            stroke: j === 0 ? '#111111' : '#e5e7eb',
+            'stroke-width': j === 0 ? 3 : 1.5,
+          }, svg);
+
+          if (showLabels && j !== 0 && j % 2 === 0) {
+            const t = el('text', {
+              x: view.x - 12,
+              y: y + 4,
+              'text-anchor': 'end',
+              'font-family': 'JetBrains Mono, monospace',
+              'font-size': 11 * textScale(),
+              'font-weight': 700,
+              fill: '#555555',
+            }, svg);
+            t.textContent = j;
+          }
+        }
+
+        // Axis labels
+        const lx = el('text', {
+          x: SIZE - 16,
+          y: view.y - 10,
+          'text-anchor': 'end',
+          'font-family': 'JetBrains Mono, monospace',
+          'font-size': 14,
+          'font-weight': 700,
+          fill: '#111111',
+        }, svg);
+        lx.textContent = xLabel;
+
+        const ly = el('text', {
+          x: view.x + 12,
+          y: 22,
+          'font-family': 'JetBrains Mono, monospace',
+          'font-size': 14,
+          'font-weight': 700,
+          fill: '#111111',
+        }, svg);
+        ly.textContent = yLabel;
+      }
+
+      function drawPoint(pt, color, label, dragId = null, radius = 9) {
+        const cx = toSvgX(pt.x);
+        const cy = toSvgY(pt.y);
+
+        const circle = el('circle', {
+          cx,
+          cy,
+          r: radius,
+          fill: color,
+          stroke: '#111111',
+          'stroke-width': 3,
+          class: dragId ? 'drag-handle' : '',
+        }, svg);
+
+        if (dragId) {
+          const hit = el('circle', { cx, cy, r: 14 * textScale() + 6, fill: 'transparent', class: 'drag-hit', tabindex: 0, role: 'button', 'data-drag': dragId, 'data-x': pt.x, 'data-y': pt.y, 'aria-label': `Move ${label}. Use arrow keys.` }, svg);
+          [circle, hit].forEach((n) => n.addEventListener('pointerdown', (e) => { e.preventDefault(); dragging = dragId; }));
+        }
+
+        if (label) {
+          const text = el('text', {
+            x: cx + (pt.x >= 0 ? -12 : 12),
+            y: cy - 14,
+            'text-anchor': pt.x >= 0 ? 'end' : 'start',
+            'font-family': 'JetBrains Mono, monospace',
+            'font-size': 12 * textScale(),
+            'font-weight': 700,
+            fill: '#111111',
+            stroke: '#FFFFFF',
+            'stroke-width': 3,
+            'paint-order': 'stroke',
+          }, svg);
+          text.textContent = label;
+        }
+        return circle;
+      }
+
+      function drawLineEquation(m, c, color, width = 3, dash = '') {
+        const x1 = GRID_MIN - 2;
+        const x2 = GRID_MAX + 2;
+        const y1 = m * x1 + c;
+        const y2 = m * x2 + c;
+        el('line', {
+          x1: toSvgX(x1),
+          y1: toSvgY(y1),
+          x2: toSvgX(x2),
+          y2: toSvgY(y2),
+          stroke: color,
+          'stroke-width': width,
+          'stroke-dasharray': dash,
+        }, svg);
+      }
+
+      function handleX(m, c, side) {
+        return [2, 1, -1, -2].map((v) => v * side).find((x) => Math.abs(m * x + c) <= GRID_MAX) || side;
+      }
+
+      /*CH*/
+      const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const pick = (list) => list[int(0, list.length - 1)];
+      const shuffle = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((v) => v[1]);
+      const nz = (n) => pick([-1, 1]) * int(1, n);
+      const pt = (x, y) => `(${x}, ${y})`;
+      // Four distinct choices: the answer, then likely mistakes, then fallbacks.
+      const choices = (answer, wrong, more) => {
+        const set = new Set([answer, ...wrong].map(String));
+        for (let i = 1; set.size < 4; i++) set.add(String(more(i)));
+        return shuffle([...set].slice(0, 4));
+      };
+      const make = (q, answer, wrong, more, why, data) => ({ q, answer: String(answer), options: choices(answer, wrong, more), why, data });
+
+      const CHALLENGES = {
+        1() {
+          const x = nz(7), y = pick([-1, 1]) * (((Math.abs(x) + int(0, 5)) % 7) + 1);
+          const [name, a, b, rule] = pick([['the x-axis', x, -y, '(x, −y)'], ['the y-axis', -x, y, '(−x, y)'], ['the line y = x', y, x, '(y, x)']]);
+          return make(`Where does P${pt(x, y)} land when reflected in ${name}?`, pt(a, b), [pt(x, -y), pt(-x, y), pt(y, x), pt(-x, -y)], (i) => pt(a + i, b), `The rule is (x, y) → ${rule}.`, { x, y });
+        },
+        2() {
+          const [u, v, d] = pick([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]]);
+          const sx = pick([-1, 1]), sy = pick([-1, 1]);
+          const x = sx > 0 ? int(-8, 8 - u) : int(u - 8, 8), y = sy > 0 ? int(-8, 8 - v) : int(v - 8, 8);
+          const a = { x, y }, b = { x: x + sx * u, y: y + sy * v };
+          return make(`How long is AB, from A${pt(a.x, a.y)} to B${pt(b.x, b.y)}?`, d, [u + v, Math.abs(u - v), d * d], (i) => d + i, `The legs are ${u} and ${v}, so AB = √(${u * u} + ${v * v}) = ${d}.`, { a, b });
+        },
+        3() {
+          let a, b, c, det;
+          do {
+            [a, b, c] = [0, 1, 2].map(() => ({ x: int(-6, 6), y: int(-6, 6) }));
+            det = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
+          } while (Math.abs(det) < 6);
+          const area = Math.abs(det) / 2;
+          return make(`What is the area of the triangle A${pt(a.x, a.y)}, B${pt(b.x, b.y)}, C${pt(c.x, c.y)}?`, area, [area * 2, area / 2, area + 3], (i) => area + 3 + i, `Shoelace: half of |${det}| is ${area} square units.`, { a, b, c });
+        },
+        4() {
+          let m, c;
+          do { m = pick([-2, -1, -0.5, 0.5, 1, 2]); c = nz(6); } while (!Number.isInteger(c / m) || Math.abs(c / m) > 8);
+          const x = -c / m;
+          return make(`At what value of x does y = ${m}x ${c < 0 ? '−' : '+'} ${Math.abs(c)} cross the x-axis?`, x, [-x, c, -c], (i) => x + i, `Set y = 0: x = −c ÷ m = ${x}.`, { m, c });
+        },
+        5() {
+          let m1, m2, x, y, c1, c2;
+          do {
+            [m1, m2] = shuffle([-2, -1, 1, 2]); x = int(-4, 4); y = int(-5, 5);
+            c1 = y - m1 * x; c2 = y - m2 * x;
+          } while (Math.abs(c1) > 5 || Math.abs(c2) > 5);
+          const line = (m, c) => `y = ${m}x ${c < 0 ? '−' : '+'} ${Math.abs(c)}`;
+          return make(`Where do ${line(m1, c1)} and ${line(m2, c2)} meet?`, pt(x, y), [pt(y, x), pt(-x, y), pt(x, -y)], (i) => pt(x + i, y), `At x = ${x}, both lines give y = ${y}.`, { m1, c1, m2, c2 });
+        },
+        6() {
+          const name = pick(['Square', 'Rectangle', 'Rhombus', 'Parallelogram', 'Trapezium']);
+          const k = int(2, 3), j = pick([1, 2]);
+          const shapes = {
+            Square: [[0, 0], [k + 1, j], [k + 1 - j, j + k + 1], [-j, k + 1]],
+            Rectangle: [[0, 0], [k + 3, 0], [k + 3, k], [0, k]],
+            Rhombus: [[0, k + 1], [k - 1, 0], [0, -k - 1], [1 - k, 0]],
+            Parallelogram: [[0, 0], [6, 0], [6 + j, k], [j, k]],
+            Trapezium: [[0, 0], [7, 0], [j + 3, k + 1], [j, k + 1]],
+          };
+          const why = { Square: 'All sides are equal and the diagonals are equal.', Rectangle: 'Diagonals are equal and bisect each other; adjacent sides differ.', Rhombus: 'All sides are equal but the diagonals differ.', Parallelogram: 'Diagonals bisect each other; they and adjacent sides are unequal.', Trapezium: 'Only one pair of opposite sides is parallel.' };
+          const ox = int(-3, -1), oy = name === 'Rhombus' ? int(-2, 2) : int(-3, 0);
+          const quad = shapes[name].map(([x, y]) => ({ x: x + ox + (name === 'Rhombus' ? 2 : 0), y: y + oy }));
+          return make(`What is the most specific name for ABCD: ${quad.map((p) => pt(p.x, p.y)).join(', ')}?`, name, shuffle(Object.keys(shapes).filter((n) => n !== name)), (i) => `Kite ${i}`, why[name], { quad });
+        },
+        7() {
+          const h = nz(4), k = nz(4), r = int(2, 6);
+          const F = h * h + k * k - r * r;
+          const term = (v, t) => (v ? ` ${v < 0 ? '−' : '+'} ${Math.abs(v)}${t}` : '');
+          return make(`What is the radius of x² + y²${term(-2 * h, 'x')}${term(-2 * k, 'y')}${term(F, '')} = 0?`, r, [r * r, r + 1, r - 1], (i) => r + 1 + i, `Complete the square: centre ${pt(h, k)} and r² = ${r * r}.`, { h, k, r });
+        },
+        8() {
+          const [base, d] = pick([[[1, 2, 2], 3], [[0, 3, 4], 5], [[2, 4, 4], 6]]);
+          const [x, y, z] = shuffle(base).map((v) => v * pick([-1, 1]) || 0);
+          return make(`How far is P(${x}, ${y}, ${z}) from the origin?`, d, [base[0] + base[1] + base[2], d * d, d + 1], (i) => d + 1 + i, `d = √(${x * x} + ${y * y} + ${z * z}) = ${d}.`, { x, y, z });
+        },
+      };
+      /*/CH*/
+
+      const card = document.getElementById('challenge');
+      const questions = {};
+      const score = { right: 0, total: 0, streak: 0 };
+
+      function showOnGraph(lab, data) {
+        const target = state[`lab${lab}`];
+        Object.assign(target, data);
+        if (lab === 1) Object.assign(target, { p: { x: data.x, y: data.y }, showReflectX: true, showReflectY: true, showReflectYX: true });
+        if (lab === 2) target.showCentroid = false;
+        if (lab === 4) target.mode = 'line';
+        if (lab === 5) target.mode = 'lines';
+        if (lab === 6) target.mode = 'quad';
+        if (lab === 7) target.mode = 'circle';
+        render();
+      }
+
+      function renderChallenge() {
+        const lab = activeLab, item = questions[lab];
+        const head = `<div class="flex justify-between gap-2 flex-wrap mb-2"><h2 class="text-base font-bold">Predict, then check</h2><span class="text-xs font-mono font-bold">${score.right}/${score.total} correct · streak ${score.streak}</span></div>`;
+        if (!item) {
+          card.innerHTML = `${head}<button id="ch-new" class="neo-btn bg-neo-yellow px-3 py-1.5 text-sm">Give me a question</button>`;
+        } else {
+          const done = item.chosen !== undefined;
+          card.innerHTML = `${head}<p class="text-sm font-semibold mb-3">${item.q}</p><div class="grid grid-cols-2 gap-2">${item.options.map((o) => `<button data-o="${o}" ${done ? 'disabled' : ''} class="neo-btn px-2 py-1.5 text-sm ${done && o === item.answer ? 'bg-neo-green' : done && o === item.chosen ? 'bg-neo-coral' : 'bg-white'}">${o}${done && o === item.answer ? ' ✓' : done && o === item.chosen ? ' ✗' : ''}</button>`).join('')}</div><div role="status" class="text-sm mt-3">${done ? `<p class="mb-2"><b>${item.chosen === item.answer ? 'Correct.' : `Not quite. The answer is ${item.answer}.`}</b> ${item.why} It’s now on the graph.</p><button id="ch-new" class="neo-btn bg-neo-yellow px-3 py-1.5">Next question</button>` : 'Work it out, then tap your answer.'}</div>`;
+        }
+        const next = card.querySelector('#ch-new');
+        if (next) next.onclick = () => { questions[lab] = CHALLENGES[lab](); renderChallenge(); };
+        card.querySelectorAll('[data-o]').forEach((btn) => {
+          btn.onclick = () => {
+            if (item.chosen !== undefined) return;
+            item.chosen = btn.dataset.o;
+            const ok = item.chosen === item.answer;
+            score.total++; score.right += ok; score.streak = ok ? score.streak + 1 : 0;
+            renderChallenge();
+            showOnGraph(lab, item.data);
+          };
+        });
+      }
+
+      function setMode(labNum) {
+        activeLab = Math.max(1, Math.min(TOTAL_LABS, labNum));
+        tabButtons.forEach((btn) => {
+          btn.classList.toggle('neo-btn-active', Number(btn.dataset.lab) === activeLab);
+        });
+        if (btnPrev) btnPrev.disabled = activeLab === 1;
+        if (btnNext) btnNext.disabled = activeLab === TOTAL_LABS;
+        if (navProgress) navProgress.textContent = `Module ${activeLab} / ${TOTAL_LABS}`;
+        const is3D = activeLab === 8;
+        svg.classList.toggle('hidden', is3D);
+        canvas3d.classList.toggle('hidden', !is3D);
+        history.replaceState(null, '', `#lab-${activeLab}`);
+        tabButtons[activeLab - 1].scrollIntoView({ block: 'nearest', inline: 'center' });
+        tabButtons.forEach((b, i) => b.setAttribute('aria-current', i === activeLab - 1 ? 'page' : 'false'));
+        render();
+        renderChallenge();
+        // Trigger subtle pop-in animation on lab switch
+        sidePanel.classList.remove('anim-pop');
+        void sidePanel.offsetWidth;
+        sidePanel.classList.add('anim-pop');
+      }
+
+      function render() {
+        switch (activeLab) {
+          case 1: renderLab1(); break;
+          case 2: renderLab2(); break;
+          case 3: renderLab3(); break;
+          case 4: renderLab4(); break;
+          case 5: renderLab5(); break;
+          case 6: renderLab6(); break;
+          case 7: renderLab7(); break;
+          case 8: renderLab8(); break;
+        }
+      }
+
+      // ─── LAB 1: GRID & REFLECTIONS ───────────────────────────────────────────
+      function renderLab1() {
+        canvasBadge.textContent = 'LAB 1 • GRID & REFLECTIONS';
+        canvasHint.textContent = 'Drag point P across all 4 quadrants';
+        const s = state.lab1;
+        drawGrid();
+
+        // Optional y = x mirror line
+        if (s.showReflectYX) {
+          drawLineEquation(1, 0, '#E599F7', 2.5, '6,6');
+        }
+
+        // Optional axis-aligned rectangle for perimeter & area
+        let rectW = 0, rectH = 0;
+        if (s.showRect) {
+          const rx1 = Math.min(s.rect.x1, s.rect.x2);
+          const rx2 = Math.max(s.rect.x1, s.rect.x2);
+          const ry1 = Math.min(s.rect.y1, s.rect.y2);
+          const ry2 = Math.max(s.rect.y1, s.rect.y2);
+          rectW = rx2 - rx1;
+          rectH = ry2 - ry1;
+          el('rect', {
+            x: toSvgX(rx1),
+            y: toSvgY(ry2),
+            width: rectW * UNIT,
+            height: rectH * UNIT,
+            fill: 'rgba(116, 192, 252, 0.35)',
+            stroke: '#111111',
+            'stroke-width': 2.5,
+          }, svg);
+        }
+
+        // Dashed coordinate guides for P
+        el('line', { x1: toSvgX(s.p.x), y1: toSvgY(s.p.y), x2: toSvgX(s.p.x), y2: CENTER, stroke: '#111', 'stroke-width': 1.5, 'stroke-dasharray': '4,4' }, svg);
+        el('line', { x1: toSvgX(s.p.x), y1: toSvgY(s.p.y), x2: CENTER, y2: toSvgY(s.p.y), stroke: '#111', 'stroke-width': 1.5, 'stroke-dasharray': '4,4' }, svg);
+
+        // Reflections
+        if (s.showReflectX) {
+          const rx = { x: s.p.x, y: -s.p.y };
+          el('line', { x1: toSvgX(s.p.x), y1: toSvgY(s.p.y), x2: toSvgX(rx.x), y2: toSvgY(rx.y), stroke: '#FF6B6B', 'stroke-width': 1.5, 'stroke-dasharray': '4,4' }, svg);
+          drawPoint(rx, '#FF6B6B', `x-axis (${rx.x},${rx.y})`, null, 7);
+        }
+        if (s.showReflectY) {
+          const ry = { x: -s.p.x, y: s.p.y };
+          el('line', { x1: toSvgX(s.p.x), y1: toSvgY(s.p.y), x2: toSvgX(ry.x), y2: toSvgY(ry.y), stroke: '#69DB7C', 'stroke-width': 1.5, 'stroke-dasharray': '4,4' }, svg);
+          drawPoint(ry, '#69DB7C', `y-axis (${ry.x},${ry.y})`, null, 7);
+        }
+        if (s.showReflectYX) {
+          const ryx = { x: s.p.y, y: s.p.x };
+          el('line', { x1: toSvgX(s.p.x), y1: toSvgY(s.p.y), x2: toSvgX(ryx.x), y2: toSvgY(ryx.y), stroke: '#E599F7', 'stroke-width': 1.5, 'stroke-dasharray': '4,4' }, svg);
+          drawPoint(ryx, '#E599F7', `y=x (${ryx.x},${ryx.y})`, null, 7);
+        }
+
+        drawPoint(s.p, '#FFDE59', `P(${s.p.x},${s.p.y})`, 'lab1-p', 10);
+
+        const q = s.p.x > 0 && s.p.y > 0 ? 'I (+,+)' : s.p.x < 0 && s.p.y > 0 ? 'II (−,+)' : s.p.x < 0 && s.p.y < 0 ? 'III (−,−)' : s.p.x > 0 && s.p.y < 0 ? 'IV (+,−)' : 'On Axis';
+
+        setPanel(`
+          <div class="neo-box p-4 bg-white">
+            <h2 class="text-lg font-bold mb-1">Cartesian Plane &amp; Symmetry</h2>
+            <p class="text-sm text-neutral-700 mb-3">Drag the yellow point <b>P</b> anywhere on the plane. Toggle mirrors to see how coordinates flip across each line.</p>
+            <div class="grid grid-cols-2 gap-2 mb-3">
+              <div class="neo-box-sm p-2.5 bg-neo-yellow/40">
+                <div class="text-xs font-mono font-bold">ABSCISSA (x) • ORDINATE (y)</div>
+                <div class="text-lg font-mono font-bold">(${s.p.x}, ${s.p.y})</div>
+              </div>
+              <div class="neo-box-sm p-2.5 bg-neo-blue/30">
+                <div class="text-xs font-mono font-bold">QUADRANT</div>
+                <div class="text-lg font-mono font-bold">${q}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button id="t-rx" class="neo-btn px-2.5 py-1 text-xs ${s.showReflectX ? 'bg-neo-coral' : 'bg-white'}">Mirror x-axis</button>
+              <button id="t-ry" class="neo-btn px-2.5 py-1 text-xs ${s.showReflectY ? 'bg-neo-green' : 'bg-white'}">Mirror y-axis</button>
+              <button id="t-ryx" class="neo-btn px-2.5 py-1 text-xs ${s.showReflectYX ? 'bg-neo-purple' : 'bg-white'}">Mirror y = x</button>
+              <button id="t-rect" class="neo-btn px-2.5 py-1 text-xs ${s.showRect ? 'bg-neo-blue' : 'bg-white'}">Grid Box</button>
+            </div>
+            ${s.showRect ? `
+            <div class="neo-box-sm p-2.5 bg-neo-blue/20 font-mono text-xs font-bold">
+              Box: ${rectW} × ${rectH} • Perimeter = ${2 * (rectW + rectH)} • Area = ${rectW * rectH} sq units
+            </div>` : ''}
+          </div>
+          <div class="neo-box p-4 bg-neo-bg">
+            <div class="text-xs font-mono font-bold mb-1">REFLECTION RULES</div>
+            <div id="math-l1" class="math-fit"></div>
+          </div>
+        `);
+
+        renderMath(
+          'math-l1',
+          `\\begin{aligned}
+            x\\text{-axis:} &\\ (x, y) \\mapsto (x, -y) = (${s.p.x}, ${-s.p.y}) \\\\
+            y\\text{-axis:} &\\ (x, y) \\mapsto (-x, y) = (${-s.p.x}, ${s.p.y}) \\\\
+            y = x: &\\ (x, y) \\mapsto (y, x) = (${s.p.y}, ${s.p.x})
+          \\end{aligned}`
+        );
+
+        document.getElementById('t-rx').onclick = () => { s.showReflectX = !s.showReflectX; render(); };
+        document.getElementById('t-ry').onclick = () => { s.showReflectY = !s.showReflectY; render(); };
+        document.getElementById('t-ryx').onclick = () => { s.showReflectYX = !s.showReflectYX; render(); };
+        document.getElementById('t-rect').onclick = () => { s.showRect = !s.showRect; render(); };
+      }
+
+      // ─── LAB 2: DISTANCE, MIDPOINT, SECTION & CENTROID ───────────────────────
+      function renderLab2() {
+        canvasBadge.textContent = 'LAB 2 • DISTANCE, RATIO & CENTROID';
+        canvasHint.textContent = 'Drag endpoints A, B (and C when Centroid is on)';
+        const { a, b, c, showCentroid, m, n } = state.lab2;
+        drawGrid();
+
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy);
+        const px = (m * b.x + n * a.x) / (m + n);
+        const py = (m * b.y + n * a.y) / (m + n);
+
+        // Optional triangle & centroid
+        let gx = 0, gy = 0;
+        if (showCentroid) {
+          gx = (a.x + b.x + c.x) / 3;
+          gy = (a.y + b.y + c.y) / 3;
+          el('polygon', {
+            points: `${toSvgX(a.x)},${toSvgY(a.y)} ${toSvgX(b.x)},${toSvgY(b.y)} ${toSvgX(c.x)},${toSvgY(c.y)}`,
+            fill: 'rgba(229, 153, 247, 0.16)',
+            stroke: '#E599F7',
+            'stroke-width': 2,
+            'stroke-dasharray': '5,4',
+          }, svg);
+        }
+
+        // Right triangle legs
+        const corner = { x: b.x, y: a.y };
+        el('polygon', {
+          points: `${toSvgX(a.x)},${toSvgY(a.y)} ${toSvgX(corner.x)},${toSvgY(corner.y)} ${toSvgX(b.x)},${toSvgY(b.y)}`,
+          fill: 'rgba(116, 192, 252, 0.25)',
+          stroke: 'none',
+        }, svg);
+
+        el('line', { x1: toSvgX(a.x), y1: toSvgY(a.y), x2: toSvgX(corner.x), y2: toSvgY(corner.y), stroke: '#FF6B6B', 'stroke-width': 3, 'stroke-dasharray': '6,4' }, svg);
+        el('line', { x1: toSvgX(corner.x), y1: toSvgY(corner.y), x2: toSvgX(b.x), y2: toSvgY(b.y), stroke: '#69DB7C', 'stroke-width': 3, 'stroke-dasharray': '6,4' }, svg);
+
+        // Segment AB split at P
+        el('line', { x1: toSvgX(a.x), y1: toSvgY(a.y), x2: toSvgX(px), y2: toSvgY(py), stroke: '#111111', 'stroke-width': 4 }, svg);
+        el('line', { x1: toSvgX(px), y1: toSvgY(py), x2: toSvgX(b.x), y2: toSvgY(b.y), stroke: '#74C0FC', 'stroke-width': 4 }, svg);
+
+        // Single crisp non-trailing yellow dot P
+        drawPoint({ x: px, y: py }, '#FFDE59', `P(${fmt(px)}, ${fmt(py)})`, null, 8);
+        if (showCentroid) {
+          drawPoint({ x: gx, y: gy }, '#E599F7', `G(${fmt(gx)}, ${fmt(gy)})`, null, 7);
+          drawPoint(c, '#74C0FC', `C(${c.x},${c.y})`, 'lab2-c', 9);
+        }
+        drawPoint(a, '#FF6B6B', `A(${a.x},${a.y})`, 'lab2-a', 10);
+        drawPoint(b, '#69DB7C', `B(${b.x},${b.y})`, 'lab2-b', 10);
+
+        setPanel(`
+          <div class="neo-box p-4 bg-white">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h2 class="text-lg font-bold">Distance, Section &amp; Centroid</h2>
+              <button id="t-cent" class="neo-btn px-2 py-1 text-xs ${showCentroid ? 'bg-neo-purple' : 'bg-white'}">Centroid G</button>
+            </div>
+            <p class="text-sm text-neutral-700 mb-3">
+              Point <b class="px-1.5 py-0.5 bg-neo-yellow border-2 border-neo-ink rounded">P</b> divides segment <b>AB</b> in ratio <b>AP : PB = ${m} : ${n}</b>.
+            </p>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-mono font-bold mb-1"><span>Ratio m (AP)</span><span>${m}</span></div>
+                <input id="sl-m" type="range" min="1" max="6" value="${m}" class="neo-slider" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono font-bold mb-1"><span>Ratio n (PB)</span><span>${n}</span></div>
+                <input id="sl-n" type="range" min="1" max="6" value="${n}" class="neo-slider" />
+              </div>
+            </div>
+          </div>
+          <div class="neo-box p-4 bg-neo-bg">
+            <div class="text-xs font-mono font-bold mb-1">DISTANCE (PYTHAGOREAN THEOREM)</div>
+            <div id="math-dist" class="math-fit"></div>
+          </div>
+          <div class="neo-box p-4 bg-neo-yellow/25">
+            <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+              <span class="text-xs font-mono font-bold">DIVIDER POINT P (SECTION FORMULA)</span>
+              <span class="px-2 py-0.5 bg-neo-yellow border-2 border-neo-ink rounded font-mono text-xs font-bold">P(${fmt(px)}, ${fmt(py)})</span>
+            </div>
+            <div id="math-sec" class="math-fit"></div>
+          </div>
+          ${showCentroid ? `
+          <div class="neo-box p-4 bg-neo-purple/25">
+            <div class="text-xs font-mono font-bold mb-1">CENTROID OF △ABC</div>
+            <div id="math-cent" class="math-fit"></div>
+          </div>` : ''}
+        `);
+
+        renderMath('math-dist', `d = \\sqrt{(${b.x}-${par(a.x)})^2 + (${b.y}-${par(a.y)})^2} = \\sqrt{${dx * dx + dy * dy}} \\approx ${fmt(dist)}`);
+        renderMath('math-sec', `\\begin{aligned} x_P &= \\frac{${m}(${b.x})+${n}(${a.x})}{${m}+${n}} = ${fmt(px)} \\\\ y_P &= \\frac{${m}(${b.y})+${n}(${a.y})}{${m}+${n}} = ${fmt(py)} \\end{aligned}`);
+        if (showCentroid) {
+          renderMath('math-cent', `G = \\left(\\frac{${a.x}+${par(b.x)}+${par(c.x)}}{3},\\ \\frac{${a.y}+${par(b.y)}+${par(c.y)}}{3}\\right) = (${fmt(gx)}, ${fmt(gy)})`);
+        }
+
+        document.getElementById('t-cent').onclick = () => { state.lab2.showCentroid = !state.lab2.showCentroid; render(); };
+        document.getElementById('sl-m').oninput = (e) => { state.lab2.m = Number(e.target.value); render(); };
+        document.getElementById('sl-n').oninput = (e) => { state.lab2.n = Number(e.target.value); render(); };
+      }
+
+      // ─── LAB 3: AREA & COLLINEARITY (SHOELACE FORMULA) ───────────────────────
+      function renderLab3() {
+        canvasBadge.textContent = 'LAB 3 • AREA & COLLINEARITY';
+        canvasHint.textContent = 'Drag A, B, C — align them on one line to see Area = 0';
+        const { a, b, c } = state.lab3;
+        drawGrid();
+
+        const det = a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y);
+        const area = Math.abs(det) / 2;
+        const isCollinear = area === 0;
+
+        el('polygon', {
+          points: `${toSvgX(a.x)},${toSvgY(a.y)} ${toSvgX(b.x)},${toSvgY(b.y)} ${toSvgX(c.x)},${toSvgY(c.y)}`,
+          fill: isCollinear ? 'rgba(255, 222, 89, 0.2)' : 'rgba(105, 219, 124, 0.35)',
+          stroke: isCollinear ? '#FF6B6B' : '#111111',
+          'stroke-width': isCollinear ? 3.5 : 3,
+        }, svg);
+
+        drawPoint(a, '#FF6B6B', `A(${a.x},${a.y})`, 'lab3-a', 10);
+        drawPoint(b, '#74C0FC', `B(${b.x},${b.y})`, 'lab3-b', 10);
+        drawPoint(c, '#69DB7C', `C(${c.x},${c.y})`, 'lab3-c', 10);
+
+        setPanel(`
+          <div class="neo-box p-4 bg-white">
+            <h2 class="text-lg font-bold mb-1">Shoelace Area &amp; Collinearity</h2>
+            <p class="text-sm text-neutral-700 mb-3">Drag vertices <b>A</b>, <b>B</b>, and <b>C</b>. When all three points lie on the exact same straight line, the triangle collapses and <b>Area = 0</b>.</p>
+            <div class="neo-box-sm p-3 ${isCollinear ? 'bg-neo-yellow' : 'bg-neo-green/40'} font-mono text-sm font-bold text-center">
+              ${isCollinear ? '✨ COLLINEAR! (Area = 0)' : `Area = ${fmt(area)} sq units`}
+            </div>
+          </div>
+          <div class="neo-box p-4 bg-neo-bg">
+            <div class="text-xs font-mono font-bold mb-1">AREA FORMULA (SHOELACE)</div>
+            <div id="math-area" class="math-fit"></div>
+          </div>
+        `);
+
+        renderMath(
+          'math-area',
+          `\\text{Area} = \\frac{1}{2}\\left| ${a.x}(${b.y}-${par(c.y)}) + ${par(b.x)}(${c.y}-${par(a.y)}) + ${par(c.x)}(${a.y}-${par(b.y)}) \\right| = \\frac{1}{2}|${det}| = ${fmt(area)}`
+        );
+      }
+
+      // ─── LAB 4: LINES, ALL FORMS, INCLINATION & LINEAR LAW ───────────────────
+      function renderLab4() {
+        const s = state.lab4;
+        if (s.mode === 'linear-law') {
+          canvasBadge.textContent = 'LAB 4 • LINEAR LAW (ln y vs ln x)';
+          canvasHint.textContent = 'Transforming y = a·xⁿ into a straight line';
+          drawGrid({ minX: 0, maxX: 8, minY: 0, maxY: 8, xLabel: 'X=ln x', yLabel: 'Y=ln y' });
+          const lnA = Math.log(s.linA);
+          drawLineEquation(s.linN, lnA, '#E599F7', 4);
+          setPanel(`
+            <div class="neo-box p-4 bg-white">
+              <div class="flex gap-2 mb-3">
+                <button id="l4-line" class="neo-btn bg-white px-2.5 py-1 text-xs">Line Forms</button>
+                <button id="l4-lin" class="neo-btn neo-btn-active px-2.5 py-1 text-xs">Linear Law</button>
+              </div>
+              <p class="text-sm text-neutral-700 mb-3">Taking natural logs transforms the curve <b>y = a·xⁿ</b> into a straight line <b>Y = mX + c</b> where slope <b>m = n</b> and intercept <b>c = ln(a)</b>.</p>
+              <div class="space-y-3">
+                <div><div class="text-xs font-mono font-bold mb-1">Coefficient a = ${fmt(s.linA, 1)}</div><input id="sl-la" type="range" min="1" max="5" step="0.5" value="${s.linA}" class="neo-slider" /></div>
+                <div><div class="text-xs font-mono font-bold mb-1">Exponent n (slope) = ${fmt(s.linN, 1)}</div><input id="sl-ln" type="range" min="0.5" max="3" step="0.5" value="${s.linN}" class="neo-slider" /></div>
+              </div>
+            </div>
+            <div class="neo-box p-4 bg-neo-bg">
+              <div class="text-xs font-mono font-bold mb-1">LINEARIZED EQUATION</div>
+              <div id="math-l4-lin" class="math-fit"></div>
+            </div>
+          `);
+          renderMath('math-l4-lin', `y = ${fmt(s.linA, 1)}x^{${fmt(s.linN, 1)}} \\\\[4pt] \\ln y = ${fmt(s.linN, 1)}\\ln x + ${fmt(lnA)}`);
+          document.getElementById('l4-line').onclick = () => { s.mode = 'line'; render(); };
+          document.getElementById('sl-la').oninput = (e) => { s.linA = Number(e.target.value); render(); };
+          document.getElementById('sl-ln').oninput = (e) => { s.linN = Number(e.target.value); render(); };
+          return;
+        }
+
+        canvasBadge.textContent = 'LAB 4 • LINES & INCLINATION';
+        canvasHint.textContent = 'Drag (0,c) to move line • Drag blue handle to tilt slope m';
+        const { m, c, form } = s;
+        drawGrid();
+
+        drawLineEquation(m, c, '#FF6B6B', 4);
+
+        // Draggable slope handle positioned on the line
+        const slopeHandleX = handleX(m, c, 1);
+        const slopeHandleY = m * slopeHandleX + c;
+        drawPoint({ x: slopeHandleX, y: slopeHandleY }, '#74C0FC', 'Tilt m', 'lab4-m', 9);
+
+        // Draggable y-intercept handle
+        drawPoint({ x: 0, y: c }, '#FFDE59', `(0, ${fmt(c)})`, 'lab4-c', 10);
+
+        const angleRad = Math.atan(m);
+        const angleDeg = (angleRad * 180) / Math.PI;
+        const displayAngle = angleDeg < 0 ? angleDeg + 180 : angleDeg;
+
+        // Protractor arc if line crosses x-axis in view
+        const theta = (displayAngle * Math.PI) / 180;
+        if (m !== 0) {
+          const xInt = -c / m;
+          if (xInt >= GRID_MIN && xInt <= GRID_MAX) {
+            const cx = toSvgX(xInt);
+            const cy = CENTER;
+            const r = 36;
+            const ax = cx + r * Math.cos(theta);
+            const ay = cy - r * Math.sin(theta);
+            const pathD = `M ${cx + r} ${cy} A ${r} ${r} 0 0 0 ${ax} ${ay}`;
+            el('path', { d: pathD, fill: 'none', stroke: '#111', 'stroke-width': 2.5 }, svg);
+            const lbl = el('text', { x: cx + r + 8, y: cy - 10, 'font-family': 'JetBrains Mono, monospace', 'font-size': 11 * textScale(), 'font-weight': 700, fill: '#111' }, svg);
+            lbl.textContent = `${fmt(displayAngle, 1)}°`;
+          }
+        }
+
+        const xIntVal = m !== 0 ? -c / m : Infinity;
+        const pNorm = Math.abs(c) / Math.hypot(m, 1);
+        const omega = ((Math.atan2(c < 0 ? -1 : 1, c < 0 ? m : -m) * 180) / Math.PI + 360) % 360;
+
+        let eq = '';
+        if (form === 'slope-intercept') {
+          eq = `y = ${fmt(m)}x ${signed(c)}`;
+        } else if (form === 'point-slope') {
+          eq = `y ${signed(-(2 * m + c))} = ${fmt(m)}(x - 2)`;
+        } else if (form === 'intercept') {
+          eq = Number.isFinite(xIntVal) && xIntVal !== 0 && c !== 0
+            ? `\\frac{x}{${fmt(xIntVal)}} + \\frac{y}{${fmt(c)}} = 1`
+            : `\\text{Needs nonzero } x\\text{- and } y\\text{-intercepts}`;
+        } else if (form === 'normal') {
+          eq = `x\\cos(${fmt(omega, 1)}^\\circ) + y\\sin(${fmt(omega, 1)}^\\circ) = ${fmt(pNorm)}`;
+        } else {
+          eq = `${fmt(m)}x - y ${signed(c)} = 0`;
+        }
+
+        setPanel(`
+          <div class="neo-box p-4 bg-white">
+            <div class="flex gap-2 mb-3">
+              <button id="l4-line" class="neo-btn neo-btn-active px-2.5 py-1 text-xs">Line Forms</button>
+              <button id="l4-lin" class="neo-btn bg-white px-2.5 py-1 text-xs">Linear Law</button>
+            </div>
+            <div class="space-y-3 mb-3">
+              <div>
+                <div class="flex justify-between text-xs font-mono font-bold mb-1"><span>Gradient / Slope (m)</span><span>${fmt(m)}</span></div>
+                <input id="sl-m4" type="range" min="-4" max="4" step="0.5" value="${m}" class="neo-slider" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono font-bold mb-1"><span>y-intercept (c)</span><span>${fmt(c)}</span></div>
+                <input id="sl-c4" type="range" min="-6" max="6" step="1" value="${c}" class="neo-slider" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button data-f="slope-intercept" class="neo-btn px-2 py-1 text-xs ${form === 'slope-intercept' ? 'neo-btn-active' : 'bg-white'}">y = mx + c</button>
+              <button data-f="point-slope" class="neo-btn px-2 py-1 text-xs ${form === 'point-slope' ? 'neo-btn-active' : 'bg-white'}">Point-Slope</button>
+              <button data-f="intercept" class="neo-btn px-2 py-1 text-xs ${form === 'intercept' ? 'neo-btn-active' : 'bg-white'}">Intercept Form</button>
+              <button data-f="normal" class="neo-btn px-2 py-1 text-xs ${form === 'normal' ? 'neo-btn-active' : 'bg-white'}">Normal Form</button>
+              <button data-f="general" class="neo-btn px-2 py-1 text-xs ${form === 'general' ? 'neo-btn-active' : 'bg-white'}">General</button>
+            </div>
+          </div>
+          <div class="neo-box p-4 bg-neo-bg">
+            <div class="text-xs font-mono font-bold mb-1">EQUATION &amp; INCLINATION</div>
+            <div id="math-l4" class="math-fit"></div>
+          </div>
+        `);
+        renderMath('math-l4', `${eq} \\\\[4pt] \\theta = ${m < 0 ? '180^\\circ + ' : ''}\\arctan(${fmt(m)}) \\approx ${fmt(displayAngle, 1)}^\\circ`);
+        document.getElementById('l4-lin').onclick = () => { s.mode = 'linear-law'; render(); };
+        document.getElementById('sl-m4').oninput = (e) => { state.lab4.m = Number(e.target.value); render(); };
+        document.getElementById('sl-c4').oninput = (e) => { state.lab4.c = Number(e.target.value); render(); };
+        sidePanel.querySelectorAll('[data-f]').forEach((btn) => {
+          btn.onclick = () => { state.lab4.form = btn.dataset.f; render(); };
+        });
+      }
+
+      // ─── LAB 5: INTERSECTIONS & MOTION GRAPHS ────────────────────────────────
+      function renderLab5() {
+        const s = state.lab5;
+        if (s.mode === 'lines') {
+          canvasBadge.textContent = 'LAB 5 • INTERSECTIONS & ANGLES';
+          canvasHint.textContent = 'Drag (0,c) to move lines • Drag tilt handles for m₁, m₂';
+          drawGrid();
+          drawLineEquation(s.m1, s.c1, '#FF6B6B', 3.5);
+          drawLineEquation(s.m2, s.c2, '#74C0FC', 3.5);
+
+          // Draggable slope & y-intercept handles for Line 1 (coral)
+          const h1 = handleX(s.m1, s.c1, 1), h2 = handleX(s.m2, s.c2, -1);
+          drawPoint({ x: h1, y: s.m1 * h1 + s.c1 }, '#FF6B6B', 'Tilt m₁', 'lab5-m1', 8);
+          drawPoint({ x: 0, y: s.c1 }, '#FFDE59', `(0,${s.c1})`, 'lab5-c1', 9);
+
+          // Draggable slope & y-intercept handles for Line 2 (blue)
+          drawPoint({ x: h2, y: s.m2 * h2 + s.c2 }, '#74C0FC', 'Tilt m₂', 'lab5-m2', 8);
+          drawPoint({ x: 0, y: s.c2 }, '#69DB7C', `(0,${s.c2})`, 'lab5-c2', 9);
+
+          const isParallel = Math.abs(s.m1 - s.m2) < 1e-6;
+          const isPerp = Math.abs(s.m1 * s.m2 + 1) < 1e-6;
+          const same = isParallel && s.c1 === s.c2;
+          let interText = same ? 'every point (same line)' : 'none';
+          if (!isParallel) {
+            const ix = (s.c2 - s.c1) / (s.m1 - s.m2);
+            const iy = s.m1 * ix + s.c1;
+            interText = `(${fmt(ix)}, ${fmt(iy)})`;
+            if (Math.abs(ix) <= GRID_MAX && Math.abs(iy) <= GRID_MAX) {
+              drawPoint({ x: ix, y: iy }, '#FFDE59', interText, null, 8);
+            }
+          }
+
+          // Acute angle between the two lines
+          const denom = 1 + s.m1 * s.m2;
+          const angleBetween = Math.abs(denom) < 1e-6
+            ? 90
+            : (Math.atan(Math.abs((s.m2 - s.m1) / denom)) * 180) / Math.PI;
+          const parallelDist = isParallel ? Math.abs(s.c2 - s.c1) / Math.hypot(s.m1, 1) : null;
+
+          // Perpendicular distance from draggable point Q to Line 1
+          const q = s.q;
+          const ptDist = Math.abs(s.m1 * q.x - q.y + s.c1) / Math.hypot(s.m1, 1);
+          const projT = (s.m1 * q.y + q.x - s.m1 * s.c1) / (s.m1 * s.m1 + 1);
+          const foot = { x: projT, y: s.m1 * projT + s.c1 };
+          el('line', { x1: toSvgX(q.x), y1: toSvgY(q.y), x2: toSvgX(foot.x), y2: toSvgY(foot.y), stroke: '#E599F7', 'stroke-width': 2.5, 'stroke-dasharray': '5,4' }, svg);
+          drawPoint(q, '#E599F7', `Q(${q.x},${q.y})`, 'lab5-q', 8);
+
+          setPanel(`
+            <div class="neo-box p-4 bg-white">
+              <div class="flex gap-2 mb-3">
+                <button id="m-lines" class="neo-btn neo-btn-active px-2.5 py-1 text-xs">Two Lines</button>
+                <button id="m-motion" class="neo-btn bg-white px-2.5 py-1 text-xs">Motion Graph</button>
+              </div>
+              <div class="grid grid-cols-2 gap-3 mb-3">
+                <div>
+                  <div class="text-xs font-mono font-bold mb-1 text-neo-coral">m₁ = ${s.m1}</div>
+                  <input id="sl-m1" type="range" min="-3" max="3" step="0.5" value="${s.m1}" class="neo-slider" />
+                </div>
+                <div>
+                  <div class="text-xs font-mono font-bold mb-1 text-neo-coral">c₁ = ${s.c1}</div>
+                  <input id="sl-c1" type="range" min="-5" max="5" step="1" value="${s.c1}" class="neo-slider" />
+                </div>
+                <div>
+                  <div class="text-xs font-mono font-bold mb-1 text-blue-600">m₂ = ${s.m2}</div>
+                  <input id="sl-m2" type="range" min="-3" max="3" step="0.5" value="${s.m2}" class="neo-slider" />
+                </div>
+                <div>
+                  <div class="text-xs font-mono font-bold mb-1 text-blue-600">c₂ = ${s.c2}</div>
+                  <input id="sl-c2" type="range" min="-5" max="5" step="1" value="${s.c2}" class="neo-slider" />
+                </div>
+              </div>
+              <div class="neo-box-sm p-2.5 ${isPerp ? 'bg-neo-blue/40' : isParallel ? 'bg-neo-green/40' : 'bg-neo-yellow/40'} font-mono text-xs font-bold text-center mb-2">
+                ${same ? 'COINCIDENT: infinitely many solutions' : isPerp ? '⊥ PERPENDICULAR (m₁·m₂ = -1)' : isParallel ? `∥ PARALLEL • Gap = ${fmt(parallelDist)}` : `✕ INTERSECTING • Angle = ${fmt(angleBetween, 1)}°`}
+              </div>
+              <div class="neo-box-sm p-2 mb-2 font-mono text-xs font-bold text-center">Intersection: ${interText}</div>
+              <div class="neo-box-sm p-2 bg-neo-purple/25 font-mono text-xs font-bold text-center">
+                Shortest distance from Q to Line 1 = ${fmt(ptDist)} units
+              </div>
+            </div>
+          `);
+          document.getElementById('m-motion').onclick = () => { s.mode = 'motion'; render(); };
+          document.getElementById('sl-m1').oninput = (e) => { s.m1 = Number(e.target.value); render(); };
+          document.getElementById('sl-c1').oninput = (e) => { s.c1 = Number(e.target.value); render(); };
+          document.getElementById('sl-m2').oninput = (e) => { s.m2 = Number(e.target.value); render(); };
+          document.getElementById('sl-c2').oninput = (e) => { s.c2 = Number(e.target.value); render(); };
+        } else {
+          canvasBadge.textContent = 'LAB 5 • KINEMATICS GRAPH';
+          canvasHint.textContent = 'Speed-Time graph showing acceleration & distance';
+          drawGrid({ minX: 0, maxX: 8, minY: 0, maxY: 8, xLabel: 't (s)', yLabel: 'v (m/s)' });
+          const pts = [{ x: 0, y: 0 }, { x: s.t1, y: s.v1 }, { x: s.t2, y: s.v2 }, { x: s.t3, y: s.v3 }];
+          const polyPts = pts.map((p) => `${toSvgX(p.x)},${toSvgY(p.y)}`).join(' ');
+          el('polygon', { points: `${toSvgX(0)},${view.y} ${polyPts} ${toSvgX(s.t3)},${view.y}`, fill: 'rgba(105, 219, 124, 0.35)', stroke: 'none' }, svg);
+          el('polyline', { points: polyPts, fill: 'none', stroke: '#111', 'stroke-width': 4 }, svg);
+          pts.forEach((p, i) => drawPoint(p, i === 0 ? '#111' : '#FFDE59', `(${p.x},${p.y})`, null, 6));
+
+          const area = 0.5 * s.t1 * s.v1 + (s.t2 - s.t1) * s.v1 + 0.5 * (s.t3 - s.t2) * (s.v2 + s.v3);
+          setPanel(`
+            <div class="neo-box p-4 bg-white">
+              <div class="flex gap-2 mb-3">
+                <button id="m-lines" class="neo-btn bg-white px-2.5 py-1 text-xs">Two Lines</button>
+                <button id="m-motion" class="neo-btn neo-btn-active px-2.5 py-1 text-xs">Motion Graph</button>
+              </div>
+              <p class="text-sm mb-3">In a <b>Speed–Time</b> graph, the <b>gradient</b> is acceleration and the <b>shaded area under the curve</b> is total distance traveled.</p>
+              <div class="neo-box-sm p-3 bg-neo-green/40 font-mono text-sm font-bold">
+                Total Distance = ${fmt(area)} m
+              </div>
+              <div class="neo-box-sm p-3 bg-neo-bg font-mono text-xs mt-2">
+                Acceleration = ${fmt(s.v1 / s.t1)} m/s² · Deceleration = ${fmt(s.v2 / (s.t3 - s.t2))} m/s²
+              </div>
+              <label class="block text-xs font-mono font-bold mt-3">Cruising speed = ${s.v1} m/s<input id="sl-v" type="range" min="1" max="8" value="${s.v1}" class="neo-slider" /></label>
+            </div>
+          `);
+          document.getElementById('m-lines').onclick = () => { s.mode = 'lines'; render(); };
+          document.getElementById('sl-v').oninput = (e) => { s.v1 = s.v2 = Number(e.target.value); render(); };
+        }
+      }
+
+      // ─── LAB 6: PROOFS, BISECTOR & POINT-TO-LINE ─────────────────────────────
+      function renderLab6() {
+        const s = state.lab6;
+        drawGrid();
+        if (s.mode === 'quad') {
+          canvasBadge.textContent = 'LAB 6 • SHAPE DETECTIVE';
+          canvasHint.textContent = 'Drag all 4 corners to prove the shape!';
+          const [p0, p1, p2, p3] = s.quad;
+          const ptsStr = s.quad.map((p) => `${toSvgX(p.x)},${toSvgY(p.y)}`).join(' ');
+          el('polygon', { points: ptsStr, fill: 'rgba(229, 153, 247, 0.35)', stroke: '#111', 'stroke-width': 3 }, svg);
+          // Dashed diagonals AC and BD
+          el('line', { x1: toSvgX(p0.x), y1: toSvgY(p0.y), x2: toSvgX(p2.x), y2: toSvgY(p2.y), stroke: '#FF6B6B', 'stroke-width': 2.5, 'stroke-dasharray': '6,4' }, svg);
+          el('line', { x1: toSvgX(p1.x), y1: toSvgY(p1.y), x2: toSvgX(p3.x), y2: toSvgY(p3.y), stroke: '#74C0FC', 'stroke-width': 2.5, 'stroke-dasharray': '6,4' }, svg);
+          s.quad.forEach((p, i) => drawPoint(p, '#FFDE59', `${String.fromCharCode(65 + i)}(${p.x},${p.y})`, `lab6-q${i}`, 9));
+
+          const d = (u, v) => Math.hypot(v.x - u.x, v.y - u.y);
+          const s1 = d(p0, p1), s2 = d(p1, p2), s3 = d(p2, p3), s4 = d(p3, p0);
+          const d1 = d(p0, p2), d2 = d(p1, p3);
+          const q2 = (u, v) => (v.x - u.x) ** 2 + (v.y - u.y) ** 2;
+          const turn = (o, u, v) => Math.sign((u.x - o.x) * (v.y - o.y) - (u.y - o.y) * (v.x - o.x));
+          const cuts = (a, b, c, d) => turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;
+          const flat = s.quad.some((p, i) => turn(p, s.quad[(i + 1) % 4], s.quad[(i + 2) % 4]) === 0);
+          const crossed = cuts(p0, p1, p2, p3) || cuts(p1, p2, p3, p0);
+          const valid = !flat && !crossed;
+          const sq = [q2(p0, p1), q2(p1, p2), q2(p2, p3), q2(p3, p0)];
+          const eqSides = sq.every((v) => v === sq[0]);
+          const oppEq = sq[0] === sq[2] && sq[1] === sq[3];
+          const eqDiag = q2(p0, p2) === q2(p1, p3);
+          const para = valid && p0.x + p2.x === p1.x + p3.x && p0.y + p2.y === p1.y + p3.y;
+          const par2 = (a, b, c, d) => (b.x - a.x) * (d.y - c.y) === (b.y - a.y) * (d.x - c.x);
+          let shape = 'Quadrilateral', reason = 'No special property yet.';
+          if (flat) { shape = 'Not a quadrilateral'; reason = 'Three corners lie on one line, or two coincide.'; }
+          else if (crossed) { shape = 'Self-intersecting'; reason = 'Two sides cross, so ABCD is not a simple quadrilateral.'; }
+          else if (para && eqSides && eqDiag) { shape = 'Square ✨'; reason = 'All sides equal and diagonals equal ⇒ Square.'; }
+          else if (para && eqDiag) { shape = 'Rectangle ✨'; reason = 'Diagonals bisect each other and are equal ⇒ Rectangle.'; }
+          else if (para && eqSides) { shape = 'Rhombus ✨'; reason = 'All sides equal, diagonals unequal ⇒ Rhombus.'; }
+          else if (para) { shape = 'Parallelogram ✨'; reason = 'Diagonals share a midpoint ⇒ Parallelogram.'; }
+          else if (par2(p0, p1, p3, p2) || par2(p1, p2, p0, p3)) { shape = 'Trapezium'; reason = 'Exactly one pair of opposite sides is parallel.'; }
+
+          const chk = (ok) => ok ? '✅' : '⬜';
+          setPanel(`
+            <div class="neo-box p-4 bg-white">
+              <div class="flex gap-2 mb-3">
+                <button id="l6-quad" class="neo-btn neo-btn-active px-2.5 py-1 text-xs">Shape Detective</button>
+                <button id="l6-bis" class="neo-btn bg-white px-2.5 py-1 text-xs">Perpendicular Bisector</button>
+              </div>
+              <p class="text-sm text-neutral-700 mb-2">Drag the 4 corners to test how side &amp; diagonal lengths <b>prove</b> the exact shape using coordinates.</p>
+              <div class="neo-box-sm p-2.5 bg-neo-yellow/30 mb-3">
+                <div class="text-xs font-mono font-bold mb-1.5">😅 I'm tired — snap &amp; show me the proof:</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button data-preset="square" class="neo-btn bg-white px-2 py-1 text-xs">Square</button>
+                  <button data-preset="rect" class="neo-btn bg-white px-2 py-1 text-xs">Rectangle</button>
+                  <button data-preset="rhombus" class="neo-btn bg-white px-2 py-1 text-xs">Rhombus</button>
+                  <button data-preset="para" class="neo-btn bg-white px-2 py-1 text-xs">Parallelogram</button>
+                </div>
+              </div>
+              <div class="neo-box-sm p-3 bg-neo-purple/40 font-mono text-base font-bold text-center mb-3">${shape}</div>
+              <div class="grid grid-cols-2 gap-2 text-xs font-mono mb-2">
+                <div class="neo-box-sm p-2">AB = ${fmt(s1)}</div>
+                <div class="neo-box-sm p-2">BC = ${fmt(s2)}</div>
+                <div class="neo-box-sm p-2">CD = ${fmt(s3)}</div>
+                <div class="neo-box-sm p-2">DA = ${fmt(s4)}</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                <div class="neo-box-sm p-2 bg-neo-coral/25">AC = ${fmt(d1)}</div>
+                <div class="neo-box-sm p-2 bg-neo-blue/25">BD = ${fmt(d2)}</div>
+              </div>
+            </div>
+            <div class="neo-box p-4 bg-neo-bg">
+              <div class="text-xs font-mono font-bold mb-2">LIVE COORDINATE PROOF</div>
+              <ul class="text-xs font-mono space-y-1 mb-2">
+                <li>${chk(oppEq)} Opposite sides equal (AB = CD, BC = DA)</li>
+                <li>${chk(eqSides)} All 4 sides equal (AB = BC = CD = DA)</li>
+                <li>${chk(eqDiag)} Diagonals equal (AC = BD)</li>
+              </ul>
+              <div class="text-xs text-neutral-700 font-semibold border-t-2 border-neo-ink/20 pt-2 mb-2">${reason}</div>
+              <div id="math-l6-proof" class="math-fit"></div>
+            </div>
+          `);
+          renderMath(
+            'math-l6-proof',
+            `AC = \\sqrt{(${p2.x}-${par(p0.x)})^2 + (${p2.y}-${par(p0.y)})^2} = ${fmt(d1)} \\\\[4pt] BD = \\sqrt{(${p3.x}-${par(p1.x)})^2 + (${p3.y}-${par(p1.y)})^2} = ${fmt(d2)}`
+          );
+          const presets = {
+            square: [{ x: -3, y: 3 }, { x: 3, y: 3 }, { x: 3, y: -3 }, { x: -3, y: -3 }],
+            rect: [{ x: -4, y: 2 }, { x: 4, y: 2 }, { x: 4, y: -2 }, { x: -4, y: -2 }],
+            rhombus: [{ x: 0, y: 4 }, { x: 3, y: 0 }, { x: 0, y: -4 }, { x: -3, y: 0 }],
+            para: [{ x: -4, y: 2 }, { x: 2, y: 2 }, { x: 4, y: -2 }, { x: -2, y: -2 }],
+          };
+          sidePanel.querySelectorAll('[data-preset]').forEach((btn) => {
+            btn.onclick = () => {
+              s.quad = presets[btn.dataset.preset].map((pt) => ({ ...pt }));
+              render();
+            };
+          });
+          document.getElementById('l6-bis').onclick = () => { s.mode = 'bis'; render(); };
+        } else {
+          canvasBadge.textContent = 'LAB 6 • PERPENDICULAR BISECTOR';
+          canvasHint.textContent = 'Drag A, B, or test point T';
+          const mid = { x: (s.a.x + s.b.x) / 2, y: (s.a.y + s.b.y) / 2 };
+          el('line', { x1: toSvgX(s.a.x), y1: toSvgY(s.a.y), x2: toSvgX(s.b.x), y2: toSvgY(s.b.y), stroke: '#111', 'stroke-width': 3 }, svg);
+          const dx = s.b.x - s.a.x, dy = s.b.y - s.a.y;
+          if (!dx && !dy) {
+            // no segment, no bisector
+          } else if (Math.abs(dy) > 0.01) {
+            const mp = -dx / dy;
+            drawLineEquation(mp, mid.y - mp * mid.x, '#E599F7', 3, '6,4');
+          } else {
+            // Vertical perpendicular bisector when A and B have same y
+            el('line', {
+              x1: toSvgX(mid.x),
+              y1: 0,
+              x2: toSvgX(mid.x),
+              y2: SIZE,
+              stroke: '#E599F7',
+              'stroke-width': 3,
+              'stroke-dasharray': '6,4',
+            }, svg);
+          }
+          el('line', { x1: toSvgX(s.testPt.x), y1: toSvgY(s.testPt.y), x2: toSvgX(s.a.x), y2: toSvgY(s.a.y), stroke: '#FF6B6B', 'stroke-width': 2, 'stroke-dasharray': '4,4' }, svg);
+          el('line', { x1: toSvgX(s.testPt.x), y1: toSvgY(s.testPt.y), x2: toSvgX(s.b.x), y2: toSvgY(s.b.y), stroke: '#74C0FC', 'stroke-width': 2, 'stroke-dasharray': '4,4' }, svg);
+          drawPoint(mid, '#69DB7C', `M(${fmt(mid.x)},${fmt(mid.y)})`, null, 6);
+          drawPoint(s.a, '#FF6B6B', `A(${s.a.x},${s.a.y})`, 'lab6-a', 9);
+          drawPoint(s.b, '#74C0FC', `B(${s.b.x},${s.b.y})`, 'lab6-b', 9);
+          drawPoint(s.testPt, '#FFDE59', `T(${fmt(s.testPt.x)},${fmt(s.testPt.y)})`, 'lab6-t', 9);
+          const dA = Math.hypot(s.testPt.x - s.a.x, s.testPt.y - s.a.y);
+          const dB = Math.hypot(s.testPt.x - s.b.x, s.testPt.y - s.b.y);
+          setPanel(`
+            <div class="neo-box p-4 bg-white">
+              <div class="flex gap-2 mb-3">
+                <button id="l6-quad" class="neo-btn bg-white px-2.5 py-1 text-xs">Shape Detective</button>
+                <button id="l6-bis" class="neo-btn neo-btn-active px-2.5 py-1 text-xs">Perpendicular Bisector</button>
+              </div>
+              <p class="text-sm mb-2">A <b>Perpendicular Bisector</b> cuts segment <b>AB</b> cleanly in half at a <b>90° right angle</b>.</p>
+              <p class="text-sm mb-3">Slide point <b>T</b> forward and backward along the purple line — it stays locked on the bisector, so <b>TA = TB</b> always!</p>
+              <div class="grid grid-cols-2 gap-2 font-mono text-sm font-bold">
+                <div class="neo-box-sm p-2 bg-neo-coral/30">TA = ${fmt(dA)}</div>
+                <div class="neo-box-sm p-2 bg-neo-blue/30">TB = ${fmt(dB)}</div>
+              </div>
+              <p class="text-xs font-mono font-bold mt-3">${dx || dy ? `Bisector: ${2 * dx}x ${signed(2 * dy)}y = ${s.b.x ** 2 + s.b.y ** 2 - s.a.x ** 2 - s.a.y ** 2}` : 'A and B coincide, so there is no bisector. Move one.'}</p>
+            </div>
+          `);
+          document.getElementById('l6-quad').onclick = () => { s.mode = 'quad'; render(); };
+        }
+      }
+
+      // ─── LAB 7: CIRCLE & CONICS ──────────────────────────────────────────────
+      function renderLab7() {
+        canvasBadge.textContent = 'LAB 7 • CIRCLE & CONICS';
+        const s = state.lab7;
+        canvasHint.textContent =
+          s.mode === 'circle'
+            ? 'Drag center (h,k) to move • Drag blue handle for radius r'
+            : s.mode === 'parabola'
+              ? 'Drag focus F(p,0) left/right to adjust focal length p'
+              : s.mode === 'ellipse'
+                ? 'Drag coral handle for a • Drag green handle for b'
+                : 'Drag coral handle for a • Drag green handle for b (with asymptotes)';
+        drawGrid();
+
+        if (s.mode === 'circle') {
+          el('circle', { cx: toSvgX(s.h), cy: toSvgY(s.k), r: s.r * UNIT, fill: 'rgba(116, 192, 252, 0.25)', stroke: '#111', 'stroke-width': 3 }, svg);
+          el('line', { x1: toSvgX(s.h), y1: toSvgY(s.k), x2: toSvgX(s.h + s.r), y2: toSvgY(s.k), stroke: '#111', 'stroke-width': 2, 'stroke-dasharray': '5,4' }, svg);
+          if (s.showTangent) {
+            el('line', { x1: toSvgX(s.h + s.r), y1: 0, x2: toSvgX(s.h + s.r), y2: SIZE, stroke: '#FF6B6B', 'stroke-width': 2.5, 'stroke-dasharray': '6,4' }, svg);
+          }
+          drawPoint({ x: s.h, y: s.k }, '#FFDE59', `(${s.h},${s.k})`, 'lab7-center', 9);
+          drawPoint({ x: s.h + s.r, y: s.k }, '#74C0FC', `r=${s.r}`, 'lab7-r', 8);
+        } else if (s.mode === 'parabola') {
+          let pts = [];
+          for (let y = -7; y <= 7; y += 0.25) {
+            const x = (y * y) / (4 * s.p);
+            if (Math.abs(x) <= 8) pts.push(`${toSvgX(x)},${toSvgY(y)}`);
+          }
+          el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#FF6B6B', 'stroke-width': 3.5 }, svg);
+          el('line', { x1: toSvgX(-s.p), y1: 0, x2: toSvgX(-s.p), y2: SIZE, stroke: '#111', 'stroke-width': 2, 'stroke-dasharray': '5,5' }, svg);
+          // Latus rectum segment through focus
+          el('line', { x1: toSvgX(s.p), y1: toSvgY(2 * s.p), x2: toSvgX(s.p), y2: toSvgY(-2 * s.p), stroke: '#74C0FC', 'stroke-width': 2.5, 'stroke-dasharray': '4,4' }, svg);
+          drawPoint({ x: s.p, y: 0 }, '#FFDE59', `F(${fmt(s.p)},0)`, 'lab7-p', 9);
+        } else if (s.mode === 'ellipse') {
+          el('ellipse', { cx: CENTER, cy: CENTER, rx: s.a * UNIT, ry: s.b * UNIT, fill: 'rgba(105, 219, 124, 0.25)', stroke: '#111', 'stroke-width': 3 }, svg);
+          el('line', { x1: CENTER, y1: CENTER, x2: toSvgX(s.a), y2: CENTER, stroke: '#FF6B6B', 'stroke-width': 2, 'stroke-dasharray': '4,4' }, svg);
+          el('line', { x1: CENTER, y1: CENTER, x2: CENTER, y2: toSvgY(s.b), stroke: '#69DB7C', 'stroke-width': 2, 'stroke-dasharray': '4,4' }, svg);
+          drawPoint({ x: s.a, y: 0 }, '#FF6B6B', `a=${s.a}`, 'lab7-a', 8);
+          drawPoint({ x: 0, y: s.b }, '#69DB7C', `b=${s.b}`, 'lab7-b', 8);
+        } else {
+          // Hyperbola with asymptotes y = ±(b/a)x
+          drawLineEquation(s.b / s.a, 0, '#999', 1.8, '5,5');
+          drawLineEquation(-s.b / s.a, 0, '#999', 1.8, '5,5');
+          const buildBranch = (sign) => {
+            const pts = [];
+            for (let y = -7.5; y <= 7.5; y += 0.2) {
+              const x = sign * s.a * Math.sqrt(1 + (y * y) / (s.b * s.b));
+              if (Math.abs(x) <= 8.5) pts.push(`${toSvgX(x)},${toSvgY(y)}`);
+            }
+            el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#E599F7', 'stroke-width': 3.5 }, svg);
+          };
+          buildBranch(1);
+          buildBranch(-1);
+          drawPoint({ x: s.a, y: 0 }, '#FF6B6B', `a=${s.a}`, 'lab7-a', 8);
+          drawPoint({ x: 0, y: s.b }, '#69DB7C', `b=${s.b}`, 'lab7-b', 8);
+        }
+
+        const gVal = -s.h, fVal = -s.k, cVal = s.h * s.h + s.k * s.k - s.r * s.r;
+        const maj = Math.max(s.a, s.b), min = Math.min(s.a, s.b);
+        const eEllipse = Math.sqrt(1 - (min * min) / (maj * maj));
+        const eHyper = Math.sqrt(1 + (s.b * s.b) / (s.a * s.a));
+
+        setPanel(`
+          <div class="neo-box p-4 bg-white">
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <button data-c="circle" class="neo-btn px-2 py-1 text-xs ${s.mode === 'circle' ? 'neo-btn-active' : 'bg-white'}">Circle</button>
+              <button data-c="parabola" class="neo-btn px-2 py-1 text-xs ${s.mode === 'parabola' ? 'neo-btn-active' : 'bg-white'}">Parabola</button>
+              <button data-c="ellipse" class="neo-btn px-2 py-1 text-xs ${s.mode === 'ellipse' ? 'neo-btn-active' : 'bg-white'}">Ellipse</button>
+              <button data-c="hyperbola" class="neo-btn px-2 py-1 text-xs ${s.mode === 'hyperbola' ? 'neo-btn-active' : 'bg-white'}">Hyperbola</button>
+            </div>
+            ${s.mode === 'circle' ? `
+              <div class="space-y-2">
+                <div class="flex items-center justify-between"><span class="text-xs font-mono font-bold">Center h = ${s.h}</span><button id="t-tan" class="neo-btn px-2 py-0.5 text-[11px] ${s.showTangent ? 'bg-neo-coral' : 'bg-white'}">Tangent Line</button></div>
+                <input id="sl-h" type="range" min="-4" max="4" value="${s.h}" class="neo-slider" />
+                <div class="text-xs font-mono font-bold">Center k = ${s.k}</div>
+                <input id="sl-k" type="range" min="-4" max="4" value="${s.k}" class="neo-slider" />
+                <div class="text-xs font-mono font-bold">Radius r = ${s.r}</div>
+                <input id="sl-r" type="range" min="1" max="6" value="${s.r}" class="neo-slider" />
+              </div>` : s.mode === 'parabola' ? `
+              <div class="text-xs font-mono font-bold mb-1">Focal length p = ${s.p} • Latus rectum = ${4 * s.p}</div>
+              <input id="sl-p" type="range" min="1" max="4" step="0.5" value="${s.p}" class="neo-slider" />` : `
+              <div class="space-y-2">
+                <div class="text-xs font-mono font-bold">a = ${s.a} • Eccentricity e = ${fmt(s.mode === 'ellipse' ? eEllipse : eHyper)}</div>
+                <input id="sl-a" type="range" min="1" max="6" value="${s.a}" class="neo-slider" />
+                <div class="text-xs font-mono font-bold">b = ${s.b}</div>
+                <input id="sl-b" type="range" min="1" max="6" value="${s.b}" class="neo-slider" />
+              </div>`}
+          </div>
+          <div class="neo-box p-4 bg-neo-bg">
+            <div class="text-xs font-mono font-bold mb-1">STANDARD EQUATION</div>
+            <div id="math-l7" class="math-fit"></div>
+          </div>
+        `);
+
+        if (s.mode === 'circle') {
+          const hx = s.h >= 0 ? `- ${s.h}` : `+ ${Math.abs(s.h)}`;
+          const ky = s.k >= 0 ? `- ${s.k}` : `+ ${Math.abs(s.k)}`;
+          renderMath('math-l7', `(x - h)^2 + (y - k)^2 = r^2 \\\\[3pt] (x ${hx})^2 + (y ${ky})^2 = ${s.r * s.r} \\\\[3pt] x^2 + y^2 ${gVal >= 0 ? '+' : ''}${2 * gVal}x ${fVal >= 0 ? '+' : ''}${2 * fVal}y ${cVal >= 0 ? '+' : ''}${cVal} = 0`);
+          document.getElementById('t-tan').onclick = () => { s.showTangent = !s.showTangent; render(); };
+          document.getElementById('sl-h').oninput = (e) => { s.h = Number(e.target.value); render(); };
+          document.getElementById('sl-k').oninput = (e) => { s.k = Number(e.target.value); render(); };
+          document.getElementById('sl-r').oninput = (e) => { s.r = Number(e.target.value); render(); };
+        } else if (s.mode === 'parabola') {
+          renderMath('math-l7', `y^2 = 4px \\\\[4pt] y^2 = 4(${s.p})x = ${4 * s.p}x \\\\[4pt] \\text{Directrix: } x = ${-s.p}`);
+          document.getElementById('sl-p').oninput = (e) => { s.p = Number(e.target.value); render(); };
+        } else if (s.mode === 'ellipse') {
+          renderMath('math-l7', `\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 \\\\[4pt] \\frac{x^2}{${s.a * s.a}} + \\frac{y^2}{${s.b * s.b}} = 1`);
+          document.getElementById('sl-a').oninput = (e) => { s.a = Number(e.target.value); render(); };
+          document.getElementById('sl-b').oninput = (e) => { s.b = Number(e.target.value); render(); };
+        } else {
+          renderMath('math-l7', `\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1 \\\\[4pt] \\frac{x^2}{${s.a * s.a}} - \\frac{y^2}{${s.b * s.b}} = 1 \\\\[4pt] \\text{Asymptotes: } y = \\pm\\frac{${s.b}}{${s.a}}x`);
+          document.getElementById('sl-a').oninput = (e) => { s.a = Number(e.target.value); render(); };
+          document.getElementById('sl-b').oninput = (e) => { s.b = Number(e.target.value); render(); };
+        }
+        sidePanel.querySelectorAll('[data-c]').forEach((btn) => {
+          btn.onclick = () => { s.mode = btn.dataset.c; render(); };
+        });
+      }
+
+      // ─── LAB 8: 3D SPACE ─────────────────────────────────────────────────────
+      function renderLab8() {
+        canvasBadge.textContent = 'LAB 8 • 3D COORDINATES (x, y, z)';
+        canvasHint.textContent = 'Drag canvas to rotate in 3D';
+        const s = state.lab8;
+        const rect = canvas3d.parentElement.getBoundingClientRect();
+        const W = rect.width || 600, H = rect.height || 600, dpr = window.devicePixelRatio || 1;
+        canvas3d.width = W * dpr;
+        canvas3d.height = H * dpr;
+        const ctx = canvas3d.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const cx = W / 2;
+        const cy = H / 2;
+        const scale = Math.min(W, H) / 16;
+
+        ctx.clearRect(0, 0, W, H);
+
+        const proj = (x, y, z) => {
+          const cosY = Math.cos(s.rotY), sinY = Math.sin(s.rotY);
+          const cosX = Math.cos(s.rotX), sinX = Math.sin(s.rotX);
+          const x1 = x * cosY - z * sinY;
+          const z1 = x * sinY + z * cosY;
+          const y2 = y * cosX - z1 * sinX;
+          return { x: cx + x1 * scale, y: cy - y2 * scale };
+        };
+
+        const drawSeg = (a, b, color, width = 2, dash = []) => {
+          const p1 = proj(a[0], a[1], a[2]);
+          const p2 = proj(b[0], b[1], b[2]);
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash(dash);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        drawSeg([0, 0, 0], [6, 0, 0], '#FF6B6B', 3);
+        drawSeg([0, 0, 0], [0, 6, 0], '#69DB7C', 3);
+        drawSeg([0, 0, 0], [0, 0, 6], '#74C0FC', 3);
+
+        // Bold color-coded axis labels at the tips
+        const drawLabel = (pt, text, color, offsetY = 0) => {
+          const pos = proj(pt[0], pt[1], pt[2]);
+          ctx.save();
+          ctx.font = 'bold 14px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.strokeText(text, pos.x, pos.y + offsetY);
+          ctx.fillStyle = color;
+          ctx.fillText(text, pos.x, pos.y + offsetY);
+          ctx.restore();
+        };
+
+        drawLabel([6.7, 0, 0], 'X', '#D9480F');
+        drawLabel([0, 6.7, 0], 'Y', '#2B8A3E');
+        drawLabel([0, 0, 6.7], 'Z', '#1864AB');
+        drawLabel([0, -0.5, 0], 'O', '#111111');
+
+        // Box guides for (x, y, z)
+        drawSeg([s.x, 0, 0], [s.x, s.y, 0], '#999', 1.5, [4, 4]);
+        drawSeg([0, s.y, 0], [s.x, s.y, 0], '#999', 1.5, [4, 4]);
+        drawSeg([s.x, s.y, 0], [s.x, s.y, s.z], '#111', 2, [4, 4]);
+        drawSeg([0, 0, 0], [s.x, s.y, s.z], '#111', 3);
+
+        const p = proj(s.x, s.y, s.z);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFDE59';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#111';
+        ctx.stroke();
+
+        // Point coordinate badge
+        drawLabel([s.x, s.y, s.z], `P(${s.x}, ${s.y}, ${s.z})`, '#111111', -18);
+
+        const dist3d = Math.hypot(s.x, s.y, s.z);
+        const octant = `${s.x >= 0 ? '+' : '−'}, ${s.y >= 0 ? '+' : '−'}, ${s.z >= 0 ? '+' : '−'}`;
+        const l = dist3d > 0 ? s.x / dist3d : 0;
+        const mCos = dist3d > 0 ? s.y / dist3d : 0;
+        const nCos = dist3d > 0 ? s.z / dist3d : 0;
+        setPanel(`
+          <div class="neo-box p-4 bg-white">
+            <h2 class="text-lg font-bold mb-2">3D Coordinates, Octants &amp; Vectors</h2>
+            <div class="flex flex-wrap gap-2 mb-3 text-xs font-mono font-bold">
+              <span class="px-2 py-0.5 rounded border-2 border-neo-ink bg-neo-coral/30">X-axis (Red)</span>
+              <span class="px-2 py-0.5 rounded border-2 border-neo-ink bg-neo-green/30">Y-axis (Green)</span>
+              <span class="px-2 py-0.5 rounded border-2 border-neo-ink bg-neo-blue/30">Z-axis (Blue)</span>
+              <span class="px-2 py-0.5 rounded border-2 border-neo-ink bg-neo-yellow/50">${s.x && s.y && s.z ? `Octant (${octant})` : 'On a coordinate plane or axis'}</span>
+            </div>
+            <div class="space-y-3">
+              <div><div class="text-xs font-mono font-bold mb-1 text-neo-coral">x = ${s.x}</div><input id="sl-3x" type="range" min="-5" max="5" value="${s.x}" class="neo-slider" /></div>
+              <div><div class="text-xs font-mono font-bold mb-1 text-green-600">y = ${s.y}</div><input id="sl-3y" type="range" min="-5" max="5" value="${s.y}" class="neo-slider" /></div>
+              <div><div class="text-xs font-mono font-bold mb-1 text-blue-600">z = ${s.z}</div><input id="sl-3z" type="range" min="-5" max="5" value="${s.z}" class="neo-slider" /></div>
+            </div>
+          </div>
+          <div class="neo-box p-4 bg-neo-bg">
+            <div class="text-xs font-mono font-bold mb-1">3D DISTANCE, DIRECTION COSINES &amp; VECTOR LINE</div>
+            <div id="math-l8" class="math-fit"></div>
+          </div>
+        `);
+        renderMath('math-l8', `d = \\sqrt{(${s.x})^2 + (${s.y})^2 + (${s.z})^2} \\approx ${fmt(dist3d)} \\\\[4pt] (l,m,n) = (${fmt(l)},\\ ${fmt(mCos)},\\ ${fmt(nCos)}) \\\\[4pt] \\vec{r} = \\lambda(${s.x}\\hat{i} ${signed(s.y)}\\hat{j} ${signed(s.z)}\\hat{k})`);
+        document.getElementById('sl-3x').oninput = (e) => { s.x = Number(e.target.value); render(); };
+        document.getElementById('sl-3y').oninput = (e) => { s.y = Number(e.target.value); render(); };
+        document.getElementById('sl-3z').oninput = (e) => { s.z = Number(e.target.value); render(); };
+      }
+
+      // ─── GLOBAL POINTER HANDLERS ─────────────────────────────────────────────
+      function projectOntoBisector(pt, a, b) {
+        const midX = (a.x + b.x) / 2;
+        const midY = (a.y + b.y) / 2;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const lenSq = dx * dx + dy * dy;
+        if (lenSq < 1e-6) return { x: midX, y: midY };
+        // Direction vector perpendicular to AB: (-dy, dx)
+        const dirX = -dy;
+        const dirY = dx;
+        const t = ((pt.x - midX) * dirX + (pt.y - midY) * dirY) / lenSq;
+        const px = midX + t * dirX;
+        const py = midY + t * dirY;
+        // Clamp softly inside visible grid bounds while staying strictly on the line
+        let clampedT = t;
+        const maxCoord = GRID_MAX - 0.5;
+        if (Math.abs(dirX) > 1e-6) {
+          const tx1 = (-maxCoord - midX) / dirX;
+          const tx2 = (maxCoord - midX) / dirX;
+          const tMinX = Math.min(tx1, tx2);
+          const tMaxX = Math.max(tx1, tx2);
+          clampedT = Math.max(tMinX, Math.min(tMaxX, clampedT));
+        }
+        if (Math.abs(dirY) > 1e-6) {
+          const ty1 = (-maxCoord - midY) / dirY;
+          const ty2 = (maxCoord - midY) / dirY;
+          const tMinY = Math.min(ty1, ty2);
+          const tMaxY = Math.max(ty1, ty2);
+          clampedT = Math.max(tMinY, Math.min(tMaxY, clampedT));
+        }
+        return {
+          x: midX + clampedT * dirX,
+          y: midY + clampedT * dirY,
+        };
+      }
+
+      function applyDrag(g, rawPt) {
+        const raw = rawPt;
+          
+          if (dragging === 'lab1-p') state.lab1.p = g;
+          else if (dragging === 'lab2-a') state.lab2.a = g;
+          else if (dragging === 'lab2-b') state.lab2.b = g;
+          else if (dragging === 'lab2-c') state.lab2.c = g;
+          else if (dragging === 'lab3-a') state.lab3.a = g;
+          else if (dragging === 'lab3-b') state.lab3.b = g;
+          else if (dragging === 'lab3-c') state.lab3.c = g;
+          else if (dragging === 'lab4-c') {
+            state.lab4.c = Math.max(-6, Math.min(6, g.y));
+          } else if (dragging === 'lab4-m') {
+            const rawM = (raw.y - state.lab4.c) / handleX(state.lab4.m, state.lab4.c, 1);
+            state.lab4.m = Math.max(-4, Math.min(4, Math.round(rawM * 2) / 2));
+          } else if (dragging === 'lab5-c1') {
+            state.lab5.c1 = Math.max(-5, Math.min(5, g.y));
+          } else if (dragging === 'lab5-m1') {
+            const rawM1 = (raw.y - state.lab5.c1) / handleX(state.lab5.m1, state.lab5.c1, 1);
+            state.lab5.m1 = Math.max(-3, Math.min(3, Math.round(rawM1 * 2) / 2));
+          } else if (dragging === 'lab5-c2') {
+            state.lab5.c2 = Math.max(-5, Math.min(5, g.y));
+          } else if (dragging === 'lab5-m2') {
+            const rawM2 = (raw.y - state.lab5.c2) / handleX(state.lab5.m2, state.lab5.c2, -1);
+            state.lab5.m2 = Math.max(-3, Math.min(3, Math.round(rawM2 * 2) / 2));
+          } else if (dragging === 'lab5-q') {
+            state.lab5.q = g;
+          } else if (dragging.startsWith('lab6-q')) state.lab6.quad[Number(dragging.slice(-1))] = g;
+          else if (dragging === 'lab6-a') {
+            state.lab6.a = g;
+            state.lab6.testPt = projectOntoBisector(state.lab6.testPt, state.lab6.a, state.lab6.b);
+          } else if (dragging === 'lab6-b') {
+            state.lab6.b = g;
+            state.lab6.testPt = projectOntoBisector(state.lab6.testPt, state.lab6.a, state.lab6.b);
+          } else if (dragging === 'lab6-t') {
+            state.lab6.testPt = projectOntoBisector(rawPt, state.lab6.a, state.lab6.b);
+          } else if (dragging === 'lab7-center') {
+            state.lab7.h = Math.max(-4, Math.min(4, g.x));
+            state.lab7.k = Math.max(-4, Math.min(4, g.y));
+          } else if (dragging === 'lab7-r') {
+            const dist = Math.round(Math.hypot(g.x - state.lab7.h, g.y - state.lab7.k));
+            state.lab7.r = Math.max(1, Math.min(6, dist));
+          } else if (dragging === 'lab7-p') {
+            const rawP = Math.round(Math.abs(g.x) * 2) / 2;
+            state.lab7.p = Math.max(1, Math.min(4, rawP));
+          } else if (dragging === 'lab7-a') {
+            state.lab7.a = Math.max(1, Math.min(6, Math.abs(g.x)));
+          } else if (dragging === 'lab7-b') {
+            state.lab7.b = Math.max(1, Math.min(6, Math.abs(g.y)));
+          }
+      }
+
+      svg.addEventListener('keydown', (e) => {
+        const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+        const id = e.target.dataset.drag;
+        if (!d || !id) return;
+        e.preventDefault(); e.stopPropagation();
+        const clamp = (v) => Math.max(GRID_MIN, Math.min(GRID_MAX, v));
+        const g = { x: clamp(Math.round(+e.target.dataset.x + d[0])), y: clamp(Math.round(+e.target.dataset.y + d[1])) };
+        dragging = id; applyDrag(g, g); dragging = null;
+        render();
+        svg.querySelector(`[data-drag="${id}"]`)?.focus();
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (dragging) {
+          const r = svg.getScreenCTM().inverse();
+          const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(r);
+          applyDrag(toGrid(e.clientX, e.clientY), { x: (p.x - CENTER) / UNIT, y: (CENTER - p.y) / UNIT });
+          render();
+        } else if (orbiting3D && activeLab === 8) {
+          const dx = e.clientX - lastPointer.x;
+          const dy = e.clientY - lastPointer.y;
+          state.lab8.rotY += dx * 0.01;
+          state.lab8.rotX += dy * 0.01;
+          lastPointer = { x: e.clientX, y: e.clientY };
+          renderLab8();
+        }
+      });
+
+      window.addEventListener('pointercancel', () => { dragging = null; orbiting3D = false; });
+      window.addEventListener('pointerup', () => {
+        dragging = null;
+        orbiting3D = false;
+      });
+
+      canvas3d.addEventListener('pointerdown', (e) => {
+        orbiting3D = true;
+        lastPointer = { x: e.clientX, y: e.clientY };
+      });
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(Number(btn.dataset.lab)));
+      });
+
+      if (btnPrev) btnPrev.addEventListener('click', () => setMode(activeLab - 1));
+      if (btnNext) btnNext.addEventListener('click', () => setMode(activeLab + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowLeft' && activeLab > 1) setMode(activeLab - 1);
+        else if (e.key === 'ArrowRight' && activeLab < TOTAL_LABS) setMode(activeLab + 1);
+      });
+
+      btnReset.addEventListener('click', () => {
+        state = initialState();
+        render();
+      });
+
+      window.addEventListener('resize', () => {
+        render();
+      });
+
+      window.addEventListener('hashchange', () => setMode(Number(location.hash.slice(5)) || 1));
+      setMode(Number(location.hash.slice(5)) || 1);
+    })();
+  </script>
+</body>
+</html>
