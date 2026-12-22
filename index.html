@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unboring STEM — Interactive Math & Science Explorations</title>
-  <meta name="description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Magnetism, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, Probability, Sequences & Series, Algebraic Identities, and Coordinate Geometry." />
+  <meta name="description" content="Hands-on, visual simulations across Optics, Projectiles, Gravity, Motion, Simple Machines, Magnetism, Chemical Bonds, The Mole, Mensuration, Trigonometry, Polynomials, Logarithms, Circle Theorems, Euler's Constant (e), Pi (π), Prime Numbers, Sets, Calculus, Data, Imaginary Unit (i), Probability, Sequences & Series, Algebraic Identities, and Coordinate Geometry." />
 
   <!-- Inline SVG Favicon (Temporary Lettermark: US) -->
   <link
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Unboring STEM" />
   <meta property="og:url" content="https://unboringstem.pages.dev/" />
   <meta property="og:title" content="Unboring STEM — Interactive Math & Science Explorations" />
-  <meta property="og:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Magnetism, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, Probability, Sequences & Series, Algebraic Identities, and Coordinate Geometry." />
+  <meta property="og:description" content="Hands-on, visual simulations across Optics, Projectiles, Gravity, Motion, Simple Machines, Magnetism, Chemical Bonds, The Mole, Mensuration, Trigonometry, Polynomials, Logarithms, Circle Theorems, Euler's Constant (e), Pi (π), Prime Numbers, Sets, Calculus, Data, Imaginary Unit (i), Probability, Sequences & Series, Algebraic Identities, and Coordinate Geometry." />
   <meta property="og:image" content="https://unboringstem.pages.dev/social.png" />
   <meta property="og:image:alt" content="Unboring STEM — Interactive STEM Modules Preview" />
 
@@ -27,7 +27,7 @@
   <meta name="twitter:creator" content="@nikhilnarayanan" />
   <meta name="twitter:url" content="https://unboringstem.pages.dev/" />
   <meta name="twitter:title" content="Unboring STEM — Interactive Math & Science Explorations" />
-  <meta name="twitter:description" content="Hands-on, visual simulations across Gravity, Optics, Motion, Simple Machines, Magnetism, Chemical Bonds, The Mole, Mensuration, Trigonometry, Projectiles, Polynomials, Logarithms, Circle Theorems, Sets, Euler's Constant (e), Pi (π), Prime Numbers, Imaginary Unit (i), Calculus, Data, Probability, Sequences & Series, Algebraic Identities, and Coordinate Geometry." />
+  <meta name="twitter:description" content="Hands-on, visual simulations across Optics, Projectiles, Gravity, Motion, Simple Machines, Magnetism, Chemical Bonds, The Mole, Mensuration, Trigonometry, Polynomials, Logarithms, Circle Theorems, Euler's Constant (e), Pi (π), Prime Numbers, Sets, Calculus, Data, Imaginary Unit (i), Probability, Sequences & Series, Algebraic Identities, and Coordinate Geometry." />
   <meta name="twitter:image" content="https://unboringstem.pages.dev/social.png" />
 
   <!-- Fonts: Instrument Serif, Inter & JetBrains Mono -->
@@ -212,6 +212,906 @@
   <!-- Main Grid: Physics (01-06), Chemistry (07-08), and Math (09-24) -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-6 sm:px-8 pb-20">
     <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- 01 · Optics (Physics) -->
+      <a
+        href="https://unboringstem.pages.dev/optics"
+        data-domain="physics"
+        data-search="01 optics ray light lens mirror reflection refraction focal"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-amber-950/5 hover:border-amber-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-amber-600 transition-colors">01</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-200/70">
+              Ray Optics
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-amber-50/70 to-orange-50/40 border border-amber-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-amber-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <line x1="90" y1="8" x2="90" y2="72" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="3 3" />
+              <ellipse cx="90" cy="40" rx="8" ry="26" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.08" />
+              <path d="M16 24 L90 24 L162 56" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-[2.2] transition-all" />
+              <path d="M16 56 L90 56 L162 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7" />
+              <circle cx="126" cy="40" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-amber-700 transition-colors mb-2">
+            Optics
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Bend light rays through lenses and mirrors, test reflection and refraction, and watch real or virtual images form live.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-amber-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 02 · Projectiles (Physics) -->
+      <a
+        href="https://unboringstem.pages.dev/projectiles"
+        data-domain="physics"
+        data-search="02 projectiles kinematics trajectory parabola angle velocity range apex"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-rose-950/5 hover:border-rose-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-rose-600 transition-colors">02</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 border border-rose-200/70">
+              Kinematics
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-rose-50/70 to-pink-50/40 border border-rose-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-rose-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <line x1="22" y1="62" x2="158" y2="62" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <path d="M28 62 Q88 8 150 62" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+              <line x1="28" y1="62" x2="54" y2="36" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" />
+              <circle cx="89" cy="21.5" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-rose-700 transition-colors mb-2">
+            Projectiles
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Adjust launch angle, speed, and gravity to trace parabolic trajectories, apex heights, and horizontal range.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-rose-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 03 · Gravity (Physics) -->
+      <a
+        href="https://unboringstem.pages.dev/gravity"
+        data-domain="physics"
+        data-search="03 gravity orbits fields planets mass escape velocity kepler"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-purple-950/5 hover:border-purple-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-purple-600 transition-colors">03</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-purple-50 text-purple-700 border border-purple-200/70">
+              Orbits &amp; Fields
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-purple-50/75 to-indigo-50/45 border border-purple-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-purple-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <path d="M24 26 Q66 26 90 58 Q114 26 156 26" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.5" stroke-opacity="0.45" fill="none" />
+              <ellipse cx="90" cy="40" rx="46" ry="16" transform="rotate(-10 90 40)" stroke="currentColor" stroke-width="1.8" fill="none" class="group-hover:stroke-[2.2] transition-all" />
+              <circle cx="90" cy="40" r="6.5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="132" cy="33" r="3.2" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-purple-700 transition-colors mb-2">
+            Gravity
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tune planetary masses, orbital velocities, and inverse-square fields to explore bound orbits, escape speed, and gravitational wells.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-purple-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 04 · Motion (Physics) -->
+      <a
+        href="https://unboringstem.pages.dev/motion/"
+        data-domain="physics"
+        data-search="04 motion position velocity acceleration graphs slope area kinematics"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-red-950/5 hover:border-red-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-red-600 transition-colors">04</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-red-50 text-red-700 border border-red-200/70">
+              Position, Velocity &amp; Accel
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-red-50/75 to-orange-50/45 border border-red-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-red-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <line x1="24" y1="62" x2="156" y2="62" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="24" y1="16" x2="24" y2="62" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="24" y1="54" x2="148" y2="26" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.5" stroke-opacity="0.55" />
+              <path d="M24 62 Q76 58 148 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" class="group-hover:stroke-[2.3] transition-all" />
+              <circle cx="148" cy="18" r="3.2" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-red-700 transition-colors mb-2">
+            Motion
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Connect position, velocity, and acceleration in real time with interactive motion graphs, slopes, and area under curves.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-red-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 05 · Simple Machines (Physics) -->
+      <a
+        href="https://unboringstem.pages.dev/simplemachines/"
+        data-domain="physics"
+        data-search="05 simple machines levers pulleys ramps inclined plane wedge screw wheel axle mechanical advantage"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-amber-950/5 hover:border-amber-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-amber-700 transition-colors">05</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70">
+              Levers, Pulleys &amp; Ramps
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-amber-50/75 to-yellow-50/45 border border-amber-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-amber-700" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <polygon points="24,60 92,60 92,26" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08" />
+              <circle cx="58" cy="43" r="4.5" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.2" />
+              <polygon points="126,60 120,48 132,48" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5" />
+              <line x1="102" y1="38" x2="154" y2="48" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="group-hover:stroke-[2.4] transition-all" />
+              <circle cx="102" cy="38" r="3" fill="currentColor" />
+              <circle cx="154" cy="48" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-amber-700 transition-colors mb-2">
+            Simple Machines
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Trade force for distance across levers, pulleys, inclined planes, wedges, screws, and wheel-and-axle mechanisms to see mechanical advantage in action.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-amber-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 06 · Magnetism (Physics) -->
+      <a
+        href="https://unboringstem.pages.dev/magnetism/"
+        data-domain="physics"
+        data-search="06 magnetism magnetic fields poles dipole compass flux attraction repulsion electromagnetism"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-sky-950/5 hover:border-sky-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-sky-600 transition-colors">06</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 border border-sky-200/70">
+              Fields, Poles &amp; Flux
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-rose-50/60 via-slate-50/70 to-sky-50/70 border border-sky-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <!-- Outer Dipole Field Loops -->
+              <path d="M58 34 C34 10, 146 10, 122 34" stroke="#0284c7" stroke-width="1.35" stroke-opacity="0.45" stroke-dasharray="3 2.5" fill="none" />
+              <path d="M58 46 C34 70, 146 70, 122 46" stroke="#0284c7" stroke-width="1.35" stroke-opacity="0.45" stroke-dasharray="3 2.5" fill="none" />
+              <!-- Inner Dipole Field Loops -->
+              <path d="M62 34 C48 20, 132 20, 118 34" stroke="#0284c7" stroke-width="1.5" stroke-opacity="0.75" fill="none" />
+              <path d="M62 46 C48 60, 132 60, 118 46" stroke="#0284c7" stroke-width="1.5" stroke-opacity="0.75" fill="none" />
+              <!-- Field Direction Chevrons -->
+              <polyline points="88,13 92,16 88,19" stroke="#0284c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7" />
+              <polyline points="88,61 92,64 88,67" stroke="#0284c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7" />
+              <!-- Bar Magnet North Half (Red/Rose) -->
+              <path d="M58 34 H90 V46 H58 A3 3 0 0 1 55 43 V37 A3 3 0 0 1 58 34 Z" fill="#e11d48" fill-opacity="0.16" stroke="#e11d48" stroke-width="1.7" />
+              <!-- Bar Magnet South Half (Blue/Sky) -->
+              <path d="M90 34 H122 A3 3 0 0 1 125 37 V43 A3 3 0 0 1 122 46 H90 V34 Z" fill="#0284c7" fill-opacity="0.16" stroke="#0284c7" stroke-width="1.7" />
+              <!-- Pole Labels -->
+              <text x="72" y="42.5" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8.5" font-weight="700">N</text>
+              <text x="108" y="42.5" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="8.5" font-weight="700">S</text>
+              <!-- Mini Compass Probe -->
+              <circle cx="148" cy="24" r="7.5" fill="#ffffff" stroke="#64748b" stroke-width="1.3" />
+              <polygon points="152,20 147.5,25.5 145.5,23.5" fill="#e11d48" />
+              <polygon points="144,28 148.5,22.5 150.5,24.5" fill="#0284c7" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-sky-700 transition-colors mb-2">
+            Magnetism
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Probe magnetic field lines with virtual compasses, flip north and south poles, and see how attraction, repulsion, and flux patterns take shape.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-sky-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 07 · Chemical Bonds (Chemistry) -->
+      <a
+        href="https://unboringstem.pages.dev/bonds/"
+        data-domain="chemistry"
+        data-search="07 chemical bonds ionic covalent polarity valence electrons molecule chemistry"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-blue-950/5 hover:border-blue-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-blue-600 transition-colors">07</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200/70">
+              Ionic, Covalent &amp; Polarity
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-blue-50/75 to-cyan-50/45 border border-blue-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-blue-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <circle cx="72" cy="40" r="22" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.5" stroke-opacity="0.55" fill="currentColor" fill-opacity="0.05" />
+              <circle cx="108" cy="40" r="22" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.5" stroke-opacity="0.55" fill="currentColor" fill-opacity="0.05" />
+              <line x1="72" y1="40" x2="108" y2="40" stroke="currentColor" stroke-width="1.8" class="group-hover:stroke-[2.2] transition-all" />
+              <circle cx="72" cy="40" r="6" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="108" cy="40" r="6" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="90" cy="33" r="2.8" fill="currentColor" />
+              <circle cx="90" cy="47" r="2.8" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-blue-700 transition-colors mb-2">
+            Chemical Bonds
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Explore valence electrons, electron transfer and sharing, bond polarity, and molecular geometry as atoms interact.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-blue-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 08 · The Mole (Chemistry) -->
+      <a
+        href="https://unboringstem.pages.dev/mole"
+        data-domain="chemistry"
+        data-search="08 mole avogadro mass stoichiometry molar chemistry particles"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-emerald-950/5 hover:border-emerald-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-emerald-700 transition-colors">08</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/70">
+              Avogadro, Mass &amp; Stoichiometry
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-emerald-50/75 to-teal-50/45 border border-emerald-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-emerald-700" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <circle cx="52" cy="30" r="4" fill="currentColor" fill-opacity="0.85" />
+              <circle cx="66" cy="25" r="3.2" fill="currentColor" fill-opacity="0.6" />
+              <circle cx="44" cy="44" r="3.2" fill="currentColor" fill-opacity="0.6" />
+              <circle cx="60" cy="42" r="4.2" fill="currentColor" fill-opacity="0.85" />
+              <circle cx="74" cy="38" r="3" fill="currentColor" fill-opacity="0.55" />
+              <circle cx="54" cy="54" r="3.2" fill="currentColor" fill-opacity="0.6" />
+              <circle cx="70" cy="52" r="3.6" fill="currentColor" fill-opacity="0.75" />
+              <path d="M86 40 H112" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.5" />
+              <path d="M108 36 L113 40 L108 44" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="120" y1="56" x2="156" y2="56" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.35" />
+              <line x1="138" y1="30" x2="138" y2="56" stroke="currentColor" stroke-width="1.6" />
+              <line x1="122" y1="36" x2="154" y2="30" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" class="group-hover:stroke-[2.3] transition-all" />
+              <circle cx="122" cy="36" r="3" fill="currentColor" />
+              <circle cx="154" cy="30" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors mb-2">
+            The Mole
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Bridge microscopic particle counts, molar mass, and macroscopic grams to build intuition for Avogadro's number and stoichiometry.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-emerald-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 09 · Mensuration (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/mensuration"
+        data-domain="math"
+        data-search="09 mensuration 3d solids area volume surface perimeter geometry"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-emerald-950/5 hover:border-emerald-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-emerald-600 transition-colors">09</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+              3D &amp; Solids
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-emerald-50/70 to-teal-50/40 border border-emerald-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-emerald-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <polygon points="90,14 124,33 90,52 56,33" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.1" />
+              <polyline points="56,33 56,57 90,74 124,57 124,33" stroke="currentColor" stroke-width="1.6" fill="none" />
+              <line x1="90" y1="52" x2="90" y2="74" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.5" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors mb-2">
+            Mensuration
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Stretch dimensions, unfold 3D solids, and build lasting intuition for perimeter, surface area, and volume.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-emerald-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 10 · Trigonometry (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/trigonometry"
+        data-domain="math"
+        data-search="10 trigonometry unit circle sine cosine tangent wave angle triangle"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-indigo-950/5 hover:border-indigo-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-indigo-600 transition-colors">10</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+              Unit Circle &amp; Waves
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-indigo-50/70 to-blue-50/40 border border-indigo-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-indigo-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <circle cx="52" cy="40" r="22" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35" />
+              <line x1="52" y1="40" x2="70" y2="27" stroke="currentColor" stroke-width="1.8" />
+              <line x1="70" y1="27" x2="70" y2="40" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2" />
+              <path d="M84 40 C98 14, 112 14, 126 40 S154 66, 168 40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-indigo-700 transition-colors mb-2">
+            Trigonometry
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Link right triangles and the unit circle directly to sine, cosine, and tangent waves as angles rotate smoothly.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-indigo-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 11 · Polynomials (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/polynomials/"
+        data-domain="math"
+        data-search="11 polynomials roots argand complex quadratic cubic algebra graph"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-violet-950/5 hover:border-violet-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-violet-600 transition-colors">11</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-violet-50 text-violet-700 border border-violet-200/70">
+              Roots &amp; Argand Plane
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-violet-50/70 to-purple-50/40 border border-violet-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-violet-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <line x1="20" y1="44" x2="160" y2="44" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <path d="M26 64 C54 10, 76 16, 90 44 C104 72, 126 70, 154 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+              <circle cx="45" cy="44" r="3" fill="currentColor" />
+              <circle cx="90" cy="44" r="3" fill="currentColor" />
+              <circle cx="135" cy="44" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-violet-700 transition-colors mb-2">
+            Polynomials
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Drag real roots, shift curves vertically, and watch crossings, multiplicities, and complex conjugate pairs in tandem.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-violet-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 12 · Logarithms (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/log/"
+        data-domain="math"
+        data-search="12 logarithms log scales exponential slide rule base"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-cyan-950/5 hover:border-cyan-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-600 transition-colors">12</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-700 border border-cyan-200/70">
+              Scales, e &amp; Slide Rule
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-cyan-50/70 to-sky-50/40 border border-cyan-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-cyan-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <line x1="24" y1="62" x2="156" y2="62" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="24" y1="18" x2="24" y2="62" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <path d="M28 60 Q68 38 152 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+              <circle cx="76" cy="36" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-cyan-700 transition-colors mb-2">
+            Logarithms
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Compare log scales, count multiplication steps, invert exponentials, and explore continuous growth toward <em>e</em> and slide rules.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-cyan-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 13 · Circle Theorems (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/circle-theorems/"
+        data-domain="math"
+        data-search="13 circle theorems angles chords cyclic tangent geometry proof"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-teal-950/5 hover:border-teal-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-teal-600 transition-colors">13</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 border border-teal-200/70">
+              Angles, Chords &amp; Cyclic
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-teal-50/70 to-emerald-50/40 border border-teal-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-teal-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <circle cx="90" cy="40" r="25" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.06" />
+              <polyline points="68,28 90,40 112,28" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              <polyline points="68,28 90,64 112,28" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.5" stroke-linejoin="round" />
+              <circle cx="90" cy="40" r="2.5" fill="currentColor" />
+              <circle cx="90" cy="64" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-teal-700 transition-colors mb-2">
+            Circle Theorems
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Drag points around a circle to test central vs. inscribed angles, cyclic quadrilaterals, chords, tangents, and visual proofs.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-teal-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 14 · Euler's Constant (e) (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/e"
+        data-domain="math"
+        data-search="14 euler constant e limits compounding natural growth exponential"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-orange-950/5 hover:border-orange-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-orange-600 transition-colors">14</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-orange-50 text-orange-700 border border-orange-200/70">
+              Limits, Compounding &amp; e
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-orange-50/75 to-amber-50/45 border border-orange-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-orange-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <line x1="24" y1="64" x2="158" y2="64" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="24" y1="14" x2="24" y2="64" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="24" y1="24" x2="156" y2="24" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3.5 3" stroke-opacity="0.7" />
+              <path d="M24 46 L52 38 L84 31 L118 27 L154 25" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.45" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M24 46 C54 34, 88 26.5, 154 24.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" class="group-hover:stroke-[2.4] transition-all" />
+              <circle cx="154" cy="24.3" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-orange-700 transition-colors mb-2">
+            Euler's Constant (e)
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Explore continuous compound growth, watch the limit of (1 + 1/n)<sup>n</sup> converge to <em>e</em>, and see why natural rates of change match their own value.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-orange-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 15 · Pi (π) (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/pi"
+        data-domain="math"
+        data-search="15 pi circles polygons circumference area monte carlo geometry"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-sky-950/5 hover:border-sky-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-sky-600 transition-colors">15</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 border border-sky-200/70">
+              Circles, Polygons &amp; π
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-sky-50/75 to-blue-50/45 border border-sky-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-sky-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <line x1="22" y1="60" x2="158" y2="60" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="42" y1="60" x2="149" y2="60" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="42" y1="56" x2="42" y2="64" stroke="currentColor" stroke-width="1.5" />
+              <line x1="76" y1="57" x2="76" y2="63" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65" />
+              <line x1="110" y1="57" x2="110" y2="63" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65" />
+              <line x1="144" y1="57" x2="144" y2="63" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65" />
+              <circle cx="149" cy="60" r="2.8" fill="currentColor" />
+              <circle cx="42" cy="43" r="17" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.08" />
+              <line x1="25" y1="43" x2="59" y2="43" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2" />
+              <circle cx="42" cy="43" r="2" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-sky-700 transition-colors mb-2">
+            Pi (π)
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Unroll circles along a number line, trap curves between inscribed and circumscribed polygons, and test Monte Carlo approximations of π.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-sky-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 16 · Primes (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/primes/"
+        data-domain="math"
+        data-search="16 primes ulam spiral sieve goldbach factors number theory"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-lime-950/5 hover:border-lime-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-lime-700 transition-colors">16</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-lime-50 text-lime-800 border border-lime-200/70">
+              Spirals, Sieves &amp; Goldbach
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-lime-50/75 to-emerald-50/45 border border-lime-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-lime-700" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <path
+                d="M90 40 H98 V32 H82 V48 H106 V24 H74 V56 H112"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-opacity="0.35"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="98" cy="40" r="2.6" fill="currentColor" />
+              <circle cx="98" cy="32" r="2.6" fill="currentColor" />
+              <circle cx="82" cy="32" r="2.6" fill="currentColor" />
+              <circle cx="106" cy="48" r="2.6" fill="currentColor" />
+              <circle cx="74" cy="24" r="2.6" fill="currentColor" />
+              <line x1="122" y1="62" x2="160" y2="62" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.4" />
+              <path d="M128 62 Q141 18 154 62" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" class="group-hover:stroke-[2.2] transition-all" />
+              <circle cx="128" cy="62" r="2.6" fill="currentColor" />
+              <circle cx="154" cy="62" r="2.6" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-lime-700 transition-colors mb-2">
+            Primes
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Explore 3D Ulam spirals and sieve waves, replay factor trees, inspect Goldbach arches, and test number intuition with quests and streaks.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-lime-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 17 · Sets (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/sets/"
+        data-domain="math"
+        data-search="17 sets venn union intersection complement subset logic"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-fuchsia-950/5 hover:border-fuchsia-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-fuchsia-600 transition-colors">17</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200/70">
+              Venn, Unions &amp; Logic
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-fuchsia-50/75 to-pink-50/45 border border-fuchsia-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-fuchsia-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <circle cx="74" cy="40" r="22" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.08" class="group-hover:fill-opacity-15 transition-all" />
+              <circle cx="106" cy="40" r="22" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.08" class="group-hover:fill-opacity-15 transition-all" />
+              <circle cx="90" cy="40" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-fuchsia-700 transition-colors mb-2">
+            Sets
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Visualize unions, intersections, complements, and subsets with interactive Venn diagrams and set-builder logic.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-fuchsia-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 18 · Calculus (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/calculus"
+        data-domain="math"
+        data-search="18 calculus limits derivatives integrals tangent area under curve rate of change"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-indigo-950/5 hover:border-indigo-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-indigo-600 transition-colors">18</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+              Limits, Derivatives &amp; Integrals
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-indigo-50/75 to-violet-50/45 border border-indigo-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-indigo-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <path d="M44 62 V38 Q78 22 114 32 V62 Z" fill="currentColor" fill-opacity="0.1" />
+              <line x1="24" y1="62" x2="156" y2="62" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="24" y1="16" x2="24" y2="62" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <path d="M28 56 Q78 16 148 34" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" class="group-hover:stroke-[2.3] transition-all" />
+              <line x1="56" y1="45" x2="104" y2="15" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.5" />
+              <circle cx="80" cy="30" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-indigo-700 transition-colors mb-2">
+            Calculus
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Zoom into limits, slide tangent lines to see instantaneous rates of change, and slice areas under curves to connect differentiation and integration.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-indigo-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 19 · Data (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/data"
+        data-domain="math"
+        data-search="19 data statistics mean median mode variance standard deviation z-curve normal distribution"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-slate-950/5 hover:border-slate-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-600 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-slate-700 transition-colors">19</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80">
+              Stats, Spread &amp; Z-Curves
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-slate-50/80 to-indigo-50/40 border border-slate-200/70 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-slate-700" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <path d="M36 62 C58 62, 70 20, 90 20 C110 20, 122 62, 144 62 Z" fill="currentColor" fill-opacity="0.08" />
+              <line x1="22" y1="62" x2="158" y2="62" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="90" y1="16" x2="90" y2="64" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" stroke-opacity="0.65" />
+              <line x1="68" y1="34" x2="68" y2="62" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5" stroke-opacity="0.4" />
+              <line x1="112" y1="34" x2="112" y2="62" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5" stroke-opacity="0.4" />
+              <path d="M36 62 C58 62, 70 20, 90 20 C110 20, 122 62, 144 62" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none" class="group-hover:stroke-[2.3] transition-all" />
+              <circle cx="90" cy="20" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-slate-700 transition-colors mb-2">
+            Data
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Explore mean, median, and mode alongside variance, standard deviation, and normal z-curves as distributions shift and spread.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-slate-950">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 20 · Imaginary Unit (i) (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/i"
+        data-domain="math"
+        data-search="20 imaginary unit i complex numbers argand rotation square root minus one"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-violet-950/5 hover:border-violet-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-violet-600 transition-colors">20</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-violet-50 text-violet-700 border border-violet-200/70">
+              Complex Plane &amp; i
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-violet-50/75 to-indigo-50/45 border border-violet-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-violet-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <line x1="28" y1="54" x2="152" y2="54" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="74" y1="14" x2="74" y2="68" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <path d="M116 54 A42 40 0 0 0 74 16" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.5" fill="none" />
+              <line x1="74" y1="54" x2="116" y2="54" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="74" y1="54" x2="74" y2="18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" class="group-hover:stroke-[2.4] transition-all" />
+              <circle cx="116" cy="54" r="2.8" fill="currentColor" fill-opacity="0.6" />
+              <circle cx="74" cy="18" r="3.4" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-violet-700 transition-colors mb-2">
+            Imaginary Unit (i)
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            See multiplying by <em>i</em> as a quarter-turn rotation on the complex plane, trace i<sup>2</sup> = −1, and connect algebra with 2D geometry.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-violet-700">
+          <span>OPEN LAB</span>
+          <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </div>
+      </a>
+
+      <!-- 21 · Probability (Math) -->
+      <a
+        href="https://unboringstem.pages.dev/probability"
+        data-domain="math"
+        data-search="21 probability chance random events bayes conditional expectation trials dice coins"
+        class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-teal-950/5 hover:border-teal-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+      >
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-slate-400 group-hover:text-teal-600 transition-colors">21</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 border border-teal-200/70">
+              Chance, Bayes &amp; Trials
+            </span>
+          </div>
+
+          <div class="h-24 mb-5 rounded-xl bg-gradient-to-br from-teal-50/75 to-cyan-50/45 border border-teal-100/80 flex items-center justify-center overflow-hidden">
+            <svg class="w-44 h-20 text-teal-600" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+              <rect x="34" y="22" width="36" height="36" rx="8" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.08" class="group-hover:fill-opacity-15 transition-all" />
+              <circle cx="45" cy="33" r="2.6" fill="currentColor" />
+              <circle cx="59" cy="47" r="2.6" fill="currentColor" />
+              <circle cx="52" cy="40" r="2.2" fill="currentColor" fill-opacity="0.7" />
+              <line x1="84" y1="58" x2="152" y2="58" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="84" y1="20" x2="84" y2="58" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+              <line x1="84" y1="36" x2="150" y2="36" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.5" stroke-opacity="0.6" />
+              <path d="M84 56 L98 26 L112 44 L126 32 L140 39 L150 35.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-[2.3] transition-all" />
+              <circle cx="150" cy="35.5" r="3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <h2 class="text-xl font-semibold text-slate-900 group-hover:text-teal-700 transition-colors mb-2">
+            Probability
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Run repeated trials, watch empirical frequencies settle toward theoretical odds, and explore conditional events and Bayes' intuition.
+          </p>
+        </div>
+
         <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-medium text-slate-700 group-hover:text-teal-700">
           <span>OPEN LAB</span>
           <span class="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
@@ -224,14 +1124,14 @@
       <a
         href="https://unboringstem.pages.dev/series/"
         data-domain="math"
-        data-search="22 sequences series arithmetic geometric partial sums limits convergence infinite fibonacci"
+        data-search="22 sequences series ap gp arithmetic geometric partial sums limits convergence infinite fibonacci"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-rose-950/5 hover:border-rose-400/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
             <span class="font-mono text-xs text-slate-400 group-hover:text-rose-600 transition-colors">22</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 border border-rose-200/70">
-              Sums, Limits &amp; Convergence
+              AP, GP &amp; Convergence
             </span>
           </div>
 
@@ -268,18 +1168,18 @@
         </div>
       </a>
 
-      <!-- 23 · Algebraic Inequalities (Math) -->
+      <!-- 23 · Algebraic Identities (Math) -->
       <a
-        href="https://unboringstem.pages.dev/algebraic-inequalities/"
+        href="https://unboringstem.pages.dev/algebraic-identities/"
         data-domain="math"
-        data-search="23 algebraic inequalities linear quadratic absolute value number line shading feasible region bounds intervals"
+        data-search="23 algebraic identities linear quadratic absolute value number line shading feasible region bounds"
         class="module-card group relative flex flex-col justify-between rounded-2xl bg-white/95 border border-slate-200/90 p-6 shadow-xs hover:shadow-xl hover:shadow-cyan-950/5 hover:border-cyan-500/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
       >
         <div>
           <div class="flex items-center justify-between mb-6">
             <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-600 transition-colors">23</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-700 border border-cyan-200/70">
-              Regions, Bounds &amp; Intervals
+              Bounds, Graphs &amp; Regions
             </span>
           </div>
 
@@ -290,7 +1190,7 @@
               <line x1="48" y1="12" x2="48" y2="56" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.4" />
               <!-- Shaded Feasible Half-Plane -->
               <polygon points="28,48 92,14 92,48" fill="currentColor" fill-opacity="0.14" class="group-hover:fill-opacity-20 transition-all" />
-              <!-- Dashed Inequality Boundary Line -->
+              <!-- Dashed Boundary Line -->
               <line x1="24" y1="50" x2="96" y2="12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round" class="group-hover:stroke-[2.2] transition-all" />
               <!-- Boundary Intercept Dot -->
               <circle cx="48" cy="37.5" r="2.6" fill="#ffffff" stroke="currentColor" stroke-width="1.7" />
@@ -307,10 +1207,10 @@
           </div>
 
           <h2 class="text-xl font-semibold text-slate-900 group-hover:text-cyan-700 transition-colors mb-2">
-            Algebraic Inequalities
+            Algebraic Identities
           </h2>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Shade half-planes, flip boundary signs when multiplying by negatives, and visualize solution intervals on number lines and Cartesian grids.
+            Shade solution sets on number lines and coordinate planes, flip signs when multiplying by negatives, and test feasible regions live.
           </p>
         </div>
 
@@ -333,7 +1233,7 @@
           <div class="flex items-center justify-between mb-6">
             <span class="font-mono text-xs text-slate-400 group-hover:text-emerald-600 transition-colors">24</span>
             <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-              Axes, Slope &amp; Distance
+              Lines, Slopes &amp; Distance
             </span>
           </div>
 
@@ -390,7 +1290,7 @@
         type="button"
         class="mt-2 inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-xs hover:bg-slate-800 transition-colors"
       >
-        Reset Filter & Search
+        Reset Filter &amp; Search
       </button>
     </div>
 
@@ -514,10 +1414,10 @@
         </li>
         <li data-index-item data-domain="math" data-search="22 sequences series ap gp fibonacci convergence sums">
           <a href="https://unboringstem.pages.dev/series/" class="text-slate-700 hover:text-rose-700 underline decoration-slate-300 underline-offset-4">
-            22. Sequences & Series → /series/
+            22. Sequences &amp; Series → /series/
           </a>
         </li>
-        <li data-index-item data-domain="math" data-search="23 algebraic Identities linear quadratic number line shading feasible region bounds">
+        <li data-index-item data-domain="math" data-search="23 algebraic identities linear quadratic number line shading feasible region bounds">
           <a href="https://unboringstem.pages.dev/algebraic-identities/" class="text-slate-700 hover:text-cyan-700 underline decoration-slate-300 underline-offset-4">
             23. Algebraic Identities → /algebraic-identities/
           </a>
@@ -552,7 +1452,10 @@
           <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-slate-100">
             <div class="max-w-3xl space-y-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
               <p>
-                The workbench started with simple visual questions across physics, chemistry, and mathematics, from bending light rays and tracking orbits to unpacking exponential growth, prime patterns, imaginary numbers, calculus, statistical spread, probability, sequences &amp; series, algebraic identities, and coordinate geometry. Each page stays focused on one idea at a time so you can experiment freely without clutter.
+                Textbooks often hand over a finished formula and ask you to plug in numbers before you have ever seen how the pieces behave. Unboring STEM flips that order. Every module gives you a small visual lab where you can drag a slider, move a point, change a scale, and watch the math or science respond right away.
+              </p>
+              <p>
+                The workbench started with simple visual questions across physics, chemistry, and mathematics—from optics, projectiles, gravity, motion, simple machines, magnetism, chemical bonds, and the mole to mensuration, trigonometry, polynomials, logarithms, circle theorems, Euler's constant (<em>e</em>), π, prime numbers, sets, calculus, data, the imaginary unit (<em>i</em>), probability, sequences &amp; series, algebraic identities, and coordinate geometry. Each page stays focused on one idea at a time so you can experiment freely without clutter.
               </p>
               <p>
                 Created by Nikhil Narayanan as an open, interactive space for curious learners, teachers, and anyone who enjoys seeing how ideas fit together from the inside out.
