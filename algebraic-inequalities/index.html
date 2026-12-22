@@ -19,7 +19,6 @@
   <meta name="twitter:description" content="Interactive visual proofs for squares, products, cubes, complex conjugates, and Lagrange's identity." />
   <meta name="twitter:image" content="https://unboringstem.pages.dev/algebraic-inequalities/social.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23ffd23f' stroke='%230d0d0d' stroke-width='4'/%3E%3Ctext x='23' y='44' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='32' fill='%232f4bff' transform='rotate(10 23 34)'%3EX%3C/text%3E%3Ctext x='41' y='44' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='32' fill='%23ff4d7d' transform='rotate(-10 41 34)'%3EY%3C/text%3E%3Cpath d='M18 33 Q32 41 46 33' fill='none' stroke='%230d0d0d' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="shortcut icon" href="https://unboringstem.pages.dev/algebraic-inequalities/social.png" />
   <link rel="apple-touch-icon" href="https://unboringstem.pages.dev/algebraic-inequalities/social.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -409,6 +408,27 @@
       .formula-pill { width: 100%; font-size: 0.9rem; overflow-x: auto; }
       #stageCanvas { height: 310px; }
     }
+
+    .canvas-card{background-color:#fffdf7;--grid:rgba(13,13,13,.06)}
+    #stageCanvas{height:clamp(340px,62vh,500px)}
+    .caption-bar{min-height:58px}
+    .scrub{flex:1;min-width:140px;accent-color:var(--ink);height:32px}
+    .check-box{overflow-wrap:anywhere}
+    .brutal-slider{height:32px}
+    .drawer{visibility:hidden;transition:transform .22s,visibility .22s;padding-bottom:env(safe-area-inset-bottom)}
+    .drawer.open{visibility:visible}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    @media(max-width:920px){#stageCanvas{height:clamp(340px,56vh,460px)}}
+    @media(max-width:600px){
+      .top{position:relative}
+      .crumb a:not(#logoHome),.crumb i{display:none}
+      .mtabs{display:flex;overflow-x:auto;padding:3px 3px 6px}
+      .mtab{flex:1 0 82px;min-height:52px}
+      .btn,.mchip{min-height:44px}
+      #stageCanvas{height:390px}
+      .scrub{flex-basis:100%;order:-1}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body>
@@ -452,12 +472,15 @@
     <section class="lab">
       <div>
         <div class="canvas-card">
-          <canvas id="stageCanvas"></canvas>
+          <canvas id="stageCanvas" role="img"></canvas>
           <div class="caption-bar" id="stepCaption">Two ab strips fill the L-shaped gap around a² and b².</div>
         </div>
         <div class="transport">
           <button type="button" class="btn primary" id="playPauseBtn">⏸ Pause</button>
-          <button type="button" class="btn" id="resetBtn">↺ Reset</button>
+          <button type="button" class="btn" id="resetBtn">↺ Restart</button>
+          <input type="range" class="scrub" id="scrub" min="0" max="1" step="0.005" value="0" aria-label="Step through the proof">
+          <button type="button" class="btn" id="prevBtn">‹ Prev</button>
+          <button type="button" class="btn" id="nextBtn">Next ›</button>
           <button type="button" class="btn gold" id="extraToggleBtn" style="display:none">⚠ Show Trap</button>
         </div>
       </div>
@@ -517,7 +540,7 @@
         formula: '(a − b)² = a² − 2ab + b²',
         insight: 'When you subtract both −ab strips from a², you subtract the corner b² twice — so add one b² back.',
         params: [
-          { key: 'a', label: 'a', min: 2.5, max: 6, step: 0.5, def: 4.5 },
+          { key: 'a', label: 'a', min: 3, max: 6, step: 0.5, def: 4.5 },
           { key: 'b', label: 'b', min: 0.5, max: 2, step: 0.5, def: 1.5 }
         ],
         check: p => `(${p.a}−${p.b})² = ${((p.a-p.b)**2).toFixed(2)}\n${p.a}² − 2(${p.a})(${p.b}) + ${p.b}² = ${(p.a*p.a - 2*p.a*p.b + p.b*p.b).toFixed(2)}`,
@@ -527,9 +550,9 @@
         id: 'diff_sq', num: '03', category: 'Products',
         title: 'Difference of Squares',
         formula: 'a² − b² = (a + b)(a − b)',
-        insight: 'Cutting b² out of a² leaves an L-shape that rotates cleanly into a single (a + b) by (a − b) rectangle.',
+        insight: 'Cut b² out of a². Slice the L-shape into two strips, turn one, and they make one (a + b) by (a − b) rectangle.',
         params: [
-          { key: 'a', label: 'a', min: 2.5, max: 6, step: 0.5, def: 4.5 },
+          { key: 'a', label: 'a', min: 3, max: 6, step: 0.5, def: 4.5 },
           { key: 'b', label: 'b', min: 0.5, max: 2, step: 0.5, def: 1.5 }
         ],
         check: p => `${p.a}² − ${p.b}² = ${(p.a*p.a - p.b*p.b).toFixed(2)}\n(${p.a}+${p.b})(${p.a}−${p.b}) = ${((p.a+p.b)*(p.a-p.b)).toFixed(2)}`,
@@ -571,19 +594,19 @@
           { key: 'b', label: 'b', min: 0.5, max: 2, step: 0.5, def: 1 }
         ],
         check: p => `(${p.a}+${p.b})³ = ${((p.a+p.b)**3).toFixed(2)}\na³+3a²b+3ab²+b³ = ${(p.a**3+3*p.a*p.a*p.b+3*p.a*p.b*p.b+p.b**3).toFixed(2)}`,
-        render: (ctx, w, h, p, t) => renderCubeDissection(ctx, w, h, p, t, false)
+        render: (ctx, w, h, p, t) => renderCubeDissection(ctx, w, h, p, t, 'sum')
       },
       {
         id: 'cube_diff', num: '07', category: 'Cubes',
         title: 'Cube of a Difference',
         formula: '(a − b)³ = a³ − 3a²b + 3ab² − b³',
-        insight: 'Alternate signs appear as you subtract slabs, add back overlapped bars, and subtract the corner cube b³.',
+        insight: 'Start with a cube of side a. Remove 3 slabs b(a−b)², 3 bars b²(a−b) and 1 cube b³. What is left is (a−b)³, and expanding the removed parts gives the alternating signs.',
         params: [
-          { key: 'a', label: 'a', min: 1.5, max: 3.5, step: 0.5, def: 2.5 },
+          { key: 'a', label: 'a', min: 2, max: 3.5, step: 0.5, def: 3 },
           { key: 'b', label: 'b', min: 0.5, max: 1.5, step: 0.5, def: 1 }
         ],
         check: p => `(${p.a}−${p.b})³ = ${((p.a-p.b)**3).toFixed(2)}\na³−3a²b+3ab²−b³ = ${(p.a**3-3*p.a*p.a*p.b+3*p.a*p.b*p.b-p.b**3).toFixed(2)}`,
-        render: (ctx, w, h, p, t) => renderCubeDissection(ctx, w, h, p, t, true)
+        render: (ctx, w, h, p, t) => renderCubeDissection(ctx, w, h, p, t, 'diff')
       },
       {
         id: 'sum_cubes', num: '08', category: 'Cubes',
@@ -595,7 +618,7 @@
           { key: 'b', label: 'b', min: 0.5, max: 2, step: 0.5, def: 1 }
         ],
         check: p => `${p.a}³ + ${p.b}³ = ${(p.a**3+p.b**3).toFixed(2)}\n(a+b)(a²−ab+b²) = ${((p.a+p.b)*(p.a*p.a-p.a*p.b+p.b*p.b)).toFixed(2)}`,
-        render: renderSumCubesChop
+        render: (ctx, w, h, p, t) => renderCubeDissection(ctx, w, h, p, t, 'cubes')
       },
       {
         id: 'argand', num: '09', category: 'Complex',
@@ -606,7 +629,7 @@
           { key: 'a', label: 'Re(z) = a', min: -3.5, max: 3.5, step: 0.5, def: 2 },
           { key: 'b', label: 'Im(z) = b', min: 0.5, max: 3.5, step: 0.5, def: 2 }
         ],
-        check: p => `z = ${p.a} + ${p.b}i\nz·z̄ = ${p.a}² + ${p.b}² = ${(p.a*p.a+p.b*p.b).toFixed(2)}`,
+        check: p => `z = ${p.a} + ${p.b}i\nz·z̄ = (${p.a})² + ${p.b}² = ${(p.a*p.a+p.b*p.b).toFixed(2)}`,
         render: renderArgand
       },
       {
@@ -623,7 +646,7 @@
           const r = p.ang * Math.PI / 180;
           const cr = p.u * p.v * Math.sin(r);
           const dt = p.u * p.v * Math.cos(r);
-          return `‖u×v‖² = ${(cr*cr).toFixed(2)}\n(u·v)² = ${(dt*dt).toFixed(2)}\nSum = ${(cr*cr+dt*dt).toFixed(2)} = ‖u‖²‖v‖²`;
+          return `‖u×v‖² = ${(cr*cr).toFixed(2)}\n(u·v)² = ${(dt*dt).toFixed(2)}\nSum = ${(cr*cr+dt*dt).toFixed(2)} \n‖u‖²‖v‖² = ${((p.u*p.v)**2).toFixed(2)}`;
         },
         render: renderLagrange
       }
@@ -657,208 +680,33 @@
       return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     }
 
-    function renderLagrange(ctx, w, h, p, t) {
-      const e = easeInOutCubic(t);
-      const rad = p.ang * Math.PI / 180;
-      const sinT = Math.abs(Math.sin(rad));
-      const cosT = Math.cos(rad);
-      const prod = p.u * p.v;
-      const area = prod * sinT;          // ‖u × v‖
-      const proj = Math.abs(prod * cosT); // |u · v|
-      const totalSq = prod * prod;        // ‖u‖²‖v‖²
-
-      // Left half: interactive draggable vectors + parallelogram
-      const leftW = w * 0.54;
-      const cx = leftW * 0.34;
-      const cy = h * 0.66;
-      const sc = Math.min(leftW * 0.16, h * 0.22);
-
-      const uVecX = p.u * sc;
-      const uVecY = 0;
-      const vVecX = p.v * Math.cos(rad) * sc;
-      const vVecY = -p.v * Math.sin(rad) * sc;
-
-      const ux = cx + uVecX, uy = cy + uVecY;
-      const vx = cx + vVecX, vy = cy + vVecY;
-
-      // Subtle guide grid circle for v radius
-      ctx.save();
-      ctx.strokeStyle = 'rgba(13,13,13,0.14)';
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.arc(cx, cy, p.v * sc, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      // Parallelogram fill
-      ctx.save();
-      ctx.fillStyle = 'rgba(157,180,255,0.34)';
-      ctx.strokeStyle = '#0d0d0d';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(ux, uy);
-      ctx.lineTo(ux + vVecX, uy + vVecY);
-      ctx.lineTo(vx, vy);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      // Projection drop line onto u axis
-      ctx.save();
-      ctx.strokeStyle = '#ff4d7d';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      ctx.moveTo(vx, vy);
-      ctx.lineTo(vx, cy);
-      ctx.stroke();
-      ctx.restore();
-
-      // Highlight the dot-product projection segment along u
-      const projX = cx + vVecX;
-      ctx.save();
-      ctx.strokeStyle = '#ffd23f';
-      ctx.lineWidth = 7;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(projX, cy);
-      ctx.stroke();
-      ctx.strokeStyle = '#0d0d0d';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(
-        Math.min(cx, projX),
-        cy - 5,
-        Math.max(2, Math.abs(projX - cx)),
-        10
-      );
-      ctx.restore();
-
-      // Interactive angle arc handle
-      const arcR = Math.min(58, Math.max(30, Math.min(p.u, p.v) * sc * 0.45));
-      const arcMidAngle = -rad / 2;
-      const arcHx = cx + Math.cos(arcMidAngle) * arcR;
-      const arcHy = cy + Math.sin(arcMidAngle) * arcR;
-      ctx.save();
-      ctx.strokeStyle = '#0d0d0d';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(cx, cy, arcR, -rad, 0);
-      ctx.stroke();
-      ctx.fillStyle = '#ffd23f';
-      ctx.beginPath();
-      ctx.arc(arcHx, arcHy, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      // Vector u
-      ctx.save();
-      ctx.strokeStyle = '#2f4bff';
-      ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ux, uy); ctx.stroke();
-      ctx.fillStyle = '#2f4bff';
-      ctx.beginPath(); ctx.arc(ux, uy, 10, 0, Math.PI * 2); ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = '#0d0d0d'; ctx.stroke();
-      ctx.restore();
-
-      // Vector v
-      ctx.save();
-      ctx.strokeStyle = '#0d9488';
-      ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(vx, vy); ctx.stroke();
-      ctx.fillStyle = '#0d9488';
-      ctx.beginPath(); ctx.arc(vx, vy, 10, 0, Math.PI * 2); ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = '#0d0d0d'; ctx.stroke();
-      ctx.restore();
-
-      // Save hit handles for pointer interaction
-      state.lagrangeHandles = {
-        origin: { x: cx, y: cy, sc },
-        uTip: { x: ux, y: uy, r: 22 },
-        vTip: { x: vx, y: vy, r: 22 },
-        arc: { x: arcHx, y: arcHy, r: 20 }
-      };
-
-      drawDimLabel(ctx, `u (${p.u.toFixed(1)})`, (cx + ux) / 2, uy + 22);
-      drawDimLabel(ctx, `v (${p.v.toFixed(1)})`, (vx + cx) / 2 - 22, (vy + cy) / 2 - 10);
-      drawDimLabel(ctx, `proj = ${(p.v * cosT).toFixed(1)}`, (cx + projX) / 2, cy + 38);
-      drawDimLabel(ctx, `θ = ${Math.round(p.ang)}°`, arcHx + 26, arcHy - 10);
-      drawDimLabel(ctx, `Area = ${area.toFixed(2)}`, cx + (uVecX + vVecX) * 0.5, cy + (uVecY + vVecY) * 0.5);
-
-      // Right half: Geometric Proof (Scaled right triangle with hypotenuse = ||u||||v||)
-      const rx0 = leftW + 18;
-      const rw = w - rx0 - 18;
-      const barH = 26;
-      const areaShare = totalSq > 0 ? (area * area) / totalSq : 0.5;
-      const dotShare = 1 - areaShare;
-      const animSplit = 0.65 + 0.35 * e;
-
-      ctx.save();
-      ctx.font = '800 12px "Inter Tight", sans-serif';
-      ctx.fillStyle = '#0d0d0d';
-      ctx.fillText('GEOMETRIC PROOF: (‖u‖‖v‖)² = ‖u×v‖² + (u·v)²', rx0, 28);
-
-      // Right triangle with hypotenuse = ||u||||v|| (not unit 1!)
-      const hypLen = Math.min(rw * 0.68, h * 0.32);
-      const tx = rx0 + 18;
-      const ty = h * 0.63;
-      const legDot = Math.max(18, cosT * hypLen * 0.85);
-      const legCross = Math.max(18, sinT * hypLen * 0.85);
-
-      // Area square on vertical leg (‖u×v‖²)
-      const sqCrossSize = Math.sqrt(areaShare) * Math.min(rw * 0.34, h * 0.24) * animSplit;
-      const sqDotSize = Math.sqrt(dotShare) * Math.min(rw * 0.34, h * 0.24) * animSplit;
-
-      // Draw stacked proof tiles comparing ‖u×v‖², (u·v)², and ‖u‖²‖v‖²
-      const barY = 48;
-      const wCross = rw * areaShare;
-      const wDot = rw * dotShare;
-      drawTile(ctx, rx0, barY, Math.max(2, wCross), barH, '#9db4ff', '‖u×v‖²', '');
-      drawTile(ctx, rx0 + wCross, barY, Math.max(2, wDot), barH, '#ffd23f', '(u·v)²', '');
-
-      // Right triangle: legs are |u·v| and ||u×v||, hypotenuse is ||u||||v||
-      ctx.fillStyle = 'rgba(143,227,185,0.28)';
-      ctx.strokeStyle = '#0d0d0d';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(tx, ty);
-      ctx.lineTo(tx + legDot, ty);
-      ctx.lineTo(tx + legDot, ty - legCross);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Squares on the two legs
-      drawTile(ctx, rx0, h * 0.72, Math.max(38, sqCrossSize), Math.max(38, sqCrossSize), '#9db4ff', 'Area²', (area * area).toFixed(1));
-      drawTile(ctx, rx0 + Math.max(52, sqCrossSize) + 12, h * 0.72, Math.max(38, sqDotSize), Math.max(38, sqDotSize), '#ffd23f', 'Dot²', (proj * proj).toFixed(1));
-
-      drawDimLabel(ctx, `‖u‖²‖v‖² = ${totalSq.toFixed(1)}`, rx0 + rw * 0.5, barY + barH + 18);
-      drawDimLabel(ctx, `‖u×v‖`, tx + legDot + 32, ty - legCross * 0.5);
-      drawDimLabel(ctx, `|u·v|`, tx + legDot * 0.5, ty + 18);
-      drawDimLabel(ctx, `‖u‖‖v‖`, tx + legDot * 0.35, ty - legCross * 0.65);
-
-      // Plain-English legend for θ, length, dot, and area in the bottom-left clear zone
-      const legW = Math.max(220, leftW - 32);
-      ctx.fillStyle = 'rgba(255,255,255,0.94)';
-      ctx.strokeStyle = '#0d0d0d';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(14, h - 78, legW, 62, 8);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#0d0d0d';
-      ctx.font = '600 10.5px "Inter", sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('θ = angle between u & v · Length = ‖u‖, ‖v‖', 22, h - 59);
-      ctx.fillText('proj = v cos θ (yellow bar on u) · Dot = u·v', 22, h - 42);
-      ctx.fillText('Area (‖u×v‖) = ‖u‖‖v‖sin θ (parallelogram)', 22, h - 25);
-      ctx.restore();
-
-      document.getElementById('stepCaption').textContent =
-        'Yellow bar on u is v cos θ (projection); the right triangle scales by ‖u‖‖v‖.';
+    function renderLagrange(ctx, w, h, p) {
+      const e = easeInOutCubic(state.progress), r = p.ang*Math.PI/180;
+      const c = Math.cos(r), sn = Math.sin(r), N = p.u*p.v, dot = N*c, cr = N*sn;
+      const wide = w > 640, aw = wide ? w/2 : w, ah = wide ? h : h/2;
+      const sc = Math.min((aw-50)/(p.u+2*p.v), (ah-60)/p.v, 70);
+      const ox = aw/2 + (Math.max(0,-p.v*c) - Math.max(p.u,p.u+p.v*c))*sc/2 + Math.max(0,-p.v*c)*sc/2, oy = ah/2 + p.v*sn*sc/2;
+      const U = [ox+p.u*sc, oy], V = [ox+p.v*c*sc, oy-p.v*sn*sc];
+      const poly = (pts, fill) => { ctx.beginPath(); pts.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q)); ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle='#0d0d0d'; ctx.lineWidth=2; ctx.stroke(); };
+      const line = (a,b,col) => { ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.strokeStyle=col; ctx.lineWidth=4; ctx.stroke(); };
+      const dotAt = (q,col) => { ctx.beginPath(); ctx.arc(...q,10,0,7); ctx.fillStyle=col; ctx.fill(); };
+      poly([[ox,oy],U,[U[0]+V[0]-ox,V[1]],V], 'rgba(157,180,255,.4)');
+      line([ox,oy],U,'#2f4bff'); line([ox,oy],V,'#0d9488'); dotAt(U,'#2f4bff'); dotAt(V,'#0d9488');
+      const arc = [ox+34*Math.cos(r/2), oy-34*Math.sin(r/2)]; dotAt(arc,'#e8a800');
+      drawDimLabel(ctx,'u',U[0],oy+20); drawDimLabel(ctx,'v',V[0],V[1]-20);
+      drawDimLabel(ctx,`θ = ${Math.round(p.ang)}°`,arc[0]+46,arc[1]-4);
+      state.lagrangeHandles = { origin:{x:ox,y:oy,sc}, uTip:{x:U[0],y:U[1],r:24}, vTip:{x:V[0],y:V[1],r:24}, arc:{x:arc[0],y:arc[1],r:22} };
+      const bx = wide ? w/2 : 0, by = wide ? 0 : h/2;
+      const x = Math.abs(dot), y = cr, k = Math.min((aw-130)/Math.max(x,.01), (ah-80)/Math.max(y,.01), 36);
+      const tx = bx+(aw-x*k)/2, ty = by+(ah+y*k)/2;
+      poly([[tx,ty],[tx+x*k,ty],[tx+x*k,ty-y*k]], 'rgba(143,227,185,.45)');
+      ctx.globalAlpha = .25 + .75*e;
+      line([tx,ty],[tx+x*k,ty],'#e8a800'); line([tx+x*k,ty],[tx+x*k,ty-y*k],'#2f4bff'); line([tx,ty],[tx+x*k,ty-y*k],'#ff4d7d');
+      ctx.globalAlpha = 1;
+      drawDimLabel(ctx,`|u·v| = ${x.toFixed(2)}`,tx+x*k/2,ty+20);
+      drawDimLabel(ctx,`‖u×v‖ = ${y.toFixed(2)}`,tx+x*k+8,ty-y*k/2);
+      drawDimLabel(ctx,`‖u‖‖v‖ = ${N.toFixed(2)}`,tx+x*k/2-30,ty-y*k/2-18);
+      caption('It is Pythagoras: legs |u·v| and ‖u×v‖, hypotenuse ‖u‖‖v‖. Drag the dots.');
     }
 
     function resizeCanvas() {
@@ -868,7 +716,8 @@
       canvas.height = Math.max(1, Math.round(r.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    window.addEventListener('resize', resizeCanvas);
+    new ResizeObserver(resizeCanvas).observe(canvas);
+    function caption(t) { const el = document.getElementById('stepCaption'); if (el.textContent !== t) el.textContent = t; }
 
     function initParamsFor(idx) {
       state.params = {};
@@ -1020,13 +869,21 @@
       renderChapterTabsAndPills();
       renderSliders();
       updateSpotCheck();
+      canvas.style.touchAction = ['Cubes','Complex','Vectors'].includes(id.category) ? 'none' : 'pan-y';
+      canvas.setAttribute('aria-label', `Visual proof: ${id.formula}`);
+      history.replaceState(null, '', '#' + id.id);
+      if (calm) { state.progress = 1; state.isPlaying = false; }
+      syncPlayPauseLabel();
     }
 
-    function drawDimLabel(ctx, text, x, y, alpha = 1) {
+    function drawDimLabel(ctx, text, x, y, alpha = 1, rot = 0) {
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.font = '700 11px "JetBrains Mono", monospace';
       const padX = 6, h = 19, tw = ctx.measureText(text).width + padX * 2;
+      const half = (rot ? h : tw) / 2;
+      x = Math.max(half + 3, Math.min(canvas.clientWidth - half - 3, x));
+      ctx.translate(x, y); ctx.rotate(rot); x = 0; y = 0;
       ctx.fillStyle = 'rgba(13,13,13,0.88)';
       ctx.beginPath();
       ctx.roundRect(x - tw / 2, y - h / 2, tw, h, 5);
@@ -1050,7 +907,10 @@
       ctx.fillStyle = '#0d0d0d';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '800 14px "Inter Tight", sans-serif';
+      const fs = Math.min(15, h * (sub ? .36 : .6), 14 * (w - 4) / Math.max(1, label.length * 8));
+      if (fs < 8) { ctx.restore(); return; }
+      if (h < 34 || w < 34) sub = '';
+      ctx.font = `800 ${fs}px "Inter Tight", sans-serif`;
       ctx.fillText(label, x + w / 2, y + h / 2 - (sub ? 7 : 0));
       if (sub) {
         ctx.font = '600 11px "JetBrains Mono", monospace';
@@ -1074,10 +934,10 @@
 
       drawDimLabel(ctx, `a = ${p.a}`, x0 + aw / 2, y0 - 16);
       drawDimLabel(ctx, `b = ${p.b}`, x0 + aw + bw / 2, y0 - 16);
-      drawDimLabel(ctx, `a + b = ${tot.toFixed(1)}`, x0 - 44, y0 + (aw + bw) / 2);
-      document.getElementById('stepCaption').textContent = state.extraToggle
+      drawDimLabel(ctx, `a + b = ${tot.toFixed(1)}`, x0 - 16, y0 + (aw + bw) / 2, 1, -Math.PI / 2);
+      caption(state.extraToggle
         ? 'Trap! Leaving out the two yellow ab strips drops 2ab from the total area.'
-        : 'Two ab strips fill the L-shaped gap around a² and b².';
+        : 'Two ab strips fill the L-shaped gap around a² and b².');
     }
 
     function renderSqDiff(ctx, w, h, p, t) {
@@ -1127,11 +987,11 @@
       drawTile(ctx, -dw / 2, -bw / 2, dw, bw, '#ffd23f', 'b(a−b)', (p.b * d).toFixed(1));
       ctx.restore();
 
-      drawDimLabel(ctx, `a − b = ${d.toFixed(1)}`, x0 - 44, y0 + dw / 2);
+      drawDimLabel(ctx, `a − b = ${d.toFixed(1)}`, x0 - 16, y0 + dw / 2, 1, -Math.PI / 2);
       drawDimLabel(ctx, moveP > 0.85 ? `a + b = ${(p.a + p.b).toFixed(1)}` : `a = ${p.a}`, x0 + (aw + bw * moveP) / 2, y0 - 16);
-      document.getElementById('stepCaption').textContent = moveP > 0.85
+      caption(moveP > 0.85
         ? 'Docked! The single rectangle has width (a + b) and height (a − b).'
-        : 'Remove b², then rotate the yellow strip 90° to join the top rectangle.';
+        : 'Remove b², then rotate the yellow strip 90° to join the top rectangle.');
     }
 
     function renderTriSq(ctx, w, h, p, t) {
@@ -1160,7 +1020,7 @@
       drawDimLabel(ctx, `a=${p.a}`, x0 + s[0] / 2, y0 - 14);
       drawDimLabel(ctx, `b=${p.b}`, x0 + s[0] + s[1] / 2, y0 - 14);
       drawDimLabel(ctx, `c=${p.c}`, x0 + s[0] + s[1] + s[2] / 2, y0 - 14);
-      document.getElementById('stepCaption').textContent = '3 diagonal squares plus 3 matching pairs of off-diagonal rectangles.';
+      caption('3 diagonal squares plus 3 matching pairs of off-diagonal rectangles.');
     }
 
     function renderLinearProd(ctx, w, h, p, t) {
@@ -1175,8 +1035,8 @@
       drawTile(ctx, x0 + xw, y0 + xw, aw, bw, '#8fe3b9', 'ab', (p.a * p.b).toFixed(1), e);
       drawDimLabel(ctx, `x=${p.x}`, x0 + xw / 2, y0 - 15);
       drawDimLabel(ctx, `a=${p.a}`, x0 + xw + aw / 2, y0 - 15);
-      drawDimLabel(ctx, `b=${p.b}`, x0 - 28, y0 + xw + bw / 2);
-      document.getElementById('stepCaption').textContent = 'Area model: x² + ax + bx + ab = x² + (a + b)x + ab.';
+      drawDimLabel(ctx, `b=${p.b}`, x0 - 16, y0 + xw + bw / 2, 1, -Math.PI / 2);
+      caption('Area model: x² + ax + bx + ab = x² + (a + b)x + ab.');
     }
 
     // 3D Projection & Painter-sorted solid boxes
@@ -1217,6 +1077,7 @@
         z: face.idx.reduce((s, i) => s + v[i].z, 0) / 4
       })).sort((a, c) => a.z - c.z);
 
+      ctx.globalAlpha = b.ghost;
       faces.forEach(face => {
         ctx.beginPath();
         face.idx.forEach((vi, k) => k ? ctx.lineTo(v[vi].x, v[vi].y) : ctx.moveTo(v[vi].x, v[vi].y));
@@ -1227,6 +1088,7 @@
         ctx.lineWidth = 1.6;
         ctx.stroke();
       });
+      ctx.globalAlpha = 1;
     }
 
     function drawSortedBoxes(ctx, boxes, cx, cy, scale) {
@@ -1254,130 +1116,52 @@
       drawDimLabel(ctx, text, (a.x + b.x) / 2 + offset.x, (a.y + b.y) / 2 + offset.y, alpha);
     }
 
-    function renderCubeDissection(ctx, w, h, p, t, isDiff) {
-      const cx = w * 0.5, cy = h * 0.56, scale = Math.min(w, h) * 0.082;
-      const sep = (easeInOutCubic(t) * 0.55 + state.cubeSpread * 0.9);
-      const a = p.a, b = p.b;
-      const pieces = [
-        { o: [0, 0, 0], d: [a, a, a], c: '#9db4ff', dir: [-1, -1, -1], lbl: 'a³' },
-        { o: [a, 0, 0], d: [b, a, a], c: '#ffd23f', dir: [1, -0.5, -0.3], lbl: 'a²b' },
-        { o: [0, a, 0], d: [a, b, a], c: '#ffd23f', dir: [-0.4, 1, -0.3], lbl: 'a²b' },
-        { o: [0, 0, a], d: [a, a, b], c: '#ffd23f', dir: [-0.4, -0.4, 1], lbl: 'a²b' },
-        { o: [a, a, 0], d: [b, b, a], c: '#c7b2ff', dir: [1, 1, -0.4], lbl: 'ab²' },
-        { o: [a, 0, a], d: [b, a, b], c: '#c7b2ff', dir: [1, -0.4, 1], lbl: 'ab²' },
-        { o: [0, a, a], d: [a, b, b], c: '#c7b2ff', dir: [-0.4, 1, 1], lbl: 'ab²' },
-        { o: [a, a, a], d: [b, b, b], c: isDiff ? '#ff9fb3' : '#8fe3b9', dir: [1, 1, 1], lbl: isDiff ? '−b³' : 'b³' }
-      ];
+    function renderCubeDissection(ctx, w, h, p, t, mode) {
+      const e = easeInOutCubic(t), diff = mode === 'diff';
+      const a = diff ? p.a - p.b : p.a, b = p.b, m = (a + b) / 2;
+      const sep = e * 0.55 + state.cubeSpread * 0.9;
+      const cx = w * 0.5, cy = h * 0.5, scale = Math.min(w, h) / ((a + b + 2 * sep) * (mode === 'cubes' ? 1.85 + e * .45 : 1.85));
+      state.cubeScale = scale;
+      const L = diff ? ['(a−b)³','b(a−b)²','b²(a−b)','b³'] : ['a³','a²b','ab²','b³'];
+      const pieces = [];
+      for (const [i,j,k] of [[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]]) {
+        const n = i + j + k;
+        const far = mode === 'cubes' && (n === 1 || n === 2) ? 1 + e * 1.2 : 1;
+        pieces.push({ o: [(i?a:0)-m, (j?a:0)-m, (k?a:0)-m], d: [i?b:a, j?b:a, k?b:a],
+          c: ['#9db4ff','#ffd23f','#c7b2ff', diff ? '#ff9fb3' : '#8fe3b9'][n], lbl: L[n],
+          dir: [i,j,k].map(q => (q ? 1 : -1) * far), ghost: mode === 'cubes' && (n === 1 || n === 2) ? 1 - .75 * e : 1 });
+      }
       const boxes = pieces.map((pc, idx) => {
         const u = state.cubeOffsets[idx] || { x: 0, y: 0, z: 0 };
-        const dx = pc.d[0], dy = pc.d[1], dz = pc.d[2];
-        const fmt = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
-        let volExpr = '';
-        if (pc.lbl === 'a³') volExpr = `${fmt(a)}³`;
-        else if (pc.lbl === 'b³' || pc.lbl === '−b³') volExpr = `${fmt(b)}³`;
-        else if (pc.lbl === 'a²b') volExpr = `${fmt(a)}² × ${fmt(b)}`;
-        else if (pc.lbl === 'ab²') volExpr = `${fmt(a)} × ${fmt(b)}²`;
-        return {
-          idx,
-          ox: pc.o[0] + pc.dir[0] * sep + u.x,
-          oy: pc.o[1] + pc.dir[1] * sep + u.y,
-          oz: pc.o[2] + pc.dir[2] * sep + u.z,
-          dx, dy, dz, fill: pc.c, lbl: pc.lbl, volExpr
-        };
+        const [x, y, z] = pc.o.map((v, n) => v + pc.dir[n] * sep);
+        return { idx, ox: x+u.x, oy: y+u.y, oz: z+u.z, dx: pc.d[0], dy: pc.d[1], dz: pc.d[2], fill: pc.c, lbl: pc.lbl, ghost: pc.ghost };
       });
       drawSortedBoxes(ctx, boxes, cx, cy, scale);
-      state.cubeScreenBoxes = [];
-      boxes.forEach(bBox => {
-        const pt = project3D(bBox.ox + bBox.dx * 0.5, bBox.oy + bBox.dy * 0.5, bBox.oz + bBox.dz * 0.5, cx, cy, scale);
-        state.cubeScreenBoxes.push({ idx: bBox.idx, x: pt.x, y: pt.y, r: Math.max(20, Math.min(bBox.dx, bBox.dy) * scale * 0.65) });
-        drawDimLabel(ctx, bBox.lbl, pt.x, pt.y);
-      });
-
-      if (isDiff) {
-        drawEdgeLabel3D(ctx, [-sep, -sep, -sep], [a - sep, -sep, -sep], cx, cy, scale, `a − b = ${(a - b).toFixed(1)}`, { x: -16, y: 20 });
-        drawEdgeLabel3D(ctx, [a + sep, -0.5 * sep, -0.3 * sep], [a + b + sep, -0.5 * sep, -0.3 * sep], cx, cy, scale, `b = ${b.toFixed(1)}`, { x: 18, y: 18 });
-        drawEdgeLabel3D(ctx, [a + sep, a + sep, a + b + sep], [a + b + sep, a + sep, a + b + sep], cx, cy, scale, `b = ${b.toFixed(1)}`, { x: 12, y: -18 });
-        drawEdgeLabel3D(ctx, [-sep, -sep, a + b + sep], [a + b + sep, -sep, a + b + sep], cx, cy, scale, `a = ${(a + b).toFixed(1)}`, { x: 0, y: 24 });
-      } else {
-        drawEdgeLabel3D(ctx, [-sep, -sep, -sep], [a - sep, -sep, -sep], cx, cy, scale, `a = ${a.toFixed(1)}`, { x: -14, y: 20 });
-        drawEdgeLabel3D(ctx, [a + sep, -0.5 * sep, -0.3 * sep], [a + b + sep, -0.5 * sep, -0.3 * sep], cx, cy, scale, `b = ${b.toFixed(1)}`, { x: 16, y: 18 });
-        drawEdgeLabel3D(ctx, [a + sep, a + sep, a + b + sep], [a + b + sep, a + sep, a + b + sep], cx, cy, scale, `b = ${b.toFixed(1)}`, { x: 12, y: -18 });
-        drawEdgeLabel3D(ctx, [-sep, -sep, a + b + sep], [a + b + sep, -sep, a + b + sep], cx, cy, scale, `a + b = ${(a + b).toFixed(1)}`, { x: 0, y: 24 });
-      }
-      document.getElementById('stepCaption').textContent =
-        'Drag any piece to pull it apart (or drag empty space to orbit). Labels show volume expressions.';
+      state.cubeScreenBoxes = boxes.map(q => {
+        const pt = project3D(q.ox+q.dx/2, q.oy+q.dy/2, q.oz+q.dz/2, cx, cy, scale);
+        return { idx: q.idx, x: pt.x, y: pt.y, z: pt.z, lbl: q.lbl, r: Math.max(22, Math.min(q.dx,q.dy,q.dz)*scale*.6) };
+      }).sort((m, n) => m.z - n.z);
+      state.cubeScreenBoxes.forEach(q => drawDimLabel(ctx, q.lbl, q.x, q.y));
+      drawDimLabel(ctx, diff ? `full side a = ${p.a}, cut b = ${b}` : `side = a + b = ${a} + ${b}`, w/2, 18);
+      caption(diff ? 'Cube of side a: take away 3 slabs, 3 bars and b³, and (a−b)³ remains.'
+        : mode === 'cubes' ? 'Remove 3a²b + 3ab² from (a+b)³: a³ + b³ = (a+b)³ − 3ab(a+b) = (a+b)(a²−ab+b²).'
+        : '(a+b)³ splits into 8 blocks: 1 + 3 + 3 + 1. Drag a block, or drag the background to turn.');
     }
 
-    function renderSumCubesChop(ctx, w, h, p, t) {
-      const cx = w * 0.5, cy = h * 0.58, scale = Math.min(w, h) * 0.08;
-      const chop = easeInOutCubic(t) * 0.9 + state.cubeSpread * 1.1;
-      const a = p.a, b = p.b;
-      const fmt = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
-      const raw = [
-        { ox: -a * 0.55, oy: 0, oz: 0, dx: a, dy: a, dz: a, fill: '#9db4ff', lbl: 'a³', volExpr: `${fmt(a)}³`, dir: [0, 0, 0] },
-        { ox: a * 0.65, oy: 0, oz: 0, dx: b, dy: b, dz: b, fill: '#ff9fb3', lbl: 'b³', volExpr: `${fmt(b)}³`, dir: [0, 0, 0] },
-        { ox: a * 0.45, oy: 0, oz: 0, dx: b, dy: a, dz: a, fill: '#ffd23f', lbl: 'a²b', volExpr: `${fmt(a)}² × ${fmt(b)}`, dir: [1, 1, 0.4] },
-        { ox: -a * 0.55, oy: a, oz: 0, dx: a, dy: b, dz: a, fill: '#ffd23f', lbl: 'a²b', volExpr: `${fmt(a)}² × ${fmt(b)}`, dir: [-1, 1, 0.4] },
-        { ox: -a * 0.55, oy: 0, oz: a, dx: a, dy: a, dz: b, fill: '#ffd23f', lbl: 'a²b', volExpr: `${fmt(a)}² × ${fmt(b)}`, dir: [-1, -1, 0.4] },
-        { ox: a * 0.65, oy: b, oz: 0, dx: b, dy: a, dz: b, fill: '#ffd23f', lbl: 'ab²', volExpr: `${fmt(a)} × ${fmt(b)}²`, dir: [1, 1, 0.4] },
-        { ox: a * 0.65, oy: 0, oz: b, dx: b, dy: b, dz: a, fill: '#ffd23f', lbl: 'ab²', volExpr: `${fmt(a)} × ${fmt(b)}²`, dir: [1, -1, 0.4] }
-      ];
-      const boxes = raw.map((s, idx) => {
-        const u = state.cubeOffsets[idx] || { x: 0, y: 0, z: 0 };
-        return {
-          idx,
-          ox: s.ox + s.dir[0] * chop + u.x,
-          oy: s.oy + s.dir[1] * chop + u.y,
-          oz: s.oz + s.dir[2] * chop + u.z,
-          dx: s.dx, dy: s.dy, dz: s.dz, fill: s.fill, lbl: s.lbl, volExpr: s.volExpr
-        };
-      });
-      drawSortedBoxes(ctx, boxes, cx, cy, scale);
-      state.cubeScreenBoxes = [];
-      boxes.forEach(bBox => {
-        const pt = project3D(bBox.ox + bBox.dx * 0.5, bBox.oy + bBox.dy * 0.5, bBox.oz + bBox.dz * 0.5, cx, cy, scale);
-        state.cubeScreenBoxes.push({ idx: bBox.idx, x: pt.x, y: pt.y, r: Math.max(18, Math.min(bBox.dx, bBox.dy) * scale * 0.65) });
-        drawDimLabel(ctx, bBox.lbl, pt.x, pt.y);
-      });
-
-      drawEdgeLabel3D(ctx, [-a * 0.55, 0, 0], [a * 0.45, 0, 0], cx, cy, scale, `a = ${a.toFixed(1)}`, { x: -10, y: 20 });
-      drawEdgeLabel3D(ctx, [a * 0.65, 0, 0], [a * 0.65 + b, 0, 0], cx, cy, scale, `b = ${b.toFixed(1)}`, { x: 10, y: 20 });
-      drawEdgeLabel3D(ctx, [a * 0.65 + chop, b + chop, b + chop * 0.4], [a * 0.65 + b + chop, b + chop, b + chop * 0.4 + b], cx, cy, scale, `b = ${b.toFixed(1)}`, { x: 26, y: -6 });
-      drawEdgeLabel3D(ctx, [-a * 0.55, a + b, 0], [-a * 0.55, 0, 0], cx, cy, scale, `a + b = ${(a + b).toFixed(1)}`, { x: -44, y: -6 });
-      document.getElementById('stepCaption').textContent =
-        'Drag any piece to pull it apart (or drag empty space to orbit). Labels show volume expressions.';
-    }
-
-    function renderArgand(ctx, w, h, p) {
-      const cx = w / 2, cy = h / 2, sc = Math.min(w, h) * 0.1;
-      const zx = cx + p.a * sc, zy = cy - p.b * sc, zbarY = cy + p.b * sc;
-      const r = Math.hypot(p.a, p.b) * sc;
-
-      ctx.strokeStyle = '#888';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(40, cy); ctx.lineTo(w - 40, cy);
-      ctx.moveTo(cx, 30); ctx.lineTo(cx, h - 30);
-      ctx.stroke();
-
-      ctx.strokeStyle = '#0d0d0d';
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Vectors
-      ctx.strokeStyle = '#2f4bff'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(zx, zy); ctx.stroke();
-      ctx.strokeStyle = '#ff4d7d'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(zx, zbarY); ctx.stroke();
-
-      ctx.fillStyle = '#2f4bff'; ctx.beginPath(); ctx.arc(zx, zy, 9, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ff4d7d'; ctx.beginPath(); ctx.arc(zx, zbarY, 9, 0, Math.PI * 2); ctx.fill();
-
-      drawDimLabel(ctx, `z = ${p.a.toFixed(1)} + ${p.b.toFixed(1)}i`, zx, zy - 22);
-      drawDimLabel(ctx, `z̄ = ${p.a.toFixed(1)} − ${p.b.toFixed(1)}i`, zx, zbarY + 22);
-      drawDimLabel(ctx, `|z|² = ${(p.a*p.a + p.b*p.b).toFixed(2)}`, cx, cy - r - 18);
-      document.getElementById('stepCaption').textContent = 'Drag z or z̄ directly on the Argand plane.';
+    function renderArgand(ctx, w, h, p, t) {
+      const e = easeInOutCubic(t), r = Math.hypot(p.a, p.b), n = r*r, th = Math.atan2(p.b, p.a);
+      const cx = w * .34, cy = h / 2;
+      if (state.dragging !== 'z' && state.dragging !== 'zbar')
+        state.argandSc = Math.min((cx-16)/r, (w-cx-50)/Math.max(n,r), (h/2-50)/r, 70);
+      const sc = state.argandSc, at = (x,y) => [cx+x*sc, cy-y*sc];
+      const seg = (q,col) => { ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(...q); ctx.strokeStyle=col; ctx.lineWidth=3; ctx.stroke(); ctx.beginPath(); ctx.arc(...q,8,0,7); ctx.fillStyle=col; ctx.fill(); };
+      ctx.strokeStyle='#888'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(10,cy); ctx.lineTo(w-10,cy); ctx.moveTo(cx,20); ctx.lineTo(cx,h-20); ctx.stroke();
+      ctx.setLineDash([5,4]); ctx.beginPath(); ctx.arc(cx,cy,r*sc,0,7); ctx.stroke(); ctx.setLineDash([]);
+      const z = at(p.a,p.b), zb = at(p.a,-p.b), m = Math.pow(r,1+e), pr = at(m*Math.cos(th*(1-e)), m*Math.sin(th*(1-e)));
+      seg(z,'#2f4bff'); seg(zb,'#ff4d7d'); seg(pr,'#0d9488');
+      drawDimLabel(ctx,'z',z[0],z[1]-20); drawDimLabel(ctx,'z̄',zb[0],zb[1]+20);
+      if (e > .98) drawDimLabel(ctx,`z·z̄ = ${n.toFixed(2)}`,pr[0],cy-24);
+      caption('Multiplying by z̄ turns z back by θ and stretches it by |z|, landing on the real axis. Drag z or z̄.');
     }
 
     function getCanvasCoords(e) {
@@ -1390,8 +1174,7 @@
       state.lastPointer = pt;
       const active = IDENTITIES[state.activeIdx];
       if (active.id === 'argand') {
-        const cx = canvas.clientWidth / 2, cy = canvas.clientHeight / 2;
-        const sc = Math.min(canvas.clientWidth, canvas.clientHeight) * 0.1;
+        const cx = canvas.clientWidth * .34, cy = canvas.clientHeight / 2, sc = state.argandSc;
         const zx = cx + state.params.a * sc, zy = cy - state.params.b * sc, zbarY = cy + state.params.b * sc;
         if (Math.hypot(pt.x - zx, pt.y - zy) < 24) state.dragging = 'z';
         else if (Math.hypot(pt.x - zx, pt.y - zbarY) < 24) state.dragging = 'zbar';
@@ -1429,12 +1212,11 @@
       state.lastPointer = pt;
 
       if (state.dragging === 'z' || state.dragging === 'zbar') {
-        const cx = canvas.clientWidth / 2, cy = canvas.clientHeight / 2;
-        const sc = Math.min(canvas.clientWidth, canvas.clientHeight) * 0.1;
-        const a = Math.max(-4, Math.min(4, (pt.x - cx) / sc));
+        const cx = canvas.clientWidth * .34, cy = canvas.clientHeight / 2, sc = state.argandSc;
+        const a = Math.max(-3.5, Math.min(3.5, (pt.x - cx) / sc));
         const rawB = (state.dragging === 'z' ? cy - pt.y : pt.y - cy) / sc;
         state.params.a = Math.round(a * 10) / 10;
-        state.params.b = Math.round(Math.max(0.5, Math.min(4, rawB)) * 10) / 10;
+        state.params.b = Math.round(Math.max(0.5, Math.min(3.5, rawB)) * 10) / 10;
         renderSliders();
         updateSpotCheck();
       } else if (state.dragging === 'lagrangeU' && state.lagrangeHandles) {
@@ -1463,7 +1245,7 @@
         renderSliders();
         updateSpotCheck();
       } else if (state.dragging === 'cubePiece' && state.dragPieceIdx >= 0) {
-        const sc = Math.min(canvas.clientWidth, canvas.clientHeight) * 0.082;
+        const sc = state.cubeScale;
         const off = state.cubeOffsets[state.dragPieceIdx];
         off.x += (dx / sc) * Math.cos(state.yaw);
         off.z -= (dx / sc) * Math.sin(state.yaw);
@@ -1474,6 +1256,7 @@
       }
     });
 
+    window.addEventListener('pointercancel', () => { state.dragging = null; });
     window.addEventListener('pointerup', () => { state.dragging = null; state.dragPieceIdx = -1; });
 
     document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
@@ -1498,17 +1281,12 @@
       else if (state.progress >= 0.999) btn.textContent = '↺ Replay';
       else btn.textContent = '▶ Play';
     }
-    function resetAnimationAndPieces() {
-      initParamsFor(state.activeIdx);
-      state.cubeOffsets = {};
-      state.cubeSpread = 0;
-      state.progress = 0;
-      state.holdTime = 0;
-      state.lastLoopCount = 0;
-      state.isPlaying = true;
-      renderSliders();
-      updateSpotCheck();
-      syncPlayPauseLabel();
+    function restart() {
+      state.cubeOffsets = {}; state.progress = 0; state.isPlaying = true; syncPlayPauseLabel();
+    }
+    function resetParams() {
+      initParamsFor(state.activeIdx); state.cubeSpread = 0; state.cubeOffsets = {};
+      renderSliders(); updateSpotCheck();
     }
     document.getElementById('playPauseBtn').addEventListener('click', () => {
       if (!state.isPlaying && state.progress >= 0.999) {
@@ -1521,11 +1299,31 @@
       }
       syncPlayPauseLabel();
     });
-    document.getElementById('resetBtn').addEventListener('click', resetAnimationAndPieces);
+    document.getElementById('resetBtn').addEventListener('click', restart);
     document.getElementById('extraToggleBtn').addEventListener('click', () => {
       state.extraToggle = !state.extraToggle;
+      document.getElementById('extraToggleBtn').textContent = state.extraToggle ? '✓ Hide Trap' : IDENTITIES[state.activeIdx].trapLabel;
     });
-    document.getElementById('resetParamsBtn').addEventListener('click', resetAnimationAndPieces);
+    document.getElementById('resetParamsBtn').addEventListener('click', resetParams);
+
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = i => document.getElementById(i);
+    const go = d => selectIdentity((state.activeIdx + d + IDENTITIES.length) % IDENTITIES.length);
+    $('prevBtn').onclick = () => go(-1); $('nextBtn').onclick = () => go(1);
+    $('scrub').oninput = e => { state.isPlaying = false; state.progress = +e.target.value; syncPlayPauseLabel(); };
+    $('crumbModuleSub').onclick = e => { e.preventDefault(); selectIdentity(0); };
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    });
+    function setTheme(t) { document.documentElement.dataset.theme = t; $('themeBtn').textContent = t === 'dark' ? '☀ Light' : '🌙 Dark'; }
+    let saved; try { saved = localStorage.getItem('theme'); } catch {}
+    setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    $('themeBtn').addEventListener('click', () => { try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch {} });
+    const fromHash = () => Math.max(0, IDENTITIES.findIndex(x => x.id === location.hash.slice(1)));
+    addEventListener('hashchange', () => selectIdentity(fromHash()));
 
     let lastTs = performance.now();
     function loop(ts) {
@@ -1536,19 +1334,12 @@
       state.pitch += (state.targetPitch - state.pitch) * 0.14;
 
       if (state.isPlaying) {
-        if (state.progress < 1) {
-          state.progress = Math.min(1, state.progress + dt * 0.28);
-        } else {
-          state.holdTime += dt;
-          if (state.holdTime > 1.8) {
-            state.holdTime = 0;
-            state.progress = 0;
-            state.lastLoopCount += 1;
-          }
-        }
+        state.progress = Math.min(1, state.progress + dt * 0.28);
+        if (state.progress >= 1) state.isPlaying = false;
         syncPlayPauseLabel();
       }
 
+      document.getElementById('scrub').value = state.progress;
       const w = canvas.clientWidth, h = canvas.clientHeight;
       ctx.clearRect(0, 0, w, h);
       IDENTITIES[state.activeIdx].render(ctx, w, h, state.params, state.progress);
@@ -1556,7 +1347,7 @@
     }
 
     resizeCanvas();
-    selectIdentity(0);
+    selectIdentity(fromHash());
     requestAnimationFrame(loop);
   </script>
 </body>
