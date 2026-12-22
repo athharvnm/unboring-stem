@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Algebra Unboxed — 10 Visual Proofs</title>
+  <title>Algebraic Identities — 10 Visual Proofs</title>
   <meta name="description" content="Interactive visual proofs for squares, products, cubes, complex conjugates, and Lagrange's identity in the Algebraic Identities module." />
   <link rel="canonical" href="https://unboringstem.pages.dev/algebraic-identities/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Unboring STEM" />
-  <meta property="og:title" content="Algebra Unboxed — 10 Visual Proofs" />
+  <meta property="og:title" content="Algebraic Identities — 10 Visual Proofs" />
   <meta property="og:description" content="Interactive visual proofs for squares, products, cubes, complex conjugates, and Lagrange's identity." />
   <meta property="og:url" content="https://unboringstem.pages.dev/algebraic-identities/" />
   <meta property="og:image" content="https://unboringstem.pages.dev/algebraic-identities/social.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Algebra Unboxed — 10 Visual Proofs" />
+  <meta name="twitter:title" content="Algebraic Identities — 10 Visual Proofs" />
   <meta name="twitter:description" content="Interactive visual proofs for squares, products, cubes, complex conjugates, and Lagrange's identity." />
   <meta name="twitter:image" content="https://unboringstem.pages.dev/algebraic-identities/social.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23ffd23f' stroke='%230d0d0d' stroke-width='4'/%3E%3Ctext x='23' y='44' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='32' fill='%232f4bff' transform='rotate(10 23 34)'%3EX%3C/text%3E%3Ctext x='41' y='44' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='32' fill='%23ff4d7d' transform='rotate(-10 41 34)'%3EY%3C/text%3E%3Cpath d='M18 33 Q32 41 46 33' fill='none' stroke='%230d0d0d' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -421,7 +421,7 @@
     @media(max-width:920px){#stageCanvas{height:clamp(340px,56vh,460px)}}
     @media(max-width:600px){
       .top{position:relative}
-      .crumb a:not(#logoHome),.crumb i{display:none}
+      #crumbModuleSub,#crumbModuleSub+i,#crumbSection,#crumbSection+i,#crumbCurrent{display:none}
       .mtabs{display:flex;overflow-x:auto;padding:3px 3px 6px}
       .mtab{flex:1 0 82px;min-height:52px}
       .btn,.mchip{min-height:44px}
@@ -449,7 +449,7 @@
 <body>
   <header class="top">
     <nav class="crumb" aria-label="Breadcrumb">
-      <a href="#" id="logoHome" aria-label="Unboring STEM Home">
+      <a href="https://unboringstem.pages.dev/" id="logoHome" aria-label="Unboring STEM Home">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <rect x="2" y="2" width="60" height="60" rx="16" fill="#ffd23f" stroke="#0d0d0d" stroke-width="4" />
           <text x="23" y="44" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="32" fill="#2f4bff" transform="rotate(10 23 34)">X</text>
@@ -457,7 +457,7 @@
           <path d="M18 33 Q32 41 46 33" fill="none" stroke="#0d0d0d" stroke-width="4" stroke-linecap="round" />
         </svg>
       </a>
-      <a href="#" id="crumbModule">Unboring STEM</a>
+      <a href="https://unboringstem.pages.dev/" id="crumbModule">Unboring STEM</a>
       <i>/</i>
       <a href="#" id="crumbModuleSub">Algebraic Identities</a>
       <i>/</i>
@@ -1277,8 +1277,6 @@
     document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
     document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
     document.getElementById('drawerBack').addEventListener('click', closeDrawer);
-    document.getElementById('logoHome').addEventListener('click', e => { e.preventDefault(); selectIdentity(0); });
-    document.getElementById('crumbModule').addEventListener('click', e => { e.preventDefault(); selectIdentity(0); });
     document.getElementById('crumbSection').addEventListener('click', e => {
       e.preventDefault();
       const cat = IDENTITIES[state.activeIdx].category;
