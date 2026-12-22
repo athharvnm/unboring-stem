@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="https://unboringstem.pages.dev/algebraic-inequalities/social.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f2ec;
@@ -429,6 +429,21 @@
       .scrub{flex-basis:100%;order:-1}
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+    h1,h2,h3,h4,.tight,.mtab b,.drawer-head strong{font-family:'Bricolage Grotesque','Inter Tight',sans-serif}
+    .stage-head{display:block;margin:6px 0 16px}
+    .stage-head h1{font-size:clamp(2.3rem,7vw,4.6rem);font-weight:800;line-height:.98;letter-spacing:-.045em;text-wrap:balance;
+      display:inline;background:linear-gradient(transparent 66%,var(--ch) 66% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+    [data-theme="dark"] .stage-head h1{background:none;text-decoration:underline 5px var(--ch);text-underline-offset:9px}
+    .ch-chip{display:table;font-size:.95rem;text-transform:none;letter-spacing:0;padding:4px 12px;margin-bottom:10px}
+    .formula-pill.mono{margin-top:18px;width:100%;text-align:center;font-family:'STIX Two Text',Cambria,serif;
+      font-size:clamp(1.3rem,3.6vw,2.4rem);font-weight:700;padding:12px 14px;box-shadow:6px 6px 0 var(--ch),6px 6px 0 2px var(--sh);text-wrap:balance}
+    .formula-pill i{font-style:italic}
+    .mtab b{font-size:2rem}.mtab span{font-size:.9rem}
+    .card-title{font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;text-transform:none;letter-spacing:-.01em;color:var(--ink)}
+    .insight{font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;font-weight:700;line-height:1.35}
+    .check-box.mono{font-size:.95rem;font-weight:700}
+    .caption-bar{font-size:1rem}
   </style>
 </head>
 <body>
@@ -852,7 +867,7 @@
       document.getElementById('playPauseBtn').textContent = '⏸ Pause';
       document.getElementById('chChip').textContent = `${id.category} · Proof ${id.num}`;
       document.getElementById('stageTitle').textContent = id.title;
-      document.getElementById('formulaPill').textContent = id.formula;
+      document.getElementById('formulaPill').innerHTML = id.formula.replace(/[abcxzuvi]\u0304?/g, '<i>$&</i>');
       document.getElementById('insightBox').textContent = id.insight;
       document.getElementById('crumbSection').textContent = id.category;
       document.getElementById('crumbCurrent').textContent = `${id.num} ${id.title}`;
@@ -879,7 +894,7 @@
     function drawDimLabel(ctx, text, x, y, alpha = 1, rot = 0) {
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.font = '700 14px "STIX Two Text", Cambria, serif';
       const padX = 6, h = 19, tw = ctx.measureText(text).width + padX * 2;
       const half = (rot ? h : tw) / 2;
       x = Math.max(half + 3, Math.min(canvas.clientWidth - half - 3, x));
@@ -907,10 +922,10 @@
       ctx.fillStyle = '#0d0d0d';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const fs = Math.min(15, h * (sub ? .36 : .6), 14 * (w - 4) / Math.max(1, label.length * 8));
+      const fs = Math.min(15, h * (sub ? .36 : .6), 13 * (w - 6) / Math.max(1, label.length * 8));
       if (fs < 8) { ctx.restore(); return; }
       if (h < 34 || w < 34) sub = '';
-      ctx.font = `800 ${fs}px "Inter Tight", sans-serif`;
+      ctx.font = `700 ${Math.round(fs * 1.2)}px "STIX Two Text", Cambria, serif`;
       ctx.fillText(label, x + w / 2, y + h / 2 - (sub ? 7 : 0));
       if (sub) {
         ctx.font = '600 11px "JetBrains Mono", monospace';
