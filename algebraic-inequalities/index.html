@@ -4,7 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Algebra Unboxed — 10 Visual Proofs</title>
+  <meta name="description" content="Interactive visual proofs for squares, products, cubes, complex conjugates, and Lagrange's identity in the Algebraic Inequalities module." />
+  <link rel="canonical" href="https://unboringstem.pages.dev/algebraic-inequalities/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Unboring STEM" />
+  <meta property="og:title" content="Algebra Unboxed — 10 Visual Proofs" />
+  <meta property="og:description" content="Interactive visual proofs for squares, products, cubes, complex conjugates, and Lagrange's identity." />
+  <meta property="og:url" content="https://unboringstem.pages.dev/algebraic-inequalities/" />
+  <meta property="og:image" content="https://unboringstem.pages.dev/algebraic-inequalities/social.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Algebra Unboxed — 10 Visual Proofs" />
+  <meta name="twitter:description" content="Interactive visual proofs for squares, products, cubes, complex conjugates, and Lagrange's identity." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/algebraic-inequalities/social.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23ffd23f' stroke='%230d0d0d' stroke-width='4'/%3E%3Ctext x='23' y='44' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='32' fill='%232f4bff' transform='rotate(10 23 34)'%3EX%3C/text%3E%3Ctext x='41' y='44' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='32' fill='%23ff4d7d' transform='rotate(-10 41 34)'%3EY%3C/text%3E%3Cpath d='M18 33 Q32 41 46 33' fill='none' stroke='%230d0d0d' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="shortcut icon" href="https://unboringstem.pages.dev/algebraic-inequalities/social.png" />
+  <link rel="apple-touch-icon" href="https://unboringstem.pages.dev/algebraic-inequalities/social.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -39,6 +55,7 @@
     html, body {
       margin: 0;
       min-height: 100%;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
       font-family: 'Inter', system-ui, sans-serif;
@@ -66,7 +83,7 @@
       gap: 8px;
       font-size: 0.92rem;
       min-width: 0;
-      white-space: nowrap;
+      flex-wrap: wrap;
     }
     .crumb a {
       color: var(--muted);
@@ -383,12 +400,21 @@
       .mtabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #stageCanvas { height: 360px; }
     }
+    @media (max-width: 560px) {
+      .top { padding: 8px 12px; }
+      .wrap { padding: 10px 12px 32px; }
+      .crumb { font-size: 0.8rem; gap: 5px; }
+      .top-actions { width: 100%; justify-content: flex-start; }
+      .btn { min-height: 36px; padding: 0 10px; font-size: 0.8rem; }
+      .formula-pill { width: 100%; font-size: 0.9rem; overflow-x: auto; }
+      #stageCanvas { height: 310px; }
+    }
   </style>
 </head>
 <body>
   <header class="top">
     <nav class="crumb" aria-label="Breadcrumb">
-      <a href="#" id="logoHome" aria-label="Algebra Unboxed Home">
+      <a href="#" id="logoHome" aria-label="Unboring STEM Home">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <rect x="2" y="2" width="60" height="60" rx="16" fill="#ffd23f" stroke="#0d0d0d" stroke-width="4" />
           <text x="23" y="44" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="32" fill="#2f4bff" transform="rotate(10 23 34)">X</text>
@@ -396,213 +422,208 @@
           <path d="M18 33 Q32 41 46 33" fill="none" stroke="#0d0d0d" stroke-width="4" stroke-linecap="round" />
         </svg>
       </a>
-      <a href="https://unboringstem.pages.dev/" target="_blank" rel="noopener">Unboring STEM</a>
+      <a href="#" id="crumbModule">Unboring STEM</a>
       <i>/</i>
-      <a href="#" id="crumbModule">Algebraic Inequalities</a>
+      <a href="#" id="crumbModuleSub">Algebraic Inequalities</a>
       <i>/</i>
       <a href="#" id="crumbSection">Squares</a>
       <i>/</i>
-      <strong id="crumbCurrent">01</strong>
+      <span id="crumbCurrent" class="mono">01 Square of a Sum</span>
     </nav>
     <div class="top-actions">
-      <button type="button" class="btn" id="openDrawerBtn">☰ All 10</button>
-      <button type="button" class="btn" id="soundBtn">🔊 Sound</button>
+      <button type="button" class="btn" id="openDrawerBtn">☰ All 10 Proofs</button>
       <button type="button" class="btn" id="themeBtn">🌙 Dark</button>
     </div>
-    <div class="progress-bar" id="progressBar" style="width: 10%;"></div>
+    <div class="progress-bar" id="progressBar" style="width: 10%"></div>
   </header>
-
-  <div class="drawer-back" id="drawerBack"></div>
-  <aside class="drawer" id="drawer" aria-label="All 10 Identities">
-    <div class="drawer-head">
-      <strong class="tight" style="font-size: 1.3rem;">All 10 Proofs</strong>
-      <button type="button" class="btn" id="closeDrawerBtn">✕</button>
-    </div>
-    <div class="drawer-body" id="drawerBody"></div>
-  </aside>
 
   <main class="wrap">
     <div class="mtabs" id="chapterTabs"></div>
     <div class="mchips" id="identityPills"></div>
 
-    <div class="stage-head">
+    <section class="stage-head">
       <div>
-        <span class="ch-chip" id="chChip">Module 1 · Squares</span>
+        <span class="ch-chip" id="chChip">Squares · Proof 01</span>
         <h1 id="stageTitle">Square of a Sum</h1>
       </div>
       <div class="formula-pill mono" id="formulaPill">(a + b)² = a² + 2ab + b²</div>
-    </div>
+    </section>
 
-    <div class="lab">
+    <section class="lab">
       <div>
         <div class="canvas-card">
           <canvas id="stageCanvas"></canvas>
-          <div class="caption-bar" id="stepCaption">Watch the tiles assemble into an (a + b) × (a + b) square.</div>
+          <div class="caption-bar" id="stepCaption">Two ab strips fill the L-shaped gap around a² and b².</div>
         </div>
         <div class="transport">
           <button type="button" class="btn primary" id="playPauseBtn">⏸ Pause</button>
           <button type="button" class="btn" id="resetBtn">↺ Reset</button>
-          <button type="button" class="btn gold" id="extraToggleBtn" style="display:none;">Show Trap</button>
+          <button type="button" class="btn gold" id="extraToggleBtn" style="display:none">⚠ Show Trap</button>
         </div>
       </div>
 
       <aside class="side">
         <div class="card">
-          <div class="card-title">
+          <h2 class="card-title">
             <span>Parameters</span>
-            <button type="button" class="btn" id="resetParamsBtn" style="min-height:28px;padding:0 8px;font-size:0.72rem;">Reset</button>
-          </div>
+            <button type="button" class="btn" id="resetParamsBtn" style="min-height:28px;padding:0 9px;font-size:0.74rem;">Reset</button>
+          </h2>
           <div id="slidersContainer"></div>
         </div>
-
         <div class="card">
-          <div class="card-title">Live Check</div>
+          <h2 class="card-title">Live Spot Check</h2>
           <div class="check-box mono" id="spotCheck"></div>
         </div>
-
         <div class="insight" id="insightBox"></div>
       </aside>
-    </div>
+    </section>
   </main>
+
+  <div class="drawer-back" id="drawerBack"></div>
+  <aside class="drawer" id="drawer" aria-label="All 10 Proofs">
+    <div class="drawer-head">
+      <strong class="tight">All 10 Visual Proofs</strong>
+      <button type="button" class="btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
 
   <script>
     const CHAPTERS = [
-      { id: 'Squares',  num: '01', color: '#9db4ff' },
-      { id: 'Products', num: '02', color: '#ffc47a' },
-      { id: 'Cubes',    num: '03', color: '#8fe3b9' },
-      { id: 'Complex',  num: '04', color: '#ff9fb3' },
-      { id: 'Vectors',  num: '05', color: '#c7b2ff' }
+      { id: 'Squares', num: '01', color: '#9db4ff' },
+      { id: 'Products', num: '02', color: '#ffd23f' },
+      { id: 'Cubes', num: '03', color: '#8fe3b9' },
+      { id: 'Complex', num: '04', color: '#ff9fb3' },
+      { id: 'Vectors', num: '05', color: '#c7b2ff' }
     ];
 
     const IDENTITIES = [
       {
-        id: 'sq-sum', num: '01', category: 'Squares', title: 'Square of a Sum',
+        id: 'sq_sum', num: '01', category: 'Squares',
+        title: 'Square of a Sum',
         formula: '(a + b)² = a² + 2ab + b²',
-        insight: 'Forgetting 2ab leaves out the two rectangular corner strips.',
+        hasTrap: true, trapLabel: '⚠ Show Freshman Trap',
+        insight: 'Squaring a sum is never just a² + b². The two yellow ab rectangles fill the L-shaped gap.',
         params: [
-          { key: 'a', label: 'a', min: 1.5, max: 5, step: 0.5, def: 3 },
+          { key: 'a', label: 'a', min: 1, max: 5, step: 0.5, def: 3 },
           { key: 'b', label: 'b', min: 0.5, max: 4, step: 0.5, def: 1.5 }
         ],
-        hasTrap: true, trapLabel: 'Show Trap (a² + b²)',
-        check: p => `LHS: (${p.a} + ${p.b})² = ${((p.a+p.b)**2).toFixed(2)}\nRHS: ${(p.a**2).toFixed(2)} + ${(2*p.a*p.b).toFixed(2)} + ${(p.b**2).toFixed(2)} = ${((p.a+p.b)**2).toFixed(2)}`,
+        check: p => `(${p.a}+${p.b})² = ${((p.a+p.b)**2).toFixed(2)}\n${p.a}² + 2(${p.a})(${p.b}) + ${p.b}² = ${(p.a*p.a + 2*p.a*p.b + p.b*p.b).toFixed(2)}`,
         render: renderSqSum
       },
       {
-        id: 'sq-diff', num: '02', category: 'Squares', title: 'Square of a Difference',
+        id: 'sq_diff', num: '02', category: 'Squares',
+        title: 'Square of a Difference',
         formula: '(a − b)² = a² − 2ab + b²',
-        insight: 'Subtracting two ab strips removes the b² corner twice, so add one b² back.',
+        insight: 'When you subtract both −ab strips from a², you subtract the corner b² twice — so add one b² back.',
         params: [
-          { key: 'a', label: 'a', min: 2.5, max: 6, step: 0.5, def: 4 },
-          { key: 'b', label: 'b', min: 0.5, max: 2, step: 0.5, def: 1.2 }
+          { key: 'a', label: 'a', min: 2.5, max: 6, step: 0.5, def: 4.5 },
+          { key: 'b', label: 'b', min: 0.5, max: 2, step: 0.5, def: 1.5 }
         ],
-        hasTrap: false,
-        check: p => `LHS: (${p.a} − ${p.b})² = ${((p.a-p.b)**2).toFixed(2)}\nRHS: ${(p.a**2).toFixed(2)} − ${(2*p.a*p.b).toFixed(2)} + ${(p.b**2).toFixed(2)} = ${((p.a-p.b)**2).toFixed(2)}`,
+        check: p => `(${p.a}−${p.b})² = ${((p.a-p.b)**2).toFixed(2)}\n${p.a}² − 2(${p.a})(${p.b}) + ${p.b}² = ${(p.a*p.a - 2*p.a*p.b + p.b*p.b).toFixed(2)}`,
         render: renderSqDiff
       },
       {
-        id: 'diff-sq', num: '03', category: 'Squares', title: 'Difference of Squares',
+        id: 'diff_sq', num: '03', category: 'Products',
+        title: 'Difference of Squares',
         formula: 'a² − b² = (a + b)(a − b)',
-        insight: 'Cut out the b² corner, slice the bottom strip, rotate it 90°, and dock it to the right.',
+        insight: 'Cutting b² out of a² leaves an L-shape that rotates cleanly into a single (a + b) by (a − b) rectangle.',
         params: [
-          { key: 'a', label: 'a', min: 2.5, max: 6, step: 0.5, def: 4 },
+          { key: 'a', label: 'a', min: 2.5, max: 6, step: 0.5, def: 4.5 },
           { key: 'b', label: 'b', min: 0.5, max: 2, step: 0.5, def: 1.5 }
         ],
-        hasTrap: false,
-        check: p => `LHS: ${p.a}² − ${p.b}² = ${(p.a**2 - p.b**2).toFixed(2)}\nRHS: (${p.a}+${p.b})(${p.a}−${p.b}) = ${((p.a+p.b)*(p.a-p.b)).toFixed(2)}`,
+        check: p => `${p.a}² − ${p.b}² = ${(p.a*p.a - p.b*p.b).toFixed(2)}\n(${p.a}+${p.b})(${p.a}−${p.b}) = ${((p.a+p.b)*(p.a-p.b)).toFixed(2)}`,
         render: renderDiffSq
       },
       {
-        id: 'tri-sq', num: '04', category: 'Squares', title: 'Square of a Trinomial',
-        formula: '(a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ca',
-        insight: 'A 3×3 grid splits into 3 diagonal squares and 3 matching pairs of rectangles.',
+        id: 'tri_sq', num: '04', category: 'Squares',
+        title: 'Square of a Trinomial',
+        formula: '(a+b+c)² = a²+b²+c²+2(ab+bc+ca)',
+        insight: 'A 3×3 grid has 3 diagonal squares (a², b², c²) and 3 matching pairs of off-diagonal rectangles.',
         params: [
-          { key: 'a', label: 'a', min: 1, max: 3.5, step: 0.5, def: 2 },
-          { key: 'b', label: 'b', min: 0.8, max: 2.5, step: 0.2, def: 1.4 },
-          { key: 'c', label: 'c', min: 0.6, max: 2, step: 0.2, def: 1 }
+          { key: 'a', label: 'a', min: 1, max: 3, step: 0.5, def: 2 },
+          { key: 'b', label: 'b', min: 1, max: 3, step: 0.5, def: 1.5 },
+          { key: 'c', label: 'c', min: 1, max: 3, step: 0.5, def: 1 }
         ],
-        hasTrap: false,
-        check: p => {
-          const s = p.a + p.b + p.c;
-          return `LHS: (${s.toFixed(1)})² = ${(s*s).toFixed(2)}\nRHS: ${(p.a**2+p.b**2+p.c**2).toFixed(2)} + ${(2*(p.a*p.b+p.b*p.c+p.c*p.a)).toFixed(2)} = ${(s*s).toFixed(2)}`;
-        },
+        check: p => `(${p.a}+${p.b}+${p.c})² = ${((p.a+p.b+p.c)**2).toFixed(2)}\na²+b²+c²+2(ab+bc+ca) = ${(p.a*p.a+p.b*p.b+p.c*p.c+2*(p.a*p.b+p.b*p.c+p.c*p.a)).toFixed(2)}`,
         render: renderTriSq
       },
       {
-        id: 'product-ab', num: '05', category: 'Products', title: 'Linear Product',
+        id: 'linear_prod', num: '05', category: 'Products',
+        title: 'Product of Two Binomials',
         formula: '(x + a)(x + b) = x² + (a + b)x + ab',
-        insight: 'Area model for multiplying any two binomials with the same leading term x.',
+        insight: 'FOIL is just the four tiles of a rectangle with sides (x + a) and (x + b).',
         params: [
-          { key: 'x', label: 'x', min: 1.5, max: 4.5, step: 0.5, def: 3 },
+          { key: 'x', label: 'x', min: 1, max: 4, step: 0.5, def: 2.5 },
           { key: 'a', label: 'a', min: 0.5, max: 3, step: 0.5, def: 1.5 },
-          { key: 'b', label: 'b', min: 0.5, max: 2.5, step: 0.5, def: 1 }
+          { key: 'b', label: 'b', min: 0.5, max: 3, step: 0.5, def: 1 }
         ],
-        hasTrap: false,
-        check: p => `LHS: (${(p.x+p.a).toFixed(1)})(${(p.x+p.b).toFixed(1)}) = ${((p.x+p.a)*(p.x+p.b)).toFixed(2)}\nRHS: ${(p.x**2).toFixed(2)} + ${((p.a+p.b)*p.x).toFixed(2)} + ${(p.a*p.b).toFixed(2)} = ${((p.x+p.a)*(p.x+p.b)).toFixed(2)}`,
+        check: p => `(${p.x}+${p.a})(${p.x}+${p.b}) = ${((p.x+p.a)*(p.x+p.b)).toFixed(2)}\nx²+(a+b)x+ab = ${(p.x*p.x+(p.a+p.b)*p.x+p.a*p.b).toFixed(2)}`,
         render: renderLinearProd
       },
       {
-        id: 'cube-sum', num: '06', category: 'Cubes', title: 'Cube of a Sum',
+        id: 'cube_sum', num: '06', category: 'Cubes',
+        title: 'Cube of a Sum',
         formula: '(a + b)³ = a³ + 3a²b + 3ab² + b³',
-        insight: 'Same equation as Sum of Cubes rearranged: move 3ab(a + b) to the other side to isolate a³ + b³.',
+        insight: 'Same identity as Sum of Cubes (08), just rearranged: move 3ab(a+b) to the other side to isolate a³ + b³.',
         params: [
           { key: 'a', label: 'a', min: 1.5, max: 3.5, step: 0.5, def: 2.5 },
-          { key: 'b', label: 'b', min: 0.8, max: 2, step: 0.2, def: 1.2 }
+          { key: 'b', label: 'b', min: 0.5, max: 2, step: 0.5, def: 1 }
         ],
-        hasTrap: false,
-        check: p => `LHS: (${(p.a+p.b).toFixed(1)})³ = ${((p.a+p.b)**3).toFixed(2)}\nRHS: a³+3a²b+3ab²+b³ = ${((p.a+p.b)**3).toFixed(2)}`,
+        check: p => `(${p.a}+${p.b})³ = ${((p.a+p.b)**3).toFixed(2)}\na³+3a²b+3ab²+b³ = ${(p.a**3+3*p.a*p.a*p.b+3*p.a*p.b*p.b+p.b**3).toFixed(2)}`,
         render: (ctx, w, h, p, t) => renderCubeDissection(ctx, w, h, p, t, false)
       },
       {
-        id: 'cube-diff', num: '07', category: 'Cubes', title: 'Cube of a Difference',
+        id: 'cube_diff', num: '07', category: 'Cubes',
+        title: 'Cube of a Difference',
         formula: '(a − b)³ = a³ − 3a²b + 3ab² − b³',
-        insight: 'Solid blocks with edge callouts (a − b, b, a). Drag any piece to inspect V & A.',
+        insight: 'Alternate signs appear as you subtract slabs, add back overlapped bars, and subtract the corner cube b³.',
         params: [
-          { key: 'a', label: 'a', min: 2, max: 4, step: 0.5, def: 3 },
-          { key: 'b', label: 'b', min: 0.6, max: 1.6, step: 0.2, def: 1 }
+          { key: 'a', label: 'a', min: 1.5, max: 3.5, step: 0.5, def: 2.5 },
+          { key: 'b', label: 'b', min: 0.5, max: 1.5, step: 0.5, def: 1 }
         ],
-        hasTrap: false,
-        check: p => `LHS: (${(p.a-p.b).toFixed(1)})³ = ${((p.a-p.b)**3).toFixed(2)}\nRHS: ${(p.a**3 - 3*p.a**2*p.b + 3*p.a*p.b**2 - p.b**3).toFixed(2)}`,
+        check: p => `(${p.a}−${p.b})³ = ${((p.a-p.b)**3).toFixed(2)}\na³−3a²b+3ab²−b³ = ${(p.a**3-3*p.a*p.a*p.b+3*p.a*p.b*p.b-p.b**3).toFixed(2)}`,
         render: (ctx, w, h, p, t) => renderCubeDissection(ctx, w, h, p, t, true)
       },
       {
-        id: 'sum-cubes', num: '08', category: 'Cubes', title: 'Sum of Cubes',
-        formula: 'a³ + b³ = (a + b)³ − 3ab(a + b)',
-        insight: 'Same equation as Cube of a Sum rearranged—just subtract 3ab(a + b) from (a + b)³.',
+        id: 'sum_cubes', num: '08', category: 'Cubes',
+        title: 'Sum of Cubes',
+        formula: 'a³ + b³ = (a + b)(a² − ab + b²)',
+        insight: 'Same identity as Cube of a Sum (06), rearranged! Start with (a+b)³ and pull away the 3a²b + 3ab² slabs.',
         params: [
           { key: 'a', label: 'a', min: 1.5, max: 3.5, step: 0.5, def: 2.5 },
-          { key: 'b', label: 'b', min: 0.8, max: 2, step: 0.2, def: 1.2 }
+          { key: 'b', label: 'b', min: 0.5, max: 2, step: 0.5, def: 1 }
         ],
-        hasTrap: false,
-        check: p => `LHS: ${(p.a**3).toFixed(1)} + ${(p.b**3).toFixed(1)} = ${(p.a**3 + p.b**3).toFixed(2)}\nRHS: (${(p.a+p.b).toFixed(1)})³ − 3ab(a+b) = ${(p.a**3 + p.b**3).toFixed(2)}`,
+        check: p => `${p.a}³ + ${p.b}³ = ${(p.a**3+p.b**3).toFixed(2)}\n(a+b)(a²−ab+b²) = ${((p.a+p.b)*(p.a*p.a-p.a*p.b+p.b*p.b)).toFixed(2)}`,
         render: renderSumCubesChop
       },
       {
-        id: 'argand', num: '09', category: 'Complex', title: 'Complex Conjugate Product',
-        formula: '(a + ib)(a − ib) = a² + b² = |z|²',
-        insight: 'Drag z or z̄ directly on the Argand plane. Their product is always real and equals |z|².',
+        id: 'argand', num: '09', category: 'Complex',
+        title: 'Complex Conjugate Product',
+        formula: 'z · z̄ = (a + bi)(a − bi) = a² + b²',
+        insight: 'Multiplying a complex number by its mirror image across the real axis cancels the imaginary part and gives its squared radius |z|².',
         params: [
-          { key: 'a', label: 'Re (a)', min: -4, max: 4, step: 0.2, def: 2.6 },
-          { key: 'b', label: 'Im (b)', min: 0.5, max: 4, step: 0.2, def: 2 }
+          { key: 'a', label: 'Re(z) = a', min: -3.5, max: 3.5, step: 0.5, def: 2 },
+          { key: 'b', label: 'Im(z) = b', min: 0.5, max: 3.5, step: 0.5, def: 2 }
         ],
-        hasTrap: false,
-        check: p => `z = ${p.a.toFixed(1)} + ${p.b.toFixed(1)}i\nz·z̄ = ${p.a.toFixed(1)}² + ${p.b.toFixed(1)}² = ${(p.a*p.a + p.b*p.b).toFixed(2)}`,
+        check: p => `z = ${p.a} + ${p.b}i\nz·z̄ = ${p.a}² + ${p.b}² = ${(p.a*p.a+p.b*p.b).toFixed(2)}`,
         render: renderArgand
       },
       {
-        id: 'lagrange', num: '10', category: 'Vectors', title: "Lagrange's Identity",
+        id: 'lagrange', num: '10', category: 'Vectors',
+        title: "Lagrange's Identity",
         formula: '‖u × v‖² + (u · v)² = ‖u‖²‖v‖²',
-        insight: 'Drag u, v, or the θ arc: the area square (‖u×v‖²) plus the projection square ((u·v)²) equal the ‖u‖²‖v‖² square.',
+        insight: 'Drag u, v, or the yellow θ handle directly on the canvas to watch the squared area and squared dot product always add up to ‖u‖²‖v‖².',
         params: [
-          { key: 'u', label: '‖u‖', min: 1.2, max: 4.5, step: 0.1, def: 3.4 },
-          { key: 'v', label: '‖v‖', min: 1.2, max: 4.5, step: 0.1, def: 2.8 },
-          { key: 'ang', label: 'Angle θ°', min: 5, max: 175, step: 1, def: 52 }
+          { key: 'u', label: '‖u‖', min: 1.2, max: 4.5, step: 0.1, def: 3.0 },
+          { key: 'v', label: '‖v‖', min: 1.2, max: 4.5, step: 0.1, def: 2.6 },
+          { key: 'ang', label: 'θ (°)', min: 5, max: 175, step: 1, def: 52 }
         ],
-        hasTrap: false,
         check: p => {
-          const rad = p.ang * Math.PI / 180;
-          const cross = p.u * p.v * Math.sin(rad);
-          const dot = p.u * p.v * Math.cos(rad);
-          return `‖u×v‖² + (u·v)² = ${(cross**2 + dot**2).toFixed(2)}\n‖u‖²·‖v‖² = ${((p.u*p.v)**2).toFixed(2)}`;
+          const r = p.ang * Math.PI / 180;
+          const cr = p.u * p.v * Math.sin(r);
+          const dt = p.u * p.v * Math.cos(r);
+          return `‖u×v‖² = ${(cr*cr).toFixed(2)}\n(u·v)² = ${(dt*dt).toFixed(2)}\nSum = ${(cr*cr+dt*dt).toFixed(2)} = ‖u‖²‖v‖²`;
         },
         render: renderLagrange
       }
@@ -614,7 +635,6 @@
       progress: 0,
       isPlaying: true,
       extraToggle: false,
-      soundOn: false,
       yaw: 0.68,
       pitch: 0.42,
       targetYaw: 0.68,
@@ -627,42 +647,8 @@
       cubeSpread: 0.0,
       lagrangeHandles: null,
       lastPointer: { x: 0, y: 0 },
-      audioCtx: null,
-      lastToneTs: 0,
       lastLoopCount: 0
     };
-
-    // Synthesize subtle Web Audio feedback without external audio files
-    function playTone(freq = 520, duration = 0.08, type = 'triangle', gainPeak = 0.05) {
-      if (!state.soundOn) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!state.audioCtx) state.audioCtx = new AudioCtx();
-        if (state.audioCtx.state === 'suspended') {
-          state.audioCtx.resume().catch(() => {});
-        }
-        const now = state.audioCtx.currentTime;
-        const osc = state.audioCtx.createOscillator();
-        const gain = state.audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        osc.connect(gain);
-        gain.connect(state.audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
-      } catch (_) {}
-    }
-
-    function playThrottledDragTone(freq, intervalMs = 95) {
-      const now = performance.now();
-      if (now - state.lastToneTs < intervalMs) return;
-      state.lastToneTs = now;
-      playTone(freq, 0.05, 'sine', 0.025);
-    }
 
     const canvas = document.getElementById('stageCanvas');
     const ctx = canvas.getContext('2d');
@@ -1034,7 +1020,6 @@
       renderChapterTabsAndPills();
       renderSliders();
       updateSpotCheck();
-      playTone(440 + idx * 32, 0.09, 'triangle', 0.04);
     }
 
     function drawDimLabel(ctx, text, x, y, alpha = 1) {
@@ -1434,9 +1419,6 @@
         state.dragging = 'orbit';
       }
       if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
-      if (state.dragging === 'cubePiece' || state.dragging === 'lagrangeU' || state.dragging === 'lagrangeV' || state.dragging === 'lagrangeAngle' || state.dragging === 'z' || state.dragging === 'zbar') {
-        playTone(620, 0.06, 'sine', 0.035);
-      }
     });
 
     window.addEventListener('pointermove', e => {
@@ -1461,7 +1443,6 @@
         state.params.u = Math.round(Math.max(1.2, Math.min(4.5, dist)) * 10) / 10;
         renderSliders();
         updateSpotCheck();
-        playThrottledDragTone(380 + state.params.u * 60);
       } else if (state.dragging === 'lagrangeV' && state.lagrangeHandles) {
         const { origin } = state.lagrangeHandles;
         const dxV = pt.x - origin.x;
@@ -1473,7 +1454,6 @@
         state.params.ang = Math.round(Math.max(5, Math.min(175, deg)));
         renderSliders();
         updateSpotCheck();
-        playThrottledDragTone(420 + state.params.ang * 1.6);
       } else if (state.dragging === 'lagrangeAngle' && state.lagrangeHandles) {
         const { origin } = state.lagrangeHandles;
         const dyV = origin.y - pt.y;
@@ -1482,14 +1462,12 @@
         state.params.ang = Math.round(Math.max(5, Math.min(175, deg)));
         renderSliders();
         updateSpotCheck();
-        playThrottledDragTone(340 + state.params.ang * 2.2);
       } else if (state.dragging === 'cubePiece' && state.dragPieceIdx >= 0) {
         const sc = Math.min(canvas.clientWidth, canvas.clientHeight) * 0.082;
         const off = state.cubeOffsets[state.dragPieceIdx];
         off.x += (dx / sc) * Math.cos(state.yaw);
         off.z -= (dx / sc) * Math.sin(state.yaw);
         off.y -= dy / sc;
-        playThrottledDragTone(500 + state.dragPieceIdx * 45);
       } else if (state.dragging === 'orbit') {
         state.targetYaw += dx * 0.01;
         state.targetPitch = Math.max(-1.2, Math.min(1.2, state.targetPitch + dy * 0.01));
@@ -1514,11 +1492,6 @@
       document.documentElement.setAttribute('data-theme', next);
       document.getElementById('themeBtn').textContent = next === 'dark' ? '☀ Light' : '🌙 Dark';
     });
-    document.getElementById('soundBtn').addEventListener('click', () => {
-      state.soundOn = !state.soundOn;
-      document.getElementById('soundBtn').textContent = state.soundOn ? '🔊 Sound' : '🔇 Sound';
-      if (state.soundOn) playTone(660, 0.1, 'triangle', 0.05);
-    });
     function syncPlayPauseLabel() {
       const btn = document.getElementById('playPauseBtn');
       if (state.isPlaying) btn.textContent = '⏸ Pause';
@@ -1536,7 +1509,6 @@
       renderSliders();
       updateSpotCheck();
       syncPlayPauseLabel();
-      playTone(392, 0.09, 'triangle', 0.04);
     }
     document.getElementById('playPauseBtn').addEventListener('click', () => {
       if (!state.isPlaying && state.progress >= 0.999) {
@@ -1544,17 +1516,14 @@
         state.holdTime = 0;
         state.lastLoopCount = 0;
         state.isPlaying = true;
-        playTone(587, 0.09, 'triangle', 0.04);
       } else {
         state.isPlaying = !state.isPlaying;
-        playTone(state.isPlaying ? 587 : 360, 0.07, 'sine', 0.035);
       }
       syncPlayPauseLabel();
     });
     document.getElementById('resetBtn').addEventListener('click', resetAnimationAndPieces);
     document.getElementById('extraToggleBtn').addEventListener('click', () => {
       state.extraToggle = !state.extraToggle;
-      playTone(state.extraToggle ? 740 : 490, 0.08, 'triangle', 0.04);
     });
     document.getElementById('resetParamsBtn').addEventListener('click', resetAnimationAndPieces);
 
@@ -1575,7 +1544,6 @@
             state.holdTime = 0;
             state.progress = 0;
             state.lastLoopCount += 1;
-            playTone(523.25, 0.11, 'sine', 0.03);
           }
         }
         syncPlayPauseLabel();
@@ -1588,13 +1556,7 @@
     }
 
     resizeCanvas();
-    state.soundOn = true;
     selectIdentity(0);
-    window.addEventListener('pointerdown', () => {
-      if (state.soundOn && state.audioCtx && state.audioCtx.state === 'suspended') {
-        state.audioCtx.resume().catch(() => {});
-      }
-    }, { passive: true });
     requestAnimationFrame(loop);
   </script>
 </body>
