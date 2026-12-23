@@ -1595,6 +1595,30 @@
         </details>
       </section>
 
+      <!-- License Section (text is filled in from license.md) -->
+      <section id="license" aria-labelledby="license-heading" class="rounded-2xl border border-slate-200/90 bg-white/90 shadow-2xs overflow-hidden scroll-mt-6">
+        <details id="license-details" class="group">
+          <summary class="cursor-pointer list-none px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-inset">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                License
+              </span>
+              <h2 id="license-heading" class="text-xl sm:text-2xl font-normal tracking-tight text-slate-950">
+                Copyright and <span class="font-serif italic text-indigo-600">MIT</span> License
+              </h2>
+            </div>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-500 group-open:hidden">Expand +</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-500 hidden group-open:inline">Collapse -</span>
+          </summary>
+
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-slate-100">
+            <div data-license-full class="max-w-3xl space-y-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              <p>Loading license…</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
     </div>
 
     <!-- Future Lab Strip -->
@@ -1664,12 +1688,9 @@
         </a>
       </p>
     </div>
-    <div id="license" class="max-w-6xl mx-auto px-6 sm:px-8 pb-4 scroll-mt-6">
-      <details id="license-details" class="rounded-xl border border-slate-200/90 bg-white/90 text-sm text-slate-600">
-        <summary class="cursor-pointer px-5 py-3 font-mono text-xs text-slate-900">License</summary>
-        <div data-license-full class="px-5 pb-5 space-y-3 leading-relaxed max-w-3xl">Loading license…</div>
-      </details>
-    </div>
+    <p data-license-notice class="max-w-6xl mx-auto px-6 sm:px-8 pb-4 text-center font-mono text-xs text-slate-500">
+      © 2026 Unboring STEM and its creators · MIT License
+    </p>
   </footer>
 
   <script>
@@ -1764,15 +1785,105 @@
         });
       }
 
-      document.querySelectorAll('[data-open-details]').forEach((link) => {
-        link.addEventListener('click', () => {
-          const targetId = link.getAttribute('data-open-details');
-          const detailsEl = document.getElementById(targetId);
-          if (detailsEl && !detailsEl.open) {
-            detailsEl.open = true;
-          }
+      // About, FAQ and License: animate opening and closing.
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const panels = new Map();
+
+      function setOpen(details, open) {
+        const from = details.offsetHeight;
+        const running = panels.get(details);
+        if (running) running.anim.cancel();
+        panels.delete(details);
+
+        details.style.height = '';
+        details.open = true;
+        const full = details.offsetHeight;
+        const closed = details.querySelector('summary').offsetHeight;
+        const to = open ? full : closed;
+
+        if (calm.matches || !details.animate) {
+          details.open = open;
+          return;
+        }
+        details.style.overflow = 'hidden';
+        const anim = details.animate(
+          { height: [from + 'px', to + 'px'] },
+          { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+        panels.set(details, { anim, open });
+        anim.onfinish = () => {
+          details.open = open;
+          details.style.overflow = '';
+          panels.delete(details);
+        };
+      }
+
+      ['about-details', 'faq-details', 'license-details'].forEach((id) => {
+        const details = document.getElementById(id);
+        details.querySelector('summary').addEventListener('click', (e) => {
+          e.preventDefault();
+          const running = panels.get(details);
+          setOpen(details, !(running ? running.open : details.open));
         });
       });
+
+      // Footer links: scroll while the panel grows, as one movement.
+      function glideTo(el) {
+        const start = window.scrollY;
+        const began = performance.now();
+        let stopped = false;
+        const stop = () => { stopped = true; };
+        window.addEventListener('wheel', stop, { once: true, passive: true });
+        window.addEventListener('touchstart', stop, { once: true, passive: true });
+
+        function step(now) {
+          if (stopped) return;
+          const t = calm.matches ? 1 : Math.max(0, Math.min(1, (now - began) / 650));
+          const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const target = Math.min(max, el.getBoundingClientRect().top + window.scrollY - 24);
+          window.scrollTo({ top: start + (target - start) * ease, behavior: 'instant' });
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll('[data-open-details]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const details = document.getElementById(link.getAttribute('data-open-details'));
+          if (!details) return;
+          e.preventDefault();
+          const running = panels.get(details);
+          if (running ? !running.open : !details.open) setOpen(details, true);
+          glideTo(details.closest('section'));
+        });
+      });
+
+      // License text and the footer copyright line both come from license.md.
+      // Fetched on page load, so the text is ready before the card is opened.
+      fetch('license.md')
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        })
+        .then((text) => {
+          const blocks = text.replace(/\r/g, '').trim().split(/\n\s*\n/);
+          document.querySelector('[data-license-full]').replaceChildren(...blocks.map((block) => {
+            const p = document.createElement('p');
+            p.textContent = block.replace(/^#+\s*/, '').replace(/\n/g, ' ');
+            return p;
+          }));
+          const holder = text.match(/^Copyright\s*(?:\(c\)|©)?\s*(\d{4}.*)$/im);
+          if (holder) {
+            document.querySelector('[data-license-notice]').textContent =
+              '© ' + holder[1].trim() + ' · MIT License';
+          }
+        })
+        .catch((err) => {
+          console.warn('Could not load license.md:', err);
+          document.querySelector('[data-license-full]').textContent =
+            'The license text could not be loaded. Please reload the page.';
+        });
 
       function updateScrollProgress() {
         if (!scrollProgress) return;
@@ -1787,6 +1898,5 @@
     })();
   </script>
   <script src="https://buymeatea.in/embed.js" data-user="nikhilnarayanan" data-style="tapri" data-size="md" data-float="right"></script>
-  <script src="license.js" defer></script>
 </body>
 </html>
