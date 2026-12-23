@@ -2,7 +2,7 @@
 (function () {
   var SOURCE = new URL('license.md', document.currentScript.src).href;
   // Used only if license.md cannot be loaded.
-  var FALLBACK = 'MIT License · Copyright (c) 2026 Unboring STEM and its creators';
+  var FALLBACK = '© 2026 Unboring STEM and its creators · All rights reserved';
 
   // Home page has its own License card; other pages get an overlay.
   var card = document.getElementById('license-details');
@@ -75,9 +75,8 @@
     })
     .then(function (text) {
       text = text.replace(/\r/g, '').trim();
-      var lines = text.split('\n').map(function (l) { return l.replace(/^[#\s]+/, '').trim(); });
-      var holder = lines.filter(function (l) { return /^copyright\s*(\(c\)|©|\d)/i.test(l); })[0];
-      if (holder) opener.textContent = lines[0] + ' · ' + holder;
+      var holder = text.match(/^Copyright\s*(?:\(c\)|©)?\s*(\d{4}.*)$/im);
+      if (holder) opener.textContent = '© ' + holder[1].trim() + ' · All rights reserved';
       render(text);
     })
     .catch(function (err) {
