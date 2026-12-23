@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unboring STEM — Matrices: The Math of Boxes</title>
+
+  <!-- Primary Meta & SEO -->
+  <meta name="description" content="Learn Matrices the fun, visual, Neo-Brutalist way! Discover why numbers are placed in boxes, real-life uses in games and AI, live animations, and a 2D transformation playground." />
+  <link rel="canonical" href="https://unboringstem.pages.dev/matrices" />
+
+  <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Unboring STEM" />
+  <meta property="og:url" content="https://unboringstem.pages.dev/matrices" />
+  <meta property="og:title" content="Unboring STEM — Matrices: The Math of Boxes" />
+  <meta property="og:description" content="Interactive, animated guide to Matrices: real-life intuition, anatomy & types, flying-number arithmetic, determinants, inverses, live 2D transformations, and a boss quiz." />
+  <meta property="og:image" content="https://unboringstem.pages.dev/matrices/social.png" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://unboringstem.pages.dev/matrices" />
+  <meta name="twitter:title" content="Unboring STEM — Matrices: The Math of Boxes" />
+  <meta name="twitter:description" content="Interactive, animated guide to Matrices: real-life intuition, anatomy & types, flying-number arithmetic, determinants, inverses, live 2D transformations, and a boss quiz." />
+  <meta name="twitter:image" content="https://unboringstem.pages.dev/matrices/social.png" />
+
+  <!-- Theme Color & Favicon -->
+  <meta name="theme-color" content="#FFE600" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFE600' stroke='%23000' stroke-width='4'/%3E%3Cpath d='M18 16h8v4h-4v24h4v4h-8V16zm28 0h-8v4h4v24h-4v4h8V16z' fill='%23000'/%3E%3Ccircle cx='28' cy='26' r='4' fill='%23FF4D8D' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='36' cy='38' r='4' fill='%2300E5FF' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFE600' stroke='%23000' stroke-width='4'/%3E%3Cpath d='M18 16h8v4h-4v24h4v4h-8V16zm28 0h-8v4h4v24h-4v4h8V16z' fill='%23000'/%3E%3Ccircle cx='28' cy='26' r='4' fill='%23FF4D8D' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='36' cy='38' r='4' fill='%2300E5FF' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Space Grotesk + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FFF9E6;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --yellow: #FFE600;
+      --pink: #FF5DA2;
+      --cyan: #00E5FF;
+      --lime: #9CFF2E;
+      --orange: #FF8A00;
+      --purple: #B388FF;
+      --red: #FF4757;
+      --border: 3px solid #111111;
+      --shadow: 5px 5px 0px #111111;
+      --shadow-sm: 3px 3px 0px #111111;
+      --shadow-lg: 8px 8px 0px #111111;
+      --radius: 14px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-display);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(#11111122 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Typography helpers */
+    .mono { font-family: var(--font-mono); }
+    h1, h2, h3, h4 { font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+    h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); }
+    h3 { font-size: clamp(1.15rem, 2vw, 1.45rem); }
+
+    /* Neo-brutalist primitives */
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+    }
+    .card-sm {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      padding: 0.9rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      box-shadow: 2px 2px 0 var(--ink);
+      background: var(--yellow);
+    }
+    .btn {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.65rem 1.15rem;
+      border: var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+    .btn.primary { background: var(--yellow); }
+    .btn.pink { background: var(--pink); }
+    .btn.cyan { background: var(--cyan); }
+    .btn.lime { background: var(--lime); }
+    .btn.purple { background: var(--purple); }
+    .btn.orange { background: var(--orange); }
+    .btn.active { background: var(--ink); color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: var(--shadow-sm); }
+
+    /* Layout Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1rem 4rem;
+    }
+
+    /* Header / Navbar */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 4px solid var(--ink);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+    .logo svg { width: 40px; height: 40px; flex-shrink: 0; }
+    .logo-tag {
+      background: var(--pink);
+      border: 2px solid var(--ink);
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      margin-left: 0.2rem;
+    }
+
+    /* Progress bar inside header */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 140px;
+      height: 16px;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 16.6%;
+      background: var(--lime);
+      border-right: 2px solid var(--ink);
+      transition: width 0.35s cubic-bezier(.22,1,.36,1);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 1.25rem 0 1rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .breadcrumb span.sep { opacity: 0.5; }
+    .breadcrumb a {
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      border: 2px solid transparent;
+    }
+    .breadcrumb a:hover { background: var(--yellow); border-color: var(--ink); }
+    .breadcrumb .current {
+      background: var(--cyan);
+      border: 2px solid var(--ink);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--yellow);
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: clamp(1.25rem, 3.5vw, 2.25rem);
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 1.5rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      max-height: 900px;
+      opacity: 1;
+      transition: max-height 0.45s cubic-bezier(.22,1,.36,1), opacity 0.3s ease, padding 0.4s ease, margin 0.4s ease, border-width 0.3s ease;
+    }
+    .hero.collapsed {
+      max-height: 0;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-width: 0;
+      box-shadow: none;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .hero-restore-btn {
+      display: none;
+      margin-left: auto;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.78rem;
+      background: var(--yellow);
+    }
+    .hero-restore-btn.visible {
+      display: inline-flex;
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-matrix {
+      background: var(--surface);
+      border: 4px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1rem 1.25rem;
+      position: relative;
+      transform: rotate(2deg);
+      animation: floaty 4s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: rotate(2deg) translateY(0); }
+      50% { transform: rotate(-1.5deg) translateY(-8px); }
+    }
+
+    /* Navigation Tabs */
+    .module-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-align: left;
+      padding: 0.75rem 0.85rem;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .tab-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .tab-btn.active { background: var(--lime); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+    .tab-done {
+      display: inline-block;
+      margin-left: auto;
+      font-size: 0.8rem;
+    }
+
+    /* Module sections */
+    .module-panel { display: none; animation: slideUp 0.28s ease; }
+    .module-panel.active { display: block; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
+    .mt-1 { margin-top: 0.75rem; }
+    .mt-2 { margin-top: 1.25rem; }
+    .mb-1 { margin-bottom: 0.75rem; }
+    .mb-2 { margin-bottom: 1.25rem; }
+    .flex { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* Matrix visual brackets */
+    .matrix-box {
+      display: inline-flex;
+      align-items: stretch;
+      position: relative;
+      padding: 0.45rem 0.65rem;
+      background: #fff;
+      border-radius: 10px;
+    }
+    .matrix-box::before,
+    .matrix-box::after {
+      content: "";
+      width: 12px;
+      border: 4px solid var(--ink);
+      position: absolute;
+      top: 0; bottom: 0;
+    }
+    .matrix-box::before { left: 0; border-right: none; border-radius: 8px 0 0 8px; }
+    .matrix-box::after { right: 0; border-left: none; border-radius: 0 8px 8px 0; }
+
+    .m-grid {
+      display: grid;
+      gap: 0.4rem;
+      padding: 0 0.5rem;
+    }
+    .m-cell {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: 2.5px solid var(--ink);
+      border-radius: 8px;
+      background: var(--bg);
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .m-cell.sm { width: 42px; height: 42px; font-size: 0.92rem; }
+    .m-cell.highlight { background: var(--yellow); transform: scale(1.08); box-shadow: 2px 2px 0 var(--ink); z-index: 2; }
+    .m-cell.hl-row { background: var(--cyan); }
+    .m-cell.hl-col { background: var(--pink); color: #fff; }
+    .m-cell.hl-res { background: var(--lime); transform: scale(1.1); box-shadow: 3px 3px 0 var(--ink); }
+    .m-cell.hl-diag1 { background: var(--lime); }
+    .m-cell.hl-diag2 { background: var(--pink); color: #fff; }
+
+    .m-input {
+      width: 54px;
+      height: 48px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: 2.5px solid var(--ink);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+    .m-input:focus { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+
+    /* Pixel Grid (Module 1) */
+    .pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 42px);
+      gap: 5px;
+    }
+    .pixel {
+      width: 42px;
+      height: 42px;
+      border: 2.5px solid var(--ink);
+      border-radius: 7px;
+      background: #fff;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .pixel:hover { transform: scale(1.07); }
+    .pixel.on { background: var(--pink); }
+
+    /* Coffee table */
+    table.neo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+    table.neo-table th, table.neo-table td {
+      border: 2.5px solid var(--ink);
+      padding: 0.45rem 0.6rem;
+      text-align: center;
+    }
+    table.neo-table th { background: var(--cyan); font-family: var(--font-display); }
+
+    /* Type cards (Module 2) */
+    .type-card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .type-card:hover { transform: translateY(-3px); }
+    .type-card.active { background: var(--yellow); }
+
+    /* Callout box */
+    .callout {
+      border: var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      background: var(--cyan);
+      box-shadow: var(--shadow-sm);
+      font-weight: 500;
+    }
+    .callout.warn { background: var(--orange); }
+    .callout.lime { background: var(--lime); }
+    .callout.pink { background: var(--pink); }
+
+    /* Slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--bg);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--pink);
+      border: 3px solid var(--ink);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Quiz styles */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border: var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+    .quiz-option:hover { background: var(--yellow); transform: translate(-2px,-2px); }
+    .quiz-option.correct { background: var(--lime); }
+    .quiz-option.wrong { background: var(--red); color: #fff; }
+
+    /* Footer nav */
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 3px dashed #11111144;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Transpose flip visual */
+    .transpose-anim {
+      animation: flipDiag 0.45s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes flipDiag {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(0.92) rotate(8deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Special matrix preview pop/bounce animation */
+    .matrix-pop {
+      animation: matrixPop 0.36s cubic-bezier(.22, 1.4, .36, 1);
+    }
+    @keyframes matrixPop {
+      0% { transform: scale(0.86) rotate(-1.5deg); opacity: 0.6; }
+      60% { transform: scale(1.04) rotate(1deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .m-cell.hl-diag {
+      background: var(--yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-weight: 800;
+    }
+    .m-cell.hl-upper {
+      background: var(--cyan);
+      font-weight: 800;
+    }
+    .m-cell.hl-lower {
+      background: var(--pink);
+      color: #fff;
+      font-weight: 800;
+    }
+    .m-cell.hl-sym {
+      background: var(--lime);
+      font-weight: 800;
+    }
+    .m-cell.hl-dim {
+      background: #f0ece0;
+      color: #777;
+      border-style: dashed;
+    }
+    .type-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Flying-number animation tiles & active cell states */
+    .flying-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 950;
+      overflow: hidden;
+    }
+    .fly-tile {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1rem;
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--yellow);
+      color: var(--ink);
+      will-change: transform, opacity;
+      z-index: 960;
+      padding: 0 0.45rem;
+      min-width: 44px;
+      height: 44px;
+    }
+    .fly-tile.from-a { background: var(--cyan); }
+    .fly-tile.from-b { background: var(--pink); color: #fff; }
+    .fly-tile.from-k { background: var(--pink); color: #fff; }
+    .fly-tile.merged {
+      background: var(--lime);
+      font-size: 1.12rem;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .fly-op-pill {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.92rem;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 0.2rem 0.65rem;
+      z-index: 970;
+      white-space: nowrap;
+    }
+    .cell-source-dim { opacity: 0.35; transform: scale(0.95); }
+    .cell-landing {
+      animation: landBounce 0.65s cubic-bezier(.22, 1.4, .36, 1);
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--lime) !important;
+    }
+    @keyframes landBounce {
+      0% { transform: scale(1.22) translateY(-6px); }
+      55% { transform: scale(0.92) translateY(2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    button:focus-visible, .type-card:focus-visible, input:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+    .m-input.hl-row { background: var(--cyan); }
+    .m-input.hl-col { background: var(--pink); color: #fff; }
+    #type-buttons.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      #confetti-canvas { display: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .module-nav { grid-template-columns: repeat(3, 1fr); }
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .module-nav { grid-template-columns: repeat(2, 1fr); }
+      .m-cell { width: 44px; height: 44px; font-size: 0.95rem; }
+      .m-input { width: 46px; height: 42px; font-size: 0.95rem; }
+      .pixel-grid { grid-template-columns: repeat(5, 36px); }
+      .pixel { width: 36px; height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="logo" aria-label="Unboring STEM Home">
+        <!-- Custom Inline SVG Logo -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="3" y="3" width="58" height="58" rx="12" fill="#FFE600" stroke="#111111" stroke-width="5"/>
+          <path d="M18 16H27V21H23V43H27V48H18V16Z" fill="#111111"/>
+          <path d="M46 16H37V21H41V43H37V48H46V16Z" fill="#111111"/>
+          <rect x="27" y="23" width="10" height="8" rx="2" fill="#FF5DA2" stroke="#111111" stroke-width="3"/>
+          <circle cx="32" cy="39" r="5" fill="#00E5FF" stroke="#111111" stroke-width="3"/>
+        </svg>
+        <span>Unboring <span class="logo-tag">STEM</span></span>
+      </a>
+
+      <div class="progress-wrap">
+        <span id="progress-label">1 / 6 Modules</span>
+        <div class="progress-track" aria-label="Module progress">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- BREADCRUMB -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="#top">Unboring STEM</a>
+      <span class="sep">&gt;</span>
+      <span class="current">Matrices</span>
+      <button class="btn hero-restore-btn" id="hero-restore-btn" onclick="toggleHero(true)" title="Show intro banner">
+        Show Intro ↓
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero-section">
+        <div>
+<h1>Matrices: the math of boxes</h1>
+<p class="mt-1" style="font-size:1.08rem; max-width:56ch;">
+          Ever wondered why math teachers suddenly trapped numbers inside giant square brackets?
+          Spoiler: <strong>it’s the secret engine behind video games, AI, Instagram filters, and your coffee shop’s spreadsheet.</strong>
+        </p>
+        <div class="flex mt-2">
+          <button class="btn pink" onclick="goToModule(0)">Start Exploring →</button>
+          <button class="btn cyan" onclick="goToModule(4)">Jump to Live Transformer</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-matrix" aria-label="Decorative matrix">
+          <div class="matrix-box">
+            <div class="m-grid" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="m-cell" style="background:var(--pink);color:#fff;">2</div>
+              <div class="m-cell" style="background:var(--cyan);">0</div>
+              <div class="m-cell" style="background:var(--lime);">1</div>
+              <div class="m-cell" style="background:var(--yellow);">3</div>
+            </div>
+          </div>
+          <div class="mono" style="text-align:center;font-weight:800;font-size:0.85rem;margin-top:0.45rem;">2 × 2 BOX OF POWER</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE NAVIGATION TABS -->
+    <nav class="module-nav" aria-label="Lesson modules">
+      <button class="tab-btn active" data-mod="0" onclick="goToModule(0)">
+        <span class="tab-num">MODULE 01</span>
+        <span>Why Boxes?</span>
+      </button>
+      <button class="tab-btn" data-mod="1" onclick="goToModule(1)">
+        <span class="tab-num">MODULE 02</span>
+        <span>Anatomy & Types</span>
+      </button>
+      <button class="tab-btn" data-mod="2" onclick="goToModule(2)">
+        <span class="tab-num">MODULE 03</span>
+        <span>Arithmetic Lab</span>
+      </button>
+      <button class="tab-btn" data-mod="3" onclick="goToModule(3)">
+        <span class="tab-num">MODULE 04</span>
+        <span>T, Det & Inverse</span>
+      </button>
+      <button class="tab-btn" data-mod="4" onclick="goToModule(4)">
+        <span class="tab-num">MODULE 05</span>
+        <span>Transform Grid</span>
+      </button>
+      <button class="tab-btn" data-mod="5" onclick="goToModule(5)">
+        <span class="tab-num">MODULE 06</span>
+        <span>Boss Quiz</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODULE 1 ==================== -->
+    <section class="module-panel active" id="mod-0">
+      <div class="card">
+        <div class="between mb-1">
+          <h2>1. Why Put Numbers in Boxes?</h2>
+          <span class="badge" style="background:var(--cyan);">Real-Life Intuition</span>
+        </div>
+        <p>
+          Imagine juggling 100 loose marbles vs. putting them in an egg carton. A <strong>matrix</strong> is just a super-organized carton for numbers. Instead of solving 50 separate equations or tracking messy lists, you group related numbers in a grid and apply <strong>one operation to all of them at once!</strong>
+        </p>
+
+        <div class="grid-2 mt-2">
+          <!-- Interactive Pixel Grid -->
+          <div class="card-sm" style="background:#fffdf4;">
+            <div class="between mb-1">
+              <h3>🖼️ Digital Images = Matrices</h3>
+              <button class="btn lime" style="padding:0.35rem 0.7rem;font-size:0.8rem;" onclick="presetHeart()">Heart Preset</button>
+            </div>
+            <p style="font-size:0.9rem;" class="mb-1">Click cells to paint! Every photo on your phone is a giant grid of brightness numbers (<strong>0 = off, 1 = pink</strong>).</p>
+            <div class="flex" style="align-items:flex-start; gap:1rem;">
+              <div>
+                <div class="pixel-grid" id="pixel-grid"></div>
+                <div class="mt-1 flex">
+                  <button class="btn" style="padding:0.3rem 0.65rem;font-size:0.78rem;" onclick="clearPixels()">Clear</button>
+                </div>
+              </div>
+              <div>
+                <div class="mono" style="font-size:0.78rem;font-weight:800;margin-bottom:0.3rem;">LIVE IMAGE MATRIX:</div>
+                <div class="matrix-box">
+                  <pre class="mono" id="pixel-matrix-out" style="font-size:0.95rem;line-height:1.85;font-weight:800;padding:0 0.45rem;"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coffee Shop Spreadsheet -->
+          <div class="card-sm" style="background:#f3fcff;">
+            <h3>☕ Spreadsheets & Economics</h3>
+            <p style="font-size:0.9rem;" class="mb-1">A café tracks sales across <strong>days (rows)</strong> and <strong>drinks (columns)</strong>. Expecting a weekend rush with double the sales? Multiply the whole matrix by 2!</p>
+            <table class="neo-table mt-1" id="coffee-table">
+              <thead>
+                <tr><th>Day \ Drink</th><th>Espresso</th><th>Latte</th><th>Matcha</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Mon</strong></td><td>12</td><td>18</td><td>7</td></tr>
+                <tr><td><strong>Tue</strong></td><td>15</td><td>22</td><td>9</td></tr>
+                <tr><td><strong>Wed</strong></td><td>20</td><td>25</td><td>14</td></tr>
+              </tbody>
+            </table>
+            <div class="flex mt-1">
+              <button class="btn primary" style="padding:0.4rem 0.8rem;font-size:0.82rem;" onclick="toggleCoffeeScale()">Toggle 2× Weekend Rush</button>
+              <span class="mono" id="coffee-status" style="font-size:0.8rem;font-weight:700;">Showing: Base Sales</span>
+            </div>
+          </div>
+
+          <!-- Games & 3D Graphics -->
+          <div class="card-sm" style="background:#fff3f8;">
+            <h3>🎮 Video Games & 3D Graphics</h3>
+            <p style="font-size:0.9rem;">Every character, car, or Minecraft block is made of 3D points. When you move your mouse to rotate the camera, your GPU multiplies millions of point coordinates by <strong>one tiny rotation matrix</strong> 60+ times every second!</p>
+            <div class="callout mt-1" style="background:var(--yellow);font-size:0.85rem;">
+              Try this yourself in <strong>Module 05: Transform Grid</strong> to rotate, stretch, and shear a shape live.
+            </div>
+          </div>
+
+          <!-- AI & Neural Networks -->
+          <div class="card-sm" style="background:#f4ffea;">
+            <h3>🤖 AI & Neural Networks</h3>
+            <p style="font-size:0.9rem;">Modern AI (like language models and image recognizers) stores its "knowledge" inside massive matrices of <strong>weights</strong>. Asking AI a question is literally chaining thousands of matrix multiplications together!</p>
+            <div class="flex mt-1 mono" style="font-weight:800;font-size:0.85rem;">
+              <span class="badge" style="background:#fff;">Inputs [X]</span>
+              <span>×</span>
+              <span class="badge" style="background:var(--purple);">Weights [W]</span>
+              <span>+</span>
+              <span class="badge" style="background:var(--cyan);">Bias [b]</span>
+              <span>=</span>
+              <span class="badge" style="background:var(--lime);">Output [Y]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" disabled>← Previous</button>
+        <button class="btn primary" onclick="goToModule(1)">Next: Anatomy & Types →</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section class="module-panel" id="mod-1">
+      <div class="card">
+        <div class="between mb-1">
+          <h2>2. Anatomy of a Matrix</h2>
+          <span class="badge" style="background:var(--yellow);">RC = Row × Column</span>
+        </div>
+        <p>
+          A matrix’s size (or <strong>dimension</strong>) is written as <strong>m × n</strong> — number of <strong>Rows first</strong>, then <strong>Columns</strong>.
+          Remember it with <strong>“RC Cola”</strong> (Rows, Columns) or <strong>“Run before you Climb”</strong>!
+        </p>
+
+        <div class="grid-2 mt-2">
+          <!-- Interactive Matrix Builder -->
+          <div class="card-sm" style="background:#fffdf4;">
+            <div class="type-meta-bar">
+              <div>
+                <h3 id="left-matrix-title">🛠️ Interactive Matrix Builder</h3>
+                <div id="left-matrix-subtitle" style="font-size:0.82rem;opacity:0.75;">Built with the RC sliders below</div>
+              </div>
+              <span class="badge mono" id="left-matrix-order" style="background:var(--pink);color:#fff;">3 × 3</span>
+            </div>
+            <div class="grid-2 mt-1">
+              <div>
+                <label class="mono" style="font-weight:800;font-size:0.85rem;">Rows (m): <span id="rows-val">3</span></label>
+                <input type="range" id="rows-slider" min="1" max="4" value="3" oninput="buildAnatomyMatrix()" />
+              </div>
+              <div>
+                <label class="mono" style="font-weight:800;font-size:0.85rem;">Columns (n): <span id="cols-val">3</span></label>
+                <input type="range" id="cols-slider" min="1" max="4" value="3" oninput="buildAnatomyMatrix()" />
+              </div>
+            </div>
+
+            <div class="mt-2" style="display:flex;justify-content:center;">
+              <div class="matrix-box" id="anatomy-matrix-box">
+                <div class="m-grid" id="anatomy-grid"></div>
+              </div>
+            </div>
+
+            <div class="callout mt-2" id="anatomy-info" style="text-align:center;font-family:var(--font-mono);font-weight:800;">
+              Hover or tap any cell to see its address A<sub>ij</sub>!
+            </div>
+            <div class="callout lime mt-1" id="left-matrix-why" style="font-size:0.85rem;">
+              <strong>RC Rule:</strong> Always count <strong>Rows (3)</strong> first, then <strong>Columns (3)</strong>.
+            </div>
+          </div>
+
+          <!-- Special Matrix Types -->
+          <div class="card-sm">
+            <h3>🎭 Special Matrix Types</h3>
+            <p style="font-size:0.88rem;" class="mb-1">Click a card to inspect its matrix superpower:</p>
+            <div class="grid-2" id="type-buttons" style="gap:0.55rem;">
+              <div class="type-card active" onclick="showMatrixType('square', this)"><strong>Square</strong><br><span style="font-size:0.78rem;">m = n</span></div>
+              <div class="type-card" onclick="showMatrixType('row', this)"><strong>Row Vector</strong><br><span style="font-size:0.78rem;">1 × n</span></div>
+              <div class="type-card" onclick="showMatrixType('col', this)"><strong>Column Vector</strong><br><span style="font-size:0.78rem;">m × 1</span></div>
+              <div class="type-card" onclick="showMatrixType('zero', this)"><strong>Zero Matrix</strong><br><span style="font-size:0.78rem;">All 0s</span></div>
+              <div class="type-card" onclick="showMatrixType('diagonal', this)"><strong>Diagonal</strong><br><span style="font-size:0.78rem;">Off-diag = 0</span></div>
+              <div class="type-card" onclick="showMatrixType('scalar', this)"><strong>Scalar</strong><br><span style="font-size:0.78rem;">Same diag</span></div>
+              <div class="type-card" onclick="showMatrixType('identity', this)"><strong>Identity (I)</strong><br><span style="font-size:0.78rem;">Math's "1"</span></div>
+              <div class="type-card" onclick="showMatrixType('symmetric', this)"><strong>Symmetric</strong><br><span style="font-size:0.78rem;">A = Aᵀ</span></div>
+              <div class="type-card" onclick="showMatrixType('upper', this)"><strong>Upper Triangular</strong><br><span style="font-size:0.78rem;">0s below diagonal</span></div>
+<div class="type-card" onclick="showMatrixType('lower', this)"><strong>Lower Triangular</strong><br><span style="font-size:0.78rem;">0s above diagonal</span></div>
+<div class="type-card" onclick="showMatrixType('skew', this)" style="grid-column: span 2;"><strong>Skew-Symmetric Matrix</strong><br><span style="font-size:0.78rem;">Aᵀ = −A (diagonal is always 0!)</span></div>
+            </div>
+
+            <div class="mt-2 card-sm" style="background:var(--bg); display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+              <div class="matrix-box">
+                <div class="m-grid" id="type-preview"></div>
+              </div>
+              <div style="flex:1; min-width:160px;">
+                <h4 id="type-title">Square Matrix</h4>
+                <p id="type-desc" style="font-size:0.88rem; margin-top:0.25rem;">Same number of rows and columns. Essential for determinants and inverses!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symmetric + Skew-Symmetric Decomposition & Equality -->
+      <div class="card mt-2">
+        <div class="between mb-1">
+          <h3>🧩 Bonus: Split Any Square Matrix (NCERT Favorite)</h3>
+          <span class="badge" style="background:var(--purple);">A = Symmetric + Skew-Symmetric</span>
+        </div>
+        <p style="font-size:0.9rem;">
+          Every square matrix <strong>A</strong> can be uniquely written as the sum of a <strong>Symmetric</strong> matrix <code>P = ½(A + Aᵀ)</code> and a <strong>Skew-Symmetric</strong> matrix <code>Q = ½(A − Aᵀ)</code>.
+          Two matrices are <strong>equal</strong> only if they have the same order and every matching entry is identical (<code>aᵢⱼ = bᵢⱼ</code>).
+        </p>
+        <div class="flex mt-2" style="justify-content:center; gap:0.85rem; flex-wrap:wrap;">
+          <div>
+            <div class="mono" style="text-align:center;font-weight:800;font-size:0.78rem;">A (edit me)</div>
+            <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="decomp-A"></div></div>
+          </div>
+          <span class="mono" style="font-size:1.3rem;font-weight:800;">=</span>
+          <div>
+            <div class="mono" style="text-align:center;font-weight:800;font-size:0.78rem;">P = ½(A+Aᵀ)</div>
+            <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="decomp-P"></div></div>
+          </div>
+          <span class="mono" style="font-size:1.3rem;font-weight:800;">+</span>
+          <div>
+            <div class="mono" style="text-align:center;font-weight:800;font-size:0.78rem;">Q = ½(A−Aᵀ)</div>
+            <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="decomp-Q"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" onclick="goToModule(0)">← Why Boxes?</button>
+        <button class="btn primary" onclick="goToModule(2)">Next: Arithmetic Lab →</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section class="module-panel" id="mod-2">
+      <div class="card">
+        <div class="between mb-1">
+          <h2>3. Matrix Arithmetic Lab</h2>
+          <span class="badge" style="background:var(--pink);color:#fff;">Hands-on Sandbox</span>
+        </div>
+
+        <!-- Sub-tabs inside Arithmetic Lab -->
+        <div class="flex mb-2">
+          <button class="btn primary" id="arith-tab-add" onclick="setArithTab('add')">Addition & Subtraction</button>
+          <button class="btn" id="arith-tab-scalar" onclick="setArithTab('scalar')">Scalar Scaling</button>
+          <button class="btn" id="arith-tab-mul" onclick="setArithTab('mul')">Matrix Multiplication Dance</button>
+        </div>
+
+        <!-- ADD / SUB -->
+        <div id="arith-add">
+          <p class="mb-1">Add or subtract matrices <strong>cell by cell</strong> in matching positions. <em>Rule: both matrices must have the exact same dimensions!</em></p>
+          <div class="flex" style="justify-content:center; gap:1rem; margin:1.25rem 0;">
+            <div>
+              <div class="mono" style="text-align:center;font-weight:800;font-size:0.8rem;">A (2×2)</div>
+              <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="add-A"></div></div>
+            </div>
+            <button class="btn cyan" style="font-size:1.3rem;padding:0.4rem 0.85rem;" id="op-toggle" onclick="toggleAddOp()">+</button>
+            <div>
+              <div class="mono" style="text-align:center;font-weight:800;font-size:0.8rem;">B (2×2)</div>
+              <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="add-B"></div></div>
+            </div>
+            <span class="mono" style="font-size:1.5rem;font-weight:800;">=</span>
+            <div>
+              <div class="mono" style="text-align:center;font-weight:800;font-size:0.8rem;">Result</div>
+              <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="add-R"></div></div>
+            </div>
+          </div>
+          <div class="flex" style="justify-content:center;">
+            <button class="btn primary" onclick="animateAddSub()">✨ Animate Operation</button>
+          </div>
+          <div class="callout lime mt-1" id="add-status" style="text-align:center;font-family:var(--font-mono);font-weight:800;font-size:0.88rem;">
+            Edit any cell or press <strong>Animate Operation</strong> to watch numbers fly, meet, and drop into the result!
+          </div>
+        </div>
+
+        <!-- SCALAR -->
+        <div id="arith-scalar" style="display:none;">
+          <p class="mb-1">Multiply a matrix by a single number (a <strong>scalar</strong> <em>k</em>) and <strong>every cell scales together</strong>.</p>
+          <div class="card-sm mt-1 mb-2" style="max-width:420px;">
+            <label class="mono" style="font-weight:800;">Scalar k = <span id="scalar-val">2</span></label>
+            <input type="range" id="scalar-slider" min="-3" max="5" step="1" value="2" oninput="updateScalar()" />
+          </div>
+          <div class="flex" style="justify-content:center; gap:1rem;">
+            <div class="badge" style="font-size:1.4rem;padding:0.4rem 0.9rem;background:var(--pink);color:#fff;" id="scalar-badge">2</div>
+            <span class="mono" style="font-size:1.5rem;font-weight:800;">×</span>
+            <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="scalar-A"></div></div>
+            <span class="mono" style="font-size:1.5rem;font-weight:800;">=</span>
+            <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="scalar-R"></div></div>
+          </div>
+          <div class="flex mt-2" style="justify-content:center;">
+            <button class="btn primary" onclick="animateScalar()">✨ Launch Scalar k</button>
+          </div>
+        </div>
+
+        <!-- MULTIPLICATION DANCE -->
+        <div id="arith-mul" style="display:none;">
+          <p class="mb-1">Matrix multiplication is the <strong>Row-by-Column Dance</strong>! Take a <span style="background:var(--cyan);padding:0 4px;border:1.5px solid #000;border-radius:4px;">Row from A</span> and dot-product it with a <span style="background:var(--pink);color:#fff;padding:0 4px;border:1.5px solid #000;border-radius:4px;">Column from B</span>.</p>
+
+          <div class="flex" style="justify-content:center; gap:1rem; margin:1.25rem 0;">
+            <div>
+              <div class="mono" style="text-align:center;font-weight:800;font-size:0.8rem;">A</div>
+              <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="mul-A"></div></div>
+            </div>
+            <span class="mono" style="font-size:1.5rem;font-weight:800;">×</span>
+            <div>
+              <div class="mono" style="text-align:center;font-weight:800;font-size:0.8rem;">B</div>
+              <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="mul-B"></div></div>
+            </div>
+            <span class="mono" style="font-size:1.5rem;font-weight:800;">=</span>
+            <div>
+              <div class="mono" style="text-align:center;font-weight:800;font-size:0.8rem;">C = A × B</div>
+              <div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="mul-R"></div></div>
+            </div>
+          </div>
+
+          <div class="callout lime" id="mul-equation" style="text-align:center;font-family:var(--font-mono);font-weight:800;font-size:1rem;">
+            Press "Step" or "Auto-Play" to watch the Row × Column dance!
+          </div>
+
+          <div class="flex mt-2" style="justify-content:center;">
+            <button class="btn primary" onclick="stepMul()">Next Cell →</button>
+            <button class="btn cyan" id="mul-play-btn" onclick="toggleAutoMul()">▶ Auto-Play</button>
+            <button class="btn" onclick="resetMulHighlight()">Reset</button>
+          </div>
+
+          <div class="callout mt-2" style="background:#fff3f8;font-size:0.9rem;">
+            <strong>Order Matters!</strong> Unlike normal numbers (3 × 5 = 5 × 3), for matrices usually <strong>A × B ≠ B × A</strong>.
+            <span id="ab-ba" class="mono"></span></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" onclick="goToModule(1)">← Anatomy & Types</button>
+        <button class="btn primary" onclick="goToModule(3)">Next: T, Det & Inverse →</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 4 ==================== -->
+    <section class="module-panel" id="mod-3">
+      <h2 class="mb-1">4. Transpose, determinant and inverse</h2>
+      <div class="grid-3">
+        <!-- TRANSPOSE -->
+        <div class="card">
+          <div class="badge mb-1" style="background:var(--purple);">Transpose (Aᵀ)</div>
+          <h3>Flip Rows ↔ Columns</h3>
+          <p style="font-size:0.88rem;" class="mt-1">Reflect a matrix across its main diagonal. Row 1 becomes Column 1!</p>
+          <div class="mt-2" style="display:flex;justify-content:center;">
+            <div class="matrix-box" id="transpose-box">
+              <div class="m-grid" id="transpose-grid" style="grid-template-columns:repeat(3,1fr);"></div>
+            </div>
+          </div>
+          <div class="mt-2" style="text-align:center;">
+            <button class="btn purple" onclick="doTranspose()">Swap Rows ↔ Cols (Aᵀ)</button>
+            <div class="mono mt-1" id="transpose-label" style="font-weight:800;font-size:0.85rem;">State: A (2 × 3)</div>
+          </div>
+        </div>
+
+        <!-- DETERMINANT -->
+        <div class="card">
+          <div class="badge mb-1" style="background:var(--yellow);">Determinant det(A)</div>
+          <h3>Cross-Multiply & Subtract</h3>
+          <p style="font-size:0.88rem;" class="mt-1">
+            Multiply the <span style="background:var(--lime);padding:0 4px;border:1.5px solid #000;border-radius:4px;font-weight:700;">main diagonal (ad)</span>, subtract the <span style="background:var(--pink);color:#fff;padding:0 4px;border:1.5px solid #000;border-radius:4px;font-weight:700;">other diagonal (bc)</span>. Its size <strong>|det|</strong> is the area scale factor; a minus sign means the shape is flipped.
+          </p>
+          <div class="mt-1" style="display:flex;justify-content:center;">
+            <div class="matrix-box">
+              <div class="m-grid" style="grid-template-columns:repeat(2,1fr);" id="det-inputs"></div>
+            </div>
+          </div>
+          <div class="flex mt-1" style="justify-content:center;">
+            <button class="btn primary" style="font-size:0.82rem;padding:0.4rem 0.8rem;" onclick="animateDet()">✨ Animate det(A)</button>
+            <button class="btn" style="font-size:0.82rem;padding:0.4rem 0.7rem;" onclick="resetDetVals()">Reset</button>
+          </div>
+          <div class="callout mt-1" id="det-formula" style="text-align:center;font-family:var(--font-mono);font-size:0.88rem;font-weight:800;"></div>
+          <!-- Area SVG -->
+          <div style="text-align:center;margin-top:0.75rem;">
+            <svg id="det-svg" viewBox="0 0 220 140" width="100%" style="max-width:240px;background:#fff;border:2.5px solid #111;border-radius:10px;">
+              <path id="det-axes" stroke="#bbb" fill="none"/>
+<rect id="det-unit" fill="rgba(0,0,0,.06)" stroke="#111" stroke-dasharray="3,2"/>
+<polygon id="det-poly" fill="rgba(156,255,46,.65)" stroke="#111" stroke-width="2.5"/>
+</svg>
+            <div class="mono" style="font-size:.72rem">Dashed: unit square. Green: after A.</div>
+<div class="mono" style="font-size:0.78rem;font-weight:700;margin-top:0.25rem;" id="det-area-note">Area: 1 → 5 (×5 bigger)</div>
+          </div>
+        </div>
+
+        <!-- INVERSE -->
+        <div class="card">
+          <div class="badge mb-1" style="background:var(--cyan);">Inverse (A⁻¹)</div>
+          <h3>The "Undo" Matrix</h3>
+          <p style="font-size:0.88rem;" class="mt-1">Just like dividing by 2 undoes multiplying by 2, <strong>A⁻¹</strong> undoes <strong>A</strong> so that <code>A × A⁻¹ = I</code>.</p>
+          <div class="mono mt-1" style="font-size:0.8rem;font-weight:700;background:var(--bg);padding:0.45rem;border:2px solid #111;border-radius:8px;text-align:center;">
+            A⁻¹ = (1 / det) × [ d, −b ; −c, a ]
+          </div>
+          <div class="mt-2" id="inv-output" style="display:flex;justify-content:center;align-items:center;min-height:110px;"></div>
+          <div class="callout warn mt-1" id="inv-warn" style="display:none;font-size:0.85rem;">
+            <strong>Singular Matrix (det = 0)!</strong> You squished 2D space flat (into a line or a point) — no inverse exists because you can't divide by zero!
+          </div>
+          <div class="mt-1" style="text-align:center;">
+            <button class="btn" style="font-size:0.8rem;padding:0.4rem 0.7rem;" onclick="makeSingular()">Try Singular (det = 0)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Syllabus Extensions: 3x3 Det, Minors/Cofactors/Adjoint, Triangle Area & AX = B -->
+      <div class="grid-2 mt-2">
+        <!-- 3x3 Determinant, Minors, Cofactors & Adjoint -->
+        <div class="card">
+          <div class="badge mb-1" style="background:var(--lime);">3×3 Determinant & Cofactors</div>
+          <h3>Expand Along Row 1</h3>
+          <p style="font-size:0.86rem;" class="mt-1">
+            For a 3×3 matrix, each entry <code>aᵢⱼ</code> gets a <strong>Minor Mᵢⱼ</strong> (2×2 det left after crossing out its row & col) and a checkerboard sign <code>(-1)ⁱ⁺ʲ</code> to form its <strong>Cofactor Cᵢⱼ</strong>. Transpose the cofactor matrix to get the <strong>Adjoint adj(A)</strong>, and <code>A⁻¹ = adj(A) / det(A)</code>.
+          </p>
+          <div class="flex mt-2" style="justify-content:center;gap:1rem;">
+            <div class="matrix-box">
+              <div class="m-grid" style="grid-template-columns:repeat(3,1fr);" id="det3-inputs"></div>
+            </div>
+          </div>
+          <div class="callout mt-2 mono" id="det3-out" style="font-size:0.82rem;font-weight:700;text-align:center;"></div>
+        </div>
+
+        <!-- Area of a Triangle & Solving AX = B -->
+        <div class="card">
+          <div class="badge mb-1" style="background:var(--pink);color:#fff;">Applications: Area & AX = B</div>
+          <h3>Solve 2×2 Systems (AX = B)</h3>
+          <p style="font-size:0.86rem;" class="mt-1">
+            Uses your <strong>2×2 matrix A</strong> from above to solve <code>AX = B</code> via <code>X = A⁻¹B</code> (and checks <strong>consistency</strong> when <code>det(A) = 0</code>!).
+          </p>
+          <div class="flex mt-1" style="justify-content:center;gap:0.5rem;">
+            <span class="mono" style="font-weight:800;">B =</span>
+            <input class="m-input" id="sys-b1" type="number" value="5" style="width:58px;height:40px;" oninput="updateSystemSolver()" />
+            <input class="m-input" id="sys-b2" type="number" value="7" style="width:58px;height:40px;" oninput="updateSystemSolver()" />
+          </div>
+          <div class="callout lime mt-1 mono" id="sys-out" style="font-size:0.82rem;font-weight:700;text-align:center;"></div>
+
+          <h3 class="mt-2">📐 Area of a Triangle (3×3 Det)</h3>
+          <p style="font-size:0.82rem;">Given vertices <code>(x₁,y₁) (x₂,y₂) (x₃,y₃)</code>: <code>Area = ½ |det|</code>.</p>
+          <div class="flex mt-1" style="justify-content:center;gap:0.35rem;">
+            <input class="m-input" id="tri-x1" type="number" value="0" style="width:46px;height:36px;font-size:0.85rem;" oninput="updateTriArea()" />
+            <input class="m-input" id="tri-y1" type="number" value="0" style="width:46px;height:36px;font-size:0.85rem;" oninput="updateTriArea()" />
+            <input class="m-input" id="tri-x2" type="number" value="4" style="width:46px;height:36px;font-size:0.85rem;" oninput="updateTriArea()" />
+            <input class="m-input" id="tri-y2" type="number" value="0" style="width:46px;height:36px;font-size:0.85rem;" oninput="updateTriArea()" />
+            <input class="m-input" id="tri-x3" type="number" value="2" style="width:46px;height:36px;font-size:0.85rem;" oninput="updateTriArea()" />
+            <input class="m-input" id="tri-y3" type="number" value="3" style="width:46px;height:36px;font-size:0.85rem;" oninput="updateTriArea()" />
+          </div>
+          <div class="callout mt-1 mono" id="tri-out" style="font-size:0.82rem;font-weight:700;text-align:center;"></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" onclick="goToModule(2)">← Arithmetic Lab</button>
+        <button class="btn primary" onclick="goToModule(4)">Next: Transform Grid →</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 5 ==================== -->
+    <section class="module-panel" id="mod-4">
+      <div class="card">
+        <div class="between mb-1">
+          <h2>5. Live 2D Transformation Playground</h2>
+          <span class="badge" style="background:var(--lime);">Interactive Canvas</span>
+        </div>
+        <p>Edit the <strong>2 × 2 matrix</strong> or tap a preset or <strong>drag the arrow tips</strong> to watch the entire coordinate grid and our unit square smoothly morph in real time!</p>
+
+        <div class="grid-2 mt-2" style="align-items:start;">
+          <!-- Controls & Matrix Inputs -->
+          <div class="card-sm" style="background:#fffdf4;">
+            <div class="between mb-1">
+              <h3>🎛️ Transformation Matrix M</h3>
+              <span class="badge" style="background:var(--pink);color:#fff;">2 × 2</span>
+            </div>
+
+            <p style="font-size:0.86rem;" class="mb-1">
+              A 2×2 matrix tells the graph <strong>where to move two arrows</strong>:
+              the <span style="background:var(--pink);color:#fff;padding:0 4px;border:1.5px solid #000;border-radius:4px;font-weight:700;">Pink arrow (î)</span> starts at <code>(1, 0)</code> and the <span style="background:var(--lime);padding:0 4px;border:1.5px solid #000;border-radius:4px;font-weight:700;">Green arrow (ĵ)</span> starts at <code>(0, 1)</code>.
+            </p>
+
+            <div class="mt-2" style="display:flex;flex-direction:column;align-items:center;gap:0.3rem;">
+              <!-- Column Headers -->
+              <div class="mono" style="display:flex;gap:0.65rem;margin-left:2.8rem;font-size:0.75rem;font-weight:800;">
+                <span style="background:var(--pink);color:#fff;padding:0.1rem 0.45rem;border:2px solid #111;border-radius:6px;">Col 1: î</span>
+                <span style="background:var(--lime);padding:0.1rem 0.45rem;border:2px solid #111;border-radius:6px;">Col 2: ĵ</span>
+              </div>
+              <div style="display:flex;justify-content:center;align-items:center;gap:0.75rem;">
+                <span class="mono" style="font-weight:800;font-size:1.2rem;">M =</span>
+                <div class="matrix-box">
+                  <div class="m-grid" style="grid-template-columns:repeat(2,1fr);">
+                    <input class="m-input" id="t-a" type="number" step="0.1" value="1" oninput="applyTransformFromInputs()" title="a (i-hat x)" style="background:rgba(255,93,162,0.22);" />
+                    <input class="m-input" id="t-b" type="number" step="0.1" value="0" oninput="applyTransformFromInputs()" title="b (j-hat x)" style="background:rgba(156,255,46,0.35);" />
+                    <input class="m-input" id="t-c" type="number" step="0.1" value="0" oninput="applyTransformFromInputs()" title="c (i-hat y)" style="background:rgba(255,93,162,0.22);" />
+                    <input class="m-input" id="t-d" type="number" step="0.1" value="1" oninput="applyTransformFromInputs()" title="d (j-hat y)" style="background:rgba(156,255,46,0.35);" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout lime mt-2" id="t-explain" style="font-size:0.86rem;line-height:1.45;">
+              <strong>Identity (Do Nothing):</strong> Pink arrow stays at <code>(1, 0)</code> and Green arrow stays at <code>(0, 1)</code>. The grid doesn't move!
+            </div>
+
+            <div class="callout mt-1" id="t-det-readout" style="text-align:center;font-family:var(--font-mono);font-weight:800;font-size:0.85rem;">
+              det(M) = 1.00 (Area × 1.00)
+            </div>
+
+            <div class="mt-2">
+              <div class="mono mb-1" style="font-weight:800;font-size:0.8rem;">ONE-CLICK PRESETS:</div>
+              <div class="flex" style="gap:0.5rem;">
+                <button class="btn" style="font-size:0.8rem;padding:0.4rem 0.7rem;" onclick="setTransformPreset(1, 0, 0, 1)">Identity</button>
+                <button class="btn primary" style="font-size:0.8rem;padding:0.4rem 0.7rem;" onclick="setTransformPreset(1.8, 0, 0, 1.4)">Stretch</button>
+                <button class="btn cyan" style="font-size:0.8rem;padding:0.4rem 0.7rem;" onclick="setTransformPreset(1, 0.8, 0, 1)">Shear X</button>
+                <button class="btn pink" style="font-size:0.8rem;padding:0.4rem 0.7rem;" onclick="setTransformPreset(0, -1, 1, 0)">Rotate 90°</button>
+                <button class="btn lime" style="font-size:0.8rem;padding:0.4rem 0.7rem;" onclick="setTransformPreset(0.707, -0.707, 0.707, 0.707)">Rotate 45°</button>
+                <button class="btn purple" style="font-size:0.8rem;padding:0.4rem 0.7rem;" onclick="setTransformPreset(-1, 0, 0, 1)">Flip X</button>
+                <button class="btn orange" style="font-size:0.8rem;padding:0.4rem 0.7rem;" onclick="setTransformPreset(1, 0.5, 1, 0.5)">Squish (det=0)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live 2D Canvas -->
+          <div class="card-sm" style="display:flex;flex-direction:column;align-items:center;">
+            <canvas id="transform-canvas" width="440" height="360" style="width:100%;max-width:440px;height:auto;border:3px solid #111;border-radius:10px;background:#fffdf7;box-shadow:3px 3px 0 #111;"></canvas>
+            <div class="mono mt-1" style="font-size:0.78rem;font-weight:700;opacity:0.85;text-align:center;">
+              Dashed box = before (1×1) &nbsp;|&nbsp; Yellow shape = after M
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" onclick="goToModule(3)">← T, Det & Inverse</button>
+        <button class="btn primary" onclick="goToModule(5)">Next: Boss Quiz →</button>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 6 ==================== -->
+    <section class="module-panel" id="mod-5">
+      <div class="card">
+        <div class="between mb-1">
+          <h2>6. Quick Boss Quiz 🏆</h2>
+          <span class="badge" style="background:var(--yellow);" id="quiz-score-badge">Score: 0 / 6</span>
+        </div>
+        <p class="mb-2">Test your matrix superpowers! Get instant explanations and unlock confetti when you finish.</p>
+
+        <div id="quiz-container"></div>
+
+        <div class="callout lime mt-2" id="quiz-summary" style="display:none;text-align:center;">
+          <h3 id="quiz-final-title">You crushed it!</h3>
+          <p id="quiz-final-msg" class="mt-1"></p>
+          <button class="btn primary mt-2" onclick="initQuiz()">Retake Quiz ↻</button>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button class="btn" onclick="goToModule(4)">← Transform Grid</button>
+        <button class="btn lime" onclick="goToModule(0)">Back to Start</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================
+       NAVIGATION & PROGRESS
+    ========================================= */
+    let currentMod = 0;
+    const r3 = n => +n.toFixed(3) || 0;
+    const par = n => n < 0 ? `(${n})` : `${n}`;
+    const visited = new Set([0]);
+
+    function toggleHero(show) {
+      const hero = document.getElementById('hero-section');
+      const restoreBtn = document.getElementById('hero-restore-btn');
+      if (!hero || !restoreBtn) return;
+      hero.classList.toggle('collapsed', !show);
+      restoreBtn.classList.toggle('visible', !show);
+    }
+
+    function goToModule(index) {
+      if (mulTimer) toggleAutoMul();
+      clearFlyingLayer();
+      history.replaceState(null, '', '#m' + (index + 1));
+      currentMod = index;
+      visited.add(index);
+      toggleHero(false);
+      document.querySelectorAll('.module-panel').forEach((p, i) => {
+        p.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === index);
+        if (visited.has(i)) b.querySelector('.tab-num').textContent = `MODULE 0${i + 1} ✓`;
+      });
+      const pct = (visited.size / 6) * 100;
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = `${visited.size} / 6 Modules`;
+      if (index === 4) drawTransformScene();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================
+       MODULE 1: PIXELS & COFFEE SHOP
+    ========================================= */
+    const pixels = [
+      0,1,0,1,0,
+      1,1,1,1,1,
+      1,1,1,1,1,
+      0,1,1,1,0,
+      0,0,1,0,0
+    ];
+
+    function renderPixels() {
+      const grid = document.getElementById('pixel-grid');
+      grid.innerHTML = '';
+      pixels.forEach((v, idx) => {
+        const div = document.createElement('button');
+        div.setAttribute('aria-label', `Pixel ${idx + 1}`);
+        div.setAttribute('aria-pressed', !!v);
+        div.className = 'pixel' + (v ? ' on' : '');
+        div.onclick = () => {
+          pixels[idx] = pixels[idx] ? 0 : 1;
+          renderPixels();
+        };
+        grid.appendChild(div);
+      });
+      let txt = '';
+      for (let r = 0; r < 5; r++) {
+        txt += pixels.slice(r * 5, r * 5 + 5).join('  ') + (r < 4 ? '\n' : '');
+      }
+      document.getElementById('pixel-matrix-out').textContent = txt;
+    }
+
+    function presetHeart() {
+      const heart = [0,1,0,1,0, 1,1,1,1,1, 1,1,1,1,1, 0,1,1,1,0, 0,0,1,0,0];
+      heart.forEach((v, i) => pixels[i] = v);
+      renderPixels();
+    }
+    function clearPixels() {
+      pixels.fill(0);
+      renderPixels();
+    }
+
+    let coffeeDoubled = false;
+    const baseCoffee = [[12,18,7],[15,22,9],[20,25,14]];
+    const days = ['Mon','Tue','Wed'];
+    function toggleCoffeeScale() {
+      coffeeDoubled = !coffeeDoubled;
+      const mult = coffeeDoubled ? 2 : 1;
+      const tbody = document.querySelector('#coffee-table tbody');
+      tbody.innerHTML = baseCoffee.map((row, i) =>
+        `<tr><td><strong>${days[i]}</strong></td>${row.map(v => `<td>${v * mult}</td>`).join('')}</tr>`
+      ).join('');
+      document.getElementById('coffee-status').textContent = coffeeDoubled ? 'Showing: 2× Weekend Rush' : 'Showing: Base Sales';
+    }
+
+    /* =========================================
+       MODULE 2: ANATOMY & SPECIAL TYPES
+    ========================================= */
+    function animateLeftMatrixBox() {
+      const box = document.getElementById('anatomy-matrix-box');
+      if (!box) return;
+      box.classList.remove('matrix-pop');
+      void box.offsetWidth;
+      box.classList.add('matrix-pop');
+    }
+
+    function buildAnatomyMatrix() {
+      const m = parseInt(document.getElementById('rows-slider').value, 10);
+      const n = parseInt(document.getElementById('cols-slider').value, 10);
+      document.getElementById('rows-val').textContent = m;
+      document.getElementById('cols-val').textContent = n;
+      document.querySelectorAll('#type-buttons .type-card').forEach(c => c.classList.remove('active'));
+
+      document.getElementById('left-matrix-title').textContent = '🛠️ Custom Matrix';
+      document.getElementById('left-matrix-subtitle').textContent = 'Built with the RC sliders below';
+      document.getElementById('left-matrix-order').textContent = `${m} × ${n}`;
+      document.getElementById('left-matrix-why').innerHTML =
+        `<strong>RC Rule:</strong> Always count <strong>Rows (${m})</strong> first, then <strong>Columns (${n})</strong>.`;
+
+      const grid = document.getElementById('anatomy-grid');
+      grid.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+      grid.innerHTML = '';
+      for (let r = 1; r <= m; r++) {
+        for (let c = 1; c <= n; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'm-cell sm';
+          cell.innerHTML = `A<sub>${r}${c}</sub>`;
+          const showInfo = () => {
+            document.querySelectorAll('#anatomy-grid .m-cell').forEach(el => el.classList.remove('highlight'));
+            cell.classList.add('highlight');
+            document.getElementById('anatomy-info').innerHTML =
+              `Dimension: <strong>${m} × ${n}</strong> &nbsp;|&nbsp; Element <strong>A<sub>${r}${c}</sub></strong> → Row ${r}, Column ${c}`;
+          };
+          cell.onmouseenter = showInfo;
+          cell.onclick = showInfo;
+          grid.appendChild(cell);
+        }
+      }
+      document.getElementById('anatomy-info').innerHTML = `Dimension: <strong>${m} × ${n}</strong> — Hover or tap any cell!`;
+      animateLeftMatrixBox();
+    }
+
+    const matrixTypes = {
+      square: {
+        title: 'Square Matrix',
+        desc: 'Same number of rows and columns (m = n). Essential for determinants, inverses, and eigenvalues.',
+        why: 'Required for computing determinants, inverses, and 2D/3D rotations.',
+        rows: 2, cols: 2,
+        vals: [3, 5, 1, 4],
+        styleFn: () => 'hl-diag'
+      },
+      row: {
+        title: 'Row Matrix',
+        desc: 'Just 1 single row (1 × n). Great for storing a single list of scores, prices, or features.',
+        why: 'Represents a single data record or horizontal vector in spreadsheets & ML.',
+        rows: 1, cols: 3,
+        vals: [4, 7, 2],
+        styleFn: () => 'hl-upper'
+      },
+      col: {
+        title: 'Column Matrix',
+        desc: 'Just 1 single column (m × 1). Commonly used to represent 2D/3D points (x, y, z).',
+        why: 'The standard way to feed coordinates and inputs into graphics and AI models.',
+        rows: 3, cols: 1,
+        vals: [5, -2, 8],
+        styleFn: () => 'hl-lower'
+      },
+      zero: {
+        title: 'Zero / Null Matrix',
+        desc: 'Every single element is 0. Works just like the number zero in addition (A + 0 = A).',
+        why: 'Acts as the additive identity — adding it changes nothing.',
+        rows: 2, cols: 3,
+        vals: [0, 0, 0, 0, 0, 0],
+        styleFn: () => 'hl-dim'
+      },
+      diagonal: {
+        title: 'Diagonal Matrix',
+        desc: 'A square matrix where every entry off the main diagonal is 0 (diagonal entries may be anything, even 0).',
+        why: 'Super fast to multiply and raise to powers — scales each axis independently!',
+        rows: 3, cols: 3,
+        vals: [5,0,0, 0,2,0, 0,0,9],
+        styleFn: (r, c) => (r === c ? 'hl-diag' : 'hl-dim')
+      },
+      scalar: {
+        title: 'Scalar Matrix',
+        desc: 'A diagonal matrix where every diagonal entry is the exact same constant number.',
+        why: 'Zooms or scales an entire shape uniformly in every direction by that constant.',
+        rows: 3, cols: 3,
+        vals: [4,0,0, 0,4,0, 0,0,4],
+        styleFn: (r, c) => (r === c ? 'hl-diag' : 'hl-dim')
+      },
+      identity: {
+        title: 'Identity Matrix (I)',
+        desc: '1s on the diagonal, 0s everywhere else. Multiplying by I changes nothing (A × I = A)!',
+        why: 'Math’s version of the number "1" — it is the target when finding an inverse.',
+        rows: 3, cols: 3,
+        vals: [1,0,0, 0,1,0, 0,0,1],
+        styleFn: (r, c) => (r === c ? 'hl-diag' : 'hl-dim')
+      },
+      upper: {
+        title: 'Upper Triangular',
+        desc: 'All entries strictly below the main diagonal are 0.',
+        why: 'Makes solving huge systems of equations blazing fast using back-substitution.',
+        rows: 3, cols: 3,
+        vals: [2,3,1, 0,5,4, 0,0,6],
+        styleFn: (r, c) => (c >= r ? 'hl-upper' : 'hl-dim')
+      },
+      lower: {
+        title: 'Lower Triangular',
+        desc: 'All entries strictly above the main diagonal are 0.',
+        why: 'Key building block for LU decomposition in engineering & physics simulations.',
+        rows: 3, cols: 3,
+        vals: [3,0,0, 2,5,0, 7,1,4],
+        styleFn: (r, c) => (c <= r ? 'hl-lower' : 'hl-dim')
+      },
+      symmetric: {
+        title: 'Symmetric Matrix',
+        desc: 'Mirror image across the main diagonal! Flipping rows and columns leaves it identical (A = Aᵀ).',
+        why: 'Powers covariance matrices in data science, graphs, and structural mechanics.',
+        rows: 3, cols: 3,
+        vals: [1,7,3, 7,4,5, 3,5,2],
+        styleFn: (r, c) => (r === c ? 'hl-diag' : 'hl-sym')
+      },
+      skew: {
+        title: 'Skew-Symmetric Matrix',
+        desc: 'Flipping rows and columns negates every entry (Aᵀ = −A). Main diagonal entries must always be 0!',
+        why: 'Essential in NCERT Class 12 decomposition (A = P + Q) and 3D rotational physics.',
+        rows: 3, cols: 3,
+        vals: [0,2,-3, -2,0,4, 3,-4,0],
+        styleFn: (r, c) => (r === c ? 'hl-dim' : (c > r ? 'hl-upper' : 'hl-lower'))
+      }
+    };
+
+    function showMatrixType(key, el) {
+      document.querySelectorAll('#type-buttons .type-card').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const info = matrixTypes[key];
+
+      // Update right explanation card
+      document.getElementById('type-title').textContent = info.title;
+      document.getElementById('type-desc').textContent = info.desc;
+
+      // Update LEFT main matrix preview dynamically
+      document.getElementById('left-matrix-title').textContent = `🎭 ${info.title}`;
+      document.getElementById('left-matrix-subtitle').textContent = `Example ${info.rows} × ${info.cols} matrix`;
+      document.getElementById('left-matrix-order').textContent = `${info.rows} × ${info.cols}`;
+      document.getElementById('left-matrix-why').innerHTML = `<strong>Why it matters:</strong> ${info.why}`;
+
+      // Keep RC sliders synced to the selected matrix dimensions
+      document.getElementById('rows-slider').value = info.rows;
+      document.getElementById('cols-slider').value = info.cols;
+      document.getElementById('rows-val').textContent = info.rows;
+      document.getElementById('cols-val').textContent = info.cols;
+
+      // Render cells into left matrix grid with pattern highlights
+      const grid = document.getElementById('anatomy-grid');
+      grid.style.gridTemplateColumns = `repeat(${info.cols}, 1fr)`;
+      grid.innerHTML = '';
+      for (let r = 0; r < info.rows; r++) {
+        for (let c = 0; c < info.cols; c++) {
+          const val = info.vals[r * info.cols + c];
+          const cls = info.styleFn ? info.styleFn(r, c, val) : '';
+          const cell = document.createElement('div');
+          cell.className = `m-cell sm ${cls}`;
+          cell.textContent = val;
+          const showInfo = () => {
+            document.querySelectorAll('#anatomy-grid .m-cell').forEach(x => x.classList.remove('highlight'));
+            cell.classList.add('highlight');
+            document.getElementById('anatomy-info').innerHTML =
+              `${info.title} (${info.rows} × ${info.cols}) &nbsp;|&nbsp; <strong>A<sub>${r + 1}${c + 1}</sub> = ${val}</strong>`;
+          };
+          cell.onmouseenter = showInfo;
+          cell.onclick = showInfo;
+          grid.appendChild(cell);
+        }
+      }
+      document.getElementById('anatomy-info').innerHTML =
+        `Showing <strong>${info.title} (${info.rows} × ${info.cols})</strong> — Hover or tap any cell!`;
+      const pv = document.getElementById('type-preview');
+      pv.style.gridTemplateColumns = grid.style.gridTemplateColumns;
+      pv.innerHTML = [...grid.children].map(x => `<div class="${x.className}">${x.textContent}</div>`).join('');
+      animateLeftMatrixBox();
+    }
+
+    /* =========================================
+       MODULE 3: ARITHMETIC LAB
+    ========================================= */
+    function setArithTab(tab) {
+      if (mulTimer) toggleAutoMul();
+      clearFlyingLayer();
+      ['add','scalar','mul'].forEach(t => {
+        document.getElementById('arith-' + t).style.display = t === tab ? 'block' : 'none';
+        document.getElementById('arith-tab-' + t).classList.toggle('primary', t === tab);
+      });
+    }
+
+    let addOp = '+';
+    const addAVals = [2, 5, 1, 4];
+    const addBVals = [3, 1, 6, 2];
+
+    /* ---- Flying-number animation helper ---- */
+    let activeFlyLayer = null;
+    let activeFlyRunId = 0;
+
+    function clearFlyingLayer() {
+      activeFlyRunId++;
+      if (activeFlyLayer) {
+        activeFlyLayer.remove();
+        activeFlyLayer = null;
+      }
+      document.querySelectorAll('.cell-source-dim').forEach(el => el.classList.remove('cell-source-dim'));
+    }
+
+    function getFlyingLayer() {
+      if (!activeFlyLayer) {
+        activeFlyLayer = document.createElement('div');
+        activeFlyLayer.className = 'flying-layer';
+        document.body.appendChild(activeFlyLayer);
+      }
+      return activeFlyLayer;
+    }
+
+    function spawnFlyTile(text, rect, extraClass = '') {
+      const layer = getFlyingLayer();
+      const tile = document.createElement('div');
+      tile.className = `fly-tile ${extraClass}`;
+      tile.textContent = text;
+      tile.style.left = `${rect.left + rect.width / 2 - 22}px`;
+      tile.style.top = `${rect.top + rect.height / 2 - 22}px`;
+      layer.appendChild(tile);
+      return tile;
+    }
+
+    function spawnOpPill(text, x, y) {
+      const layer = getFlyingLayer();
+      const pill = document.createElement('div');
+      pill.className = 'fly-op-pill';
+      pill.textContent = text;
+      pill.style.left = `${x}px`;
+      pill.style.top = `${y}px`;
+      pill.style.transform = 'translate(-50%, -50%) scale(0.6)';
+      pill.style.opacity = '0';
+      layer.appendChild(pill);
+      return pill;
+    }
+
+    function renderAddLab() {
+      const aEl = document.getElementById('add-A');
+      const bEl = document.getElementById('add-B');
+      aEl.innerHTML = addAVals.map((v,i) => `<input class="m-input" id="add-a-${i}" type="number" value="${v}" oninput="addAVals[${i}]=Number(this.value||0);updateAddResult()">`).join('');
+      bEl.innerHTML = addBVals.map((v,i) => `<input class="m-input" id="add-b-${i}" type="number" value="${v}" oninput="addBVals[${i}]=Number(this.value||0);updateAddResult()">`).join('');
+      updateAddResult();
+    }
+    function updateAddResult() {
+      const rEl = document.getElementById('add-R');
+      rEl.innerHTML = addAVals.map((v,i) => {
+        const res = addOp === '+' ? v + addBVals[i] : v - addBVals[i];
+        return `<div class="m-cell" id="add-r-${i}" style="background:var(--lime);">${r3(res)}</div>`;
+      }).join('');
+    }
+    function toggleAddOp() {
+      addOp = addOp === '+' ? '−' : '+';
+      document.getElementById('op-toggle').textContent = addOp;
+      updateAddResult();
+      animateAddSub();
+    }
+
+    function animateAddSub() {
+      clearFlyingLayer();
+      const runId = activeFlyRunId;
+      const status = document.getElementById('add-status');
+      const isAdd = addOp === '+';
+
+      addAVals.forEach((va, i) => {
+        const vb = addBVals[i];
+        const res = r3(isAdd ? va + vb : va - vb);
+        const delay = i * 520;
+
+        setTimeout(() => {
+          if (runId !== activeFlyRunId) return;
+          const elA = document.getElementById(`add-a-${i}`);
+          const elB = document.getElementById(`add-b-${i}`);
+          const elR = document.getElementById(`add-r-${i}`);
+          if (!elA || !elB || !elR) return;
+
+          const rA = elA.getBoundingClientRect();
+          const rB = elB.getBoundingClientRect();
+          const rR = elR.getBoundingClientRect();
+
+          const midX = (rA.left + rB.left) / 2 + rA.width / 2;
+          const midY = Math.min(rA.top, rB.top) - 46;
+          const endX = rR.left + rR.width / 2;
+          const endY = rR.top + rR.height / 2;
+
+          elA.classList.add('cell-source-dim');
+          elB.classList.add('cell-source-dim');
+          status.textContent = `Cell ${i + 1}: ${va} ${addOp} ${vb} → flying to meet...`;
+
+          const tileA = spawnFlyTile(va, rA, 'from-a');
+          const tileB = spawnFlyTile(vb, rB, 'from-b');
+
+          const aStart = { x: rA.left + rA.width / 2, y: rA.top + rA.height / 2 };
+          const bStart = { x: rB.left + rB.width / 2, y: rB.top + rB.height / 2 };
+
+          // 1. Arc to midpoint
+          tileA.animate([
+            { transform: 'translate(0, 0) scale(1)' },
+            { transform: `translate(${(midX - 24 - aStart.x) * 0.5}px, ${midY - aStart.y - 32}px) scale(1.06)`, offset: 0.5 },
+            { transform: `translate(${midX - 22 - aStart.x}px, ${midY - aStart.y}px) scale(1.1)` }
+          ], { duration: 780, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+
+          tileB.animate([
+            { transform: 'translate(0, 0) scale(1)' },
+            { transform: `translate(${(midX + 24 - bStart.x) * 0.5}px, ${midY - bStart.y - 32}px) scale(1.06)`, offset: 0.5 },
+            { transform: `translate(${midX + 22 - bStart.x}px, ${midY - bStart.y}px) scale(1.1)` }
+          ], { duration: 780, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+
+          // 2. Meet pill & merge -> drop into result cell
+          setTimeout(() => {
+            if (runId !== activeFlyRunId) return;
+            const pill = spawnOpPill(`${va} ${addOp} ${par(vb)}`, midX, midY - 28);
+            pill.animate([
+              { transform: 'translate(-50%, -50%) scale(0.65)', opacity: 0 },
+              { transform: 'translate(-50%, -50%) scale(1.06)', opacity: 1, offset: 0.3 },
+              { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0.8 },
+              { transform: 'translate(-50%, -62%) scale(0.85)', opacity: 0 }
+            ], { duration: 920, easing: 'ease-in-out', fill: 'forwards' });
+
+            tileA.remove();
+            tileB.remove();
+
+            const merged = spawnFlyTile(res, { left: midX - 22, top: midY - 22, width: 44, height: 44 }, 'merged');
+            merged.animate([
+              { transform: 'translate(0, 0) scale(1.22)' },
+              { transform: `translate(${endX - midX}px, ${endY - midY}px) scale(1)` }
+            ], { duration: 680, easing: 'cubic-bezier(.25,1.25,.5,1)', fill: 'forwards' });
+
+            setTimeout(() => {
+              if (runId !== activeFlyRunId) return;
+              merged.remove();
+              pill.remove();
+              elA.classList.remove('cell-source-dim');
+              elB.classList.remove('cell-source-dim');
+              elR.classList.remove('cell-landing');
+              void elR.offsetWidth;
+              elR.classList.add('cell-landing');
+              if (i === addAVals.length - 1) {
+                status.textContent = `Done! Every pair met, ${isAdd ? 'added' : 'subtracted'}, and landed in the Result matrix.`;
+              }
+            }, 700);
+          }, 800);
+        }, delay);
+      });
+    }
+
+    const scalarBase = [2, -1, 4, 3];
+    function updateScalar() {
+      const k = Number(document.getElementById('scalar-slider').value);
+      document.getElementById('scalar-val').textContent = k;
+      document.getElementById('scalar-badge').textContent = k;
+      document.getElementById('scalar-A').innerHTML = scalarBase.map((v, i) => `<div class="m-cell" id="sc-a-${i}">${v}</div>`).join('');
+      document.getElementById('scalar-R').innerHTML = scalarBase.map((v, i) => `<div class="m-cell" id="sc-r-${i}" style="background:var(--yellow);">${k * v}</div>`).join('');
+    }
+
+    function animateScalar() {
+      clearFlyingLayer();
+      const runId = activeFlyRunId;
+      const k = Number(document.getElementById('scalar-slider').value);
+      const badge = document.getElementById('scalar-badge');
+      if (!badge) return;
+      const rK = badge.getBoundingClientRect();
+      const kStart = { x: rK.left + rK.width / 2, y: rK.top + rK.height / 2 };
+
+      scalarBase.forEach((v, i) => {
+        setTimeout(() => {
+          if (runId !== activeFlyRunId) return;
+          const elA = document.getElementById(`sc-a-${i}`);
+          const elR = document.getElementById(`sc-r-${i}`);
+          if (!elA || !elR) return;
+          const rA = elA.getBoundingClientRect();
+          const rR = elR.getBoundingClientRect();
+          const aMid = { x: rA.left + rA.width / 2, y: rA.top + rA.height / 2 };
+          const rMid = { x: rR.left + rR.width / 2, y: rR.top + rR.height / 2 };
+
+          const tileK = spawnFlyTile(k, rK, 'from-k');
+          tileK.animate([
+            { transform: 'translate(0, 0) scale(1)' },
+            { transform: `translate(${(aMid.x - kStart.x) * 0.5}px, ${Math.min(kStart.y, aMid.y) - kStart.y - 40}px) scale(1.08)`, offset: 0.5 },
+            { transform: `translate(${aMid.x - kStart.x}px, ${aMid.y - kStart.y}px) scale(1.04)` }
+          ], { duration: 720, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+
+          setTimeout(() => {
+            if (runId !== activeFlyRunId) return;
+            tileK.remove();
+            const pill = spawnOpPill(`${par(k)} × ${par(v)}`, aMid.x, aMid.y - 28);
+            pill.animate([
+              { transform: 'translate(-50%, -50%) scale(0.7)', opacity: 0 },
+              { transform: 'translate(-50%, -50%) scale(1.05)', opacity: 1, offset: 0.35 },
+              { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0.8 },
+              { transform: 'translate(-50%, -62%) scale(0.85)', opacity: 0 }
+            ], { duration: 860, easing: 'ease-in-out', fill: 'forwards' });
+
+            const prod = spawnFlyTile(k * v, rA, 'merged');
+            prod.animate([
+              { transform: 'translate(0, 0) scale(1.16)' },
+              { transform: `translate(${rMid.x - aMid.x}px, ${rMid.y - aMid.y}px) scale(1)` }
+            ], { duration: 660, easing: 'cubic-bezier(.25,1.25,.5,1)', fill: 'forwards' });
+
+            setTimeout(() => {
+              if (runId !== activeFlyRunId) return;
+              prod.remove();
+              pill.remove();
+              elR.classList.remove('cell-landing');
+              void elR.offsetWidth;
+              elR.classList.add('cell-landing');
+            }, 680);
+          }, 740);
+        }, i * 380);
+      });
+    }
+
+    const mulA = [[2, 1], [0, 3]];
+    const mulB = [[4, 2], [3, 1]];
+    let mulStepIdx = -1;
+    let mulTimer = null;
+
+    function editMul(n, r, c, v) {
+      if (mulTimer) toggleAutoMul();
+      clearFlyingLayer();
+      (n === 'A' ? mulA : mulB)[r][c] = Number(v) || 0;
+      mulStepIdx = -1;
+      renderMul(-1, true);
+    }
+    function renderMul(step = -1, keep = false) {
+      const activeR = step >= 0 ? Math.floor(step / 2) : -1;
+      const activeC = step >= 0 ? step % 2 : -1;
+
+      if (!keep) [['A', mulA], ['B', mulB]].forEach(([n, M]) => {
+        document.getElementById('mul-' + n).innerHTML = M.flatMap((row, r) => row.map((v, c) =>
+          `<input type="number" class="m-input ${n === 'A' && r === activeR ? 'hl-row' : ''} ${n === 'B' && c === activeC ? 'hl-col' : ''}" id="mul-${n.toLowerCase()}-${r}-${c}" aria-label="${n} row ${r+1} column ${c+1}" value="${v}" oninput="editMul('${n}',${r},${c},this.value)">`)).join('');
+      });
+
+      const resCells = [];
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 2; c++) {
+          const val = mulA[r][0]*mulB[0][c] + mulA[r][1]*mulB[1][c];
+          const isCur = r === activeR && c === activeC;
+          resCells.push(`<div class="m-cell ${isCur ? 'hl-res' : ''}" id="mul-r-${r}-${c}">${r * 2 + c < step ? r3(val) : '?'}</div>`);
+        }
+      }
+      document.getElementById('mul-R').innerHTML = resCells.join('');
+
+      if (step >= 0) {
+        const resVal = mulA[activeR][0]*mulB[0][activeC] + mulA[activeR][1]*mulB[1][activeC];
+        const eq = `C[${activeR+1},${activeC+1}] = (${mulA[activeR][0]} × ${mulB[0][activeC]}) + (${mulA[activeR][1]} × ${mulB[1][activeC]}) = ${resVal}`;
+        document.getElementById('mul-equation').textContent = eq;
+      } else {
+        document.getElementById('mul-equation').textContent = 'Press "Next Cell" or "Auto-Play" to watch the Row × Column dance!';
+      }
+
+      const times = (P, Q) => JSON.stringify(P.map(row => [0,1].map(c => r3(row[0]*Q[0][c] + row[1]*Q[1][c]))));
+      const ab = times(mulA, mulB), ba = times(mulB, mulA);
+      document.getElementById('ab-ba').textContent = `For the matrices above (row by row): A×B = ${ab}, B×A = ${ba}. ${ab === ba ? 'These two happen to commute.' : 'Different!'}`;
+    }
+
+    function animateMulCell(activeR, activeC) {
+      clearFlyingLayer();
+      const runId = activeFlyRunId;
+      const elR = document.getElementById(`mul-r-${activeR}-${activeC}`);
+      if (!elR) return;
+      const rRes = elR.getBoundingClientRect();
+      const resMid = { x: rRes.left + rRes.width / 2, y: rRes.top + rRes.height / 2 };
+      const meetX = resMid.x;
+      const meetY = rRes.top - 52;
+
+      const a0 = document.getElementById(`mul-a-${activeR}-0`);
+      const a1 = document.getElementById(`mul-a-${activeR}-1`);
+      const b0 = document.getElementById(`mul-b-0-${activeC}`);
+      const b1 = document.getElementById(`mul-b-1-${activeC}`);
+      if (!a0 || !a1 || !b0 || !b1) return;
+
+      const pairs = [
+        { elA: a0, elB: b0, vA: mulA[activeR][0], vB: mulB[0][activeC] },
+        { elA: a1, elB: b1, vA: mulA[activeR][1], vB: mulB[1][activeC] }
+      ];
+
+      pairs.forEach((p, idx) => {
+        const ra = p.elA.getBoundingClientRect();
+        const rb = p.elB.getBoundingClientRect();
+        const ta = spawnFlyTile(p.vA, ra, 'from-a');
+        const tb = spawnFlyTile(p.vB, rb, 'from-b');
+        const offsetX = idx === 0 ? -34 : 34;
+
+        ta.animate([
+          { transform: 'translate(0, 0) scale(1)' },
+          { transform: `translate(${meetX + offsetX - (ra.left + ra.width/2)}px, ${meetY - (ra.top + ra.height/2)}px) scale(0.96)` }
+        ], { duration: 760, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+
+        tb.animate([
+          { transform: 'translate(0, 0) scale(1)' },
+          { transform: `translate(${meetX + offsetX - (rb.left + rb.width/2)}px, ${meetY - (rb.top + rb.height/2)}px) scale(0.96)` }
+        ], { duration: 760, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+
+        setTimeout(() => {
+          if (runId !== activeFlyRunId) return;
+          ta.remove();
+          tb.remove();
+        }, 780);
+      });
+
+      setTimeout(() => {
+        if (runId !== activeFlyRunId) return;
+        const total = pairs[0].vA * pairs[0].vB + pairs[1].vA * pairs[1].vB;
+        const pill = spawnOpPill(`${pairs[0].vA}×${pairs[0].vB} + ${pairs[1].vA}×${pairs[1].vB}`, meetX, meetY - 26);
+        pill.animate([
+          { transform: 'translate(-50%, -50%) scale(0.7)', opacity: 0 },
+          { transform: 'translate(-50%, -50%) scale(1.05)', opacity: 1, offset: 0.35 },
+          { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0.8 },
+          { transform: 'translate(-50%, -62%) scale(0.85)', opacity: 0 }
+        ], { duration: 960, easing: 'ease-in-out', fill: 'forwards' });
+
+        const sumTile = spawnFlyTile(total, { left: meetX - 22, top: meetY - 22, width: 44, height: 44 }, 'merged');
+        sumTile.animate([
+          { transform: 'translate(0, 0) scale(1.2)' },
+          { transform: `translate(0, ${resMid.y - meetY}px) scale(1)` }
+        ], { duration: 680, easing: 'cubic-bezier(.25,1.25,.5,1)', fill: 'forwards' });
+
+        setTimeout(() => {
+          if (runId !== activeFlyRunId) return;
+          sumTile.remove();
+          elR.textContent = r3(total);
+          pill.remove();
+          elR.classList.remove('cell-landing');
+          void elR.offsetWidth;
+          elR.classList.add('cell-landing');
+        }, 700);
+      }, 800);
+    }
+
+    function stepMul() {
+      mulStepIdx = (mulStepIdx + 1) % 4;
+      if (mulTimer && mulStepIdx === 3) toggleAutoMul();
+      renderMul(mulStepIdx);
+      animateMulCell(Math.floor(mulStepIdx / 2), mulStepIdx % 2);
+    }
+    function toggleAutoMul() {
+      const btn = document.getElementById('mul-play-btn');
+      if (mulTimer) {
+        clearInterval(mulTimer); mulTimer = null;
+        btn.textContent = '▶ Auto-Play';
+      } else {
+        mulStepIdx = -1;
+        mulTimer = setInterval(stepMul, 2400);
+        stepMul();
+        btn.textContent = '⏸ Pause';
+      }
+    }
+    function resetMulHighlight() {
+      if (mulTimer) toggleAutoMul();
+      clearFlyingLayer();
+      mulStepIdx = -1;
+      renderMul(-1);
+    }
+
+    /* =========================================
+       MODULE 4: TRANSPOSE, DET & INVERSE
+    ========================================= */
+    let isTransposed = false;
+    const tOrig = [[1, 2, 3], [4, 5, 6]];
+
+    function renderTranspose() {
+      const grid = document.getElementById('transpose-grid');
+      if (!isTransposed) {
+        grid.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        grid.innerHTML = tOrig.flat().map((v,i) => `<div class="m-cell sm" id="tr-val-${v}" style="background:${i<3?'var(--cyan)':'var(--pink);color:#fff;'}">${v}</div>`).join('');
+        document.getElementById('transpose-label').textContent = 'State: A (2 × 3)';
+      } else {
+        const trans = [[1,4],[2,5],[3,6]];
+        grid.style.gridTemplateColumns = 'repeat(2, 1fr)';
+        grid.innerHTML = trans.flat().map((v,i) => `<div class="m-cell sm" id="tr-val-${v}" style="background:${i%2===0?'var(--cyan)':'var(--pink);color:#fff;'}">${v}</div>`).join('');
+        document.getElementById('transpose-label').textContent = 'State: Aᵀ (3 × 2)';
+      }
+    }
+    function doTranspose() {
+      clearFlyingLayer();
+      const runId = activeFlyRunId;
+      const before = {};
+      tOrig.flat().forEach(v => {
+        const el = document.getElementById(`tr-val-${v}`);
+        if (el) before[v] = el.getBoundingClientRect();
+      });
+
+      isTransposed = !isTransposed;
+      const box = document.getElementById('transpose-box');
+      box.classList.remove('transpose-anim');
+      void box.offsetWidth;
+      box.classList.add('transpose-anim');
+      renderTranspose();
+
+      tOrig.flat().forEach((v, idx) => {
+        const target = document.getElementById(`tr-val-${v}`);
+        if (!target || !before[v]) return;
+        const rEnd = target.getBoundingClientRect();
+        target.style.opacity = '0.2';
+        const tile = spawnFlyTile(v, before[v], idx < 3 ? 'from-a' : 'from-b');
+        const dx = (rEnd.left + rEnd.width/2) - (before[v].left + before[v].width/2);
+        const dy = (rEnd.top + rEnd.height/2) - (before[v].top + before[v].height/2);
+        tile.animate([
+          { transform: 'translate(0, 0) scale(1)' },
+          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 28}px) scale(1.08)`, offset: 0.5 },
+          { transform: `translate(${dx}px, ${dy}px) scale(1)` }
+        ], { duration: 780, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+
+        setTimeout(() => {
+          if (runId !== activeFlyRunId) return;
+          tile.remove();
+          target.style.opacity = '1';
+        }, 800);
+      });
+    }
+
+    let detVals = [2, 1, 1, 3]; // a, b, c, d
+    function renderDetInputs() {
+      document.getElementById('det-inputs').innerHTML = detVals.map((v, i) => {
+        const bg = (i === 0 || i === 3) ? 'background:rgba(156,255,46,0.45);' : 'background:rgba(255,93,162,0.28);';
+        return `<input class="m-input" type="number" value="${v}" id="det-in-${i}" style="${bg}transition:transform 0.2s ease, box-shadow 0.2s ease;" oninput="detVals[${i}]=Number(this.value||0);updateDetAndInv()">`;
+      }).join('');
+      updateDetAndInv();
+    }
+    function resetDetVals() {
+      detVals = [2, 1, 1, 3];
+      renderDetInputs();
+    }
+    let detTimers = [];
+    function animateDet() {
+      detTimers.forEach(clearTimeout); detTimers = [];
+      const [a, b, c, d] = detVals;
+      const ad = a * d;
+      const bc = b * c;
+      const det = r3(ad - bc);
+      const formula = document.getElementById('det-formula');
+      const els = [0,1,2,3].map(i => document.getElementById(`det-in-${i}`));
+      els.forEach(el => { if (el) { el.style.transform = ''; el.style.boxShadow = ''; } });
+
+      // Step 1: Highlight main diagonal (a, d)
+      if (els[0] && els[3]) {
+        els[0].style.transform = 'scale(1.12)'; els[0].style.boxShadow = '4px 4px 0 #111';
+        els[3].style.transform = 'scale(1.12)'; els[3].style.boxShadow = '4px 4px 0 #111';
+      }
+      formula.innerHTML = `<span style="background:var(--lime);padding:0 5px;border:1.5px solid #000;border-radius:4px;">a×d = ${a}×${d} = ${ad}</span>`;
+
+      // Step 2: Highlight other diagonal (b, c)
+      detTimers[0] = setTimeout(() => {
+        if (els[0] && els[3]) { els[0].style.transform = ''; els[0].style.boxShadow = ''; els[3].style.transform = ''; els[3].style.boxShadow = ''; }
+        if (els[1] && els[2]) {
+          els[1].style.transform = 'scale(1.12)'; els[1].style.boxShadow = '4px 4px 0 #111';
+          els[2].style.transform = 'scale(1.12)'; els[2].style.boxShadow = '4px 4px 0 #111';
+        }
+        formula.innerHTML = `<span style="background:var(--lime);padding:0 4px;border:1.5px solid #000;border-radius:4px;">${ad}</span> − <span style="background:var(--pink);color:#fff;padding:0 5px;border:1.5px solid #000;border-radius:4px;">b×c = ${b}×${c} = ${bc}</span>`;
+      }, 950);
+
+      // Step 3: Show final result
+      detTimers[1] = setTimeout(() => {
+        if (els[1] && els[2]) { els[1].style.transform = ''; els[1].style.boxShadow = ''; els[2].style.transform = ''; els[2].style.boxShadow = ''; }
+        formula.innerHTML = `det(A) = (${a}×${d}) − (${b}×${c}) = ${ad} − ${bc} = <strong>${det}</strong>`;
+      }, 1900);
+    }
+    function updateDetAndInv() {
+      const [a, b, c, d] = detVals;
+      const ad = r3(a * d);
+      const bc = r3(b * c);
+      const det = r3(a * d - b * c);
+      document.getElementById('det-formula').innerHTML =
+        `<span style="background:var(--lime);padding:0 4px;border:1.5px solid #000;border-radius:4px;">(${a}×${d})</span> − <span style="background:var(--pink);color:#fff;padding:0 4px;border:1.5px solid #000;border-radius:4px;">(${b}×${c})</span> = ${ad} − ${bc} = <strong>${det}</strong>`;
+      document.getElementById('det-area-note').textContent =
+        det === 0
+          ? 'Area: 1 → 0 (squished flat into a line!)'
+          : `Area: 1 → ${Math.abs(det)} (${Math.abs(det) > 1 ? 'bigger' : Math.abs(det) < 1 ? 'smaller' : 'same size'}${det < 0 ? ', flipped' : ''})`;
+
+      // Update SVG parallelogram relative to the 1×1 unit square
+      const xs = [0, a, a + b, b, 1], ys = [0, c, c + d, d, 1];
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const k = Math.min(190 / (x1 - x0), 115 / (y1 - y0));
+      const X = x => 110 + (x - (x0 + x1) / 2) * k, Y = y => 70 - (y - (y0 + y1) / 2) * k;
+      const $ = id => document.getElementById(id);
+      $('det-axes').setAttribute('d', `M0 ${Y(0)}H220M${X(0)} 0V140`);
+      Object.entries({x: X(0), y: Y(1), width: k, height: k}).forEach(([n, v]) => $('det-unit').setAttribute(n, v));
+      const poly = $('det-poly');
+      poly.setAttribute('points', [[0,0],[a,c],[a+b,c+d],[b,d]].map(p => `${X(p[0])},${Y(p[1])}`).join(' '));
+      poly.setAttribute('fill', det === 0 ? 'rgba(255,71,87,0.7)' : 'rgba(156,255,46,0.65)');
+
+      // Update Inverse
+      const invOut = document.getElementById('inv-output');
+      const invWarn = document.getElementById('inv-warn');
+      if (det === 0) {
+        invOut.innerHTML = `<div class="mono" style="font-weight:800;color:var(--red);">NO INVERSE (÷ 0)</div>`;
+        invWarn.style.display = 'block';
+      } else {
+        invWarn.style.display = 'none';
+        const fmt = n => Number((n / det).toFixed(2));
+        invOut.innerHTML = `<div class="matrix-box"><div class="m-grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="m-cell sm" style="background:var(--cyan);">${fmt(d)}</div>
+          <div class="m-cell sm" style="background:var(--cyan);">${fmt(-b)}</div>
+          <div class="m-cell sm" style="background:var(--cyan);">${fmt(-c)}</div>
+          <div class="m-cell sm" style="background:var(--cyan);">${fmt(a)}</div>
+        </div></div>`;
+      }
+      if (typeof updateSystemSolver === 'function') updateSystemSolver();
+    }
+    function makeSingular() {
+      detVals = [2, 4, 1, 2];
+      renderDetInputs();
+    }
+
+    /* ---- Symmetric + Skew-Symmetric Decomposition ---- */
+    let decompA = [4, 6, 2, 8];
+    function renderDecomp() {
+      const container = document.getElementById('decomp-A');
+      if (!container) return;
+      container.innerHTML = decompA.map((v, i) =>
+        `<input class="m-input" type="number" value="${v}" style="width:48px;height:44px;" oninput="decompA[${i}]=Number(this.value||0);updateDecomp();">`
+      ).join('');
+      updateDecomp();
+    }
+    function updateDecomp() {
+      const [a, b, c, d] = decompA;
+      const pEl = document.getElementById('decomp-P');
+      const qEl = document.getElementById('decomp-Q');
+      if (!pEl || !qEl) return;
+      const f = r3;
+      const P = [a, (b + c) / 2, (b + c) / 2, d];
+      const Q = [0, (b - c) / 2, (c - b) / 2, 0];
+      pEl.innerHTML = P.map(v => `<div class="m-cell sm" style="background:var(--lime);">${f(v)}</div>`).join('');
+      qEl.innerHTML = Q.map(v => `<div class="m-cell sm" style="background:var(--cyan);">${f(v)}</div>`).join('');
+    }
+
+    /* ---- 3x3 Determinant, Minors & Cofactors ---- */
+    let det3Vals = [1, 2, 3, 0, 1, 4, 5, 6, 0];
+    function renderDet3() {
+      const el = document.getElementById('det3-inputs');
+      if (!el) return;
+      el.innerHTML = det3Vals.map((v, i) =>
+        `<input class="m-input" type="number" value="${v}" style="width:46px;height:42px;font-size:0.95rem;" oninput="det3Vals[${i}]=Number(this.value||0);updateDet3();">`
+      ).join('');
+      updateDet3();
+    }
+    function updateDet3() {
+      const [a,b,c, d,e,f, g,h,i] = det3Vals;
+      const m11 = e*i - f*h, m12 = d*i - f*g, m13 = d*h - e*g;
+      const c11 = m11, c12 = -m12, c13 = m13;
+      const det = r3(a*c11 + b*c12 + c*c13);
+      const out = document.getElementById('det3-out');
+      if (out) {
+        out.innerHTML = `C₁₁=${r3(c11)}, C₁₂=${r3(c12)}, C₁₃=${r3(c13)} &nbsp;|&nbsp; det(A) = (${a}×${par(r3(c11))}) + (${b}×${par(r3(c12))}) + (${c}×${par(r3(c13))}) = <strong>${det}</strong>` +
+          (det === 0 ? ' (Singular)' : ' (Invertible via adj(A)/det)');
+      }
+    }
+
+    /* ---- 2x2 Linear System Solver (AX = B) ---- */
+    function updateSystemSolver() {
+      const out = document.getElementById('sys-out');
+      const b1El = document.getElementById('sys-b1');
+      const b2El = document.getElementById('sys-b2');
+      if (!out || !b1El || !b2El) return;
+      const [a, b, c, d] = detVals;
+      const b1 = Number(b1El.value) || 0;
+      const b2 = Number(b2El.value) || 0;
+      const det = r3(a * d - b * c);
+      if (det === 0) {
+        const adjB1 = d * b1 - b * b2;
+        const adjB2 = -c * b1 + a * b2;
+        // adj(A)B = 0 proves nothing when A is the zero matrix
+        const consistent = [a,b,c,d].every(v => v === 0) ? b1 === 0 && b2 === 0 : Math.abs(adjB1) < 1e-9 && Math.abs(adjB2) < 1e-9;
+        out.innerHTML = consistent
+          ? 'det = 0 and B fits the equations → <strong>Infinite solutions</strong> (consistent & dependent)'
+          : 'det = 0 and the equations clash → <strong>No solution</strong> (inconsistent)';
+      } else {
+        const x = r3((d * b1 - b * b2) / det);
+        const y = r3((-c * b1 + a * b2) / det);
+        out.innerHTML = `Unique Solution: <strong>x = ${x}, y = ${y}</strong>`;
+      }
+    }
+
+    /* ---- Area of a Triangle (3x3 Det) ---- */
+    function updateTriArea() {
+      const out = document.getElementById('tri-out');
+      if (!out) return;
+      const x1 = Number(document.getElementById('tri-x1').value) || 0;
+      const y1 = Number(document.getElementById('tri-y1').value) || 0;
+      const x2 = Number(document.getElementById('tri-x2').value) || 0;
+      const y2 = Number(document.getElementById('tri-y2').value) || 0;
+      const x3 = Number(document.getElementById('tri-x3').value) || 0;
+      const y3 = Number(document.getElementById('tri-y3').value) || 0;
+      const det = x1 * (y2 - y3) - y1 * (x2 - x3) + (x2 * y3 - x3 * y2);
+      const area = Math.abs(det) / 2;
+      out.innerHTML = `Area = ½ |${det}| = <strong>${area} sq. units</strong>` + (area === 0 ? ' (Collinear points!)' : '');
+    }
+
+    /* =========================================
+       MODULE 5: 2D TRANSFORMATION CANVAS
+    ========================================= */
+    let curM = [1, 0, 0, 1];
+    let targetM = [1, 0, 0, 1];
+    let animFrame = null;
+
+    function setTransformPreset(a, b, c, d) {
+      document.getElementById('t-a').value = a;
+      document.getElementById('t-b').value = b;
+      document.getElementById('t-c').value = c;
+      document.getElementById('t-d').value = d;
+      applyTransformFromInputs();
+    }
+    function applyTransformFromInputs() {
+      targetM = [
+        Number(document.getElementById('t-a').value) || 0,
+        Number(document.getElementById('t-b').value) || 0,
+        Number(document.getElementById('t-c').value) || 0,
+        Number(document.getElementById('t-d').value) || 0
+      ];
+      const [a, b, c, d] = targetM;
+      const det = a*d - b*c;
+      document.getElementById('t-det-readout').textContent =
+        det === 0 ? 'det(M) = 0.00 (Squished Flat!)' : `det(M) = ${det.toFixed(2)} (${det < 0 ? 'Flipped Orientation' : 'Area × ' + det.toFixed(2)})`;
+
+      const explain = document.getElementById('t-explain');
+      if (explain) {
+        let label = 'Custom Transform';
+        let tip = `Every point moves so the Pink arrow lands on <code>(${a}, ${c})</code> and the Green arrow lands on <code>(${b}, ${d})</code>.`;
+        if (a === 1 && b === 0 && c === 0 && d === 1) {
+          label = 'Identity (Do Nothing)';
+          tip = 'Both arrows stay in their starting spots: Pink at <code>(1, 0)</code> and Green at <code>(0, 1)</code>.';
+        } else if (Math.abs(det) < 0.001) {
+          label = 'Squish (det = 0)';
+          tip = 'Both arrows point along the same line! The entire 2D grid collapses flat, so area becomes <strong>0</strong>.';
+        } else if (a === -1 && b === 0 && c === 0 && d === 1) {
+          label = 'Flip X (Mirror)';
+          tip = 'The Pink arrow flips to the left side <code>(-1, 0)</code> while the Green arrow stays upright — like a mirror!';
+        } else if (b === 0 && c === 0) {
+          label = 'Stretch / Scale';
+          tip = `Horizontal lengths scale by <strong>${Math.abs(a)}×</strong>${a < 0 ? ' (mirrored)' : ''} and vertical by <strong>${Math.abs(d)}×</strong>${d < 0 ? ' (mirrored)' : ''}.`;
+        } else if (a === 1 && c === 0 && d === 1) {
+          label = 'Shear (Slant)';
+          tip = `The bottom stays fixed, while the top slides sideways by <strong>${b}</strong> — turning the square into a slanted parallelogram!`;
+        }
+        explain.innerHTML = `<strong>${label}:</strong> ${tip}`;
+      }
+
+      if (animFrame) cancelAnimationFrame(animFrame);
+      animateTransform();
+    }
+    function animateTransform() {
+      let done = true;
+      for (let i = 0; i < 4; i++) {
+        const diff = targetM[i] - curM[i];
+        if (Math.abs(diff) > 0.005) { curM[i] += diff * 0.14; done = false; }
+        else curM[i] = targetM[i];
+      }
+      drawTransformScene();
+      if (!done) animFrame = requestAnimationFrame(animateTransform);
+    }
+    function drawTransformScene() {
+      const canvas = document.getElementById('transform-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const cx = W / 2, cy = H / 2, unit = 48;
+      const [a, b, c, d] = curM;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#fffdf7';
+      ctx.fillRect(0, 0, W, H);
+
+      const tx = (x, y) => cx + (a*x + b*y) * unit;
+      const ty = (x, y) => cy - (c*x + d*y) * unit;
+
+      // Subtle original axes
+      ctx.strokeStyle = '#e5e5e5';
+      ctx.lineWidth = 1.5;
+      for (let i = -5; i <= 5; i++) {
+        ctx.beginPath(); ctx.moveTo(cx + i*unit, 0); ctx.lineTo(cx + i*unit, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, cy + i*unit); ctx.lineTo(W, cy + i*unit); ctx.stroke();
+      }
+
+      // Transformed grid lines
+      ctx.strokeStyle = '#00B8D4';
+      ctx.lineWidth = 1.4;
+      for (let i = -4; i <= 4; i++) {
+        ctx.beginPath(); ctx.moveTo(tx(i, -4), ty(i, -4)); ctx.lineTo(tx(i, 4), ty(i, 4)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(tx(-4, i), ty(-4, i)); ctx.lineTo(tx(4, i), ty(4, i)); ctx.stroke();
+      }
+
+      // Original 1x1 unit square (dashed outline for "before")
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#555';
+      ctx.fillStyle = 'rgba(0,0,0,0.04)';
+      ctx.lineWidth = 1.8;
+      ctx.fillRect(cx, cy - unit, unit, unit);
+      ctx.strokeRect(cx, cy - unit, unit, unit);
+      ctx.restore();
+
+      // Unit square (transformed "after")
+      ctx.fillStyle = 'rgba(255, 230, 0, 0.72)';
+      ctx.strokeStyle = '#111';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(tx(0,0), ty(0,0));
+      ctx.lineTo(tx(1,0), ty(1,0));
+      ctx.lineTo(tx(1,1), ty(1,1));
+      ctx.lineTo(tx(0,1), ty(0,1));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Basis vectors i-hat & j-hat
+      drawArrow(ctx, cx, cy, tx(1,0), ty(1,0), '#FF5DA2');
+      drawArrow(ctx, cx, cy, tx(0,1), ty(0,1), '#9CFF2E');
+
+      // Labels directly on arrow tips
+      ctx.font = 'bold 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#111';
+      ctx.fillText(`î(${a.toFixed(1)},${c.toFixed(1)})`, tx(1,0) + 10, ty(1,0) + 4);
+      ctx.fillText(`ĵ(${b.toFixed(1)},${d.toFixed(1)})`, tx(0,1) + 10, ty(0,1) - 8);
+
+      // Origin dot
+      ctx.fillStyle = '#111';
+      ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI*2); ctx.fill();
+    }
+    function drawArrow(ctx, x1, y1, x2, y2, color) {
+      ctx.strokeStyle = color; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x2, y2, 6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    }
+
+    /* =========================================
+       MODULE 6: BOSS QUIZ & CONFETTI
+    ========================================= */
+    const quizData = [
+      {
+        q: "1. What are the dimensions of a matrix with 2 rows and 4 columns?",
+        opts: ["4 × 2", "2 × 4", "8 × 1", "2 + 4"],
+        ans: 1,
+        exp: "Remember RC (Rows first, then Columns)! 2 rows and 4 columns = 2 × 4."
+      },
+      {
+        q: "2. In matrix A, what does the element address A₂₃ refer to?",
+        opts: ["Row 3, Column 2", "2 × 3 = 6", "Row 2, Column 3", "The 23rd item"],
+        ans: 2,
+        exp: "The first subscript is the row (2) and the second is the column (3)."
+      },
+      {
+        q: "3. Which rule MUST be true to add two matrices A + B?",
+        opts: ["They must be square", "They must have the same dimensions", "det(A) ≠ 0", "All numbers must be positive"],
+        ans: 1,
+        exp: "Addition matches elements cell-by-cell, so both matrices must have the exact same shape!"
+      },
+      {
+        q: "4. What is the determinant of [ [3, 2], [1, 4] ]?",
+        opts: ["10", "14", "12", "5"],
+        ans: 0,
+        exp: "ad − bc = (3 × 4) − (2 × 1) = 12 − 2 = 10."
+      },
+      {
+        q: "5. If det(A) = 0, what happens to the matrix?",
+        opts: ["It doubles every area", "It becomes the Identity matrix", "It has no inverse (singular)", "It turns into a row vector"],
+        ans: 2,
+        exp: "When det(A) = 0, space gets squished flat and you can't divide by zero to undo it!"
+      },
+      {
+        q: "6. Is matrix multiplication commutative (does A × B always equal B × A)?",
+        opts: ["Yes, always", "No, order usually matters!", "Only for 3×3 matrices", "Only when numbers are even"],
+        ans: 1,
+        exp: "Matrix multiplication is generally non-commutative: rotating then stretching is different from stretching then rotating!"
+      }
+    ];
+
+    let quizAnswers = [];
+
+    function initQuiz() {
+      quizAnswers = new Array(quizData.length).fill(null);
+      document.getElementById('quiz-summary').style.display = 'none';
+      document.getElementById('quiz-score-badge').textContent = `Score: 0 / ${quizData.length}`;
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizData.map((item, qi) => `
+        <div class="card-sm mb-2" style="background:#fffdf4;">
+          <h4 class="mb-1">${item.q}</h4>
+          <div class="grid-2" style="gap:0.6rem;">
+            ${item.opts.map((opt, oi) => `
+              <button class="quiz-option" id="q-${qi}-${oi}" onclick="answerQuiz(${qi}, ${oi})">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="mono mt-1" id="q-exp-${qi}" style="font-size:0.84rem;font-weight:700;display:none;"></div>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qi, oi) {
+      if (quizAnswers[qi] !== null) return;
+      quizAnswers[qi] = oi;
+      const item = quizData[qi];
+      const chosenBtn = document.getElementById(`q-${qi}-${oi}`);
+      const correctBtn = document.getElementById(`q-${qi}-${item.ans}`);
+      if (oi === item.ans) chosenBtn.classList.add('correct');
+      else { chosenBtn.classList.add('wrong'); correctBtn.classList.add('correct'); }
+      const exp = document.getElementById(`q-exp-${qi}`);
+      exp.style.display = 'block';
+      exp.textContent = (oi === item.ans ? '✅ Nice! ' : '💡 Not quite: ') + item.exp;
+
+      const score = quizAnswers.filter((a, i) => a === quizData[i].ans).length;
+      document.getElementById('quiz-score-badge').textContent = `Score: ${score} / ${quizData.length}`;
+
+      if (quizAnswers.every(a => a !== null)) {
+        document.getElementById('quiz-summary').style.display = 'block';
+        document.getElementById('quiz-final-title').textContent =
+          score === quizData.length ? 'PERFECT SCORE! Matrix Master 🏆' : `You scored ${score} / ${quizData.length}!`;
+        document.getElementById('quiz-final-msg').textContent =
+          score >= 4 ? 'Awesome job! You officially understand the math inside the boxes.' : 'Great first run — review the labs and give it another shot!';
+        launchConfetti();
+      }
+    }
+
+    function launchConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const ctx = c.getContext('2d');
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const colors = ['#FFE600','#FF5DA2','#00E5FF','#9CFF2E','#FF8A00'];
+      const pieces = Array.from({length: 90}, () => ({
+        x: Math.random() * c.width,
+        y: -20 - Math.random() * 200,
+        r: 6 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 5,
+        color: colors[Math.floor(Math.random()*colors.length)]
+      }));
+      let ticks = 0;
+      function frame() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5;
+          ctx.fillRect(p.x, p.y, p.r, p.r);
+          ctx.strokeRect(p.x, p.y, p.r, p.r);
+        });
+        ticks++;
+        if (ticks < 140) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      frame();
+    }
+
+    // Boot everything on load
+    window.addEventListener('load', () => {
+      renderPixels();
+      buildAnatomyMatrix();
+      showMatrixType('square', document.querySelector('#type-buttons .type-card'));
+      renderDecomp();
+      renderAddLab();
+      updateScalar();
+      renderMul(-1);
+      renderTranspose();
+      renderDetInputs();
+      renderDet3();
+      updateSystemSolver();
+      updateTriArea();
+      drawTransformScene();
+      initQuiz();
+
+      const canvas = document.getElementById('transform-canvas');
+      let drag = null;
+      const at = e => { const r = canvas.getBoundingClientRect();
+        return [((e.clientX - r.left - 3) * 440 / (r.width - 6) - 220) / 48, (180 - (e.clientY - r.top - 3) * 360 / (r.height - 6)) / 48]; };
+      canvas.style.touchAction = 'pan-y';
+      canvas.addEventListener('touchstart', e => { const [x, y] = at(e.touches[0]);
+        if ([[curM[0], curM[2]], [curM[1], curM[3]]].some(p => Math.hypot(x - p[0], y - p[1]) < .5)) e.preventDefault(); }, {passive: false});
+      canvas.onpointerdown = e => { const [x, y] = at(e);
+        drag = [[0, 2], [1, 3]].find(([i, j]) => Math.hypot(x - curM[i], y - curM[j]) < .5) || null;
+        if (drag) canvas.setPointerCapture(e.pointerId); };
+      canvas.onpointermove = e => { if (!drag) return;
+        at(e).forEach((v, n) => document.getElementById('t-' + 'abcd'[drag[n]]).value = Math.round(v * 10) / 10);
+        applyTransformFromInputs(); };
+      canvas.onpointerup = canvas.onpointercancel = () => drag = null;
+
+      document.querySelectorAll('.type-card').forEach(el => {
+        el.tabIndex = 0; el.setAttribute('role', 'button');
+        el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } };
+      });
+      document.querySelectorAll('[id^="tri-"].m-input').forEach(el => { el.setAttribute('aria-label', el.id.slice(4)); el.title = el.id.slice(4); });
+      const m = location.hash.match(/^#m([1-6])$/);
+      if (m) goToModule(m[1] - 1);
+    });
+  </script>
+</body>
+</html>
