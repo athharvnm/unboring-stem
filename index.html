@@ -1604,7 +1604,7 @@
                 License
               </span>
               <h2 id="license-heading" class="text-xl sm:text-2xl font-normal tracking-tight text-slate-950">
-                Copyright and <span class="font-serif italic text-indigo-600">MIT</span> License
+                Copyright, all rights <span class="font-serif italic text-indigo-600">reserved</span>
               </h2>
             </div>
             <span class="font-mono text-xs uppercase tracking-wider text-slate-500 group-open:hidden">Expand +</span>
@@ -1689,7 +1689,7 @@
       </p>
     </div>
     <p data-license-notice class="max-w-6xl mx-auto px-6 sm:px-8 pb-4 text-center font-mono text-xs text-slate-500">
-      © 2026 Unboring STEM and its creators · MIT License
+      © 2026 Unboring STEM and its creators · All rights reserved
     </p>
   </footer>
 
@@ -1876,7 +1876,7 @@
           const holder = text.match(/^Copyright\s*(?:\(c\)|©)?\s*(\d{4}.*)$/im);
           if (holder) {
             document.querySelector('[data-license-notice]').textContent =
-              '© ' + holder[1].trim() + ' · MIT License';
+              '© ' + holder[1].trim() + ' · All rights reserved';
           }
         })
         .catch((err) => {
