@@ -1637,6 +1637,13 @@
           FAQ
         </a>
         <a
+          href="#license"
+          data-open-details="license-details"
+          class="text-slate-600 hover:text-slate-950 underline decoration-slate-300 underline-offset-4 hover:decoration-indigo-600 transition-colors"
+        >
+          License
+        </a>
+        <a
           href="#top"
           onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;"
           class="text-slate-600 hover:text-slate-950 underline decoration-slate-300 underline-offset-4 hover:decoration-indigo-600 transition-colors"
@@ -1656,6 +1663,12 @@
           Nikhil Narayanan
         </a>
       </p>
+    </div>
+    <div id="license" class="max-w-6xl mx-auto px-6 sm:px-8 pb-4 scroll-mt-6">
+      <details id="license-details" class="rounded-xl border border-slate-200/90 bg-white/90 text-sm text-slate-600">
+        <summary class="cursor-pointer px-5 py-3 font-mono text-xs text-slate-900">License</summary>
+        <div data-license-full class="px-5 pb-5 space-y-3 leading-relaxed max-w-3xl">Loading license…</div>
+      </details>
     </div>
   </footer>
 
@@ -1774,5 +1787,6 @@
     })();
   </script>
   <script src="https://buymeatea.in/embed.js" data-user="nikhilnarayanan" data-style="tapri" data-size="md" data-float="right"></script>
+  <script src="license.js" defer></script>
 </body>
 </html>
